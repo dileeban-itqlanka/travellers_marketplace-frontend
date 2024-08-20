@@ -1,0 +1,59 @@
+.header {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: rgba(0, 0, 0, 0.6); /* Transparent background */
+
+  .navbar {
+    padding: 1rem 0;
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+
+      img {
+        margin-right: 10px;
+      }
+
+      .brand-text {
+        color: #f3a14b; /* Custom color for the brand text */
+        font-weight: bold;
+        font-size: 1.25rem;
+      }
+    }
+
+    .nav-link {
+      color: #fff; /* Make the nav links white */
+      margin-left: 1rem;
+
+      &:hover {
+        color: #f3a14b; /* Hover effect with brand color */
+      }
+    }
+
+    .btn {
+      font-size: 0.875rem;
+      padding: 0.5rem 1rem;
+    }
+
+    .btn-outline-light {
+      border-color: #fff;
+      color: #fff;
+
+      &:hover {
+        background-color: #fff;
+        color: #000;
+      }
+    }
+
+    .btn-primary {
+      background-color: #6f42c1;
+      border-color: #6f42c1;
+
+      &:hover {
+        background-color: #5a33a1;
+      }
+    }
+  }
+}
