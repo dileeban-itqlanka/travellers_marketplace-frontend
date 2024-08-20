@@ -1,3 +1,149 @@
+<section class="flight-search-section py-5">
+  <div class="container">
+    <div class="flight-card p-4">
+      <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link active"
+            id="one-way-tab"
+            data-bs-toggle="pill"
+            data-bs-target="#one-way"
+            type="button"
+            role="tab"
+            aria-controls="one-way"
+            aria-selected="true"
+          >
+            One way
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link"
+            id="return-tab"
+            data-bs-toggle="pill"
+            data-bs-target="#return"
+            type="button"
+            role="tab"
+            aria-controls="return"
+            aria-selected="false"
+          >
+            Return
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link"
+            id="multi-city-tab"
+            data-bs-toggle="pill"
+            data-bs-target="#multi-city"
+            type="button"
+            role="tab"
+            aria-controls="multi-city"
+            aria-selected="false"
+          >
+            Multi-city
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content" id="pills-tabContent">
+        <!-- Flight Search Form -->
+        <div
+          class="tab-pane fade show active"
+          id="one-way"
+          role="tabpanel"
+          aria-labelledby="one-way-tab"
+        >
+          <form>
+            <div class="row mb-4">
+              <div class="col-md-6">
+                <label for="from" class="form-label">From</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="from"
+                  placeholder="Sydney (SYD)"
+                />
+              </div>
+              <div class="col-md-6">
+                <label for="to" class="form-label">To</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="to"
+                  placeholder="Airport code / city"
+                />
+              </div>
+            </div>
+            <div class="row mb-4">
+              <div class="col-md-6">
+                <label for="departure-date" class="form-label"
+                  >Departure date</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="departure-date"
+                  placeholder="TU | 27.08.2024"
+                />
+              </div>
+              <div class="col-md-6">
+                <label for="return-date" class="form-label">Return date</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="return-date"
+                  placeholder="TU | 03.09.2024"
+                />
+              </div>
+            </div>
+            <div class="row mb-4">
+              <div class="col-md-6">
+                <label for="options" class="form-label">Options</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="options"
+                  placeholder="1 passenger ECONOMY"
+                />
+              </div>
+            </div>
+            <div class="row align-items-center mb-4">
+              <div class="col-md-6 d-flex align-items-center">
+                <input
+                  class="form-check-input me-2"
+                  type="checkbox"
+                  id="direct-flights"
+                />
+                <label class="form-check-label" for="direct-flights"
+                  >Only direct flights</label
+                >
+              </div>
+              <div class="col-md-6 d-flex align-items-center">
+                <label class="me-2">Flexibility:</label>
+                <button type="button" class="btn btn-outline-secondary me-2">
+                  -
+                </button>
+                <span>0 days</span>
+                <button type="button" class="btn btn-outline-secondary ms-2">
+                  +
+                </button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-12 text-end">
+                <button type="submit" class="btn btn-primary">
+                  Search Flights
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="latest-articles py-5">
   <div class="container">
     <div class="row mb-5">
