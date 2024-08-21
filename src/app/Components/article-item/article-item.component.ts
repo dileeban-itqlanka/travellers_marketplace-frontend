@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-article-item',
@@ -8,5 +8,5 @@ import { Component } from '@angular/core';
   styleUrl: './article-item.component.scss'
 })
 export class ArticleItemComponent {
-
+  @Input() article: any;
 }
