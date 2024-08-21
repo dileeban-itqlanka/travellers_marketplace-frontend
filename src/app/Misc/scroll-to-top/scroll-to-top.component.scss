@@ -1,0 +1,33 @@
+.scroll-top-btn {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  display: inline-block;
+  background-color: #2e3e56;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 50% 25% 25%;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.scroll-top-btn::before {
+  content: "↑";
+  font-size: 20px;
+}
+
+.scroll-top-btn:hover {
+  background-color: #0d3b5a;
+}
+
+.scroll-top-btn:focus {
+  outline: none;
+}
