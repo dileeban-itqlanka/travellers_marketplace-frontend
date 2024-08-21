@@ -1,1 +1,81 @@
-<p>contact works!</p>
+<section
+  class="contact-banner"
+  style="background-image: url('assets/contactbg.jpg')"
+>
+  <div class="overlay">
+    <!-- You can add text here if needed -->
+  </div>
+</section>
+
+<section class="contact-section py-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 text-center mb-4">
+        <h2>Have any queries?</h2>
+        <p>We're here to help.</p>
+        <hr class="my-4 mx-auto" style="width: 100px" />
+      </div>
+    </div>
+    <div class="row align-items-center">
+      <!-- Text Content -->
+      <div class="col-md-6 mb-4 mb-md-0">
+        <h5>Don't be a stranger!</h5>
+        <h2>You tell us. We listen.</h2>
+        <p>
+          Your feedback matters to us. Reach out with any questions, concerns,
+          or suggestions, and we'll respond promptly to ensure your
+          satisfaction.
+        </p>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="col-md-6">
+        <form class="contact-form p-4 shadow">
+          <div class="mb-3">
+            <label for="name" class="form-label">Your name</label>
+            <input
+              type="text"
+              class="form-control"
+              id="name"
+              placeholder="Your name"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">Your email</label>
+            <input
+              type="email"
+              class="form-control"
+              id="email"
+              placeholder="Your email"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <label for="subject" class="form-label">Subject</label>
+            <input
+              type="text"
+              class="form-control"
+              id="subject"
+              placeholder="Subject"
+            />
+          </div>
+          <div class="mb-3">
+            <label for="message" class="form-label"
+              >Your message (optional)</label
+            >
+            <textarea
+              class="form-control"
+              id="message"
+              rows="5"
+              placeholder="Your message (optional)"
+            ></textarea>
+          </div>
+          <div class="text-end">
+            <button type="submit" class="btn btn-dark">Submit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
