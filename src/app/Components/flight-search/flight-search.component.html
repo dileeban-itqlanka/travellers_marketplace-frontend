@@ -1,0 +1,229 @@
+<section
+  class="flight-search-section py-5"
+  style="
+    background-image: url('assets/background-image.jpg');
+    background-size: cover;
+    background-position: center;
+  "
+>
+  <div class="container">
+    <div
+      class="flight-card p-4"
+      style="
+        background-color: #1e2c40;
+        border-radius: 20px;
+        box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
+        color: #fff;
+      "
+    >
+      <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link active"
+            id="one-way-tab"
+            data-bs-toggle="pill"
+            data-bs-target="#one-way"
+            type="button"
+            role="tab"
+            aria-controls="one-way"
+            aria-selected="true"
+            style="
+              background-color: #e6ecf1;
+              color: #000;
+              border-radius: 12px;
+              margin-right: 10px;
+            "
+          >
+            One way
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link"
+            id="return-tab"
+            data-bs-toggle="pill"
+            data-bs-target="#return"
+            type="button"
+            role="tab"
+            aria-controls="return"
+            aria-selected="false"
+            style="
+              background-color: #e6ecf1;
+              color: #000;
+              border-radius: 12px;
+              margin-right: 10px;
+            "
+          >
+            Return
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content" id="pills-tabContent">
+        <!-- Flight Search Form -->
+        <div
+          class="tab-pane fade show active"
+          id="one-way"
+          role="tabpanel"
+          aria-labelledby="one-way-tab"
+        >
+          <form>
+            <div class="row mb-4">
+              <div class="col-md-6">
+                <label for="from" class="form-label" style="font-weight: 600"
+                  >From</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="from"
+                  placeholder="Sydney (SYD)"
+                  style="
+                    background-color: #f7f9fc;
+                    border: none;
+                    padding: 10px;
+                    border-radius: 8px;
+                  "
+                />
+              </div>
+              <div class="col-md-6">
+                <label for="to" class="form-label" style="font-weight: 600"
+                  >To</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="to"
+                  placeholder="Airport code / city"
+                  style="
+                    background-color: #f7f9fc;
+                    border: none;
+                    padding: 10px;
+                    border-radius: 8px;
+                  "
+                />
+              </div>
+            </div>
+            <div class="row mb-4">
+              <div class="col-md-6">
+                <label
+                  for="departure-date"
+                  class="form-label"
+                  style="font-weight: 600"
+                  >Departure date</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="departure-date"
+                  placeholder="TU | 27.08.2024"
+                  style="
+                    background-color: #f7f9fc;
+                    border: none;
+                    padding: 10px;
+                    border-radius: 8px;
+                  "
+                />
+              </div>
+              <div class="col-md-6">
+                <label
+                  for="return-date"
+                  class="form-label"
+                  style="font-weight: 600"
+                  >Return date</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="return-date"
+                  placeholder="TU | 03.09.2024"
+                  style="
+                    background-color: #f7f9fc;
+                    border: none;
+                    padding: 10px;
+                    border-radius: 8px;
+                  "
+                />
+              </div>
+            </div>
+            <div class="row mb-4">
+              <div class="col-md-6">
+                <label for="options" class="form-label" style="font-weight: 600"
+                  >Options</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="options"
+                  placeholder="1 passenger ECONOMY"
+                  style="
+                    background-color: #f7f9fc;
+                    border: none;
+                    padding: 10px;
+                    border-radius: 8px;
+                  "
+                />
+              </div>
+            </div>
+            <div class="row align-items-center mb-4">
+              <div class="col-md-6 d-flex align-items-center">
+                <input
+                  class="form-check-input me-2"
+                  type="checkbox"
+                  id="direct-flights"
+                />
+                <label class="form-check-label" for="direct-flights"
+                  >Only direct flights</label
+                >
+              </div>
+              <div class="col-md-6 d-flex align-items-center">
+                <label class="me-2">Flexibility:</label>
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary me-2"
+                  style="
+                    border-color: #f4772e;
+                    color: #f4772e;
+                    border-radius: 50%;
+                    padding: 0 10px;
+                  "
+                >
+                  -
+                </button>
+                <span>0 days</span>
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary ms-2"
+                  style="
+                    border-color: #f4772e;
+                    color: #f4772e;
+                    border-radius: 50%;
+                    padding: 0 10px;
+                  "
+                >
+                  +
+                </button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-12 text-end">
+                <button
+                  type="submit"
+                  class="btn btn-primary"
+                  style="
+                    background-color: #f4772e;
+                    border-color: #f4772e;
+                    padding: 10px 30px;
+                    border-radius: 8px;
+                  "
+                >
+                  Search Flights
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
