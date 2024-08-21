@@ -57,3 +57,10 @@
     }
   }
 }
+
+/* Mobile Style (Non-Transparent) */
+@media (max-width: 991px) {
+  .header {
+    background-color: #1a2b3c; /* Solid background for mobile */
+  }
+}
