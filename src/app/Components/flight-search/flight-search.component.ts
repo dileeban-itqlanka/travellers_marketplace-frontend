@@ -30,7 +30,7 @@ export class FlightSearchComponent {
   destinationAirport: string | null = null;
   days: number = 0;
   selectedClass: string = 'ECONOMY';
-  totalPassengers: number = 6;
+  totalPassengers: number = 1;
   isDropdownVisible: boolean = false;
 
   passengerTypes = [
