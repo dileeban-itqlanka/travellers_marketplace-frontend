@@ -102,6 +102,7 @@
                     [matDatepicker]="departurePicker"
                     placeholder="Choose a date"
                     [(ngModel)]="departureDate"
+                    [ngModelOptions]="{ standalone: true }"
                   />
                   <mat-datepicker-toggle
                     matSuffix
@@ -118,6 +119,7 @@
                     [matDatepicker]="returnPicker"
                     placeholder="Choose a date"
                     [(ngModel)]="returnDate"
+                    [ngModelOptions]="{ standalone: true }"
                   />
                   <mat-datepicker-toggle
                     matSuffix
@@ -128,25 +130,66 @@
               </div>
             </div>
 
-            <div class="row mb-4">
-              <div class="col-md-6">
-                <label for="options" class="form-label" style="font-weight: 600"
-                  >Options</label
-                >
-                <input
-                  type="text"
-                  class="form-control"
-                  id="options"
-                  placeholder="1 passenger ECONOMY"
-                  style="
-                    background-color: #f7f9fc;
-                    border: none;
-                    padding: 10px;
-                    border-radius: 8px;
-                  "
-                />
+            <div class="align-items-center pb-3" style="position: relative">
+              <span
+                class="d-inline-block"
+                (click)="togglePassengerDropdown()"
+                style="
+                  cursor: pointer;
+                  font-size: 16px;
+                  font-weight: 400;
+                  color: #fff;
+                "
+              >
+                {{ totalPassengers }} passengers {{ selectedClass }}
+                <i class="fa fa-caret-down" style="color: #f4772e"></i>
+              </span>
+
+              <!-- Dropdown for Passenger Selection -->
+              <div
+                *ngIf="isDropdownVisible"
+                class="custom-dropdown p-3"
+                style="
+                  position: absolute;
+                  z-index: 1000;
+                  background-color: white;
+                  color: black;
+                "
+              >
+                <ul class="list-unstyled">
+                  <li *ngFor="let passenger of passengerTypes">
+                    <div
+                      class="d-flex justify-content-between align-items-center mb-2"
+                    >
+                      <span>{{ passenger.label }}</span>
+                      <div class="d-flex align-items-center">
+                        <button
+                          class="btn btn-outline-secondary me-2"
+                          style="border-radius: 50%; padding: 0 10px"
+                          (click)="decrement(passenger)"
+                        >
+                          -
+                        </button>
+                        <span>{{ passenger.count }}</span>
+                        <button
+                          class="btn btn-outline-secondary ms-2"
+                          style="border-radius: 50%; padding: 0 10px"
+                          (click)="increment(passenger)"
+                        >
+                          +
+                        </button>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="text-center">
+                    <button class="btn btn-warning" (click)="done()">
+                      DONE
+                    </button>
+                  </li>
+                </ul>
               </div>
             </div>
+
             <div class="row align-items-center mb-4">
               <div class="col-md-6 d-flex align-items-center">
                 <input
@@ -169,10 +212,11 @@
                     border-radius: 50%;
                     padding: 0 10px;
                   "
+                  (click)="decrementDays()"
                 >
                   -
                 </button>
-                <span>0 days</span>
+                <span>{{ days }} days</span>
                 <button
                   type="button"
                   class="btn btn-outline-secondary ms-2"
@@ -182,6 +226,7 @@
                     border-radius: 50%;
                     padding: 0 10px;
                   "
+                  (click)="incrementDays()"
                 >
                   +
                 </button>
