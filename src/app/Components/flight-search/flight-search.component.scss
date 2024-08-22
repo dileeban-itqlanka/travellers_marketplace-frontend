@@ -51,5 +51,78 @@
       background-color: #f4772e;
       color: #fff;
     }
+
+    .mat-form-field {
+      background-color: #f7f9fc;
+      border-radius: 8px;
+      padding: 10px;
+      box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .mat-form-field-wrapper {
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    .mat-select {
+      background-color: #f7f9fc;
+      padding: 10px;
+    }
+
+    .mat-datepicker-toggle {
+      color: #1e2c40;
+    }
+
+    .mat-form-field-appearance-fill .mat-form-field-flex {
+      background-color: #f7f9fc;
+      border-radius: 8px;
+    }
+
+    .mat-input-element {
+      padding: 10px;
+      font-size: 1rem;
+      color: #131f6b;
+    }
+
+    .mat-datepicker-content {
+      text-align: center;
+    }
+
+    .mat-calendar {
+      background-color: white;
+      box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
+      border-radius: 16px;
+    }
+
+    .mat-calendar-header {
+      background-color: #f7f9fc;
+      border-radius: 16px 16px 0 0;
+      text-align: center;
+      color: #131f6b;
+      font: 13pt 'Muli', sans-serif;
+    }
+
+    .mat-calendar-table-header {
+      font-weight: bold;
+      color: #131f6b;
+    }
+
+    .mat-calendar-body-cell-content {
+      color: #131f6b;
+      font-weight: 500;
+    }
+
+    .mat-calendar-body-selected {
+      background-color: rgb(244, 119, 46);
+      color: white;
+    }
+
+    .mat-calendar-body-today {
+      border-color: rgb(244, 119, 46);
+    }
   }
+}
+
+.full-width {
+  width: 100%;
 }

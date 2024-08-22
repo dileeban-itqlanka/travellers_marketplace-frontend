@@ -70,82 +70,64 @@
           <form>
             <div class="row mb-4">
               <div class="col-md-6">
-                <label for="from" class="form-label" style="font-weight: 600"
-                  >From</label
-                >
-                <input
-                  type="text"
-                  class="form-control"
-                  id="from"
-                  placeholder="Sydney (SYD)"
-                  style="
-                    background-color: #f7f9fc;
-                    border: none;
-                    padding: 10px;
-                    border-radius: 8px;
-                  "
-                />
+                <mat-form-field appearance="fill" class="full-width">
+                  <mat-label>From</mat-label>
+                  <mat-select [(value)]="departureAirport">
+                    <mat-option value="">Select an airport</mat-option>
+                    <mat-option value="SYD">Sydney (SYD)</mat-option>
+                    <mat-option value="MEL">Melbourne (MEL)</mat-option>
+                  </mat-select>
+                </mat-form-field>
               </div>
               <div class="col-md-6">
-                <label for="to" class="form-label" style="font-weight: 600"
-                  >To</label
-                >
-                <input
-                  type="text"
-                  class="form-control"
-                  id="to"
-                  placeholder="Airport code / city"
-                  style="
-                    background-color: #f7f9fc;
-                    border: none;
-                    padding: 10px;
-                    border-radius: 8px;
-                  "
-                />
+                <mat-form-field appearance="fill" class="full-width">
+                  <mat-label>To</mat-label>
+                  <mat-select [(value)]="destinationAirport">
+                    <mat-option value="">Select an airport</mat-option>
+                    <mat-option value="LHR">London Heathrow (LHR)</mat-option>
+                    <mat-option value="JFK"
+                      >New York John F. Kennedy (JFK)</mat-option
+                    >
+                  </mat-select>
+                </mat-form-field>
               </div>
             </div>
+
             <div class="row mb-4">
               <div class="col-md-6">
-                <label
-                  for="departure-date"
-                  class="form-label"
-                  style="font-weight: 600"
-                  >Departure date</label
-                >
-                <input
-                  type="text"
-                  class="form-control"
-                  id="departure-date"
-                  placeholder="TU | 27.08.2024"
-                  style="
-                    background-color: #f7f9fc;
-                    border: none;
-                    padding: 10px;
-                    border-radius: 8px;
-                  "
-                />
+                <mat-form-field appearance="fill" class="full-width">
+                  <mat-label>Select departure date</mat-label>
+                  <input
+                    matInput
+                    [matDatepicker]="departurePicker"
+                    placeholder="Choose a date"
+                    [(ngModel)]="departureDate"
+                  />
+                  <mat-datepicker-toggle
+                    matSuffix
+                    [for]="departurePicker"
+                  ></mat-datepicker-toggle>
+                  <mat-datepicker #departurePicker></mat-datepicker>
+                </mat-form-field>
               </div>
               <div class="col-md-6">
-                <label
-                  for="return-date"
-                  class="form-label"
-                  style="font-weight: 600"
-                  >Return date</label
-                >
-                <input
-                  type="text"
-                  class="form-control"
-                  id="return-date"
-                  placeholder="TU | 03.09.2024"
-                  style="
-                    background-color: #f7f9fc;
-                    border: none;
-                    padding: 10px;
-                    border-radius: 8px;
-                  "
-                />
+                <mat-form-field appearance="fill" class="full-width">
+                  <mat-label>Select return date</mat-label>
+                  <input
+                    matInput
+                    [matDatepicker]="returnPicker"
+                    placeholder="Choose a date"
+                    [(ngModel)]="returnDate"
+                  />
+                  <mat-datepicker-toggle
+                    matSuffix
+                    [for]="returnPicker"
+                  ></mat-datepicker-toggle>
+                  <mat-datepicker #returnPicker></mat-datepicker>
+                </mat-form-field>
               </div>
             </div>
+
             <div class="row mb-4">
               <div class="col-md-6">
                 <label for="options" class="form-label" style="font-weight: 600"
