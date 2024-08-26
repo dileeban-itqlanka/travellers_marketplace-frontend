@@ -1,1 +1,83 @@
-<p>result-sidebar works!</p>
+<div class="sidebar">
+  <!-- Number of Transfers -->
+  <div class="section">
+    <label for="transfers">Number of transfers:</label>
+    <div class="number-control">
+      <button>-</button>
+      <input type="text" id="transfers" value="max. 2" readonly />
+      <button>+</button>
+    </div>
+    <label> <input type="checkbox" /> Baggage included </label>
+  </div>
+
+  <!-- Time Sliders -->
+  <div class="section">
+    <div class="tabs">
+      <button class="tab active">Way There</button>
+      <button class="tab">Way Back</button>
+    </div>
+    <div class="time-sliders">
+      <div class="slider">
+        <label>DEPARTURE TIME:</label>
+        <input type="range" min="0" max="24" />
+        <span>00:00 - 00:00</span>
+      </div>
+      <div class="slider">
+        <label>TIME OF THE ARRIVAL:</label>
+        <input type="range" min="0" max="24" />
+        <span>00:00 - 00:00</span>
+      </div>
+      <div class="slider">
+        <label>TRANSITION TIME:</label>
+        <input type="range" min="0" max="24" />
+        <span>0h - 24h</span>
+      </div>
+      <div class="slider">
+        <label>JOURNEY TIME:</label>
+        <input type="range" min="0" max="62" />
+        <span>0h - 61.5h</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Airports -->
+  <div class="section">
+    <label>Airport:</label>
+    <label for="from">From</label>
+    <select id="from">
+      <option>SYD - Sydney - Kingsford ...</option>
+      <option>CMB - Colombo - Bandarana ...</option>
+      <!-- Add other options as necessary -->
+    </select>
+    <label for="to">To</label>
+    <select id="to">
+      <option>SYD - Sydney - Kingsford ...</option>
+      <option>CMB - Colombo - Bandarana ...</option>
+      <!-- Add other options as necessary -->
+    </select>
+  </div>
+
+  <!-- Airlines -->
+  <div class="section">
+    <label>Airlines:</label>
+    <div class="checkbox-group">
+      <label><input type="checkbox" /> AIR INDIA</label>
+      <label><input type="checkbox" /> CATHAY PACIFIC</label>
+      <label><input type="checkbox" /> CHINA EASTERN AIRLINES</label>
+      <label><input type="checkbox" /> EMIRATES</label>
+      <label><input type="checkbox" /> ETIHAD AIRWAYS</label>
+      <!-- Add more airlines as needed -->
+    </div>
+    <label> <input type="checkbox" /> Only selected </label>
+    <label> <input type="checkbox" /> No combinations </label>
+  </div>
+
+  <!-- Ticket Price -->
+  <div class="section">
+    <label>Ticket price:</label>
+    <div class="slider">
+      <input type="range" min="723" max="14051" />
+      <span>723 AUD - 14051 AUD</span>
+    </div>
+  </div>
+</div>

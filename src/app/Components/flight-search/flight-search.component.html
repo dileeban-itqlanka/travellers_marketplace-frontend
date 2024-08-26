@@ -251,6 +251,197 @@
             </div>
           </form>
         </div>
+        <!-- Flight Search Form -->
+        <div
+          class="tab-pane fade"
+          id="return"
+          role="tabpanel"
+          aria-labelledby="return-tab"
+        >
+          <form>
+            <div class="row mb-4">
+              <div class="col-md-6">
+                <mat-form-field appearance="fill" class="full-width">
+                  <mat-label>From</mat-label>
+                  <mat-select [(value)]="departureAirport">
+                    <mat-option value="">Select an airport</mat-option>
+                    <mat-option value="SYD">Sydney (SYD)</mat-option>
+                    <mat-option value="MEL">Melbourne (MEL)</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+              <div class="col-md-6">
+                <mat-form-field appearance="fill" class="full-width">
+                  <mat-label>To</mat-label>
+                  <mat-select [(value)]="destinationAirport">
+                    <mat-option value="">Select an airport</mat-option>
+                    <mat-option value="LHR">London Heathrow (LHR)</mat-option>
+                    <mat-option value="JFK"
+                      >New York John F. Kennedy (JFK)</mat-option
+                    >
+                  </mat-select>
+                </mat-form-field>
+              </div>
+            </div>
+
+            <div class="row mb-4">
+              <div class="col-md-6">
+                <mat-form-field appearance="fill" class="full-width">
+                  <mat-label>Select departure date</mat-label>
+                  <input
+                    matInput
+                    [matDatepicker]="departurePicker"
+                    placeholder="Choose a date"
+                    [(ngModel)]="departureDate"
+                    [ngModelOptions]="{ standalone: true }"
+                  />
+                  <mat-datepicker-toggle
+                    matSuffix
+                    [for]="departurePicker"
+                  ></mat-datepicker-toggle>
+                  <mat-datepicker #departurePicker></mat-datepicker>
+                </mat-form-field>
+              </div>
+              <div class="col-md-6">
+                <mat-form-field appearance="fill" class="full-width">
+                  <mat-label>Select return date</mat-label>
+                  <input
+                    matInput
+                    [matDatepicker]="returnPicker"
+                    placeholder="Choose a date"
+                    [(ngModel)]="returnDate"
+                    [ngModelOptions]="{ standalone: true }"
+                  />
+                  <mat-datepicker-toggle
+                    matSuffix
+                    [for]="returnPicker"
+                  ></mat-datepicker-toggle>
+                  <mat-datepicker #returnPicker></mat-datepicker>
+                </mat-form-field>
+              </div>
+            </div>
+
+            <div class="align-items-center pb-3" style="position: relative">
+              <span
+                class="d-inline-block"
+                (click)="togglePassengerDropdown()"
+                style="
+                  cursor: pointer;
+                  font-size: 16px;
+                  font-weight: 400;
+                  color: #fff;
+                "
+              >
+                {{ totalPassengers }} passengers {{ selectedClass }}
+                <i class="fa fa-caret-down" style="color: #f4772e"></i>
+              </span>
+
+              <!-- Dropdown for Passenger Selection -->
+              <div
+                *ngIf="isDropdownVisible"
+                class="custom-dropdown p-3"
+                style="
+                  position: absolute;
+                  z-index: 1000;
+                  background-color: white;
+                  color: black;
+                "
+              >
+                <ul class="list-unstyled">
+                  <li *ngFor="let passenger of passengerTypes">
+                    <div
+                      class="d-flex justify-content-between align-items-center mb-2"
+                    >
+                      <span>{{ passenger.label }}</span>
+                      <div class="d-flex align-items-center">
+                        <button
+                          class="btn btn-outline-secondary me-2"
+                          style="border-radius: 50%; padding: 0 10px"
+                          (click)="decrement(passenger)"
+                        >
+                          -
+                        </button>
+                        <span>{{ passenger.count }}</span>
+                        <button
+                          class="btn btn-outline-secondary ms-2"
+                          style="border-radius: 50%; padding: 0 10px"
+                          (click)="increment(passenger)"
+                        >
+                          +
+                        </button>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="text-center">
+                    <button class="btn btn-warning" (click)="done()">
+                      DONE
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="row align-items-center mb-4">
+              <div class="col-md-6 d-flex align-items-center">
+                <input
+                  class="form-check-input me-2"
+                  type="checkbox"
+                  id="direct-flights"
+                />
+                <label class="form-check-label" for="direct-flights"
+                  >Only direct flights</label
+                >
+              </div>
+              <div class="col-md-6 d-flex align-items-center">
+                <label class="me-2">Flexibility:</label>
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary me-2"
+                  style="
+                    border-color: #f4772e;
+                    color: #f4772e;
+                    border-radius: 50%;
+                    padding: 0 10px;
+                  "
+                  (click)="decrementDays()"
+                >
+                  -
+                </button>
+                <span>{{ days }} days</span>
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary ms-2"
+                  style="
+                    border-color: #f4772e;
+                    color: #f4772e;
+                    border-radius: 50%;
+                    padding: 0 10px;
+                  "
+                  (click)="incrementDays()"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-12 text-end">
+                <button
+                  type="submit"
+                  class="btn btn-primary"
+                  style="
+                    background-color: #f4772e;
+                    border-color: #f4772e;
+                    padding: 10px 30px;
+                    border-radius: 8px;
+                  "
+                  routerLink="/result"
+                >
+                  Search Flights
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
   </div>
