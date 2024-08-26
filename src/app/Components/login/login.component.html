@@ -1,0 +1,47 @@
+<div
+    class="login-container py-5"
+    style="
+      background-image: url('assets/background-image.jpg');
+      background-size: cover;
+      background-position: center;
+    "
+  >
+    <div class="login-form">
+      <h2>Hi traveller,</h2>
+      <p>Type in your username and password to log in.</p>
+
+      <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            [(ngModel)]="loginData.username"
+            name="username"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            [(ngModel)]="loginData.password"
+            name="password"
+            required
+          />
+        </div>
+        <button type="submit" class="btn" [disabled]="!loginForm.valid">
+          Log in
+        </button>
+        <a href="#" class="forgot-password">Forgotten password</a>
+      </form>
+
+      <div class="logos">
+        <img src="../../../assets/cee.png" alt="CEE" />
+        <img src="../../../assets/travelport.png" alt="Travelport" />
+        <img src="../../../assets/gol.png" alt="GOL" />
+      </div>
+    </div>
+  </div>
+

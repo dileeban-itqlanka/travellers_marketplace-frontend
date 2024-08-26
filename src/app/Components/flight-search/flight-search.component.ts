@@ -7,6 +7,7 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { MatSelectModule } from '@angular/material/select';
 import { NgZone } from '@angular/core';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-flight-search',
@@ -19,6 +20,7 @@ import { NgZone } from '@angular/core';
     FormsModule,
     CommonModule,
     MatSelectModule,
+    RouterModule,
   ],
   templateUrl: './flight-search.component.html',
   styleUrl: './flight-search.component.scss',
