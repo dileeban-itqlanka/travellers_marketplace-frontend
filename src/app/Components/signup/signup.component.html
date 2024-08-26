@@ -1,1 +1,69 @@
-<p>signup works!</p>
+<div class="signup-container py-5"
+style="
+background-image: url('assets/background-image.jpg');
+background-size: cover;
+background-position: center;
+">
+  <div class="signup-form">
+    <h2>New registration</h2>
+
+    <h3>Login</h3>
+    <p>You will log in to the system with your username and password.</p>
+
+    <form (ngSubmit)="onSignup()" #signupForm="ngForm">
+      <!-- Username and Password -->
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" [(ngModel)]="signupData.username" name="username" required />
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" [(ngModel)]="signupData.password" name="password" required />
+      </div>
+      <div class="form-group">
+        <label for="confirmPassword">Confirm password</label>
+        <input type="password" id="confirmPassword" [(ngModel)]="signupData.confirmPassword" name="confirmPassword" required />
+      </div>
+
+      <!-- Mandatory Information -->
+      <h3>Mandatory information</h3>
+      <div class="form-group">
+        <label for="firstName">First name</label>
+        <input type="text" id="firstName" [(ngModel)]="signupData.firstName" name="firstName" required />
+      </div>
+      <div class="form-group">
+        <label for="lastName">Last name</label>
+        <input type="text" id="lastName" [(ngModel)]="signupData.lastName" name="lastName" required />
+      </div>
+      <div class="form-group">
+        <label for="telephone">Telephone</label>
+        <div class="telephone-field">
+          <select [(ngModel)]="signupData.countryCode" name="countryCode">
+            <option value="+61">🇦🇺 +61</option>
+            <option value="+1">🇺🇸 +1</option>
+            <option value="+44">🇬🇧 +44</option>
+            <!-- Add more country codes as needed -->
+          </select>
+          <input type="tel" id="telephone" [(ngModel)]="signupData.telephone" name="telephone" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" [(ngModel)]="signupData.email" name="email" required />
+      </div>
+      <div class="form-group">
+        <label for="salutation">Salutation</label>
+        <select id="salutation" [(ngModel)]="signupData.salutation" name="salutation" required>
+          <option value="Mr">Mr</option>
+          <option value="Ms">Ms</option>
+          <option value="Mrs">Mrs</option>
+          <option value="Dr">Dr</option>
+        </select>
+      </div>
+
+      <!-- Optional Invoice Information -->
+      <h3>Invoice information (optional)</h3>
+      <button type="submit" class="btn" [disabled]="!signupForm.valid">Register</button>
+    </form>
+  </div>
+</div>

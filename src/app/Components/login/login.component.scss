@@ -2,7 +2,6 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
   background-color: #f4f4f4;
 }
 
@@ -74,4 +73,47 @@ input {
   margin: 0 10px;
   height: 50px;
   width: auto;
+}
+
+/* For large screens (desktops) */
+@media (min-width: 1024px) {
+  .login-container {
+    padding: 20px;
+  }
+
+  .login-form {
+    width: 400px;
+  }
+}
+
+/* For medium screens (tablets) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .login-form {
+    width: 350px;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+/* For small screens (phones) */
+@media (max-width: 767px) {
+  .login-form {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .tabs {
+    flex-direction: column;
+  }
+
+  .logos img {
+    width: 40px;
+    margin: 5px;
+  }
 }
