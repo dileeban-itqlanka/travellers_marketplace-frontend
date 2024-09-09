@@ -25,7 +25,8 @@
       color: #000000;
       font-family: "Inter", sans-serif; }
     .site-footer .widget .social li {
-      display: inline-block; }
+      display: inline-block;
+      margin-right: 8px; }
       .site-footer .widget .social li a {
         width: 30px;
         height: 30px;
@@ -57,16 +58,17 @@
           text-decoration: underline; }
   .site-footer ul.quick-info li {
     position: relative;
-    padding-left: 30px; }
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+  span{
+    padding-right: 10px;
+    color: black;
+  }}
     .site-footer ul.quick-info li:before {
       left: 0;
       position: absolute;
       content: "";
       font-family: 'icomoon';
       color: #6998AB; }
-    .site-footer ul.quick-info li.email:before {
-      content: "\f0e0"; }
-    .site-footer ul.quick-info li.phone:before {
-      content: "\f095"; }
-    .site-footer ul.quick-info li.address:before {
-      content: "\e8b4"; }

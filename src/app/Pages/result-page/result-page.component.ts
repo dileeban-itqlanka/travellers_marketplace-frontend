@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { FlightSearchComponent } from '../../Components/flight-search/flight-search.component';
 import { ResultSidebarComponent } from '../../Components/result-sidebar/result-sidebar.component';
 import { ResultItemsComponent } from '../../Components/result-items/result-items.component';
@@ -14,4 +15,15 @@ import { ResultItemsComponent } from '../../Components/result-items/result-items
   templateUrl: './result-page.component.html',
   styleUrl: './result-page.component.scss',
 })
-export class ResultPageComponent {}
+export class ResultPageComponent implements OnInit {
+  formData: any;
+
+  constructor(private route: ActivatedRoute) { }
+
+  ngOnInit(): void {
+    // Extract query params and assign to formData
+    this.route.queryParams.subscribe(params => {
+      this.formData = params;
+    });
+  }
+}

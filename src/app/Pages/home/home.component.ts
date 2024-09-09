@@ -1,31 +1,109 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
+import Typed from 'typed.js';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { FlightSearchComponent } from '../../Components/flight-search/flight-search.component';
 import { ResultPageComponent } from '../result-page/result-page.component';
 import { RouterModule } from '@angular/router';
-
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-
+import { MatSelectModule } from '@angular/material/select';
+import { Router } from '@angular/router';
+import { FormBuilder, FormGroup } from '@angular/forms';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, FlightSearchComponent, ResultPageComponent, RouterModule, MatDatepickerModule, MatNativeDateModule, MatFormFieldModule, MatInputModule],
+  imports: [
+    MatSelectModule,
+    CommonModule,
+    FlightSearchComponent,
+    ResultPageComponent,
+    RouterModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
+    MatFormFieldModule,
+    MatInputModule,
+  ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })
-export class HomeComponent {
+export class HomeComponent implements OnInit {
   articlePosts: any[] = [];
+  oneWayForm!: FormGroup;
+  returnForm!: FormGroup;
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    @Inject(PLATFORM_ID) private platformId: Object, private router: Router, private fb: FormBuilder
+  ) {}
 
   ngOnInit(): void {
     this.http.get<any[]>('assets/articles.json').subscribe((data) => {
       this.articlePosts = data;
     });
+
+    if (isPlatformBrowser(this.platformId)) {
+      const slides = document.querySelectorAll(
+        '.slides img'
+      ) as NodeListOf<HTMLImageElement>;
+      let activeIndex = 0;
+
+      // Define the Typed.js options
+      const options = {
+        strings: [
+          'San Francisco.',
+          'Paris.',
+          'New Zealand.',
+          'Maui.',
+          'London.',
+        ],
+        typeSpeed: 80,
+        backSpeed: 80,
+        backDelay: 4000,
+        startDelay: 1000,
+        loop: true,
+        showCursor: true,
+        onStringTyped: (arrayPos: number) => {
+          activeIndex = arrayPos;
+          this.updateSlides(slides, activeIndex);
+        },
+      };
+
+      // Initialize Typed.js
+      new Typed('.typed-words', options);
+    }
+    this.oneWayForm = this.fb.group({
+      departure: [''],
+      destination: [''],
+      departureDate: [''],
+      flexibility: [''],
+      directFlights: [false]
+    });
+
+    this.returnForm = this.fb.group({
+      departure: [''],
+      destination: [''],
+      departureDate: [''],
+      returnDate: [''],
+      flexibility: [''],
+      directFlights: [false]
+    });
+  }
+
+  updateSlides(slides: NodeListOf<HTMLImageElement>, activeIndex: number) {
+    slides.forEach((slide, index) => {
+      slide.classList.toggle('active', index === activeIndex);
+    });
+  }
+
+  onSubmitOneWay() {
+    this.router.navigate(['/result'], { queryParams: this.oneWayForm.value });
+  }
+
+  onSubmitReturn() {
+    this.router.navigate(['/result'], { queryParams: this.returnForm.value });
   }
 }
