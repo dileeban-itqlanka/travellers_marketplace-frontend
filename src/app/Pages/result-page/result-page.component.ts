@@ -22,8 +22,8 @@ export class ResultPageComponent implements OnInit {
 
   ngOnInit(): void {
     // Extract query params and assign to formData
-    this.route.queryParams.subscribe(params => {
-      this.formData = params;
-    });
+    // this.route.queryParams.subscribe(params => {
+    //   this.formData = params;
+    // });
   }
 }

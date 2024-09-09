@@ -1,83 +1,218 @@
 <div class="sidebar">
   <!-- Number of Transfers -->
   <div class="section">
-    <label for="transfers">Number of transfers:</label>
+    <label for="transfers" class="mb-2">Number of transfers:</label>
     <div class="number-control">
-      <button>-</button>
+      <!-- <button>-</button> -->
+      <button
+        mat-mini-fab
+        aria-label="Example icon button with a delete icon"
+        class="btn btn-primary"
+      >
+        <span class="material-symbols-outlined"> remove </span>
+      </button>
       <input type="text" id="transfers" value="max. 2" readonly />
-      <button>+</button>
+      <button
+        mat-mini-fab
+        aria-label="Example icon button with a delete icon"
+        class="btn btn-primary"
+      >
+        <span class="material-symbols-outlined"> add </span>
+      </button>
     </div>
-    <label> <input type="checkbox" /> Baggage included </label>
+    <mat-checkbox class="example-margin" [(ngModel)]="checked"
+      >Baggage Included</mat-checkbox
+    >
   </div>
 
-  <!-- Time Sliders -->
-  <div class="section">
-    <div class="tabs">
-      <button class="tab active">Way There</button>
-      <button class="tab">Way Back</button>
-    </div>
-    <div class="time-sliders">
-      <div class="slider">
-        <label>DEPARTURE TIME:</label>
-        <input type="range" min="0" max="24" />
-        <span>00:00 - 00:00</span>
+  <mat-tab-group>
+    <mat-tab label="Way There">
+      <div class="time-sliders">
+        <div class="slider">
+          <label>DEPARTURE TIME:</label>
+          <mat-slider
+            min="0"
+            max="100000"
+            step="1000"
+            showTickMarks
+            discrete
+            [displayWith]="formatLabel"
+          >
+            <input matSliderThumb />
+          </mat-slider>
+          <span>0h - 61.5h</span>
+        </div>
+        <div class="slider">
+          <label>TIME OF THE ARRIVAL:</label>
+          <mat-slider
+            min="0"
+            max="100000"
+            step="1000"
+            showTickMarks
+            discrete
+            [displayWith]="formatLabel"
+          >
+            <input matSliderThumb />
+          </mat-slider>
+          <span>0h - 61.5h</span>
+        </div>
+        <div class="slider">
+          <label>TRANSITION TIME:</label>
+          <mat-slider
+            min="0"
+            max="100000"
+            step="1000"
+            showTickMarks
+            discrete
+            [displayWith]="formatLabel"
+          >
+            <input matSliderThumb />
+          </mat-slider>
+          <span>0h - 61.5h</span>
+        </div>
+        <div class="slider">
+          <label>JOURNEY TIME:</label>
+          <mat-slider
+            min="0"
+            max="100000"
+            step="1000"
+            showTickMarks
+            discrete
+            [displayWith]="formatLabel"
+          >
+            <input matSliderThumb />
+          </mat-slider>
+          <span>0h - 61.5h</span>
+        </div>
+      </div></mat-tab
+    >
+    <mat-tab label="Way Back">
+      <div class="time-sliders">
+        <div class="slider">
+          <label>DEPARTURE TIME:</label>
+          <mat-slider
+            min="0"
+            max="100000"
+            step="1000"
+            showTickMarks
+            discrete
+            [displayWith]="formatLabel"
+          >
+            <input matSliderThumb />
+          </mat-slider>
+          <span>0h - 61.5h</span>
+        </div>
+        <div class="slider">
+          <label>TIME OF THE ARRIVAL:</label>
+          <mat-slider
+            min="0"
+            max="100000"
+            step="1000"
+            showTickMarks
+            discrete
+            [displayWith]="formatLabel"
+          >
+            <input matSliderThumb />
+            <span>0h - 61.5h</span>
+          </mat-slider>
+        </div>
+        <div class="slider">
+          <label>TRANSITION TIME:</label>
+          <mat-slider
+            min="0"
+            max="100000"
+            step="1000"
+            showTickMarks
+            discrete
+            [displayWith]="formatLabel"
+          >
+            <input matSliderThumb />
+            <span>0h - 61.5h</span>
+          </mat-slider>
+        </div>
+        <div class="slider">
+          <label>JOURNEY TIME:</label>
+          <mat-slider
+            min="0"
+            max="100000"
+            step="1000"
+            showTickMarks
+            discrete
+            [displayWith]="formatLabel"
+          >
+            <input matSliderThumb />
+          </mat-slider>
+          <span>0h - 61.5h</span>
+        </div>
       </div>
-      <div class="slider">
-        <label>TIME OF THE ARRIVAL:</label>
-        <input type="range" min="0" max="24" />
-        <span>00:00 - 00:00</span>
-      </div>
-      <div class="slider">
-        <label>TRANSITION TIME:</label>
-        <input type="range" min="0" max="24" />
-        <span>0h - 24h</span>
-      </div>
-      <div class="slider">
-        <label>JOURNEY TIME:</label>
-        <input type="range" min="0" max="62" />
-        <span>0h - 61.5h</span>
-      </div>
-    </div>
-  </div>
+    </mat-tab>
+  </mat-tab-group>
 
   <!-- Airports -->
   <div class="section">
-    <label>Airport:</label>
-    <label for="from">From</label>
-    <select id="from">
-      <option>SYD - Sydney - Kingsford ...</option>
-      <option>CMB - Colombo - Bandarana ...</option>
-      <!-- Add other options as necessary -->
-    </select>
-    <label for="to">To</label>
-    <select id="to">
-      <option>SYD - Sydney - Kingsford ...</option>
-      <option>CMB - Colombo - Bandarana ...</option>
-      <!-- Add other options as necessary -->
-    </select>
+    <mat-form-field appearance="outline">
+      <mat-label>Airport: From</mat-label>
+      <mat-select>
+        <mat-option value="YD - Sydney - Kingsford ..."
+          >YD - Sydney - Kingsford ...</mat-option
+        >
+        <mat-option value="CMB - Colombo - Bandarana ..."
+          >CMB - Colombo - Bandarana ...</mat-option
+        >
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Airport: To</mat-label>
+      <mat-select>
+        <mat-option value="YD - Sydney - Kingsford ..."
+          >YD - Sydney - Kingsford ...</mat-option
+        >
+        <mat-option value="CMB - Colombo - Bandarana ..."
+          >CMB - Colombo - Bandarana ...</mat-option
+        >
+      </mat-select>
+    </mat-form-field>
   </div>
 
   <!-- Airlines -->
-  <div class="section">
-    <label>Airlines:</label>
-    <div class="checkbox-group">
-      <label><input type="checkbox" /> AIR INDIA</label>
-      <label><input type="checkbox" /> CATHAY PACIFIC</label>
-      <label><input type="checkbox" /> CHINA EASTERN AIRLINES</label>
-      <label><input type="checkbox" /> EMIRATES</label>
-      <label><input type="checkbox" /> ETIHAD AIRWAYS</label>
-      <!-- Add more airlines as needed -->
+    <div class="section" [formGroup]="airlinesForm">
+      <section class="example-section">
+        <h6>Airlines:</h6>
+        <ng-container>
+          <mat-checkbox formControlName="AIR INDIA" ngSkipHydration>AIR INDIA</mat-checkbox>
+        </ng-container>
+        <ng-container>
+          <mat-checkbox formControlName="CATHAY PACIFIC" ngSkipHydration>CATHAY PACIFIC</mat-checkbox>
+        </ng-container>
+        <ng-container>
+          <mat-checkbox formControlName="CHINA EASTERN AIRLINES" ngSkipHydration>CHINA EASTERN AIRLINES</mat-checkbox>
+        </ng-container>
+        <ng-container>
+          <mat-checkbox formControlName="EMIRATES" ngSkipHydration>EMIRATES</mat-checkbox>
+        </ng-container>
+        <ng-container>
+          <mat-checkbox formControlName="ETIHAD AIRWAYS" ngSkipHydration>ETIHAD AIRWAYS</mat-checkbox>
+        </ng-container>
+      </section>
     </div>
-    <label> <input type="checkbox" /> Only selected </label>
-    <label> <input type="checkbox" /> No combinations </label>
-  </div>
+
 
   <!-- Ticket Price -->
-  <div class="section">
+  <div class="section mt-2">
     <label>Ticket price:</label>
     <div class="slider">
-      <input type="range" min="723" max="14051" />
-      <span>723 AUD - 14051 AUD</span>
+      <mat-slider
+        min="0"
+        max="100000"
+        step="1000"
+        showTickMarks
+        discrete
+        [displayWith]="formatLabel"
+      >
+        <input matSliderThumb />
+      </mat-slider>
+      <span>0h - 61.5h</span>
     </div>
   </div>
 </div>

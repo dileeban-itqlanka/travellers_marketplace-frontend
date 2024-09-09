@@ -104,9 +104,11 @@ export class HomeComponent implements OnInit {
 
   onSubmitOneWay() {
     console.log("ffbvfgb")
-    const queryParams = this.oneWayForm.value;
-    const queryString = new URLSearchParams(queryParams).toString();
-    window.open(`/result?${queryString}`, '_blank');
+    this.router.navigate(['/result'])
+    //
+    // const queryParams = this.oneWayForm.value;
+    // const queryString = new URLSearchParams(queryParams).toString();
+    // window.open(`/result?${queryString}`, '_blank');
   }
 
   onSubmitReturn() {
