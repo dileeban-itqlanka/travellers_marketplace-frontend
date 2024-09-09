@@ -12,6 +12,8 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { Router } from '@angular/router';
 import { FormBuilder, FormGroup } from '@angular/forms';
+import { ReactiveFormsModule } from '@angular/forms';
+
 
 @Component({
   selector: 'app-home',
@@ -26,6 +28,7 @@ import { FormBuilder, FormGroup } from '@angular/forms';
     MatNativeDateModule,
     MatFormFieldModule,
     MatInputModule,
+    ReactiveFormsModule
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
@@ -100,10 +103,16 @@ export class HomeComponent implements OnInit {
   }
 
   onSubmitOneWay() {
-    this.router.navigate(['/result'], { queryParams: this.oneWayForm.value });
+    console.log("ffbvfgb")
+    const queryParams = this.oneWayForm.value;
+    const queryString = new URLSearchParams(queryParams).toString();
+    window.open(`/result?${queryString}`, '_blank');
   }
 
   onSubmitReturn() {
-    this.router.navigate(['/result'], { queryParams: this.returnForm.value });
+    const queryParams = this.returnForm.value;
+    const queryString = new URLSearchParams(queryParams).toString();
+    window.open(`/result?${queryString}`, '_blank');
   }
+
 }

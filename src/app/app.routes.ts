@@ -15,4 +15,5 @@ export const routes: Routes = [
   { path: 'result', component: ResultPageComponent },
   { path: 'login', component: LoginComponent },
   { path: 'signup', component: SignupComponent },
+  
 ];
