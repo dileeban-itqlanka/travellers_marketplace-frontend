@@ -1,0 +1,45 @@
+.options-panel {
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+  width: 80%;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  overflow-x: auto; /* Enable horizontal scroll */
+  scroll-behavior: smooth; /* Smooth scrolling */
+
+  /* Hide scrollbar */
+  scrollbar-width: none; /* For Firefox */
+  -ms-overflow-style: none; /* For Internet Explorer and Edge */
+}
+
+.options-panel::-webkit-scrollbar {
+  display: none; /* For Chrome, Safari, and Opera */
+}
+  .active{
+    background-color: #f2f2f2;
+  }
+
+  .option{
+    padding: 20px;
+    flex: 0 0 auto;
+    width: 250px;
+    border-radius: 10px;
+    text-align: center;
+
+    .option-title{
+      font-size: 12px;
+    }
+
+    .option-rate{
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .option-duration{
+      font-size: 10px;
+      color: #3d3d3d;
+    }
+  }
+

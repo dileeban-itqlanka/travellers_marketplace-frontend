@@ -1,160 +1,64 @@
-.flight-card {
-  background-color: #f9f9f9;
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  max-width: 600px;
-  margin: 20px auto;
-}
+.flight-card{
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+  border-radius: 4px;
+  margin: 20px 0px;
+  padding: 0;
 
-.tabs {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 20px;
-}
+  .options-header{
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
 
-.tab {
-  background-color: #fff;
-  border: 1px solid #ccc;
-  padding: 10px 20px;
-  cursor: pointer;
-  border-radius: 5px 5px 0 0;
-  text-align: center;
-  flex: 1;
-  margin-right: 5px;
-}
 
-.tab.active {
-  border-bottom: 2px solid #ff6b6b;
-  font-weight: bold;
-}
+    .option-item{
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-transform: uppercase;
+      padding: 30px;
+      font-weight: 600;
+      color: black;
 
-.more-options {
-  color: #ff6b6b;
-  text-decoration: none;
-  align-self: flex-end;
-}
-
-.flight-info {
-  background-color: #fff;
-  padding: 20px;
-  border-radius: 10px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border: 1px solid #ddd;
-}
-
-.departure {
-  display: flex;
-  align-items: center;
-}
-
-.icon {
-  font-size: 24px;
-  margin-right: 10px;
-}
-
-.departure-date {
-  font-weight: bold;
-}
-
-.flight-details {
-  color: #ff6b6b;
-  margin-left: auto;
-  text-decoration: none;
-}
-
-.flight-details-section {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  margin-top: 20px;
-}
-
-.route {
-  flex: 2;
-}
-
-.route .airport-code {
-  font-size: 24px;
-  font-weight: bold;
-}
-
-.flight-time,
-.arrival-time {
-  font-size: 16px;
-  margin: 0 10px;
-}
-
-.transfer-time {
-  color: #555;
-  margin: 0 10px;
-}
-
-.transfers {
-  font-size: 12px;
-  color: #888;
-}
-
-.airline img {
-  width: 80px;
-}
-
-.pricing {
-  text-align: center;
-}
-
-.pricing h2 {
-  font-size: 28px;
-  margin: 10px 0;
-  color: #ff6b6b;
-}
-
-.choose-flight-btn {
-  background-color: #ff6b6b;
-  color: white;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-.choose-flight-btn:hover {
-  background-color: #ff3b3b;
-}
-
-.extra-info {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 20px;
-  background-color: #fff;
-  border-radius: 5px;
-  margin-top: 20px;
-  border: 1px solid #ddd;
-}
-
-.baggage {
-  color: #4caf50;
-  font-weight: bold;
-}
-
-.link {
-  color: #ff6b6b;
-}
-
-@media (max-width: 768px) {
-  .flight-card {
-    padding: 15px;
+      span {
+        margin-right: 4px;
+      }
+    }
   }
 
-  .flight-details-section {
-    flex-direction: column;
-  }
 
-  .pricing {
-    margin-top: 20px;
+  .footer-container{
+    display: flex;
+    flex-direction: row;
+    padding: 20px;
+    justify-content: space-between;
+
+    .left-footer{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .right-footer{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      cursor: pointer;
+      gap: 12px;
+
+      .utility-link{
+        font-size: 12px;
+        cursor: pointer;
+        text-decoration: underline;
+        color: red;
+      }
+    }
   }
+}
+
+.active{
+  background-color: #f2f2f2;
 }
