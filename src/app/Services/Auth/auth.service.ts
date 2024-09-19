@@ -8,7 +8,7 @@ import { environment } from '../../../environments/environment';
   providedIn: 'root',
 })
 export class AuthService {
-  private tokenUrl = `${environment.apiBaseUrl}/api/token`; // Use base URL from environment
+  private tokenUrl = environment.apiBaseUrl; // Use base URL from environment
 
   constructor(private http: HttpClient) {}
 
