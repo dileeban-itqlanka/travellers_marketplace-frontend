@@ -13,6 +13,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { Router } from '@angular/router';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
+import { AuthService } from '../../Services/Auth/auth.service';
 
 
 @Component({
@@ -39,11 +40,13 @@ export class HomeComponent implements OnInit {
   returnForm!: FormGroup;
 
   constructor(
+    private authService: AuthService,
     private http: HttpClient,
     @Inject(PLATFORM_ID) private platformId: Object, private router: Router, private fb: FormBuilder
   ) {}
 
   ngOnInit(): void {
+
     this.http.get<any[]>('assets/articles.json').subscribe((data) => {
       this.articlePosts = data;
     });
@@ -94,6 +97,16 @@ export class HomeComponent implements OnInit {
       flexibility: [''],
       directFlights: [false]
     });
+
+    this.authService.getTokenAndStore().subscribe(
+      success => {
+        // Token is stored, now make another request to fetch data
+        this.fetchBookings();
+      },
+      error => {
+        console.log('Authentication failed');
+      }
+    );
   }
 
   updateSlides(slides: NodeListOf<HTMLImageElement>, activeIndex: number) {
@@ -115,6 +128,18 @@ export class HomeComponent implements OnInit {
     const queryParams = this.returnForm.value;
     const queryString = new URLSearchParams(queryParams).toString();
     window.open(`/result?${queryString}`, '_blank');
+  }
+
+  fetchBookings() {
+    // this.authService.getBookings().subscribe(
+    //   bookings => {
+    //     console.log(bookings);
+    //   },
+    //   error => {
+    //     console.log('Error fetching bookings');
+    //   }
+    // );
+    console.log("tokenn");
   }
 
 }

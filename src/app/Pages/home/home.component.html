@@ -12,28 +12,60 @@
             <div class="col-12">
               <ul class="nav nav-tabs" id="myTab" role="tablist">
                 <li class="nav-item" role="presentation">
-                  <button class="nav-link active" id="one-way-tab" data-bs-toggle="tab" data-bs-target="#one-way" type="button" role="tab" aria-controls="one-way" aria-selected="true">One Way</button>
+                  <button
+                    class="nav-link active"
+                    id="one-way-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#one-way"
+                    type="button"
+                    role="tab"
+                    aria-controls="one-way"
+                    aria-selected="true"
+                  >
+                    One Way
+                  </button>
                 </li>
                 <li class="nav-item" role="presentation">
-                  <button class="nav-link" id="return-tab" data-bs-toggle="tab" data-bs-target="#return" type="button" role="tab" aria-controls="return" aria-selected="false">Return</button>
+                  <button
+                    class="nav-link"
+                    id="return-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#return"
+                    type="button"
+                    role="tab"
+                    aria-controls="return"
+                    aria-selected="false"
+                  >
+                    Return
+                  </button>
                 </li>
               </ul>
 
               <div class="tab-content" id="myTabContent">
                 <!-- One Way Tab -->
-                <div class="tab-pane fade show active" id="one-way" role="tabpanel" aria-labelledby="one-way-tab">
-                  <form class="form" [formGroup]="oneWayForm" (ngSubmit)="onSubmitOneWay()">
+                <div
+                  class="tab-pane fade show active"
+                  id="one-way"
+                  role="tabpanel"
+                  aria-labelledby="one-way-tab"
+                >
+                  <form
+                    class="form"
+                    [formGroup]="oneWayForm"
+                    (ngSubmit)="onSubmitOneWay()"
+                  >
                     <div class="row mb-2">
                       <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-4">
                         <mat-form-field appearance="outline">
                           <mat-label>Departure</mat-label>
                           <mat-select formControlName="departure">
-                            <mat-option value="">Clear</mat-option>
                             <mat-option value="Peru">Peru</mat-option>
                             <mat-option value="Japan">Japan</mat-option>
                             <mat-option value="Thailand">Thailand</mat-option>
                             <mat-option value="Brazil">Brazil</mat-option>
-                            <mat-option value="United States">United States</mat-option>
+                            <mat-option value="United States"
+                              >United States</mat-option
+                            >
                             <mat-option value="China">China</mat-option>
                             <mat-option value="Russia">Russia</mat-option>
                           </mat-select>
@@ -43,12 +75,13 @@
                         <mat-form-field appearance="outline">
                           <mat-label>Destination</mat-label>
                           <mat-select formControlName="destination">
-                            <mat-option value="">Clear</mat-option>
                             <mat-option value="Peru">Peru</mat-option>
                             <mat-option value="Japan">Japan</mat-option>
                             <mat-option value="Thailand">Thailand</mat-option>
                             <mat-option value="Brazil">Brazil</mat-option>
-                            <mat-option value="United States">United States</mat-option>
+                            <mat-option value="United States"
+                              >United States</mat-option
+                            >
                             <mat-option value="China">China</mat-option>
                             <mat-option value="Russia">Russia</mat-option>
                           </mat-select>
@@ -57,20 +90,35 @@
                       <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-3">
                         <mat-form-field appearance="outline">
                           <mat-label>Departure Date</mat-label>
-                          <input matInput [matDatepicker]="pickerOneWay" placeholder="Choose a date" formControlName="departureDate" />
-                          <mat-datepicker-toggle matSuffix [for]="pickerOneWay"></mat-datepicker-toggle>
+                          <input
+                            matInput
+                            [matDatepicker]="pickerOneWay"
+                            placeholder="Choose a date"
+                            formControlName="departureDate"
+                          />
+                          <mat-datepicker-toggle
+                            matSuffix
+                            [for]="pickerOneWay"
+                          ></mat-datepicker-toggle>
                           <mat-datepicker #pickerOneWay></mat-datepicker>
                         </mat-form-field>
                       </div>
                     </div>
                     <div class="row align-items-center">
                       <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-4">
-                        <input type="submit" class="btn btn-primary btn-block" value="Search" />
+                        <input
+                          type="submit"
+                          class="btn btn-primary btn-block"
+                          value="Search"
+                        />
                       </div>
                       <div class="col-lg-4">
                         <label class="control control--checkbox mt-3">
                           <span class="caption">Only Direct Flights</span>
-                          <input type="checkbox" formControlName="directFlights" />
+                          <input
+                            type="checkbox"
+                            formControlName="directFlights"
+                          />
                           <div class="control__indicator"></div>
                         </label>
                       </div>
@@ -89,20 +137,30 @@
                   </form>
                 </div>
 
-
                 <!-- Return Tab -->
-                <div class="tab-pane fade" id="return" role="tabpanel" aria-labelledby="return-tab">
-                  <form class="form" [formGroup]="returnForm" (ngSubmit)="onSubmitReturn()">
+                <div
+                  class="tab-pane fade"
+                  id="return"
+                  role="tabpanel"
+                  aria-labelledby="return-tab"
+                >
+                  <form
+                    class="form"
+                    [formGroup]="returnForm"
+                    (ngSubmit)="onSubmitReturn()"
+                  >
                     <div class="row mb-2">
                       <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-4">
                         <mat-form-field appearance="outline">
                           <mat-label>Departure</mat-label>
                           <mat-select formControlName="departure">
-                            <mat-option value="">Peru</mat-option>
+                            <mat-option value="Peru">Peru</mat-option>
                             <mat-option value="Japan">Japan</mat-option>
                             <mat-option value="Thailand">Thailand</mat-option>
                             <mat-option value="Brazil">Brazil</mat-option>
-                            <mat-option value="United States">United States</mat-option>
+                            <mat-option value="United States"
+                              >United States</mat-option
+                            >
                             <mat-option value="Israel">Israel</mat-option>
                             <mat-option value="China">China</mat-option>
                             <mat-option value="Russia">Russia</mat-option>
@@ -113,11 +171,13 @@
                         <mat-form-field appearance="outline">
                           <mat-label>Destination</mat-label>
                           <mat-select formControlName="destination">
-                            <mat-option value="">Peru</mat-option>
+                            <mat-option value="Peru">Peru</mat-option>
                             <mat-option value="Japan">Japan</mat-option>
                             <mat-option value="Thailand">Thailand</mat-option>
                             <mat-option value="Brazil">Brazil</mat-option>
-                            <mat-option value="United States">United States</mat-option>
+                            <mat-option value="United States"
+                              >United States</mat-option
+                            >
                             <mat-option value="Israel">Israel</mat-option>
                             <mat-option value="China">China</mat-option>
                             <mat-option value="Russia">Russia</mat-option>
@@ -127,28 +187,53 @@
                       <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-3">
                         <mat-form-field appearance="outline">
                           <mat-label>Departure Date</mat-label>
-                          <input matInput [matDatepicker]="pickerReturnDeparture" placeholder="Choose a departure date" formControlName="departureDate"/>
-                          <mat-datepicker-toggle matSuffix [for]="pickerReturnDeparture"></mat-datepicker-toggle>
-                          <mat-datepicker #pickerReturnDeparture></mat-datepicker>
+                          <input
+                            matInput
+                            [matDatepicker]="pickerReturnDeparture"
+                            placeholder="Choose a departure date"
+                            formControlName="departureDate"
+                          />
+                          <mat-datepicker-toggle
+                            matSuffix
+                            [for]="pickerReturnDeparture"
+                          ></mat-datepicker-toggle>
+                          <mat-datepicker
+                            #pickerReturnDeparture
+                          ></mat-datepicker>
                         </mat-form-field>
                       </div>
                       <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-3">
                         <mat-form-field appearance="outline">
                           <mat-label>Return Date</mat-label>
-                          <input matInput [matDatepicker]="pickerReturn" placeholder="Choose a return date" formControlName="returnDate" />
-                          <mat-datepicker-toggle matSuffix [for]="pickerReturn"></mat-datepicker-toggle>
+                          <input
+                            matInput
+                            [matDatepicker]="pickerReturn"
+                            placeholder="Choose a return date"
+                            formControlName="returnDate"
+                          />
+                          <mat-datepicker-toggle
+                            matSuffix
+                            [for]="pickerReturn"
+                          ></mat-datepicker-toggle>
                           <mat-datepicker #pickerReturn></mat-datepicker>
                         </mat-form-field>
                       </div>
                     </div>
                     <div class="row align-items-center">
                       <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-4">
-                        <input type="submit" class="btn btn-primary btn-block" value="Search" />
+                        <input
+                          type="submit"
+                          class="btn btn-primary btn-block"
+                          value="Search"
+                        />
                       </div>
                       <div class="col-lg-4">
                         <label class="control control--checkbox mt-3">
                           <span class="caption">Only Direct Flights</span>
-                          <input type="checkbox" formControlName="directFlights" />
+                          <input
+                            type="checkbox"
+                            formControlName="directFlights"
+                          />
                           <div class="control__indicator"></div>
                         </label>
                       </div>
@@ -166,9 +251,7 @@
                     </div>
                   </form>
                 </div>
-
               </div>
-
             </div>
           </div>
         </div>
@@ -431,7 +514,8 @@
           Lets you Explore the Best. Contact Us Now
         </h2>
         <p class="mb-4 lead text-white text-white-opacity">
-          Experience the best services tailored just for you. Let’s plan your next adventure!
+          Experience the best services tailored just for you. Let’s plan your
+          next adventure!
         </p>
         <p class="mb-0">
           <a
