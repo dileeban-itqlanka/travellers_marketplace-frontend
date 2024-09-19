@@ -8,12 +8,12 @@ import { SignupComponent } from './Components/signup/signup.component';
 import { ServicesComponent } from './Pages/services/services.component';
 
 export const routes: Routes = [
-  { path: '', component: ResultPageComponent },
+  { path: '', component: HomeComponent },
   { path: 'service', component: ServicesComponent},
   { path: 'contact', component: ContactComponent },
   { path: 'policy', component: PolicyPageComponent },
   { path: 'result', component: ResultPageComponent },
   { path: 'login', component: LoginComponent },
   { path: 'signup', component: SignupComponent },
-  
+
 ];
