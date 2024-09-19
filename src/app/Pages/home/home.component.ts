@@ -14,6 +14,7 @@ import { Router } from '@angular/router';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '../../Services/Auth/auth.service';
+import { FlightService } from '../../Services/Flight/flight.service';
 
 
 @Component({
@@ -41,6 +42,7 @@ export class HomeComponent implements OnInit {
 
   constructor(
     private authService: AuthService,
+    private flightService: FlightService,
     private http: HttpClient,
     @Inject(PLATFORM_ID) private platformId: Object, private router: Router, private fb: FormBuilder
   ) {}
@@ -85,7 +87,7 @@ export class HomeComponent implements OnInit {
       departure: [''],
       destination: [''],
       departureDate: [''],
-      flexibility: [''],
+      flexibility: [0],
       directFlights: [false]
     });
 
@@ -115,14 +117,33 @@ export class HomeComponent implements OnInit {
     });
   }
 
-  onSubmitOneWay() {
-    console.log("ffbvfgb")
-    this.router.navigate(['/result'])
-    //
-    // const queryParams = this.oneWayForm.value;
-    // const queryString = new URLSearchParams(queryParams).toString();
-    // window.open(`/result?${queryString}`, '_blank');
+  onSubmitOneWay(): void {
+    if (this.oneWayForm.valid) {
+      const formattedData = {
+        ...this.oneWayForm.value,
+        departureDate: this.formatDate(this.oneWayForm.value.departureDate)
+      };
+      this.flightService.searchFlights(formattedData).subscribe(
+        results => {
+          console.log('Search Results:', results);
+          // Handle results here (e.g., display them)
+        },
+        error => {
+          console.error('Error searching flights:', error);
+        }
+      );
+    }
   }
+
+  private formatDate(date: Date): string {
+    const istDate = new Date(date.getTime() + (5 * 3600 + 30 * 60) * 1000);
+
+    const dateString = istDate.toISOString().slice(0, 10);
+
+    return dateString;
+  }
+
+
 
   onSubmitReturn() {
     const queryParams = this.returnForm.value;
