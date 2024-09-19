@@ -13,12 +13,12 @@ export class AuthService {
   constructor(private http: HttpClient) {}
 
   getToken(): Observable<any> {
-    let body = new HttpParams();
-    body = body.set('client_id', environment.client_id);
-    body = body.set('client_secret', environment.client_secret);
-    body = body.set('username', environment.username);
-    body = body.set('password', environment.password);
-    body = body.set('grant_type', 'password');
+    let body = new HttpParams()
+      .set('client_id', environment.client_id)
+      .set('client_secret', environment.client_secret)
+      .set('username', environment.username)
+      .set('password', environment.password)
+      .set('grant_type', 'password');
 
     // Specify Content-Type as 'application/x-www-form-urlencoded'
     const headers = new HttpHeaders({
