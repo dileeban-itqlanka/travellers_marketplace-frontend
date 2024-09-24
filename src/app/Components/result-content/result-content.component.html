@@ -1,3 +1,50 @@
-<div class="result-container">
-  <app-result-items></app-result-items>
+<!-- <div class="result-container">
+<div class="flight-results">
+  <h2 class="mb-4 mt-3">Available Flights</h2>
+  <div *ngFor="let flight of flightOptions" class="flight-card">
+    <app-result-items [flight]="flight"></app-result-items>
+  </div>
+</div>
+</div> -->
+
+
+
+
+<!-- result-content.component.html -->
+<div class="flight-results">
+  <h2 class="mb-5 mt-4">Available Flights</h2>
+  <div *ngFor="let flight of flightOptions" class="flight-card">
+    <div class="flight-option mb-5 mt-5">
+      <!-- Flight Header -->
+      <h3>Flight {{ flight.id }}</h3>
+
+      <!-- Flight Details -->
+      <p><strong>From:</strong> {{ flight.Departure }} | <strong>To:</strong> {{ flight.Arrival }}</p>
+      <p><strong>Departure Time:</strong> {{ flight.SearchCriteriaFlight?.departureDate }}</p>
+
+      <!-- Price Details -->
+      <p><strong>Base Price:</strong> LKR {{ flight.ProductBrandOptions[0].ProductBrandOffering[0].Price.Base }}</p>
+      <p><strong>Total Price:</strong> LKR {{ flight.ProductBrandOptions[0].ProductBrandOffering[0].Price.TotalPrice }}</p>
+
+      <!-- Tax Breakdown -->
+      <p><strong>Taxes:</strong></p>
+      <ul>
+        <li *ngFor="let tax of flight.ProductBrandOptions[0].ProductBrandOffering[0].Price.PriceBreakdown[0].Amount.Taxes.Tax">
+          {{ tax.taxCode }}: LKR {{ tax.value }}
+        </li>
+      </ul>
+
+      <!-- Baggage Details -->
+      <p><strong>Baggage Allowance:</strong></p>
+      <ul>
+        <li>Checked: 2 pieces, 30kg</li>
+        <li>Carry-On: 2 pieces, 7kg</li>
+      </ul>
+
+      <!-- Penalties -->
+      <p><strong>Change Fee:</strong> LKR 6100</p>
+      <p><strong>Cancellation Fee:</strong> 100% penalty</p>
+    </div>
+    <mat-divider></mat-divider>
+  </div>
 </div>

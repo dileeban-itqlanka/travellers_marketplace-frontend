@@ -1,4 +1,4 @@
-<div class="flight-card">
+<!-- <div class="flight-card">
   <div class="options-header">
     <div class="option-item active">
       <span class="material-symbols-outlined"> work </span>Economy Light
@@ -34,7 +34,7 @@
 
     <div class="row">
       <div class="segment-info">
-        
+
       </div>
       <div class="airline-logo"></div>
     </div>
@@ -53,4 +53,17 @@
       <div class="utility-link">Share</div>
     </div>
   </div>
+</div> -->
+
+<div class="flight-option mb-5">
+  <h3>{{ flight.airline }} - Flight {{ flight.flightNumber }}</h3>
+  <p><strong>From:</strong> {{ flight.departure }} | <strong>To:</strong> {{ flight.arrival }}</p>
+  <p><strong>Departure:</strong> {{ flight.departureTime }}</p>
+  <p><strong>Arrival:</strong> {{ flight.arrivalTime }}</p>
+  <p><strong>Duration:</strong> {{ flight.duration }}</p>
+  <p><strong>Price:</strong> LKR {{ flight.totalPrice }}</p>
+  <p><strong>Baggage:</strong> Checked: {{ flight.baggageAllowance.checked }}, Carry-On: {{ flight.baggageAllowance.carryOn }}</p>
+  <p><strong>Penalties:</strong> Change: {{ flight.penalties.changeFee }}, Cancel: {{ flight.penalties.cancelFee }}</p>
 </div>
+
+

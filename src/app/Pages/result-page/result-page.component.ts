@@ -21,13 +21,19 @@ import { ResultContentComponent } from '../../Components/result-content/result-c
 })
 export class ResultPageComponent implements OnInit {
   formData: any;
+  searchResults: any;
 
   constructor(private route: ActivatedRoute) {}
 
-  ngOnInit(): void {
-    // Extract query params and assign to formData
-    // this.route.queryParams.subscribe(params => {
-    //   this.formData = params;
-    // });
-  }
+  // ngOnInit(): void {
+  //   this.route.queryParams.subscribe(params => {
+  //     this.formData = params;
+  //     console.log("formdata", this.formData)
+  //   });
+  // }
+
+    ngOnInit(): void {
+      this.searchResults = history.state.data;
+      console.log('Received Search Results:', this.searchResults);
+    }
 }

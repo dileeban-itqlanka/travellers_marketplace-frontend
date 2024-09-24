@@ -126,7 +126,7 @@ export class HomeComponent implements OnInit {
       this.flightService.searchFlights(formattedData).subscribe(
         results => {
           console.log('Search Results:', results);
-          // Handle results here (e.g., display them)
+          this.router.navigate(['/result'], { state: { data: results } });
         },
         error => {
           console.error('Error searching flights:', error);
