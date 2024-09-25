@@ -16,7 +16,6 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '../../Services/Auth/auth.service';
 import { FlightService } from '../../Services/Flight/flight.service';
 
-
 @Component({
   selector: 'app-home',
   standalone: true,
@@ -30,7 +29,7 @@ import { FlightService } from '../../Services/Flight/flight.service';
     MatNativeDateModule,
     MatFormFieldModule,
     MatInputModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
@@ -39,16 +38,25 @@ export class HomeComponent implements OnInit {
   articlePosts: any[] = [];
   oneWayForm!: FormGroup;
   returnForm!: FormGroup;
+  passengers = {
+    adult: 1,
+    child: 0,
+    infant: 0,
+  };
+  cabinClasses: string[] = ['Economy', 'Premium Economy', 'Business', 'First'];
+  selectedClass = 'Economy';
+  isDropdownOpen = false;
 
   constructor(
     private authService: AuthService,
     private flightService: FlightService,
     private http: HttpClient,
-    @Inject(PLATFORM_ID) private platformId: Object, private router: Router, private fb: FormBuilder
+    @Inject(PLATFORM_ID) private platformId: Object,
+    private router: Router,
+    private fb: FormBuilder
   ) {}
 
   ngOnInit(): void {
-
     this.http.get<any[]>('assets/articles.json').subscribe((data) => {
       this.articlePosts = data;
     });
@@ -88,7 +96,7 @@ export class HomeComponent implements OnInit {
       destination: [''],
       departureDate: [''],
       flexibility: [0],
-      directFlights: [false]
+      directFlights: [false],
     });
 
     this.returnForm = this.fb.group({
@@ -97,15 +105,15 @@ export class HomeComponent implements OnInit {
       departureDate: [''],
       returnDate: [''],
       flexibility: [''],
-      directFlights: [false]
+      directFlights: [false],
     });
 
     this.authService.getTokenAndStore().subscribe(
-      success => {
+      (success) => {
         // Token is stored, now make another request to fetch data
         this.fetchBookings();
       },
-      error => {
+      (error) => {
         console.log('Authentication failed');
       }
     );
@@ -119,16 +127,17 @@ export class HomeComponent implements OnInit {
 
   onSubmitOneWay(): void {
     if (this.oneWayForm.valid) {
+      console.log('formdata', this.oneWayForm.value);
       const formattedData = {
         ...this.oneWayForm.value,
-        departureDate: this.formatDate(this.oneWayForm.value.departureDate)
+        departureDate: this.formatDate(this.oneWayForm.value.departureDate),
       };
       this.flightService.searchFlights(formattedData).subscribe(
-        results => {
+        (results) => {
           console.log('Search Results:', results);
           this.router.navigate(['/result'], { state: { data: results } });
         },
-        error => {
+        (error) => {
           console.error('Error searching flights:', error);
         }
       );
@@ -142,8 +151,6 @@ export class HomeComponent implements OnInit {
 
     return dateString;
   }
-
-
 
   onSubmitReturn() {
     const queryParams = this.returnForm.value;
@@ -160,7 +167,30 @@ export class HomeComponent implements OnInit {
     //     console.log('Error fetching bookings');
     //   }
     // );
-    console.log("tokenn");
+    console.log('tokenn');
   }
 
+  get totalTravellers(): number {
+    return (
+      this.passengers.adult + this.passengers.child + this.passengers.infant
+    );
+  }
+
+  increment(type: 'adult' | 'child' | 'infant'): void {
+    this.passengers[type]++;
+  }
+
+  decrement(type: 'adult' | 'child' | 'infant'): void {
+    if (this.passengers[type] > 0) {
+      this.passengers[type]--;
+    }
+  }
+
+  selectClass(cabinClass: string): void {
+    this.selectedClass = cabinClass;
+  }
+
+  toggleDropdown(): void {
+    this.isDropdownOpen = !this.isDropdownOpen;
+  }
 }

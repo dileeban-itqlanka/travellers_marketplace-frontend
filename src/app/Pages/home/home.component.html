@@ -161,6 +161,98 @@
                           <mat-datepicker #pickerOneWay></mat-datepicker>
                         </mat-form-field>
                       </div>
+
+                      <!-- dropdown -->
+
+                      <div class="traveller-container">
+                        <div class="traveller-header">
+                          <button
+                            class="traveller-button"
+                            (click)="toggleDropdown()"
+                          >
+                            {{ totalTravellers }} Traveller(s),
+                            {{ selectedClass }}
+                          </button>
+                        </div>
+                        <div class="traveller-dropdown" *ngIf="isDropdownOpen">
+                          <div class="traveller-options">
+                            <div class="traveller-row">
+                              <span>Adults</span>
+                              <div class="traveller-count">
+                                <button
+                                  class="minus"
+                                  (click)="decrement('adult')"
+                                >
+                                  −
+                                </button>
+                                <span>{{ passengers.adult }}</span>
+                                <button
+                                  class="plus"
+                                  (click)="increment('adult')"
+                                >
+                                  +
+                                </button>
+                              </div>
+                            </div>
+                            <div class="traveller-row">
+                              <span>Child (2-11 YRS)</span>
+                              <div class="traveller-count">
+                                <button
+                                  class="minus"
+                                  (click)="decrement('child')"
+                                >
+                                  −
+                                </button>
+                                <span>{{ passengers.child }}</span>
+                                <button
+                                  class="plus"
+                                  (click)="increment('child')"
+                                >
+                                  +
+                                </button>
+                              </div>
+                            </div>
+                            <div class="traveller-row">
+                              <span>Infant (Below 2 YRS)</span>
+                              <div class="traveller-count">
+                                <button
+                                  class="minus"
+                                  (click)="decrement('infant')"
+                                >
+                                  −
+                                </button>
+                                <span>{{ passengers.infant }}</span>
+                                <button
+                                  class="plus"
+                                  (click)="increment('infant')"
+                                >
+                                  +
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="class-options">
+                            <button
+                              class="class-button"
+                              *ngFor="let cabinClass of cabinClasses"
+                              [class.active]="selectedClass === cabinClass"
+                              (click)="selectClass(cabinClass)"
+                            >
+                              {{ cabinClass }}
+                            </button>
+                          </div>
+                          <div class="done-button-container">
+                            <button
+                              class="done-button"
+                              (click)="toggleDropdown()"
+                            >
+                              Done
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- dropdown end -->
                     </div>
                     <div class="row align-items-center">
                       <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-4">

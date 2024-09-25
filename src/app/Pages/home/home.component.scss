@@ -1,6 +1,6 @@
 .hero {
   padding: 7rem 0 10rem 0;
-  background: #6998AB;
+  background: #6998ab;
   margin-bottom: 100px;
   height: 100vh;
 }
@@ -41,8 +41,109 @@
   background: #1a374d;
 }
 
-
-.form
-{
+.form {
   padding-left: 20px;
+}
+
+/* Custom CSS to ensure inactive tabs have white text */
+.nav-tabs .nav-link {
+  color: white; /* Set default color to white */
+}
+
+.nav-tabs .nav-link.active {
+  color: black; /* Set active tab text color to black */
+  background-color: white; /* Optionally set background color for active tab */
+}
+
+.nav-tabs .nav-link:hover {
+  color: #f8f9fa; /* Light gray color for hover effect */
+}
+
+.traveller-container {
+  position: relative;
+  display: inline-block;
+}
+
+.traveller-header {
+  margin-bottom: 5px;
+}
+
+.traveller-button {
+  background-color: #f5f5f5;
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.traveller-dropdown {
+  display: block;
+  position: absolute;
+  background-color: white;
+  min-width: 250px;
+  border: 1px solid #ccc;
+  box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+  padding: 15px;
+  z-index: 1;
+}
+
+.traveller-options .traveller-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.traveller-count {
+  display: flex;
+  align-items: center;
+}
+
+.traveller-count button {
+  background-color: #f5f5f5;
+  border: none;
+  padding: 6px 12px;
+  font-size: 18px;
+  cursor: pointer;
+  border-radius: 50%;
+  margin: 0 5px;
+}
+
+.traveller-count span {
+  font-size: 16px;
+}
+
+.class-options {
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+}
+
+.class-button {
+  background-color: #f5f5f5;
+  border: 1px solid #ccc;
+  padding: 10px;
+  margin-bottom: 5px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.class-button.active {
+  background-color: #6998ab;
+  color: white;
+}
+
+.done-button-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.done-button {
+  background-color: #6998ab;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
 }

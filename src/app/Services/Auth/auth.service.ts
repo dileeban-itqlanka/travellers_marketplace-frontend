@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common'; // Import this utility
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable, of, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
@@ -10,7 +11,10 @@ import { environment } from '../../../environments/environment';
 export class AuthService {
   private tokenUrl = environment.apiBaseUrl;
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    @Inject(PLATFORM_ID) private platformId: Object // Inject PLATFORM_ID
+  ) {}
 
   getToken(): Observable<any> {
     let body = new HttpParams()
@@ -30,16 +34,21 @@ export class AuthService {
       .post<any>(this.tokenUrl, body.toString(), { headers })
       .pipe(
         tap((token) => {
-          localStorage.setItem('access_token', token.access_token);
+          if (isPlatformBrowser(this.platformId)) {
+            // Check if running in the browser before using localStorage
+            localStorage.setItem('access_token', token.access_token);
+          }
         }),
-        catchError(this.handleError) // Add error handling
+        catchError(this.handleError)
       );
   }
 
   getTokenAndStore(): Observable<any> {
     return this.getToken().pipe(
       tap((token) => {
-        localStorage.setItem('access_token', token.access_token);
+        if (isPlatformBrowser(this.platformId)) {
+          localStorage.setItem('access_token', token.access_token);
+        }
       })
     );
   }
@@ -52,17 +61,22 @@ export class AuthService {
   }
 
   isTokenExpired(): boolean {
-    const token = localStorage.getItem('access_token');
-    if (!token) return true;
-
-    // Decode and check token expiration here (you may use JWT libraries if required)
-    return false; // Return true if expired
+    if (isPlatformBrowser(this.platformId)) {
+      const token = localStorage.getItem('access_token');
+      if (!token) return true;
+      // Decode and check token expiration here (use JWT libraries if required)
+      return false; // Return true if expired
+    }
+    return true; // Consider expired if not running in the browser
   }
 
   refreshTokenIfNeeded(): Observable<any> {
     if (this.isTokenExpired()) {
       return this.getTokenAndStore(); // Refresh token
     }
-    return of(localStorage.getItem('access_token')); // Return current token
+    if (isPlatformBrowser(this.platformId)) {
+      return of(localStorage.getItem('access_token')); // Return current token
+    }
+    return of(null);
   }
 }
