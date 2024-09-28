@@ -181,14 +181,14 @@
                               <div class="traveller-count">
                                 <button
                                   class="minus"
-                                  (click)="decrement('adult')"
+                                  (click)="decrement('adult', oneWayForm)"
                                 >
                                   −
                                 </button>
-                                <span>{{ passengers.adult }}</span>
+                                <span>{{ oneWayForm.get(['passengers', 'adult'])?.value }}</span>
                                 <button
                                   class="plus"
-                                  (click)="increment('adult')"
+                                  (click)="increment('adult', oneWayForm)"
                                 >
                                   +
                                 </button>
@@ -199,14 +199,14 @@
                               <div class="traveller-count">
                                 <button
                                   class="minus"
-                                  (click)="decrement('child')"
+                                  (click)="decrement('child', oneWayForm)"
                                 >
                                   −
                                 </button>
-                                <span>{{ passengers.child }}</span>
+                                <span>{{ oneWayForm.get(['passengers', 'child'])?.value }}</span>
                                 <button
                                   class="plus"
-                                  (click)="increment('child')"
+                                  (click)="increment('child', oneWayForm)"
                                 >
                                   +
                                 </button>
@@ -217,14 +217,14 @@
                               <div class="traveller-count">
                                 <button
                                   class="minus"
-                                  (click)="decrement('infant')"
+                                  (click)="decrement('infant', oneWayForm)"
                                 >
                                   −
                                 </button>
-                                <span>{{ passengers.infant }}</span>
+                                <span>{{ oneWayForm.get(['passengers', 'infant'])?.value }}</span>
                                 <button
                                   class="plus"
-                                  (click)="increment('infant')"
+                                  (click)="increment('infant', oneWayForm)"
                                 >
                                   +
                                 </button>
@@ -368,6 +368,97 @@
                           <mat-datepicker #pickerReturn></mat-datepicker>
                         </mat-form-field>
                       </div>
+
+
+                      <div class="traveller-container">
+                        <div class="traveller-header">
+                          <button
+                            class="traveller-button"
+                            (click)="toggleDropdown()"
+                          >
+                            {{ totalTravellers }} Traveller(s),
+                            {{ selectedClass }}
+                          </button>
+                        </div>
+                        <div class="traveller-dropdown" *ngIf="isDropdownOpen">
+                          <div class="traveller-options">
+                            <div class="traveller-row">
+                              <span>Adults</span>
+                              <div class="traveller-count">
+                                <button
+                                  class="minus"
+                                  (click)="decrement('adult', returnForm)"
+                                >
+                                  −
+                                </button>
+                                <span>{{ returnForm.get(['passengers', 'adult'])?.value }}</span>
+                                <button
+                                  class="plus"
+                                  (click)="increment('adult', returnForm)"
+                                >
+                                  +
+                                </button>
+                              </div>
+                            </div>
+                            <div class="traveller-row">
+                              <span>Child (2-11 YRS)</span>
+                              <div class="traveller-count">
+                                <button
+                                  class="minus"
+                                  (click)="decrement('child', returnForm)"
+                                >
+                                  −
+                                </button>
+                                <span>{{ returnForm.get(['passengers', 'child'])?.value }}</span>
+                                <button
+                                  class="plus"
+                                  (click)="increment('child', returnForm)"
+                                >
+                                  +
+                                </button>
+                              </div>
+                            </div>
+                            <div class="traveller-row">
+                              <span>Infant (Below 2 YRS)</span>
+                              <div class="traveller-count">
+                                <button
+                                  class="minus"
+                                  (click)="decrement('infant', returnForm)"
+                                >
+                                  −
+                                </button>
+                                <span>{{ returnForm.get(['passengers', 'infant'])?.value }}</span>
+                                <button
+                                  class="plus"
+                                  (click)="increment('infant', returnForm)"
+                                >
+                                  +
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="class-options">
+                            <button
+                              class="class-button"
+                              *ngFor="let cabinClass of cabinClasses"
+                              [class.active]="selectedClass === cabinClass"
+                              (click)="selectClass(cabinClass)"
+                            >
+                              {{ cabinClass }}
+                            </button>
+                          </div>
+                          <div class="done-button-container">
+                            <button
+                              class="done-button"
+                              (click)="toggleDropdown()"
+                            >
+                              Done
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- dropdown end -->
                     </div>
                     <div class="row align-items-center">
                       <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-4">

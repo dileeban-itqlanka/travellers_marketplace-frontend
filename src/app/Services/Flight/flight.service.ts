@@ -1,8 +1,9 @@
-// services/flight.service.ts
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { env } from 'process';
+
 
 @Injectable({
   providedIn: 'root',
@@ -13,7 +14,10 @@ export class FlightService {
 
   constructor(private http: HttpClient) {}
   searchFlights(data: any): Observable<any> {
-    const token = environment.token;
+    const token = localStorage.getItem('access_token');
+
+    // const token = environment.token;
+
 
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',

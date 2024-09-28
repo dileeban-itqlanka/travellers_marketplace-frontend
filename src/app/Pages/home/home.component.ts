@@ -11,7 +11,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { Router } from '@angular/router';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '../../Services/Auth/auth.service';
 import { FlightService } from '../../Services/Flight/flight.service';
@@ -91,27 +91,13 @@ export class HomeComponent implements OnInit {
       // Initialize Typed.js
       new Typed('.typed-words', options);
     }
-    this.oneWayForm = this.fb.group({
-      departure: [''],
-      destination: [''],
-      departureDate: [''],
-      flexibility: [0],
-      directFlights: [false],
-    });
 
-    this.returnForm = this.fb.group({
-      departure: [''],
-      destination: [''],
-      departureDate: [''],
-      returnDate: [''],
-      flexibility: [''],
-      directFlights: [false],
-    });
+    this.initializeForms();
 
     this.authService.getTokenAndStore().subscribe(
       (success) => {
-        // Token is stored, now make another request to fetch data
-        this.fetchBookings();
+        console.log("token",success);
+        // localStorage.setItem('access_token', success.access_token);
       },
       (error) => {
         console.log('Authentication failed');
@@ -122,6 +108,37 @@ export class HomeComponent implements OnInit {
   updateSlides(slides: NodeListOf<HTMLImageElement>, activeIndex: number) {
     slides.forEach((slide, index) => {
       slide.classList.toggle('active', index === activeIndex);
+    });
+  }
+
+  initializeForms() {
+    this.oneWayForm = this.fb.group({
+      departure: ['', Validators.required],
+      destination: ['', Validators.required],
+      departureDate: ['', Validators.required],
+      flexibility: [0],
+      directFlights: [false],
+      passengers: this.fb.group({
+        adult: [1],
+        child: [0],
+        infant: [0],
+      }),
+      cabinClass: ['Economy'],
+    });
+
+    this.returnForm = this.fb.group({
+      departure: ['', Validators.required],
+      destination: ['', Validators.required],
+      departureDate: ['', Validators.required],
+      returnDate: ['', Validators.required],
+      flexibility: [0],
+      directFlights: [false],
+      passengers: this.fb.group({
+        adult: [1],
+        child: [0],
+        infant: [0],
+      }),
+      cabinClass: ['Economy'],
     });
   }
 
@@ -146,28 +163,32 @@ export class HomeComponent implements OnInit {
 
   private formatDate(date: Date): string {
     const istDate = new Date(date.getTime() + (5 * 3600 + 30 * 60) * 1000);
-
     const dateString = istDate.toISOString().slice(0, 10);
-
     return dateString;
   }
 
-  onSubmitReturn() {
-    const queryParams = this.returnForm.value;
-    const queryString = new URLSearchParams(queryParams).toString();
-    window.open(`/result?${queryString}`, '_blank');
-  }
+  onSubmitReturn(): void {
+    if (this.returnForm.valid) {
+      const formattedData = {
+        ...this.returnForm.value,
+        departureDate: this.formatDate(this.returnForm.value.departureDate),
+        returnDate: this.formatDate(this.returnForm.value.returnDate),
+      };
 
-  fetchBookings() {
-    // this.authService.getBookings().subscribe(
-    //   bookings => {
-    //     console.log(bookings);
-    //   },
-    //   error => {
-    //     console.log('Error fetching bookings');
-    //   }
-    // );
-    console.log('tokenn');
+      this.flightService.searchFlights(formattedData).subscribe(
+        (results) => {
+          console.log('Search Results:', results);
+          this.router.navigate(['/result'], { state: { data: results } });
+        },
+        (error) => {
+          console.error('Error searching return flights:', error);
+          alert('Failed to search return flights. Please try again.');
+        }
+      );
+    } else {
+      console.error('Return form is invalid');
+      alert('Please fill out all required fields.');
+    }
   }
 
   get totalTravellers(): number {
@@ -176,13 +197,15 @@ export class HomeComponent implements OnInit {
     );
   }
 
-  increment(type: 'adult' | 'child' | 'infant'): void {
-    this.passengers[type]++;
+  increment(type: 'adult' | 'child' | 'infant', form: FormGroup): void {
+    const currentValue = form.get(['passengers', type])?.value || 0;
+    form.get(['passengers', type])?.setValue(currentValue + 1);
   }
 
-  decrement(type: 'adult' | 'child' | 'infant'): void {
-    if (this.passengers[type] > 0) {
-      this.passengers[type]--;
+  decrement(type: 'adult' | 'child' | 'infant', form: FormGroup): void {
+    const currentValue = form.get(['passengers', type])?.value || 0;
+    if (currentValue > 0) {
+      form.get(['passengers', type])?.setValue(currentValue - 1);
     }
   }
 
