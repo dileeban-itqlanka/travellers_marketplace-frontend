@@ -143,14 +143,17 @@ export class HomeComponent implements OnInit {
   }
 
   onSubmitOneWay(): void {
+    console.log("1");
     if (this.oneWayForm.valid) {
       console.log('formdata', this.oneWayForm.value);
       const formattedData = {
         ...this.oneWayForm.value,
         departureDate: this.formatDate(this.oneWayForm.value.departureDate),
       };
+      console.log("2");
       this.flightService.searchFlights(formattedData).subscribe(
         (results) => {
+          console.log("3");
           console.log('Search Results:', results);
           this.router.navigate(['/result'], { state: { data: results } });
         },

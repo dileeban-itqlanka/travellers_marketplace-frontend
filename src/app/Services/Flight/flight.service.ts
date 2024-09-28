@@ -14,9 +14,8 @@ export class FlightService {
 
   constructor(private http: HttpClient) {}
   searchFlights(data: any): Observable<any> {
-  const tokenData = JSON.parse(sessionStorage.getItem('access_token') || '{}');
-  const accessToken = tokenData.access_token;
-
+  const tokenData = sessionStorage.getItem('access_token');
+  const accessToken = tokenData;
     // const token = environment.token;
 
 

@@ -59,6 +59,7 @@
                         <mat-form-field appearance="outline">
                           <mat-label>Departure</mat-label>
                           <mat-select formControlName="departure">
+                            <mat-option value="CCU">CCU (Kolkata)</mat-option>
                             <mat-option value="CMB">CMB (Colombo)</mat-option>
                             <mat-option value="LIM">LIM (Peru)</mat-option>
                             <mat-option value="NRT">NRT (Japan)</mat-option>
@@ -104,6 +105,7 @@
                         <mat-form-field appearance="outline">
                           <mat-label>Destination</mat-label>
                           <mat-select formControlName="destination">
+                            <mat-option value="PBH">PBH (Paro)</mat-option>
                             <mat-option value="CMB">CMB (Colombo)</mat-option>
                             <mat-option value="LIM">LIM (Peru)</mat-option>
                             <mat-option value="NRT">NRT (Japan)</mat-option>
@@ -170,8 +172,7 @@
                             class="traveller-button"
                             (click)="toggleDropdown()"
                           >
-                            {{ totalTravellers }} Traveller(s),
-                            {{ selectedClass }}
+                            {{ totalTravellers }} Traveller(s),{{ selectedClass }}
                           </button>
                         </div>
                         <div class="traveller-dropdown" *ngIf="isDropdownOpen">
@@ -256,11 +257,7 @@
                     </div>
                     <div class="row align-items-center">
                       <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-4">
-                        <input
-                          type="submit"
-                          class="btn btn-primary btn-block"
-                          value="Search"
-                        />
+                        <button color="primary" type="submit" class="btn btn-primary btn-block">Search</button>
                       </div>
                       <div class="col-lg-4">
                         <label class="control control--checkbox mt-3">

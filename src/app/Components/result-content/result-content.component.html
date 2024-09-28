@@ -13,38 +13,63 @@
 <!-- result-content.component.html -->
 <div class="flight-results">
   <h2 class="mb-5 mt-4">Available Flights</h2>
-  <div *ngFor="let flight of flightOptions" class="flight-card">
-    <div class="flight-option mb-5 mt-5">
-      <!-- Flight Header -->
-      <h3>Flight {{ flight.id }}</h3>
-
-      <!-- Flight Details -->
-      <p><strong>From:</strong> {{ flight.Departure }} | <strong>To:</strong> {{ flight.Arrival }}</p>
-      <p><strong>Departure Time:</strong> {{ flight.SearchCriteriaFlight?.departureDate }}</p>
-
-      <!-- Price Details -->
-      <p><strong>Base Price:</strong> LKR {{ flight.ProductBrandOptions[0].ProductBrandOffering[0].Price.Base }}</p>
-      <p><strong>Total Price:</strong> LKR {{ flight.ProductBrandOptions[0].ProductBrandOffering[0].Price.TotalPrice }}</p>
-
-      <!-- Tax Breakdown -->
-      <p><strong>Taxes:</strong></p>
-      <ul>
-        <li *ngFor="let tax of flight.ProductBrandOptions[0].ProductBrandOffering[0].Price.PriceBreakdown[0].Amount.Taxes.Tax">
-          {{ tax.taxCode }}: LKR {{ tax.value }}
-        </li>
-      </ul>
-
-      <!-- Baggage Details -->
-      <p><strong>Baggage Allowance:</strong></p>
-      <ul>
-        <li>Checked: 2 pieces, 30kg</li>
-        <li>Carry-On: 2 pieces, 7kg</li>
-      </ul>
-
-      <!-- Penalties -->
-      <p><strong>Change Fee:</strong> LKR 6100</p>
-      <p><strong>Cancellation Fee:</strong> 100% penalty</p>
+  <div *ngFor="let flight of flightOptions">
+    <div class="flight-card">
+  <!-- <div class="options-header">
+    <div class="option-item active">
+      <span class="material-symbols-outlined"> work </span>Economy Light
     </div>
+    <div class="option-item">
+      <span class="material-symbols-outlined"> arrow_drop_down </span>More
+      options
+    </div>
+  </div> -->
+
+  <div class="body-container">
+    <div class="row">
+      <div class="col-lg-9 left-panel">
+        <div class="dept-info">
+          <div class="left-panel">
+            <span class="material-symbols-outlined"> flight_takeoff </span>
+            Departure | {{ flight.Departure }}
+            <div class="time">{{ flight.SearchCriteriaFlight?.departureDate }}.</div>
+            <div class="day">Wednesday</div>
+          </div>
+          <div class="right-panel">
+            Flight Details
+            <span class="material-symbols-outlined"> arrow_drop_down </span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 right-panel">
+        <span class="text">Per 1 passenger</span>
+        <span class="price mb-2">LKR {{ flight.ProductBrandOptions[0].ProductBrandOffering[0].Price.TotalPrice }}</span>
+        <button mat-raised-button color="primary">CHOOSE FLIGHT</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="segment-info">
+
+      </div>
+      <div class="airline-logo"></div>
+    </div>
+
     <mat-divider></mat-divider>
+  </div>
+
+  <div class="footer-container">
+    <div class="left-footer">
+      <span class="material-symbols-outlined"> work </span>
+      1 pc(s)
+    </div>
+    <div class="right-footer">
+      <div class="utility-link">Tariff Conditions</div>
+      <div class="utility-link">Baggage Conditions</div>
+      <div class="utility-link">Share</div>
+    </div>
+  </div>
+</div>
+
   </div>
 </div>
