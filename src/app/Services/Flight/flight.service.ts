@@ -14,14 +14,15 @@ export class FlightService {
 
   constructor(private http: HttpClient) {}
   searchFlights(data: any): Observable<any> {
-    const token = localStorage.getItem('access_token');
+  const tokenData = JSON.parse(sessionStorage.getItem('access_token') || '{}');
+  const accessToken = tokenData.access_token;
 
     // const token = environment.token;
 
 
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${token}`,
+      Authorization: `Bearer ${accessToken}`,
       XAUTH_TRAVELPORT_ACCESSGROUP: '7C6A54F8-78FF-458E-909E-194900761899',
       'Accept-Version': '11',
       'Content-Version': '11',
