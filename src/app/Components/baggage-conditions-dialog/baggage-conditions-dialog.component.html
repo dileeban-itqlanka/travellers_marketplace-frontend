@@ -1,0 +1,32 @@
+<div class="baggage-conditions">
+    <h2>Allowed baggage, parameters and prices (per one passenger)</h2>
+
+    <div class="weight-toggle">
+        <button class="toggle-btn" [class.active]="unit === 'kg'" (click)="toggleUnit('kg')">kg</button>
+        <button class="toggle-btn" [class.active]="unit === 'lb'" (click)="toggleUnit('lb')">lb</button>        
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>FROM</th>
+                <th>TO</th>
+                <th>BAGGAGE TO BE CHECKED IN</th>
+                <th>ADDITIONAL BAGGAGE TO CHECK IN</th>
+                <th>CARRY-ON BAGGAGE</th>
+                <th>LINK</th> 
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Sydney - Kingsford...</td>
+                <td>Colombo - Bandaranaike</td>
+                <td>Free 30 kg</td>
+                <td>-</td>
+                <td>Free 1 pc(s)</td>
+                <td><a href="#" class="info-link">Link</a></td> 
+            </tr>
+        </tbody>
+    </table>
+    <p>Detail not provided by the airline. Baggage for check-in is handed over to the airline at the counter before departure...</p>
+</div>

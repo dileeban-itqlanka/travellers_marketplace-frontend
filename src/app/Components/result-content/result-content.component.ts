@@ -1,19 +1,64 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { ResultItemsComponent } from '../result-items/result-items.component';
+import { ChangeDetectionStrategy, Component, Input, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {MatDividerModule} from '@angular/material/divider';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatAccordion, MatExpansionModule, MatExpansionPanel } from '@angular/material/expansion';
+import { MatDialog } from '@angular/material/dialog';  
+import { ResultItemsComponent } from '../result-items/result-items.component';
+import { BaggageConditionsDialogComponent } from '../baggage-conditions-dialog/baggage-conditions-dialog.component';
+
 @Component({
   selector: 'app-result-content',
   standalone: true,
-  imports: [ResultItemsComponent, CommonModule, MatDividerModule],
+  imports: [
+    ResultItemsComponent, 
+    CommonModule, 
+    MatDividerModule, 
+    MatExpansionModule 
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './result-content.component.html',
-  styleUrl: './result-content.component.scss',
+  styleUrls: ['./result-content.component.scss'],
 })
 export class ResultContentComponent implements OnInit {
-  flightOptions: any[] = []; // Change to 'any[]' to handle raw data
+  @ViewChild('accordion') accordion!: MatAccordion;
+  @ViewChild('tariffPanel') tariffPanel!: MatExpansionPanel;
+  allPanelsExpanded = false;
+  
+  constructor(public dialog: MatDialog) {}  
+
+  toggleAllPanels(): void {
+    if (this.allPanelsExpanded) {
+      this.accordion.closeAll();
+      this.allPanelsExpanded = false;
+    } else {
+      this.accordion.openAll();
+      this.allPanelsExpanded = true;
+    }
+  }
+
+  closePanel(panel: MatExpansionPanel, event: MouseEvent): void {
+    event.stopPropagation();  
+    panel.close();
+  }
+
+  toggleTariffPanel(): void {
+    this.tariffPanel.toggle();
+  }
+
+  openBaggageConditionsDialog(): void {
+    const dialogRef = this.dialog.open(BaggageConditionsDialogComponent, {
+        width: '80%', 
+        maxHeight: '100vh',
+        panelClass: 'custom-dialog-container'
+    });
+}
+
+  flightOptions: any[] = [];
   @Input() searchResults: any;
 
   ngOnInit(): void {
-  this.flightOptions = this.searchResults.CatalogProductOfferingsResponse.CatalogProductOfferings.CatalogProductOffering;
+    if (this.searchResults && this.searchResults.CatalogProductOfferingsResponse && this.searchResults.CatalogProductOfferingsResponse.CatalogProductOfferings) {
+      this.flightOptions = this.searchResults.CatalogProductOfferingsResponse.CatalogProductOfferings.CatalogProductOffering;
+    }
   }
 }

@@ -4,7 +4,7 @@ export interface FlightOption {
   departure: string;
   arrival: string;
   airline: string;
-  flightNumber: string;
+  flightnumber: string;
   departureTime: string;
   arrivalTime: string;
   duration: string;

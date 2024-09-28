@@ -35,9 +35,9 @@
             <div class="time">{{ flight.SearchCriteriaFlight?.departureDate }}.</div>
             <div class="day">Wednesday</div>
           </div>
-          <div class="right-panel">
+          <div class="right-panel" (click)="toggleAllPanels()">
             Flight Details
-            <span class="material-symbols-outlined"> arrow_drop_down </span>
+            <span class="material-symbols-outlined">arrow_drop_down</span>
           </div>
         </div>
       </div>
@@ -54,6 +54,61 @@
       </div>
       <div class="airline-logo"></div>
     </div>
+    <mat-accordion class="result-container" #accordion="matAccordion" multi>
+      <mat-expansion-panel>
+        <div class="time-info">
+          <span class="material-symbols-outlined">access_time</span>
+          Journey time: 20 h 30 min
+        </div>
+    
+        <div class="flight-segment">
+          <div class="segment-details">
+            <span class="material-symbols-outlined circle">circle</span>
+            <span class="flight-time">07:35 | 05.10. Saturday</span>
+            <span class="flight-location">Sydney - Kingsford Smith (SYD)</span>
+            <br/>
+            <span class="material-symbols-outlined circle">circle</span>
+            <span class="flight-time">15:05 | 05.10. Saturday</span>
+            <span class="flight-location">Hong Kong (HKG)</span>
+            <div class="flight-details">
+              <span class="material-symbols-outlined">flight</span>
+              <br/>
+              <span>Flight duration: 9 h 30 min</span>
+              <br/>
+              <span>Airline: CATHAY PACIFIC | Flight number: CX110 | Class: S</span>
+              <br/>
+              <span>Plane type: Airbus A350-900</span>
+            </div>
+          </div>
+        </div>
+    
+        <div class="transfer-info">
+          <span class="material-symbols-outlined">sync_alt</span>
+          Transfer time: 5 h 45 min
+        </div>
+    
+        <div class="flight-segment">
+          <div class="segment-details">
+            <span class="material-symbols-outlined circle">circle</span>
+            <span class="flight-time">07:35 | 05.10. Saturday</span>
+            <span class="flight-location">Sydney - Kingsford Smith (SYD)</span>
+            <br/>
+            <span class="material-symbols-outlined circle">circle</span>
+            <span class="flight-time">15:05 | 05.10. Saturday</span>
+            <span class="flight-location">Hong Kong (HKG)</span>
+            <div class="flight-details">
+              <span class="material-symbols-outlined">flight</span>
+              <br/>
+              <span>Flight duration: 9 h 30 min</span>
+              <br/>
+              <span>Airline: CATHAY PACIFIC | Flight number: CX110 | Class: S</span>
+              <br/>
+              <span>Plane type: Airbus A350-900</span>
+            </div>
+          </div>
+        </div>
+      </mat-expansion-panel>
+    </mat-accordion>
 
     <mat-divider></mat-divider>
   </div>
@@ -64,11 +119,37 @@
       1 pc(s)
     </div>
     <div class="right-footer">
-      <div class="utility-link">Tariff Conditions</div>
-      <div class="utility-link">Baggage Conditions</div>
+      <div class="utility-link" (click)="toggleTariffPanel()">
+        Tariff Conditions
+      </div>      
+      <div class="utility-link" (click)="openBaggageConditionsDialog()">Baggage Conditions</div>
       <div class="utility-link">Share</div>
     </div>
   </div>
+  <mat-accordion class="tariff-conditions-container">
+    <mat-expansion-panel #tariffPanel>
+      <div class="tariff-details">
+        <span class="panel-close-icon" (click)="closePanel(tariffPanel, $event)">
+          <span class="material-symbols-outlined">close</span>
+        </span>
+        <h2>Tariff Conditions</h2>
+        <h3>Tariff: LLOWAU1</h3>
+        <ul>
+          <li>APPLICATION AND OTHER CONDITIONS</li>
+          <li>SEASONALITY</li>
+          <li>FLIGHT APPLICATION</li>
+          <li>ADVANCE RES/TICKETING</li>
+          <li>MINIMUM STAY</li>
+          <li>MAXIMUM STAY</li>
+          <li>STOPOVERS</li>
+          <li>TRANSFERS</li>
+          <li>PERMITTED COMBINATIONS</li>
+          <li>SURCHARGES</li>
+        </ul>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>  
+  
 </div>
 
   </div>
