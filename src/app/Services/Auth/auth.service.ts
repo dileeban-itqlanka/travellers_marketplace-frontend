@@ -35,10 +35,10 @@ export class AuthService {
       .pipe(
         tap((token) => {
           // Store token in localStorage if platform is browser
-          if (isPlatformBrowser(this.platformId)) {
+          // if (isPlatformBrowser(this.platformId)) {
             localStorage.setItem('access_token', token.access_token);
             console.log('Token stored in localStorage:', token.access_token);
-          }
+          // }
         }),
         catchError(this.handleError) // Handle errors
       );
