@@ -15,6 +15,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '../../Services/Auth/auth.service';
 import { FlightService } from '../../Services/Flight/flight.service';
+import { StorageService } from '../../Services/StorageService';
 
 @Component({
   selector: 'app-home',
@@ -48,6 +49,7 @@ export class HomeComponent implements OnInit {
   isDropdownOpen = false;
 
   constructor(
+    private storageService: StorageService,
     private authService: AuthService,
     private flightService: FlightService,
     private http: HttpClient,
@@ -57,6 +59,16 @@ export class HomeComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+
+    this.authService.getTokenAndStore().subscribe(
+      (success) => {
+        console.log("success", success)
+      },
+      (error) => {
+        console.log('Authentication failed');
+      }
+    );
+
     this.http.get<any[]>('assets/articles.json').subscribe((data) => {
       this.articlePosts = data;
     });
@@ -93,16 +105,6 @@ export class HomeComponent implements OnInit {
     }
 
     this.initializeForms();
-
-    this.authService.getTokenAndStore().subscribe(
-      (success) => {
-        console.log("token",success);
-        // localStorage.setItem('access_token', success.access_token);
-      },
-      (error) => {
-        console.log('Authentication failed');
-      }
-    );
   }
 
   updateSlides(slides: NodeListOf<HTMLImageElement>, activeIndex: number) {

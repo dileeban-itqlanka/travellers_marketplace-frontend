@@ -4,15 +4,18 @@ import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable, of, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
+import { StorageService } from '../StorageService';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
   private tokenUrl = environment.apiBaseUrl; // Token API URL
+  private token: any;
 
   constructor(
     private http: HttpClient,
+    private storageService: StorageService,
     @Inject(PLATFORM_ID) private platformId: Object // To determine the platform
   ) {}
 
@@ -33,11 +36,16 @@ export class AuthService {
     return this.http
       .post<any>(this.tokenUrl, body.toString(), { headers }) // Make the POST request
       .pipe(
-        tap((token) => {
-          // Store token in localStorage if platform is browser
-          if (isPlatformBrowser(this.platformId)) {
-            localStorage.setItem('access_token', token);
-            console.log('Token stored in localStorage:', token.access_token);
+        tap((response) => {
+          if (response && response.access_token) {
+            // Store token in localStorage if platform is browser
+            this.token = response.access_token;
+            console.log("12");
+            this.storageService.setAccessToken(this.token);
+            console.log(this.token);
+
+          } else {
+            console.error('No access token found in the response:', response);
           }
         }),
         catchError(this.handleError) // Handle errors
@@ -46,13 +54,7 @@ export class AuthService {
 
   // Simplified version of getting and storing the token
   getTokenAndStore(): Observable<any> {
-    return this.getToken().pipe(
-      tap((token) => {
-        if (isPlatformBrowser(this.platformId)) {
-          console.log('Token successfully fetched:', token);
-        }
-      })
-    );
+    return this.getToken();
   }
 
   // Error handling

@@ -171,6 +171,7 @@
                           <button
                             class="traveller-button"
                             (click)="toggleDropdown()"
+                            type="button"
                           >
                             {{ totalTravellers }} Traveller(s),{{ selectedClass }}
                           </button>
@@ -183,6 +184,7 @@
                                 <button
                                   class="minus"
                                   (click)="decrement('adult', oneWayForm)"
+                                  type="button"
                                 >
                                   −
                                 </button>
@@ -190,6 +192,7 @@
                                 <button
                                   class="plus"
                                   (click)="increment('adult', oneWayForm)"
+                                  type="button"
                                 >
                                   +
                                 </button>
@@ -201,6 +204,7 @@
                                 <button
                                   class="minus"
                                   (click)="decrement('child', oneWayForm)"
+                                  type="button"
                                 >
                                   −
                                 </button>
@@ -208,6 +212,7 @@
                                 <button
                                   class="plus"
                                   (click)="increment('child', oneWayForm)"
+                                  type="button"
                                 >
                                   +
                                 </button>
@@ -219,6 +224,7 @@
                                 <button
                                   class="minus"
                                   (click)="decrement('infant', oneWayForm)"
+                                  type="button"
                                 >
                                   −
                                 </button>
@@ -226,6 +232,7 @@
                                 <button
                                   class="plus"
                                   (click)="increment('infant', oneWayForm)"
+                                  type="button"
                                 >
                                   +
                                 </button>
@@ -238,6 +245,7 @@
                               *ngFor="let cabinClass of cabinClasses"
                               [class.active]="selectedClass === cabinClass"
                               (click)="selectClass(cabinClass)"
+                              type="button"
                             >
                               {{ cabinClass }}
                             </button>
@@ -246,6 +254,7 @@
                             <button
                               class="done-button"
                               (click)="toggleDropdown()"
+                              type="button"
                             >
                               Done
                             </button>
