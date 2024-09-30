@@ -1,9 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { environment } from '../../../environments/environment';
-import { env } from 'process';
-
 
 @Injectable({
   providedIn: 'root',
@@ -14,10 +11,8 @@ export class FlightService {
 
   constructor(private http: HttpClient) {}
   searchFlights(data: any): Observable<any> {
-  const tokenData = sessionStorage.getItem('access_token');
-  const accessToken = tokenData;
-    // const token = environment.token;
-
+    const tokenData = sessionStorage.getItem('access_token');
+    const accessToken = tokenData;
 
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
@@ -27,19 +22,46 @@ export class FlightService {
       'Content-Version': '11',
     });
 
+    const passengerCriteria: any[] = [];
+
+    // Check if passengers data exists and is valid
+    if (data.passengers) {
+      if (data.passengers.adult && data.passengers.adult > 0) {
+        passengerCriteria.push({
+          '@type': 'PassengerCriteria',
+          number: data.passengers.adult,
+          passengerTypeCode: 'ADT',
+        });
+      }
+
+      if (data.passengers.child && data.passengers.child > 0) {
+        passengerCriteria.push({
+          '@type': 'PassengerCriteria',
+          number: data.passengers.child,
+          passengerTypeCode: 'CNN',
+          age: 8, // Assuming a default child age
+        });
+      }
+
+      if (data.passengers.infant && data.passengers.infant > 0) {
+        passengerCriteria.push({
+          '@type': 'PassengerCriteria',
+          number: data.passengers.infant,
+          passengerTypeCode: 'INF',
+          age: 1, // Assuming a default infant age
+        });
+      }
+    } else {
+      console.error('Passenger data is missing.');
+    }
+
     const requestBody = {
       CatalogProductOfferingsQueryRequest: {
         CatalogProductOfferingsRequest: {
           '@type': 'CatalogProductOfferingsRequestAir',
           maxNumberOfUpsellsToReturn: 4,
           contentSourceList: ['GDS'],
-          PassengerCriteria: [
-            {
-              '@type': 'PassengerCriteria',
-              number: 1,
-              passengerTypeCode: 'ADT',
-            },
-          ],
+          PassengerCriteria: passengerCriteria,
           SearchCriteriaFlight: [
             {
               '@type': 'SearchCriteriaFlight',
@@ -52,6 +74,18 @@ export class FlightService {
               },
             },
           ],
+            SearchModifiersAir: {
+                "@type": "SearchModifiersAir",
+                CabinPreference: [
+                    {
+                        "@type": "CabinPreference",
+                        preferenceType: "Permitted",
+                        cabins: [
+                          data.selectedClass
+                        ]
+                    }
+                ]
+            }
         },
       },
     };

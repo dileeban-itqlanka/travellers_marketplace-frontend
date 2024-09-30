@@ -106,6 +106,7 @@
                           <mat-label>Destination</mat-label>
                           <mat-select formControlName="destination">
                             <mat-option value="PBH">PBH (Paro)</mat-option>
+                            <mat-option value="DXB">DXB (Dubai)</mat-option>
                             <mat-option value="CMB">CMB (Colombo)</mat-option>
                             <mat-option value="LIM">LIM (Peru)</mat-option>
                             <mat-option value="NRT">NRT (Japan)</mat-option>
@@ -173,7 +174,8 @@
                             (click)="toggleDropdown()"
                             type="button"
                           >
-                            {{ totalTravellers }} Traveller(s), {{ selectedClass }}
+                            {{ totalTravellers }} Traveller(s),
+                            {{ selectedClass }}
                           </button>
                         </div>
                         <div class="traveller-dropdown" *ngIf="isDropdownOpen">
@@ -188,7 +190,9 @@
                                 >
                                   −
                                 </button>
-                                <span>{{ oneWayForm.get(['passengers', 'adult'])?.value }}</span>
+                                <span>{{
+                                  oneWayForm.get(["passengers", "adult"])?.value
+                                }}</span>
                                 <button
                                   class="plus"
                                   (click)="increment('adult', oneWayForm)"
@@ -208,7 +212,9 @@
                                 >
                                   −
                                 </button>
-                                <span>{{ oneWayForm.get(['passengers', 'child'])?.value }}</span>
+                                <span>{{
+                                  oneWayForm.get(["passengers", "child"])?.value
+                                }}</span>
                                 <button
                                   class="plus"
                                   (click)="increment('child', oneWayForm)"
@@ -228,7 +234,10 @@
                                 >
                                   −
                                 </button>
-                                <span>{{ oneWayForm.get(['passengers', 'infant'])?.value }}</span>
+                                <span>{{
+                                  oneWayForm.get(["passengers", "infant"])
+                                    ?.value
+                                }}</span>
                                 <button
                                   class="plus"
                                   (click)="increment('infant', oneWayForm)"
@@ -239,17 +248,22 @@
                               </div>
                             </div>
                           </div>
+                          <!-- In the class options section, bind the selected class to the form control -->
                           <div class="class-options">
                             <button
                               class="class-button"
                               *ngFor="let cabinClass of cabinClasses"
-                              [class.active]="selectedClass === cabinClass"
-                              (click)="selectClass(cabinClass)"
+                              [class.active]="
+                                oneWayForm.get('selectedClass')?.value ===
+                                cabinClass
+                              "
+                              (click)="selectClass(cabinClass, oneWayForm)"
                               type="button"
                             >
                               {{ cabinClass }}
                             </button>
                           </div>
+
                           <div class="done-button-container">
                             <button
                               class="done-button"
@@ -266,7 +280,13 @@
                     </div>
                     <div class="row align-items-center">
                       <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-4">
-                        <button color="primary" type="submit" class="btn btn-primary btn-block">Search</button>
+                        <button
+                          color="primary"
+                          type="submit"
+                          class="btn btn-primary btn-block"
+                        >
+                          Search
+                        </button>
                       </div>
                       <div class="col-lg-4">
                         <label class="control control--checkbox mt-3">
@@ -375,7 +395,6 @@
                         </mat-form-field>
                       </div>
 
-
                       <div class="traveller-container">
                         <div class="traveller-header">
                           <button
@@ -397,7 +416,9 @@
                                 >
                                   −
                                 </button>
-                                <span>{{ returnForm.get(['passengers', 'adult'])?.value }}</span>
+                                <span>{{
+                                  returnForm.get(["passengers", "adult"])?.value
+                                }}</span>
                                 <button
                                   class="plus"
                                   (click)="increment('adult', returnForm)"
@@ -415,7 +436,9 @@
                                 >
                                   −
                                 </button>
-                                <span>{{ returnForm.get(['passengers', 'child'])?.value }}</span>
+                                <span>{{
+                                  returnForm.get(["passengers", "child"])?.value
+                                }}</span>
                                 <button
                                   class="plus"
                                   (click)="increment('child', returnForm)"
@@ -433,7 +456,10 @@
                                 >
                                   −
                                 </button>
-                                <span>{{ returnForm.get(['passengers', 'infant'])?.value }}</span>
+                                <span>{{
+                                  returnForm.get(["passengers", "infant"])
+                                    ?.value
+                                }}</span>
                                 <button
                                   class="plus"
                                   (click)="increment('infant', returnForm)"
@@ -448,7 +474,7 @@
                               class="class-button"
                               *ngFor="let cabinClass of cabinClasses"
                               [class.active]="selectedClass === cabinClass"
-                              (click)="selectClass(cabinClass)"
+                              (click)="selectClass(cabinClass, returnForm)"
                             >
                               {{ cabinClass }}
                             </button>
@@ -468,11 +494,9 @@
                     </div>
                     <div class="row align-items-center">
                       <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-4">
-                        <input
-                          type="submit"
-                          class="btn btn-primary btn-block"
-                          value="Search"
-                        />
+                        <button type="submit" class="btn btn-primary btn-block">
+                          Search
+                        </button>
                       </div>
                       <div class="col-lg-4">
                         <label class="control control--checkbox mt-3">

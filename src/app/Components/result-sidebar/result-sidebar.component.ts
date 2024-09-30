@@ -4,8 +4,9 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatSliderModule } from '@angular/material/slider';
 import { MatSelectModule } from '@angular/material/select';
-import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, FormControl } from '@angular/forms';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-result-sidebar',
@@ -19,6 +20,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     MatSliderModule,
     MatSelectModule,
     ReactiveFormsModule,
+    CommonModule,
   ],
   templateUrl: './result-sidebar.component.html',
   styleUrls: ['./result-sidebar.component.scss'],
@@ -27,6 +29,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 export class ResultSidebarComponent implements OnInit {
   readonly airlinesForm: FormGroup;
   readonly transfersForm: FormGroup;
+  readonly wayBackForm: FormGroup;
   readonly priceForm: FormGroup;
   checked: boolean = false;
   private readonly _formBuilder = inject(FormBuilder);
@@ -41,11 +44,18 @@ export class ResultSidebarComponent implements OnInit {
     });
 
     this.transfersForm = this._formBuilder.group({
-      numberOfTransfers: [2],  // Default number of transfers
+      numberOfTransfers: [2],
+      departureTime: [12],
+      arrivalTime: [18],
+    });
+
+    this.wayBackForm = this._formBuilder.group({
+      wayBackDepartureTime: [8],
+      wayBackArrivalTime: [16],
     });
 
     this.priceForm = this._formBuilder.group({
-      price: [50000], // Set default price for the ticket slider
+      price: [50000],
     });
   }
 
@@ -58,17 +68,29 @@ export class ResultSidebarComponent implements OnInit {
     return `${value}`;
   }
 
-  // Logic to increase or decrease the number of transfers
+  // Helper method to return form control
+  getControl(controlName: string): FormControl {
+    return this.transfersForm.get(controlName) as FormControl;
+  }
+
+  getWayBackControl(controlName: string): FormControl {
+    return this.wayBackForm.get(controlName) as FormControl;
+  }
+
+  getPriceControl(): FormControl {
+    return this.priceForm.get('price') as FormControl;
+  }
+
   incrementTransfers(): void {
     const currentTransfers = this.transfersForm.get('numberOfTransfers')?.value;
-    if (currentTransfers < 5) { // Set maximum transfers to 5
+    if (currentTransfers < 5) {
       this.transfersForm.get('numberOfTransfers')?.setValue(currentTransfers + 1);
     }
   }
 
   decrementTransfers(): void {
     const currentTransfers = this.transfersForm.get('numberOfTransfers')?.value;
-    if (currentTransfers > 0) { // Set minimum transfers to 0
+    if (currentTransfers > 0) {
       this.transfersForm.get('numberOfTransfers')?.setValue(currentTransfers - 1);
     }
   }

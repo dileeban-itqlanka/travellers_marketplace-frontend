@@ -51,7 +51,6 @@ export class HomeComponent implements OnInit {
   readonly maxChildren = 3;
   readonly maxInfants = 2;
 
-
   constructor(
     private storageService: StorageService,
     private authService: AuthService,
@@ -63,10 +62,9 @@ export class HomeComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-
     this.authService.getTokenAndStore().subscribe(
       (success) => {
-        console.log("success", success)
+        console.log('success', success);
       },
       (error) => {
         console.log('Authentication failed');
@@ -129,7 +127,7 @@ export class HomeComponent implements OnInit {
         child: [0],
         infant: [0],
       }),
-      cabinClass: ['Economy'],
+      selectedClass: ['Economy', Validators.required],
     });
 
     this.returnForm = this.fb.group({
@@ -144,22 +142,25 @@ export class HomeComponent implements OnInit {
         child: [0],
         infant: [0],
       }),
-      cabinClass: ['Economy'],
+      selectedClass: ['Economy', Validators.required],
     });
   }
 
   onSubmitOneWay(): void {
-    console.log("1");
     if (this.oneWayForm.valid) {
       console.log('formdata', this.oneWayForm.value);
       const formattedData = {
         ...this.oneWayForm.value,
         departureDate: this.formatDate(this.oneWayForm.value.departureDate),
+        passengers: {
+          adult: this.oneWayForm.get(['passengers', 'adult'])?.value || 1,
+          child: this.oneWayForm.get(['passengers', 'child'])?.value || 0,
+          infant: this.oneWayForm.get(['passengers', 'infant'])?.value || 0,
+        },
       };
-      console.log("2");
       this.flightService.searchFlights(formattedData).subscribe(
         (results) => {
-          console.log("3");
+          console.log('3');
           console.log('Search Results:', results);
           this.router.navigate(['/result'], { state: { data: results } });
         },
@@ -208,7 +209,6 @@ export class HomeComponent implements OnInit {
     );
   }
 
-
   increment(type: 'adult' | 'child' | 'infant', form: FormGroup): void {
     const currentValue = form.get(['passengers', type])?.value || 0;
 
@@ -232,9 +232,10 @@ export class HomeComponent implements OnInit {
     }
   }
 
-  selectClass(cabinClass: string): void {
-    this.selectedClass = cabinClass;
+  selectClass(cabinClass: string, form: FormGroup): void {
+    form.get('selectedClass')?.setValue(cabinClass);
   }
+
 
   toggleDropdown(): void {
     this.isDropdownOpen = !this.isDropdownOpen;
