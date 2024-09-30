@@ -1,19 +1,10 @@
-<!-- <div class="result-container">
-<div class="flight-results">
-  <h2 class="mb-4 mt-3">Available Flights</h2>
-  <div *ngFor="let flight of flightOptions" class="flight-card">
-    <app-result-items [flight]="flight"></app-result-items>
-  </div>
-</div>
-</div> -->
-
 
 
 
 <!-- result-content.component.html -->
 <div class="flight-results">
   <h2 class="mb-5 mt-4">Available Flights</h2>
-  <div *ngFor="let flight of flightOptions">
+  <div *ngFor="let flight of flightOptions; let i = index">
     <div class="flight-card">
   <!-- <div class="options-header">
     <div class="option-item active">
@@ -35,7 +26,7 @@
             <div class="time">{{ flight.SearchCriteriaFlight?.departureDate }}.</div>
             <div class="day">Wednesday</div>
           </div>
-          <div class="right-panel" (click)="toggleAllPanels()">
+          <div class="right-panel" (click)="togglePanel(i)">
             Flight Details
             <span class="material-symbols-outlined">arrow_drop_down</span>
           </div>
@@ -60,7 +51,7 @@
           <span class="material-symbols-outlined">access_time</span>
           Journey time: 20 h 30 min
         </div>
-    
+
         <div class="flight-segment">
           <div class="segment-details">
             <span class="material-symbols-outlined circle">circle</span>
@@ -81,12 +72,12 @@
             </div>
           </div>
         </div>
-    
+
         <div class="transfer-info">
           <span class="material-symbols-outlined">sync_alt</span>
           Transfer time: 5 h 45 min
         </div>
-    
+
         <div class="flight-segment">
           <div class="segment-details">
             <span class="material-symbols-outlined circle">circle</span>
@@ -119,19 +110,17 @@
       1 pc(s)
     </div>
     <div class="right-footer">
-      <div class="utility-link" (click)="toggleTariffPanel()">
+      <div class="utility-link" (click)="toggleTariffPanel(i)">
         Tariff Conditions
-      </div>      
+      </div>
       <div class="utility-link" (click)="openBaggageConditionsDialog()">Baggage Conditions</div>
       <div class="utility-link">Share</div>
     </div>
   </div>
+
   <mat-accordion class="tariff-conditions-container">
-    <mat-expansion-panel #tariffPanel>
+    <mat-expansion-panel [expanded]="tariffPanelState[i]">
       <div class="tariff-details">
-        <span class="panel-close-icon" (click)="closePanel(tariffPanel, $event)">
-          <span class="material-symbols-outlined">close</span>
-        </span>
         <h2>Tariff Conditions</h2>
         <h3>Tariff: LLOWAU1</h3>
         <ul>
@@ -148,8 +137,8 @@
         </ul>
       </div>
     </mat-expansion-panel>
-  </mat-accordion>  
-  
+  </mat-accordion>
+
 </div>
 
   </div>

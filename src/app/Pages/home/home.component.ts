@@ -47,6 +47,10 @@ export class HomeComponent implements OnInit {
   cabinClasses: string[] = ['Economy', 'Premium Economy', 'Business', 'First'];
   selectedClass = 'Economy';
   isDropdownOpen = false;
+  readonly maxAdults = 5;
+  readonly maxChildren = 3;
+  readonly maxInfants = 2;
+
 
   constructor(
     private storageService: StorageService,
@@ -198,12 +202,26 @@ export class HomeComponent implements OnInit {
 
   get totalTravellers(): number {
     return (
-      this.passengers.adult + this.passengers.child + this.passengers.infant
+      (this.oneWayForm.get(['passengers', 'adult'])?.value || 0) +
+      (this.oneWayForm.get(['passengers', 'child'])?.value || 0) +
+      (this.oneWayForm.get(['passengers', 'infant'])?.value || 0)
     );
   }
 
+
   increment(type: 'adult' | 'child' | 'infant', form: FormGroup): void {
     const currentValue = form.get(['passengers', type])?.value || 0;
+
+    // Check for maximum limits before incrementing
+    if (type === 'adult' && currentValue >= this.maxAdults) {
+      return;
+    }
+    if (type === 'child' && currentValue >= this.maxChildren) {
+      return;
+    }
+    if (type === 'infant' && currentValue >= this.maxInfants) {
+      return;
+    }
     form.get(['passengers', type])?.setValue(currentValue + 1);
   }
 

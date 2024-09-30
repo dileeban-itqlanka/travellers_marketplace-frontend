@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, Input, OnInit, ViewChild } from '@a
 import { CommonModule } from '@angular/common';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatAccordion, MatExpansionModule, MatExpansionPanel } from '@angular/material/expansion';
-import { MatDialog } from '@angular/material/dialog';  
+import { MatDialog } from '@angular/material/dialog';
 import { ResultItemsComponent } from '../result-items/result-items.component';
 import { BaggageConditionsDialogComponent } from '../baggage-conditions-dialog/baggage-conditions-dialog.component';
 
@@ -10,10 +10,10 @@ import { BaggageConditionsDialogComponent } from '../baggage-conditions-dialog/b
   selector: 'app-result-content',
   standalone: true,
   imports: [
-    ResultItemsComponent, 
-    CommonModule, 
-    MatDividerModule, 
-    MatExpansionModule 
+    ResultItemsComponent,
+    CommonModule,
+    MatDividerModule,
+    MatExpansionModule
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './result-content.component.html',
@@ -23,31 +23,31 @@ export class ResultContentComponent implements OnInit {
   @ViewChild('accordion') accordion!: MatAccordion;
   @ViewChild('tariffPanel') tariffPanel!: MatExpansionPanel;
   allPanelsExpanded = false;
-  
-  constructor(public dialog: MatDialog) {}  
+  panelState: boolean[] = [];
+  tariffPanelState: boolean[] = [];
 
-  toggleAllPanels(): void {
-    if (this.allPanelsExpanded) {
-      this.accordion.closeAll();
-      this.allPanelsExpanded = false;
-    } else {
-      this.accordion.openAll();
-      this.allPanelsExpanded = true;
-    }
+  constructor(public dialog: MatDialog) {}
+
+  togglePanel(index: number): void {
+    // Collapse all panels and expand the clicked one
+    this.panelState = this.panelState.map((_, i) => i === index ? !this.panelState[i] : false);
   }
 
   closePanel(panel: MatExpansionPanel, event: MouseEvent): void {
-    event.stopPropagation();  
+    event.stopPropagation();
     panel.close();
   }
 
-  toggleTariffPanel(): void {
-    this.tariffPanel.toggle();
-  }
+ // Toggle tariff conditions panel
+ toggleTariffPanel(index: number): void {
+  console.log("dfv")
+  this.tariffPanelState = this.tariffPanelState.map((_, i) => i === index ? !this.tariffPanelState[i] : false);
+}
+
 
   openBaggageConditionsDialog(): void {
     const dialogRef = this.dialog.open(BaggageConditionsDialogComponent, {
-        width: '80%', 
+        width: '80%',
         maxHeight: '100vh',
         panelClass: 'custom-dialog-container'
     });
@@ -60,5 +60,8 @@ export class ResultContentComponent implements OnInit {
     if (this.searchResults && this.searchResults.CatalogProductOfferingsResponse && this.searchResults.CatalogProductOfferingsResponse.CatalogProductOfferings) {
       this.flightOptions = this.searchResults.CatalogProductOfferingsResponse.CatalogProductOfferings.CatalogProductOffering;
     }
+    this.panelState = new Array(this.flightOptions.length).fill(false);
+    this.tariffPanelState = new Array(this.flightOptions.length).fill(false);
+
   }
 }
