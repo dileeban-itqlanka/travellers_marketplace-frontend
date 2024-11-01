@@ -61,6 +61,7 @@
           font-size: 12px;
           justify-content: center;
           align-items: center;
+          cursor: pointer;
         }
       }
     }
@@ -148,20 +149,20 @@
     .transfer-info {
       display: flex;
       align-items: center;
-      border-color: #d86c3d; 
-      border-width: 1px; 
-      border-style: solid; 
+      border-color: #d86c3d;
+      border-width: 1px;
+      border-style: solid;
       padding: 10px;
       font-size: 16px;
       border-radius: 4px;
-    
+
       .material-symbols-outlined {
         font-size: 20px;
         margin-right: 10px;
         color: #d86c3d;
       }
     }
-    
+
 
     .flight-segment {
       padding: 20px;
@@ -171,27 +172,27 @@
         grid-template-columns: auto auto auto 1fr;
         align-items: center;
         font-size: 14px;
-        column-gap: 8px; 
+        column-gap: 8px;
 
         .material-symbols-outlined.circle {
-          font-size: 15px; 
+          font-size: 15px;
           margin-right: 4px;
         }
 
         .flight-time {
           white-space: nowrap;
-          margin-right: 10px; 
+          margin-right: 10px;
         }
 
         .flight-location {
           white-space: nowrap;
-          margin-right: 30px; 
+          margin-right: 30px;
         }
 
         .flight-details {
           display: block;
           margin-top: 5px;
-          grid-column: 1 / -1; 
+          grid-column: 1 / -1;
         }
       }
     }
@@ -200,7 +201,7 @@
 
 .tariff-conditions-container {
   .mat-expansion-panel {
-    position: relative; 
+    position: relative;
     box-shadow: none;
 
     .panel-close-icon {
@@ -208,8 +209,8 @@
       top: 10px;
       right: 10px;
       cursor: pointer;
-      font-size: 24px; 
-      z-index: 2; 
+      font-size: 24px;
+      z-index: 2;
     }
 
     .mat-expansion-panel-header {

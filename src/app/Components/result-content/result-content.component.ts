@@ -25,25 +25,34 @@ export class ResultContentComponent implements OnInit {
   allPanelsExpanded = false;
   panelState: boolean[] = [];
   tariffPanelState: boolean[] = [];
+  flightOptions: any[] = [];
+  @Input() searchResults: any;
 
   constructor(public dialog: MatDialog) {}
 
-  togglePanel(index: number): void {
-    // Collapse all panels and expand the clicked one
-    this.panelState = this.panelState.map((_, i) => i === index ? !this.panelState[i] : false);
+  ngOnInit(): void {
+    if (this.searchResults && this.searchResults.CatalogProductOfferingsResponse && this.searchResults.CatalogProductOfferingsResponse.CatalogProductOfferings) {
+      this.flightOptions = this.searchResults.CatalogProductOfferingsResponse.CatalogProductOfferings.CatalogProductOffering;
+    }
+   // Reinitialize panel states
+   this.panelState = new Array(this.flightOptions.length).fill(false);
+   this.tariffPanelState = new Array(this.flightOptions.length).fill(false);
   }
+
+
 
   closePanel(panel: MatExpansionPanel, event: MouseEvent): void {
     event.stopPropagation();
     panel.close();
   }
 
- // Toggle tariff conditions panel
- toggleTariffPanel(index: number): void {
-  console.log("dfv")
-  this.tariffPanelState = this.tariffPanelState.map((_, i) => i === index ? !this.tariffPanelState[i] : false);
-}
+  togglePanel(index: number): void {
+    this.panelState[index] = !this.panelState[index];
+  }
 
+  toggleTariffPanel(index: number): void {
+    this.tariffPanelState[index] = !this.tariffPanelState[index];
+  }
 
   openBaggageConditionsDialog(): void {
     const dialogRef = this.dialog.open(BaggageConditionsDialogComponent, {
@@ -52,16 +61,4 @@ export class ResultContentComponent implements OnInit {
         panelClass: 'custom-dialog-container'
     });
 }
-
-  flightOptions: any[] = [];
-  @Input() searchResults: any;
-
-  ngOnInit(): void {
-    if (this.searchResults && this.searchResults.CatalogProductOfferingsResponse && this.searchResults.CatalogProductOfferingsResponse.CatalogProductOfferings) {
-      this.flightOptions = this.searchResults.CatalogProductOfferingsResponse.CatalogProductOfferings.CatalogProductOffering;
-    }
-    this.panelState = new Array(this.flightOptions.length).fill(false);
-    this.tariffPanelState = new Array(this.flightOptions.length).fill(false);
-
-  }
 }

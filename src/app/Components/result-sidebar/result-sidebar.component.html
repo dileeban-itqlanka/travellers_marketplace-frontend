@@ -3,27 +3,21 @@
   <div class="section">
     <label for="transfers" class="mb-2">Number of transfers:</label>
     <div class="number-control">
+      <!-- <button>-</button> -->
       <button
         mat-mini-fab
-        aria-label="Decrease transfers"
+        aria-label="Example icon button with a delete icon"
         class="btn btn-primary"
-        (click)="decrementTransfers()"
       >
-        <span class="material-symbols-outlined">remove</span>
+        <span class="material-symbols-outlined"> remove </span>
       </button>
-      <input
-        type="text"
-        id="transfers"
-        [value]="'max. ' + transfersForm.get('numberOfTransfers')?.value"
-        readonly
-      />
+      <input type="text" id="transfers" value="max. 2" readonly />
       <button
         mat-mini-fab
-        aria-label="Increase transfers"
+        aria-label="Example icon button with a delete icon"
         class="btn btn-primary"
-        (click)="incrementTransfers()"
       >
-        <span class="material-symbols-outlined">add</span>
+        <span class="material-symbols-outlined"> add </span>
       </button>
     </div>
     <mat-checkbox class="example-margin" [(ngModel)]="checked"
@@ -31,7 +25,6 @@
     >
   </div>
 
-  <!-- Time Sliders -->
   <mat-tab-group>
     <mat-tab label="Way There">
       <div class="time-sliders">
@@ -39,50 +32,117 @@
           <label>DEPARTURE TIME:</label>
           <mat-slider
             min="0"
-            max="24"
-            step="1"
-            [formControl]="getControl('departureTime')"
+            max="100000"
+            step="1000"
+            showTickMarks
+            discrete
             [displayWith]="formatLabel"
-          ></mat-slider>
-          <span>{{ getControl('departureTime')?.value }}h</span>
+          >
+            <input matSliderThumb />
+          </mat-slider>
+          <span>0h - 61.5h</span>
         </div>
         <div class="slider">
           <label>TIME OF THE ARRIVAL:</label>
           <mat-slider
             min="0"
-            max="24"
-            step="1"
-            [formControl]="getControl('arrivalTime')"
+            max="100000"
+            step="1000"
+            showTickMarks
+            discrete
             [displayWith]="formatLabel"
-          ></mat-slider>
-          <span>{{ getControl('arrivalTime')?.value }}h</span>
+          >
+            <input matSliderThumb />
+          </mat-slider>
+          <span>0h - 61.5h</span>
         </div>
-      </div>
-    </mat-tab>
-
+        <div class="slider">
+          <label>TRANSITION TIME:</label>
+          <mat-slider
+            min="0"
+            max="100000"
+            step="1000"
+            showTickMarks
+            discrete
+            [displayWith]="formatLabel"
+          >
+            <input matSliderThumb />
+          </mat-slider>
+          <span>0h - 61.5h</span>
+        </div>
+        <div class="slider">
+          <label>JOURNEY TIME:</label>
+          <mat-slider
+            min="0"
+            max="100000"
+            step="1000"
+            showTickMarks
+            discrete
+            [displayWith]="formatLabel"
+          >
+            <input matSliderThumb />
+          </mat-slider>
+          <span>0h - 61.5h</span>
+        </div>
+      </div></mat-tab
+    >
     <mat-tab label="Way Back">
       <div class="time-sliders">
         <div class="slider">
           <label>DEPARTURE TIME:</label>
           <mat-slider
             min="0"
-            max="24"
-            step="1"
-            [formControl]="getWayBackControl('wayBackDepartureTime')"
+            max="100000"
+            step="1000"
+            showTickMarks
+            discrete
             [displayWith]="formatLabel"
-          ></mat-slider>
-          <span>{{ getWayBackControl('wayBackDepartureTime')?.value }}h</span>
+          >
+            <input matSliderThumb />
+          </mat-slider>
+          <span>0h - 61.5h</span>
         </div>
         <div class="slider">
           <label>TIME OF THE ARRIVAL:</label>
           <mat-slider
             min="0"
-            max="24"
-            step="1"
-            [formControl]="getWayBackControl('wayBackArrivalTime')"
+            max="100000"
+            step="1000"
+            showTickMarks
+            discrete
             [displayWith]="formatLabel"
-          ></mat-slider>
-          <span>{{ getWayBackControl('wayBackArrivalTime')?.value }}h</span>
+          >
+            <input matSliderThumb />
+            <span>0h - 61.5h</span>
+          </mat-slider>
+        </div>
+        <div class="slider">
+          <label>TRANSITION TIME:</label>
+          <mat-slider
+            min="0"
+            max="100000"
+            step="1000"
+            showTickMarks
+            discrete
+            [displayWith]="formatLabel"
+          >
+            <input matSliderThumb />
+            <span>0h - 61.5h</span>
+          </mat-slider>
+        </div>
+        <div class="slider">
+          <label>JOURNEY TIME:</label>
+          <mat-slider
+            min="0"
+            max="100000"
+            step="1000"
+            showTickMarks
+            discrete
+            [displayWith]="formatLabel"
+          >
+            <input matSliderThumb />
+          </mat-slider>
+          <span>0h - 61.5h</span>
         </div>
       </div>
     </mat-tab>
@@ -93,29 +153,50 @@
     <mat-form-field appearance="outline">
       <mat-label>Airport: From</mat-label>
       <mat-select>
-        <mat-option value="SYD">SYD - Sydney - Kingsford</mat-option>
-        <mat-option value="CMB">CMB - Colombo - Bandaranaike</mat-option>
+        <mat-option value="YD - Sydney - Kingsford ..."
+          >YD - Sydney - Kingsford ...</mat-option
+        >
+        <mat-option value="CMB - Colombo - Bandarana ..."
+          >CMB - Colombo - Bandarana ...</mat-option
+        >
       </mat-select>
     </mat-form-field>
 
     <mat-form-field appearance="outline">
       <mat-label>Airport: To</mat-label>
       <mat-select>
-        <mat-option value="SYD">SYD - Sydney - Kingsford</mat-option>
-        <mat-option value="CMB">CMB - Colombo - Bandaranaike</mat-option>
+        <mat-option value="YD - Sydney - Kingsford ..."
+          >YD - Sydney - Kingsford ...</mat-option
+        >
+        <mat-option value="CMB - Colombo - Bandarana ..."
+          >CMB - Colombo - Bandarana ...</mat-option
+        >
       </mat-select>
     </mat-form-field>
   </div>
 
   <!-- Airlines -->
-  <div class="section" [formGroup]="airlinesForm">
-    <h6>Airlines:</h6>
-    <mat-checkbox formControlName="AIR INDIA">AIR INDIA</mat-checkbox>
-    <mat-checkbox formControlName="CATHAY PACIFIC">CATHAY PACIFIC</mat-checkbox>
-    <mat-checkbox formControlName="CHINA EASTERN AIRLINES">CHINA EASTERN AIRLINES</mat-checkbox>
-    <mat-checkbox formControlName="EMIRATES">EMIRATES</mat-checkbox>
-    <mat-checkbox formControlName="ETIHAD AIRWAYS">ETIHAD AIRWAYS</mat-checkbox>
-  </div>
+    <div class="section" [formGroup]="airlinesForm">
+      <section class="example-section">
+        <h6>Airlines:</h6>
+        <ng-container>
+          <mat-checkbox formControlName="AIR INDIA" ngSkipHydration>AIR INDIA</mat-checkbox>
+        </ng-container>
+        <ng-container>
+          <mat-checkbox formControlName="CATHAY PACIFIC" ngSkipHydration>CATHAY PACIFIC</mat-checkbox>
+        </ng-container>
+        <ng-container>
+          <mat-checkbox formControlName="CHINA EASTERN AIRLINES" ngSkipHydration>CHINA EASTERN AIRLINES</mat-checkbox>
+        </ng-container>
+        <ng-container>
+          <mat-checkbox formControlName="EMIRATES" ngSkipHydration>EMIRATES</mat-checkbox>
+        </ng-container>
+        <ng-container>
+          <mat-checkbox formControlName="ETIHAD AIRWAYS" ngSkipHydration>ETIHAD AIRWAYS</mat-checkbox>
+        </ng-container>
+      </section>
+    </div>
+
 
   <!-- Ticket Price -->
   <div class="section mt-2">
@@ -125,10 +206,13 @@
         min="0"
         max="100000"
         step="1000"
-        [formControl]="getPriceControl()"
+        showTickMarks
+        discrete
         [displayWith]="formatLabel"
-      ></mat-slider>
-      <span>{{ getPriceControl()?.value | currency }}</span>
+      >
+        <input matSliderThumb />
+      </mat-slider>
+      <span>0h - 61.5h</span>
     </div>
   </div>
 </div>

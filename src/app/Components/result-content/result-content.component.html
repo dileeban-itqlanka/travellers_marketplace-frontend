@@ -46,7 +46,7 @@
       <div class="airline-logo"></div>
     </div>
     <mat-accordion class="result-container" #accordion="matAccordion" multi>
-      <mat-expansion-panel>
+      <mat-expansion-panel [expanded]="panelState[i]" (opened)="togglePanel(i)">
         <div class="time-info">
           <span class="material-symbols-outlined">access_time</span>
           Journey time: 20 h 30 min
