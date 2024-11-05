@@ -6,7 +6,7 @@ import { MatInputModule } from '@angular/material/input';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { MatSelectModule } from '@angular/material/select';
-import { NgZone } from '@angular/core';
+import { UtilityService } from '../../Services/Utility/utility.service';
 import { Router, RouterModule } from '@angular/router';
 import { ResultPageComponent } from '../../Pages/result-page/result-page.component';
 import { FlightService } from '../../Services/Flight/flight.service';
@@ -43,10 +43,12 @@ export class FlightSearchComponent implements OnInit {
   readonly maxAdults = 5;
   readonly maxChildren = 3;
   readonly maxInfants = 2;
+  airports: any[] = [];
 
 
   constructor(
     private flightService: FlightService,
+    private utilityService: UtilityService,
     private http: HttpClient,
     @Inject(PLATFORM_ID) private platformId: Object,
     private router: Router,
@@ -54,9 +56,21 @@ export class FlightSearchComponent implements OnInit {
   ) {}
 
 
-ngOnInit(): void {
-    this.initializeForms();
-}
+  ngOnInit(): void {
+      this.initializeForms();
+      this.fetch();
+  }
+
+  fetch(){
+    this.utilityService.fetchAirports().subscribe(
+      (data) => {
+        this.airports = data;
+      },
+      (error) => {
+        console.error('Error fetching airport data', error);
+      }
+    );
+  }
 
   initializeForms() {
     this.oneWayForm = this.fb.group({
