@@ -1,87 +1,187 @@
-import { Component } from '@angular/core';
+import { Component, Inject, PLATFORM_ID, OnInit} from '@angular/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { FormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { MatSelectModule } from '@angular/material/select';
 import { NgZone } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
+import { ResultPageComponent } from '../../Pages/result-page/result-page.component';
+import { FlightService } from '../../Services/Flight/flight.service';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-flight-search',
   standalone: true,
   imports: [
+    ResultPageComponent,
+    RouterModule,
     MatDatepickerModule,
     MatNativeDateModule,
     MatFormFieldModule,
     MatInputModule,
-    FormsModule,
-    CommonModule,
+    ReactiveFormsModule,
     MatSelectModule,
-    RouterModule,
+    CommonModule,
   ],
   templateUrl: './flight-search.component.html',
   styleUrl: './flight-search.component.scss',
 })
-export class FlightSearchComponent {
-  departureDate: Date | null = null;
-  returnDate: Date | null = null;
-  departureAirport: string | null = null;
-  destinationAirport: string | null = null;
-  days: number = 0;
-  selectedClass: string = 'ECONOMY';
-  totalPassengers: number = 1;
-  isDropdownVisible: boolean = false;
+export class FlightSearchComponent implements OnInit {
+  oneWayForm!: FormGroup;
+  returnForm!: FormGroup;
+  passengers = {
+    adult: 1,
+    child: 0,
+    infant: 0,
+  };
+  cabinClasses: string[] = ['Economy', 'Premium Economy', 'Business', 'First'];
+  selectedClass = 'Economy';
+  isDropdownOpen = false;
+  readonly maxAdults = 5;
+  readonly maxChildren = 3;
+  readonly maxInfants = 2;
 
-  passengerTypes = [
-    { label: 'Adult', count: 1 },
-    { label: 'Infant', count: 0 },
-    { label: 'Child', count: 0 },
-    { label: 'Youth', count: 0 },
-    { label: 'Senior', count: 0 },
-  ];
-  constructor(private ngZone: NgZone) {}
 
-  togglePassengerDropdown() {
-    this.ngZone.run(() => {
-      this.isDropdownVisible = !this.isDropdownVisible;
+  constructor(
+    private flightService: FlightService,
+    private http: HttpClient,
+    @Inject(PLATFORM_ID) private platformId: Object,
+    private router: Router,
+    private fb: FormBuilder
+  ) {}
+
+
+ngOnInit(): void {
+    this.initializeForms();
+}
+
+  initializeForms() {
+    this.oneWayForm = this.fb.group({
+      departure: ['', Validators.required],
+      destination: ['', Validators.required],
+      departureDate: ['', Validators.required],
+      flexibility: [0],
+      directFlights: [false],
+      passengers: this.fb.group({
+        adult: [1],
+        child: [0],
+        infant: [0],
+      }),
+      selectedClass: ['Economy', Validators.required],
+    });
+
+    this.returnForm = this.fb.group({
+      departure: ['', Validators.required],
+      destination: ['', Validators.required],
+      departureDate: ['', Validators.required],
+      returnDate: ['', Validators.required],
+      flexibility: [0],
+      directFlights: [false],
+      passengers: this.fb.group({
+        adult: [1],
+        child: [0],
+        infant: [0],
+      }),
+      selectedClass: ['Economy', Validators.required],
     });
   }
 
-  increment(passenger: any) {
-    passenger.count++;
-    this.updateTotalPassengers();
-  }
-
-  decrement(passenger: any) {
-    if (passenger.count > 0) {
-      passenger.count--;
-      this.updateTotalPassengers();
+  onSubmitOneWay(): void {
+    if (this.oneWayForm.valid) {
+      console.log('formdata', this.oneWayForm.value);
+      const formattedData = {
+        ...this.oneWayForm.value,
+        departureDate: this.formatDate(this.oneWayForm.value.departureDate),
+        passengers: {
+          adult: this.oneWayForm.get(['passengers', 'adult'])?.value || 1,
+          child: this.oneWayForm.get(['passengers', 'child'])?.value || 0,
+          infant: this.oneWayForm.get(['passengers', 'infant'])?.value || 0,
+        },
+      };
+      this.flightService.searchFlights(formattedData).subscribe(
+        (results) => {
+          console.log('3');
+          console.log('Search Results:', results);
+          this.router.navigate(['/result'], { state: { data: results } });
+        },
+        (error) => {
+          console.error('Error searching flights:', error);
+        }
+      );
     }
   }
 
-  updateTotalPassengers() {
-    this.totalPassengers = this.passengerTypes.reduce(
-      (sum, passenger) => sum + passenger.count,
-      0
+  private formatDate(date: Date): string {
+    const istDate = new Date(date.getTime() + (5 * 3600 + 30 * 60) * 1000);
+    const dateString = istDate.toISOString().slice(0, 10);
+    return dateString;
+  }
+
+  onSubmitReturn(): void {
+    if (this.returnForm.valid) {
+      const formattedData = {
+        ...this.returnForm.value,
+        departureDate: this.formatDate(this.returnForm.value.departureDate),
+        returnDate: this.formatDate(this.returnForm.value.returnDate),
+      };
+
+      this.flightService.searchFlights(formattedData).subscribe(
+        (results) => {
+          console.log('Search Results:', results);
+          this.router.navigate(['/result'], { state: { data: results } });
+        },
+        (error) => {
+          console.error('Error searching return flights:', error);
+          alert('Failed to search return flights. Please try again.');
+        }
+      );
+    } else {
+      console.error('Return form is invalid');
+      alert('Please fill out all required fields.');
+    }
+  }
+
+  get totalTravellers(): number {
+    return (
+      (this.oneWayForm.get(['passengers', 'adult'])?.value || 0) +
+      (this.oneWayForm.get(['passengers', 'child'])?.value || 0) +
+      (this.oneWayForm.get(['passengers', 'infant'])?.value || 0)
     );
   }
 
-  done() {
-    this.isDropdownVisible = false;
+  increment(type: 'adult' | 'child' | 'infant', form: FormGroup): void {
+    const currentValue = form.get(['passengers', type])?.value || 0;
+
+    // Check for maximum limits before incrementing
+    if (type === 'adult' && currentValue >= this.maxAdults) {
+      return;
+    }
+    if (type === 'child' && currentValue >= this.maxChildren) {
+      return;
+    }
+    if (type === 'infant' && currentValue >= this.maxInfants) {
+      return;
+    }
+    form.get(['passengers', type])?.setValue(currentValue + 1);
   }
 
-  incrementDays() {
-    if (this.days < 3) {
-      this.days++;
+  decrement(type: 'adult' | 'child' | 'infant', form: FormGroup): void {
+    const currentValue = form.get(['passengers', type])?.value || 0;
+    if (currentValue > 0) {
+      form.get(['passengers', type])?.setValue(currentValue - 1);
     }
   }
 
-  decrementDays() {
-    if (this.days > 0) {
-      this.days--;
-    }
+  selectClass(cabinClass: string, form: FormGroup): void {
+    form.get('selectedClass')?.setValue(cabinClass);
   }
+
+
+  toggleDropdown(): void {
+    this.isDropdownOpen = !this.isDropdownOpen;
+  }
+
 }

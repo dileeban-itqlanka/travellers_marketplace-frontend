@@ -1,4 +1,4 @@
-<div class="hero">
+<div class="hero" id="hero-bg">
   <div class="container">
     <div class="row align-items-center">
       <div class="col-lg-7">
@@ -10,6 +10,9 @@
 
           <div class="row">
             <div class="col-12">
+                <app-flight-search></app-flight-search>
+            </div>
+            <!-- <div class="col-12">
               <ul class="nav nav-tabs" id="myTab" role="tablist">
                 <li class="nav-item" role="presentation">
                   <button
@@ -42,7 +45,6 @@
               </ul>
 
               <div class="tab-content" id="myTabContent">
-                <!-- One Way Tab -->
                 <div
                   class="tab-pane fade show active"
                   id="one-way"
@@ -165,7 +167,6 @@
                         </mat-form-field>
                       </div>
 
-                      <!-- dropdown -->
 
                       <div class="traveller-container">
                         <div class="traveller-header">
@@ -248,7 +249,6 @@
                               </div>
                             </div>
                           </div>
-                          <!-- In the class options section, bind the selected class to the form control -->
                           <div class="class-options">
                             <button
                               class="class-button"
@@ -276,7 +276,6 @@
                         </div>
                       </div>
 
-                      <!-- dropdown end -->
                     </div>
                     <div class="row align-items-center">
                       <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-4">
@@ -313,7 +312,6 @@
                   </form>
                 </div>
 
-                <!-- Return Tab -->
                 <div
                   class="tab-pane fade"
                   id="return"
@@ -490,7 +488,6 @@
                         </div>
                       </div>
 
-                      <!-- dropdown end -->
                     </div>
                     <div class="row align-items-center">
                       <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-4">
@@ -523,106 +520,14 @@
                   </form>
                 </div>
               </div>
-            </div>
+            </div> -->
           </div>
-        </div>
-      </div>
-      <div class="col-lg-5">
-        <div class="slides">
-          <img
-            src="assets/hero-slider-1.jpg"
-            alt="Image"
-            class="img-fluid active"
-          />
-          <img src="assets/hero-slider-2.jpg" alt="Image" class="img-fluid" />
-          <img src="assets/hero-slider-3.jpg" alt="Image" class="img-fluid" />
-          <img src="assets/hero-slider-4.jpg" alt="Image" class="img-fluid" />
-          <img src="assets/hero-slider-5.jpg" alt="Image" class="img-fluid" />
         </div>
       </div>
     </div>
   </div>
 </div>
-<!--
-<div class="untree_co-section">
-  <div class="container">
-    <div class="row mb-5 justify-content-center">
-      <div class="col-lg-6 text-center">
-        <h2 class="section-title text-center mb-3">Our Services</h2>
-        <p>
-          Far far away, behind the word mountains, far from the countries
-          Vokalia and Consonantia, there live the blind texts. Separated they
-          live in Bookmarksgrove right at the coast of the Semantics, a large
-          language ocean.
-        </p>
-      </div>
-    </div>
-    <div class="row align-items-stretch">
-      <div class="col-lg-4 order-lg-1">
-        <div class="h-100">
-          <div class="frame h-100">
-            <div
-              class="feature-img-bg h-100"
-              style="background-image: url('assets/hero-slider-1.jpg')"
-            ></div>
-          </div>
-        </div>
-      </div>
 
-      <div
-        class="col-6 col-sm-6 col-lg-4 feature-1-wrap d-md-flex flex-md-column order-lg-1"
-      >
-        <div class="feature-1 d-md-flex">
-          <div class="align-self-center">
-            <span class="flaticon-house display-4 text-primary"></span>
-            <h3>Beautiful Condo</h3>
-            <p class="mb-0">
-              Even the all-powerful Pointing has no control about the blind
-              texts.
-            </p>
-          </div>
-        </div>
-
-        <div class="feature-1">
-          <div class="align-self-center">
-            <span class="flaticon-restaurant display-4 text-primary"></span>
-            <h3>Restaurants & Cafe</h3>
-            <p class="mb-0">
-              Even the all-powerful Pointing has no control about the blind
-              texts.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div
-        class="col-6 col-sm-6 col-lg-4 feature-1-wrap d-md-flex flex-md-column order-lg-3"
-      >
-        <div class="feature-1 d-md-flex">
-          <div class="align-self-center">
-            <span class="flaticon-mail display-4 text-primary"></span>
-            <h3>Easy to Connect</h3>
-            <p class="mb-0">
-              Even the all-powerful Pointing has no control about the blind
-              texts.
-            </p>
-          </div>
-        </div>
-
-        <div class="feature-1 d-md-flex">
-          <div class="align-self-center">
-            <span class="flaticon-phone-call display-4 text-primary"></span>
-            <h3>24/7 Support</h3>
-            <p class="mb-0">
-              Even the all-powerful Pointing has no control about the blind
-              texts.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div> -->
 
 <div class="untree_co-section">
   <div class="container">
@@ -651,9 +556,6 @@
           <div class="d-flex align-items-center">
             <div>
               <h3><a href="#">Rialto Mountains</a></h3>
-              <div class="price ml-auto">
-                <span>$520.00</span>
-              </div>
             </div>
           </div>
         </div>
@@ -669,9 +571,6 @@
           <div class="d-flex align-items-center">
             <div>
               <h3><a href="#">San Francisco</a></h3>
-              <div class="price ml-auto">
-                <span>$520.00</span>
-              </div>
             </div>
           </div>
         </div>
@@ -687,9 +586,6 @@
           <div class="d-flex align-items-center">
             <div>
               <h3><a href="#">Perhentian Islands</a></h3>
-              <div class="price ml-auto">
-                <span>$750.00</span>
-              </div>
             </div>
           </div>
         </div>
@@ -707,9 +603,6 @@
           <div class="d-flex align-items-center">
             <div>
               <h3><a href="#">Lake Thun</a></h3>
-              <div class="price ml-auto">
-                <span>$520.00</span>
-              </div>
             </div>
           </div>
         </div>
@@ -717,61 +610,6 @@
     </div>
   </div>
 </div>
-<!--
-<div class="untree_co-section">
-  <div class="container">
-    <div class="row justify-content-between align-items-center">
-      <div class="col-lg-6">
-        <figure class="img-play-video">
-          <a
-            id="play-video"
-            class="video-play-button"
-            href="https://www.youtube.com/watch?v=mwtbEGNABWU"
-            data-fancybox
-          >
-            <span></span>
-          </a>
-          <img
-            src="assets/hero-slider-2.jpg"
-            alt="Image"
-            class="img-fluid rounded-20"
-          />
-        </figure>
-      </div>
-
-      <div class="col-lg-5">
-        <h2 class="section-title text-left mb-4">Take a look at Tour Video</h2>
-        <p>
-          Far far away, behind the word mountains, far from the countries
-          Vokalia and Consonantia, there live the blind texts. Separated they
-          live in Bookmarksgrove right at the coast of the Semantics, a large
-          language ocean.
-        </p>
-
-        <p class="mb-4">
-          A small river named Duden flows by their place and supplies it with
-          the necessary regelialia. It is a paradisematic country, in which
-          roasted parts of sentences fly into your mouth.
-        </p>
-
-        <ul class="list-unstyled two-col clearfix">
-          <li>Outdoor recreation activities</li>
-          <li>Airlines</li>
-          <li>Car Rentals</li>
-          <li>Cruise Lines</li>
-          <li>Hotels</li>
-          <li>Railways</li>
-          <li>Travel Insurance</li>
-          <li>Package Tours</li>
-          <li>Insurance</li>
-          <li>Guide Books</li>
-        </ul>
-
-        <p><a href="#" class="btn btn-primary">Get Started</a></p>
-      </div>
-    </div>
-  </div>
-</div> -->
 
 <div class="py-5 cta-section">
   <div class="container">
@@ -786,7 +624,7 @@
         </p>
         <p class="mb-0">
           <a
-            href="booking.html"
+            href="#"
             class="btn btn-outline-white text-white btn-md font-weight-bold"
             >Get in touch</a
           >

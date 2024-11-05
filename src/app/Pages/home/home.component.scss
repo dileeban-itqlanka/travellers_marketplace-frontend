@@ -1,12 +1,20 @@
+@import '../../../variables';
+
 .hero {
   padding: 7rem 0 10rem 0;
-  background: #6998ab;
   margin-bottom: 100px;
+}
+
+#hero-bg {
+  background-image: url('../../../assets/article5.png'); /* Set your initial image here */
+  background-size: cover;
+  background-position: center;
   height: 100vh;
+  transition: background-image 1s ease-in-out;
 }
 
 .hero h1 {
-  color: #ffffff;
+  color: $text;
   font-size: 60px;
 }
 
@@ -15,7 +23,7 @@
 }
 
 .hero .slides {
-  background: #ffffff;
+  background: $text;
   max-width: 600px;
   position: relative;
   border-radius: 200px;
@@ -29,7 +37,7 @@
   border-radius: 200px;
   opacity: 0;
   transition: 4s opacity ease;
-  background: #ffffff;
+  background: $text;
 }
 
 .hero .slides img.active {
@@ -38,25 +46,24 @@
 }
 
 .cta-section {
-  background: #1a374d;
+  background: $primary-color;
 }
 
 .form {
   padding-left: 20px;
 }
 
-/* Custom CSS to ensure inactive tabs have white text */
 .nav-tabs .nav-link {
-  color: white; /* Set default color to white */
+  color: $text;
 }
 
 .nav-tabs .nav-link.active {
-  color: black; /* Set active tab text color to black */
-  background-color: white; /* Optionally set background color for active tab */
+  color: $text-dark;
+  background-color: $text;
 }
 
 .nav-tabs .nav-link:hover {
-  color: #f8f9fa; /* Light gray color for hover effect */
+  color: $background-light;
 }
 
 .traveller-container {
@@ -69,7 +76,6 @@
 }
 
 .traveller-button {
-  background-color: #f5f5f5;
   border: 1px solid #ccc;
   padding: 10px;
   border-radius: 4px;
@@ -79,7 +85,7 @@
 .traveller-dropdown {
   display: block;
   position: absolute;
-  background-color: white;
+  background-color: $text;
   min-width: 250px;
   border: 1px solid #ccc;
   box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
@@ -100,7 +106,6 @@
 }
 
 .traveller-count button {
-  background-color: #f5f5f5;
   border: none;
   padding: 6px 12px;
   font-size: 18px;
@@ -120,7 +125,6 @@
 }
 
 .class-button {
-  background-color: #f5f5f5;
   border: 1px solid #ccc;
   padding: 10px;
   margin-bottom: 5px;
@@ -129,8 +133,8 @@
 }
 
 .class-button.active {
-  background-color: #6998ab;
-  color: white;
+  background-color: $button-light;
+  color: $text;
 }
 
 .done-button-container {
@@ -140,8 +144,8 @@
 }
 
 .done-button {
-  background-color: #6998ab;
-  color: white;
+  background-color: $button-light;
+  color: $text;
   border: none;
   padding: 10px 20px;
   border-radius: 4px;
