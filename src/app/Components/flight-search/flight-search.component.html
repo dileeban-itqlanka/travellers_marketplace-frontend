@@ -41,7 +41,7 @@
         <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-4">
           <mat-form-field appearance="outline">
             <mat-label>Departure</mat-label>
-            <mat-select formControlName="departure">
+            <mat-select formControlName="onewaydeparture">
               <mat-option
                 *ngFor="let airport of airports"
                 [value]="airport.iata.trim()"
@@ -54,7 +54,7 @@
         <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-4">
           <mat-form-field appearance="outline">
             <mat-label>Destination</mat-label>
-            <mat-select formControlName="destination">
+            <mat-select formControlName="onewaydestination">
               <mat-option
                 *ngFor="let airport of airports"
                 [value]="airport.iata.trim()"
@@ -71,7 +71,7 @@
               matInput
               [matDatepicker]="pickerOneWay"
               placeholder="Choose a date"
-              formControlName="departureDate"
+              formControlName="onewaydepartureDate"
               [min]="minDate"
             />
             <mat-datepicker-toggle
@@ -201,7 +201,7 @@
         <div class="col-lg-4">
           <label class="control control--checkbox mt-3">
             <span class="caption">Only Direct Flights</span>
-            <input type="checkbox" formControlName="directFlights" />
+            <input type="checkbox" formControlName="onewaydirectFlights" />
             <div class="control__indicator"></div>
           </label>
         </div>
@@ -213,7 +213,7 @@
             min="0"
             max="3"
             step="1"
-            formControlName="flexibility"
+            formControlName="onewayflexibility"
           />
         </div>
       </div>
@@ -231,7 +231,7 @@
         <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-4">
           <mat-form-field appearance="outline">
             <mat-label>Departure</mat-label>
-            <mat-select formControlName="departure">
+            <mat-select formControlName="returndeparture">
               <mat-option
                 *ngFor="let airport of airports"
                 [value]="airport.iata.trim()"
@@ -244,7 +244,7 @@
         <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-4">
           <mat-form-field appearance="outline">
             <mat-label>Destination</mat-label>
-            <mat-select formControlName="destination">
+            <mat-select formControlName="returndestination">
               <mat-option
                 *ngFor="let airport of airports"
                 [value]="airport.iata.trim()"
@@ -261,7 +261,7 @@
               matInput
               [matDatepicker]="pickerReturnDeparture"
               placeholder="Choose a departure date"
-              formControlName="departureDate"
+              formControlName="returndepartureDate"
               [min]="minDate"
             />
             <mat-datepicker-toggle
@@ -278,7 +278,7 @@
               matInput
               [matDatepicker]="pickerReturn"
               placeholder="Choose a return date"
-              formControlName="returnDate"
+              formControlName="returnreturnDate"
               [min]="minDate"
             />
             <mat-datepicker-toggle
@@ -380,7 +380,7 @@
         <div class="col-lg-4">
           <label class="control control--checkbox mt-3">
             <span class="caption">Only Direct Flights</span>
-            <input type="checkbox" formControlName="directFlights" />
+            <input type="checkbox" formControlName="returndirectFlights" />
             <div class="control__indicator"></div>
           </label>
         </div>
@@ -392,7 +392,7 @@
             min="0"
             max="3"
             step="1"
-            formControlName="flexibility"
+            formControlName="returnflexibility"
           />
         </div>
       </div>

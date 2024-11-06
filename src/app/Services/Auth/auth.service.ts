@@ -10,8 +10,7 @@ import { StorageService } from '../StorageService';
   providedIn: 'root',
 })
 export class AuthService {
-  private tokenUrl = environment.apiBaseUrl; // Token API URL
-  private token: any;
+  private tokenUrl = environment.apiUrl; // Token API URL
 
   constructor(
     private http: HttpClient,
@@ -19,69 +18,37 @@ export class AuthService {
     @Inject(PLATFORM_ID) private platformId: Object // To determine the platform
   ) {}
 
-  // Fetch and store the token
-  getToken(): Observable<any> {
-    let body = new HttpParams()
-      .set('grant_type', 'password')
-      .set('username', environment.username)
-      .set('password', environment.password)
-      .set('client_id', environment.client_id)
-      .set('client_secret', environment.client_secret)
-      .set('scope', 'openid');
+  /**
+   * Request access token from the sub API using PCC.
+   * @param pcc The PCC of the sub-agent.
+   * @returns Observable with the access token response.
+   */
 
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/x-www-form-urlencoded',
-    });
-
-    return this.http
-      .post<any>(this.tokenUrl, body.toString(), { headers }) // Make the POST request
-      .pipe(
-        tap((response) => {
-          if (response && response.access_token) {
-            // Store token in localStorage if platform is browser
-            this.token = response.access_token;
-            console.log("12");
-            this.storageService.setAccessToken(this.token);
-            console.log(this.token);
-
-          } else {
-            console.error('No access token found in the response:', response);
-          }
-        }),
-        catchError(this.handleError) // Handle errors
-      );
+  set(key: string, value: any): void {
+    localStorage.setItem(key, JSON.stringify(value));
   }
 
-  // Simplified version of getting and storing the token
-  getTokenAndStore(): Observable<any> {
-    return this.getToken();
-  }
+  requestAccessToken(): Observable<any> {
+    // Endpoint URL for requesting the token
+    const apiUrl = `${this.tokenUrl}Auth/authorize`;
 
-  // Error handling
-  private handleError(error: any): Observable<never> {
-    console.error('An error occurred:', error);
-    return throwError(
-      () => new Error('Something went wrong; please try again later.')
+    // Prepare the request payload with PCC and any other credentials
+    const requestPayload = {
+      pcc: environment.agency_pcc,
+    };
+
+    // Send the POST request to the sub API
+    return this.http.post<any>(apiUrl, requestPayload).pipe(
+      tap((response) => {
+        // Handle the response, such as saving the access token
+        console.log('Access token response:', response);
+        // Optionally, you can store the access token in localStorage/sessionStorage or your custom service
+        this.set('accessToken', response.accessToken);
+      }),
+      catchError((error) => {
+        console.error('Error requesting access token', error);
+        return throwError(error); // Propagate the error
+      })
     );
-  }
-
-  // Check if the token is expired (or missing)
-  isTokenExpired(): boolean {
-    if (isPlatformBrowser(this.platformId)) {
-      const token = localStorage.getItem('access_token');
-      return !token; // Returns true if token is missing (expired)
-    }
-    return true;
-  }
-
-  // Refresh token if needed, or return existing token
-  refreshTokenIfNeeded(): Observable<any> {
-    if (this.isTokenExpired()) {
-      return this.getTokenAndStore(); // If expired, fetch and store new token
-    }
-    if (isPlatformBrowser(this.platformId)) {
-      return of(localStorage.getItem('access_token')); // Return token from localStorage
-    }
-    return of(null); // Return null if not running in the browser
   }
 }

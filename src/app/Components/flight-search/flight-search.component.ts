@@ -77,11 +77,11 @@ export class FlightSearchComponent implements OnInit {
 
   initializeForms() {
     this.oneWayForm = this.fb.group({
-      departure: ['', Validators.required],
-      destination: ['', Validators.required],
-      departureDate: ['', Validators.required],
-      flexibility: [0],
-      directFlights: [false],
+      onewaydeparture: ['', Validators.required],
+      onewaydestination: ['', Validators.required],
+      onewaydepartureDate: ['', Validators.required],
+      onewayflexibility: [0],
+      onewaydirectFlights: [false],
       passengers: this.fb.group({
         adult: [1],
         child: [0],
@@ -91,12 +91,12 @@ export class FlightSearchComponent implements OnInit {
     });
 
     this.returnForm = this.fb.group({
-      departure: ['', Validators.required],
-      destination: ['', Validators.required],
-      departureDate: ['', Validators.required],
-      returnDate: ['', Validators.required],
-      flexibility: [0],
-      directFlights: [false],
+      returndeparture: ['', Validators.required],
+      returndestination: ['', Validators.required],
+      returndepartureDate: ['', Validators.required],
+      returnreturnDate: ['', Validators.required],
+      returnflexibility: [0],
+      returndirectFlights: [false],
       passengers: this.fb.group({
         adult: [1],
         child: [0],
@@ -111,14 +111,14 @@ export class FlightSearchComponent implements OnInit {
       console.log('formdata', this.oneWayForm.value);
       const formattedData = {
         ...this.oneWayForm.value,
-        departureDate: this.formatDate(this.oneWayForm.value.departureDate),
+        departureDate: this.formatDate(this.oneWayForm.value.onewaydepartureDate),
         passengers: {
           adult: this.oneWayForm.get(['passengers', 'adult'])?.value || 1,
           child: this.oneWayForm.get(['passengers', 'child'])?.value || 0,
           infant: this.oneWayForm.get(['passengers', 'infant'])?.value || 0,
         },
       };
-      this.flightService.searchFlights(formattedData).subscribe(
+      this.flightService.bookOneWayFlight(formattedData).subscribe(
         (results) => {
           console.log('3');
           console.log('Search Results:', results);
@@ -141,11 +141,11 @@ export class FlightSearchComponent implements OnInit {
     if (this.returnForm.valid) {
       const formattedData = {
         ...this.returnForm.value,
-        departureDate: this.formatDate(this.returnForm.value.departureDate),
-        returnDate: this.formatDate(this.returnForm.value.returnDate),
+        departureDate: this.formatDate(this.returnForm.value.returndepartureDate),
+        returnDate: this.formatDate(this.returnForm.value.returnreturnDate),
       };
 
-      this.flightService.searchFlights(formattedData).subscribe(
+      this.flightService.bookReturnFlight(formattedData).subscribe(
         (results) => {
           console.log('Search Results:', results);
           this.router.navigate(['/result'], { state: { data: results } });
