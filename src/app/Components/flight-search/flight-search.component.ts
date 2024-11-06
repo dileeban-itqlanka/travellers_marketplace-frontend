@@ -44,6 +44,8 @@ export class FlightSearchComponent implements OnInit {
   readonly maxChildren = 3;
   readonly maxInfants = 2;
   airports: any[] = [];
+  minDate: Date | undefined;
+
 
 
   constructor(
@@ -59,6 +61,7 @@ export class FlightSearchComponent implements OnInit {
   ngOnInit(): void {
       this.initializeForms();
       this.fetch();
+      this.minDate = new Date();
   }
 
   fetch(){

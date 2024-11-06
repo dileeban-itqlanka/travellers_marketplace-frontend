@@ -6,4 +6,7 @@ export const environment = {
   username: 'TP22497906',
   password: 'XgxNZ9Fm',
   apiBaseUrl: 'https://oauth.pp.travelport.com/oauth/oauth20/token',
+  address: '155 Market St #101, Paterson, NJ 07505, United States',
+  phone: '+1 202 2020 200',
+  email: 'info@main.com'
 };

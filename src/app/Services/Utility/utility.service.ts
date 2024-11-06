@@ -8,7 +8,7 @@ import { environment } from '../../../environments/environment';
 })
 export class UtilityService {
 
-  private airportEndpoint = `${environment.apiUrl}/Airport`;
+  private airportEndpoint = `${environment.apiUrl}Airport`;
 
   constructor(private http: HttpClient) {}
 

@@ -36,55 +36,18 @@
     role="tabpanel"
     aria-labelledby="one-way-tab"
   >
-    <form
-      class="form"
-      [formGroup]="oneWayForm"
-      (ngSubmit)="onSubmitOneWay()"
-    >
+    <form class="form" [formGroup]="oneWayForm" (ngSubmit)="onSubmitOneWay()">
       <div class="row mb-2">
         <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-4">
           <mat-form-field appearance="outline">
             <mat-label>Departure</mat-label>
             <mat-select formControlName="departure">
-              <mat-option value="CCU">CCU (Kolkata)</mat-option>
-              <mat-option value="CMB">CMB (Colombo)</mat-option>
-              <mat-option value="LIM">LIM (Peru)</mat-option>
-              <mat-option value="NRT">NRT (Japan)</mat-option>
-              <mat-option value="BKK">BKK (Thailand)</mat-option>
-              <mat-option value="GRU">GRU (Brazil)</mat-option>
-              <mat-option value="JFK"
-                >JFK (United States)</mat-option
+              <mat-option
+                *ngFor="let airport of airports"
+                [value]="airport.iata.trim()"
               >
-              <mat-option value="PEK">PEK (China)</mat-option>
-              <mat-option value="SVO">SVO (Russia)</mat-option>
-              <mat-option value="FRA">FRA (Germany)</mat-option>
-              <mat-option value="CDG">CDG (France)</mat-option>
-              <mat-option value="LHR"
-                >LHR (United Kingdom)</mat-option
-              >
-              <mat-option value="SYD">SYD (Australia)</mat-option>
-              <mat-option value="JNB"
-                >JNB (South Africa)</mat-option
-              >
-              <mat-option value="AKL"
-                >AKL (New Zealand)</mat-option
-              >
-              <mat-option value="FCO">FCO (Italy)</mat-option>
-              <mat-option value="DEL">DEL (India)</mat-option>
-              <mat-option value="MEX">MEX (Mexico)</mat-option>
-              <mat-option value="MAD">MAD (Spain)</mat-option>
-              <mat-option value="YYZ">YYZ (Canada)</mat-option>
-              <mat-option value="EZE">EZE (Argentina)</mat-option>
-              <mat-option value="ARN">ARN (Sweden)</mat-option>
-              <mat-option value="OSL">OSL (Norway)</mat-option>
-              <mat-option value="ZRH"
-                >ZRH (Switzerland)</mat-option
-              >
-              <mat-option value="CAI">CAI (Egypt)</mat-option>
-              <mat-option value="IST">IST (Turkey)</mat-option>
-              <mat-option value="ICN"
-                >ICN (South Korea)</mat-option
-              >
+                {{ airport.iata.trim() }} ({{ airport.country }})
+              </mat-option>
             </mat-select>
           </mat-form-field>
         </div>
@@ -92,46 +55,12 @@
           <mat-form-field appearance="outline">
             <mat-label>Destination</mat-label>
             <mat-select formControlName="destination">
-              <mat-option value="PBH">PBH (Paro)</mat-option>
-              <mat-option value="DXB">DXB (Dubai)</mat-option>
-              <mat-option value="CMB">CMB (Colombo)</mat-option>
-              <mat-option value="LIM">LIM (Peru)</mat-option>
-              <mat-option value="NRT">NRT (Japan)</mat-option>
-              <mat-option value="BKK">BKK (Thailand)</mat-option>
-              <mat-option value="GRU">GRU (Brazil)</mat-option>
-              <mat-option value="JFK"
-                >JFK (United States)</mat-option
+              <mat-option
+                *ngFor="let airport of airports"
+                [value]="airport.iata.trim()"
               >
-              <mat-option value="PEK">PEK (China)</mat-option>
-              <mat-option value="SVO">SVO (Russia)</mat-option>
-              <mat-option value="FRA">FRA (Germany)</mat-option>
-              <mat-option value="CDG">CDG (France)</mat-option>
-              <mat-option value="LHR"
-                >LHR (United Kingdom)</mat-option
-              >
-              <mat-option value="SYD">SYD (Australia)</mat-option>
-              <mat-option value="JNB"
-                >JNB (South Africa)</mat-option
-              >
-              <mat-option value="AKL"
-                >AKL (New Zealand)</mat-option
-              >
-              <mat-option value="FCO">FCO (Italy)</mat-option>
-              <mat-option value="DEL">DEL (India)</mat-option>
-              <mat-option value="MEX">MEX (Mexico)</mat-option>
-              <mat-option value="MAD">MAD (Spain)</mat-option>
-              <mat-option value="YYZ">YYZ (Canada)</mat-option>
-              <mat-option value="EZE">EZE (Argentina)</mat-option>
-              <mat-option value="ARN">ARN (Sweden)</mat-option>
-              <mat-option value="OSL">OSL (Norway)</mat-option>
-              <mat-option value="ZRH"
-                >ZRH (Switzerland)</mat-option
-              >
-              <mat-option value="CAI">CAI (Egypt)</mat-option>
-              <mat-option value="IST">IST (Turkey)</mat-option>
-              <mat-option value="ICN"
-                >ICN (South Korea)</mat-option
-              >
+                {{ airport.iata.trim() }} ({{ airport.country }})
+              </mat-option>
             </mat-select>
           </mat-form-field>
         </div>
@@ -143,6 +72,7 @@
               [matDatepicker]="pickerOneWay"
               placeholder="Choose a date"
               formControlName="departureDate"
+              [min]="minDate"
             />
             <mat-datepicker-toggle
               matSuffix
@@ -151,7 +81,6 @@
             <mat-datepicker #pickerOneWay></mat-datepicker>
           </mat-form-field>
         </div>
-
 
         <div class="traveller-container">
           <div class="traveller-header">
@@ -221,8 +150,7 @@
                     −
                   </button>
                   <span>{{
-                    oneWayForm.get(["passengers", "infant"])
-                      ?.value
+                    oneWayForm.get(["passengers", "infant"])?.value
                   }}</span>
                   <button
                     class="plus"
@@ -239,8 +167,7 @@
                 class="class-button"
                 *ngFor="let cabinClass of cabinClasses"
                 [class.active]="
-                  oneWayForm.get('selectedClass')?.value ===
-                  cabinClass
+                  oneWayForm.get('selectedClass')?.value === cabinClass
                 "
                 (click)="selectClass(cabinClass, oneWayForm)"
                 type="button"
@@ -260,7 +187,6 @@
             </div>
           </div>
         </div>
-
       </div>
       <div class="row align-items-center">
         <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-4">
@@ -275,10 +201,7 @@
         <div class="col-lg-4">
           <label class="control control--checkbox mt-3">
             <span class="caption">Only Direct Flights</span>
-            <input
-              type="checkbox"
-              formControlName="directFlights"
-            />
+            <input type="checkbox" formControlName="directFlights" />
             <div class="control__indicator"></div>
           </label>
         </div>
@@ -303,26 +226,18 @@
     role="tabpanel"
     aria-labelledby="return-tab"
   >
-    <form
-      class="form"
-      [formGroup]="returnForm"
-      (ngSubmit)="onSubmitReturn()"
-    >
+    <form class="form" [formGroup]="returnForm" (ngSubmit)="onSubmitReturn()">
       <div class="row mb-2">
         <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-4">
           <mat-form-field appearance="outline">
             <mat-label>Departure</mat-label>
             <mat-select formControlName="departure">
-              <mat-option value="Peru">Peru</mat-option>
-              <mat-option value="Japan">Japan</mat-option>
-              <mat-option value="Thailand">Thailand</mat-option>
-              <mat-option value="Brazil">Brazil</mat-option>
-              <mat-option value="United States"
-                >United States</mat-option
+              <mat-option
+                *ngFor="let airport of airports"
+                [value]="airport.iata.trim()"
               >
-              <mat-option value="Israel">Israel</mat-option>
-              <mat-option value="China">China</mat-option>
-              <mat-option value="Russia">Russia</mat-option>
+                {{ airport.iata.trim() }} ({{ airport.country }})
+              </mat-option>
             </mat-select>
           </mat-form-field>
         </div>
@@ -330,16 +245,12 @@
           <mat-form-field appearance="outline">
             <mat-label>Destination</mat-label>
             <mat-select formControlName="destination">
-              <mat-option value="Peru">Peru</mat-option>
-              <mat-option value="Japan">Japan</mat-option>
-              <mat-option value="Thailand">Thailand</mat-option>
-              <mat-option value="Brazil">Brazil</mat-option>
-              <mat-option value="United States"
-                >United States</mat-option
+              <mat-option
+                *ngFor="let airport of airports"
+                [value]="airport.iata.trim()"
               >
-              <mat-option value="Israel">Israel</mat-option>
-              <mat-option value="China">China</mat-option>
-              <mat-option value="Russia">Russia</mat-option>
+                {{ airport.iata.trim() }} ({{ airport.country }})
+              </mat-option>
             </mat-select>
           </mat-form-field>
         </div>
@@ -351,14 +262,13 @@
               [matDatepicker]="pickerReturnDeparture"
               placeholder="Choose a departure date"
               formControlName="departureDate"
+              [min]="minDate"
             />
             <mat-datepicker-toggle
               matSuffix
               [for]="pickerReturnDeparture"
             ></mat-datepicker-toggle>
-            <mat-datepicker
-              #pickerReturnDeparture
-            ></mat-datepicker>
+            <mat-datepicker #pickerReturnDeparture></mat-datepicker>
           </mat-form-field>
         </div>
         <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-3">
@@ -369,6 +279,7 @@
               [matDatepicker]="pickerReturn"
               placeholder="Choose a return date"
               formControlName="returnDate"
+              [min]="minDate"
             />
             <mat-datepicker-toggle
               matSuffix
@@ -380,10 +291,7 @@
 
         <div class="traveller-container">
           <div class="traveller-header">
-            <button
-              class="traveller-button"
-              (click)="toggleDropdown()"
-            >
+            <button class="traveller-button" (click)="toggleDropdown()">
               {{ totalTravellers }} Traveller(s),
               {{ selectedClass }}
             </button>
@@ -402,10 +310,7 @@
                   <span>{{
                     returnForm.get(["passengers", "adult"])?.value
                   }}</span>
-                  <button
-                    class="plus"
-                    (click)="increment('adult', returnForm)"
-                  >
+                  <button class="plus" (click)="increment('adult', returnForm)">
                     +
                   </button>
                 </div>
@@ -422,10 +327,7 @@
                   <span>{{
                     returnForm.get(["passengers", "child"])?.value
                   }}</span>
-                  <button
-                    class="plus"
-                    (click)="increment('child', returnForm)"
-                  >
+                  <button class="plus" (click)="increment('child', returnForm)">
                     +
                   </button>
                 </div>
@@ -440,8 +342,7 @@
                     −
                   </button>
                   <span>{{
-                    returnForm.get(["passengers", "infant"])
-                      ?.value
+                    returnForm.get(["passengers", "infant"])?.value
                   }}</span>
                   <button
                     class="plus"
@@ -463,16 +364,12 @@
               </button>
             </div>
             <div class="done-button-container">
-              <button
-                class="done-button"
-                (click)="toggleDropdown()"
-              >
+              <button class="done-button" (click)="toggleDropdown()">
                 Done
               </button>
             </div>
           </div>
         </div>
-
       </div>
       <div class="row align-items-center">
         <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-4">
@@ -483,10 +380,7 @@
         <div class="col-lg-4">
           <label class="control control--checkbox mt-3">
             <span class="caption">Only Direct Flights</span>
-            <input
-              type="checkbox"
-              formControlName="directFlights"
-            />
+            <input type="checkbox" formControlName="directFlights" />
             <div class="control__indicator"></div>
           </label>
         </div>
