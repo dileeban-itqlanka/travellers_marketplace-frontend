@@ -43,13 +43,13 @@ export class FlightService {
 
   // Method to book a one-way flight
   bookOneWayFlight(request: OneWayFlightRequest): Observable<any> {
-    const url = 'https://localhost:7028/api/FlightSearch/one-way'
+    const url = `${this.apiUrl}FlightSearch/one-way`
     return this.http.post(url, request);
   }
 
   // Method to book a return flight
   bookReturnFlight(request: ReturnFlightRequest): Observable<any> {
-    const url = `${this.apiUrl}flight/return`;  // API endpoint for return flight booking
+    const url = `${this.apiUrl}FlightSearch/return`;  // API endpoint for return flight booking
     return this.http.post(url, request);
   }
 }

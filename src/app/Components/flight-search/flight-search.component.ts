@@ -40,11 +40,13 @@ export class FlightSearchComponent implements OnInit {
   cabinClasses: string[] = ['Economy', 'Premium Economy', 'Business', 'First'];
   selectedClass = 'Economy';
   isDropdownOpen = false;
+  isReturnDropdownOpen = false;
   readonly maxAdults = 5;
   readonly maxChildren = 3;
   readonly maxInfants = 2;
   airports: any[] = [];
   minDate: Date | undefined;
+  totalTravellers = 1;
 
 
 
@@ -87,7 +89,7 @@ export class FlightSearchComponent implements OnInit {
         child: [0],
         infant: [0],
       }),
-      selectedClass: ['Economy', Validators.required],
+      selectedClass: [this.selectedClass]
     });
 
     this.returnForm = this.fb.group({
@@ -102,7 +104,7 @@ export class FlightSearchComponent implements OnInit {
         child: [0],
         infant: [0],
       }),
-      selectedClass: ['Economy', Validators.required],
+      selectedClass: [this.selectedClass]
     });
   }
 
@@ -139,6 +141,16 @@ export class FlightSearchComponent implements OnInit {
 
   onSubmitReturn(): void {
     if (this.returnForm.valid) {
+      const departureDate = new Date(this.returnForm.value.returndepartureDate);
+      const returnDate = new Date(this.returnForm.value.returnreturnDate);
+
+      // Check if return date is greater than departure date
+      if (returnDate <= departureDate) {
+        console.error('Return date must be greater than departure date.');
+        alert('Return date must be after the departure date.');
+        return;
+      }
+
       const formattedData = {
         ...this.returnForm.value,
         departureDate: this.formatDate(this.returnForm.value.returndepartureDate),
@@ -161,44 +173,42 @@ export class FlightSearchComponent implements OnInit {
     }
   }
 
-  get totalTravellers(): number {
-    return (
-      (this.oneWayForm.get(['passengers', 'adult'])?.value || 0) +
-      (this.oneWayForm.get(['passengers', 'child'])?.value || 0) +
-      (this.oneWayForm.get(['passengers', 'infant'])?.value || 0)
-    );
+
+  increment(type: string, form: FormGroup): void {
+    const control = form.get(['passengers', type]);
+    if (control) {
+      control.setValue(control.value + 1);
+      this.updateTotalTravellers(form);
+    }
   }
 
-  increment(type: 'adult' | 'child' | 'infant', form: FormGroup): void {
-    const currentValue = form.get(['passengers', type])?.value || 0;
-
-    // Check for maximum limits before incrementing
-    if (type === 'adult' && currentValue >= this.maxAdults) {
-      return;
-    }
-    if (type === 'child' && currentValue >= this.maxChildren) {
-      return;
-    }
-    if (type === 'infant' && currentValue >= this.maxInfants) {
-      return;
-    }
-    form.get(['passengers', type])?.setValue(currentValue + 1);
-  }
-
-  decrement(type: 'adult' | 'child' | 'infant', form: FormGroup): void {
-    const currentValue = form.get(['passengers', type])?.value || 0;
-    if (currentValue > 0) {
-      form.get(['passengers', type])?.setValue(currentValue - 1);
+  decrement(type: string, form: FormGroup): void {
+    const control = form.get(['passengers', type]);
+    if (control && control.value > 0) {
+      control.setValue(control.value - 1);
+      this.updateTotalTravellers(form);
     }
   }
+
+  updateTotalTravellers(form: FormGroup): void {
+    const passengers = form.get('passengers')?.value;
+    this.totalTravellers = passengers.adult + passengers.child + passengers.infant;
+  }
+
 
   selectClass(cabinClass: string, form: FormGroup): void {
     form.get('selectedClass')?.setValue(cabinClass);
+    this.selectedClass = cabinClass;
   }
+
 
 
   toggleDropdown(): void {
     this.isDropdownOpen = !this.isDropdownOpen;
+  }
+
+  toggleReturnDropdown(): void {
+    this.isReturnDropdownOpen = !this.isReturnDropdownOpen;
   }
 
 }

@@ -291,12 +291,12 @@
 
         <div class="traveller-container">
           <div class="traveller-header">
-            <button class="traveller-button" (click)="toggleDropdown()">
+            <button class="traveller-button" type="button" (click)="toggleReturnDropdown()">
               {{ totalTravellers }} Traveller(s),
               {{ selectedClass }}
             </button>
           </div>
-          <div class="traveller-dropdown" *ngIf="isDropdownOpen">
+          <div class="traveller-dropdown" *ngIf="isReturnDropdownOpen">
             <div class="traveller-options">
               <div class="traveller-row">
                 <span>Adults</span>
@@ -304,13 +304,14 @@
                   <button
                     class="minus"
                     (click)="decrement('adult', returnForm)"
+                    type="button"
                   >
                     −
                   </button>
                   <span>{{
                     returnForm.get(["passengers", "adult"])?.value
                   }}</span>
-                  <button class="plus" (click)="increment('adult', returnForm)">
+                  <button class="plus" (click)="increment('adult', returnForm)" type="button">
                     +
                   </button>
                 </div>
@@ -321,13 +322,14 @@
                   <button
                     class="minus"
                     (click)="decrement('child', returnForm)"
+                    type="button"
                   >
                     −
                   </button>
                   <span>{{
                     returnForm.get(["passengers", "child"])?.value
                   }}</span>
-                  <button class="plus" (click)="increment('child', returnForm)">
+                  <button class="plus" (click)="increment('child', returnForm)" type="button">
                     +
                   </button>
                 </div>
@@ -338,6 +340,7 @@
                   <button
                     class="minus"
                     (click)="decrement('infant', returnForm)"
+                    type="button"
                   >
                     −
                   </button>
@@ -347,6 +350,7 @@
                   <button
                     class="plus"
                     (click)="increment('infant', returnForm)"
+                    type="button"
                   >
                     +
                   </button>
@@ -359,12 +363,13 @@
                 *ngFor="let cabinClass of cabinClasses"
                 [class.active]="selectedClass === cabinClass"
                 (click)="selectClass(cabinClass, returnForm)"
+                type="button"
               >
                 {{ cabinClass }}
               </button>
             </div>
             <div class="done-button-container">
-              <button class="done-button" (click)="toggleDropdown()">
+              <button class="done-button" type="button" (click)="toggleReturnDropdown()">
                 Done
               </button>
             </div>
