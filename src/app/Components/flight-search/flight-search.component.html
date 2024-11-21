@@ -39,7 +39,7 @@
     <form class="form" [formGroup]="oneWayForm" (ngSubmit)="onSubmitOneWay()">
       <div class="row mb-2">
         <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-4">
-          <mat-form-field appearance="outline">
+          <!-- <mat-form-field appearance="outline">
             <mat-label>Departure</mat-label>
             <mat-select formControlName="onewaydeparture">
               <mat-option
@@ -49,14 +49,37 @@
                 {{ airport.iata.trim() }} ({{ airport.country }})
               </mat-option>
             </mat-select>
+          </mat-form-field> -->
+          <mat-form-field appearance="outline">
+            <mat-label>Departure</mat-label>
+            <mat-select formControlName="onewaydeparture">
+              <mat-option
+                *ngFor="let airport of allAirports"
+                [value]="airport.iata.trim()"
+              >
+                {{ airport.iata.trim() }} ({{ airport.country }})
+              </mat-option>
+            </mat-select>
           </mat-form-field>
+
         </div>
         <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-4">
-          <mat-form-field appearance="outline">
+          <!-- <mat-form-field appearance="outline">
             <mat-label>Destination</mat-label>
             <mat-select formControlName="onewaydestination">
               <mat-option
                 *ngFor="let airport of airports"
+                [value]="airport.iata.trim()"
+              >
+                {{ airport.iata.trim() }} ({{ airport.country }})
+              </mat-option>
+            </mat-select>
+          </mat-form-field> -->
+          <mat-form-field appearance="outline">
+            <mat-label>Departure</mat-label>
+            <mat-select formControlName="onewaydestination">
+              <mat-option
+                *ngFor="let airport of allAirports"
                 [value]="airport.iata.trim()"
               >
                 {{ airport.iata.trim() }} ({{ airport.country }})

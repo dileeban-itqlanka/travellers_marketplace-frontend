@@ -40,10 +40,7 @@ export class AuthService {
     // Send the POST request to the sub API
     return this.http.post<any>(apiUrl, requestPayload).pipe(
       tap((response) => {
-        // Handle the response, such as saving the access token
-        console.log('Access token response:', response);
-        // Optionally, you can store the access token in localStorage/sessionStorage or your custom service
-        this.set('accessToken', response.accessToken);
+        this.set('accessToken', response);
       }),
       catchError((error) => {
         console.error('Error requesting access token', error);

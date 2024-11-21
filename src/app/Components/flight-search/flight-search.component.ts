@@ -1,9 +1,15 @@
-import { Component, Inject, PLATFORM_ID, OnInit} from '@angular/core';
+import { Component, Inject, PLATFORM_ID, OnInit } from '@angular/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormBuilder,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { MatSelectModule } from '@angular/material/select';
 import { UtilityService } from '../../Services/Utility/utility.service';
@@ -47,7 +53,17 @@ export class FlightSearchComponent implements OnInit {
   airports: any[] = [];
   minDate: Date | undefined;
   totalTravellers = 1;
+  defaultAirports = [
+    { iata: 'DXB', country: 'UAE' },
+    { iata: 'CMB', country: 'LK' },
+  ];
 
+  airportss = [
+    { iata: 'ORD', country: 'USA' },
+    { iata: 'DEN', country: 'USA' },
+    { iata: 'SYD', country: 'Australia' },
+    { iata: 'DXB', country: 'UAE' }
+  ];
 
 
   constructor(
@@ -59,14 +75,13 @@ export class FlightSearchComponent implements OnInit {
     private fb: FormBuilder
   ) {}
 
-
   ngOnInit(): void {
-      this.initializeForms();
-      this.fetch();
-      this.minDate = new Date();
+    this.initializeForms();
+    this.fetch();
+    this.minDate = new Date();
   }
 
-  fetch(){
+  fetch() {
     this.utilityService.fetchAirports().subscribe(
       (data) => {
         this.airports = data;
@@ -75,6 +90,11 @@ export class FlightSearchComponent implements OnInit {
         console.error('Error fetching airport data', error);
       }
     );
+  }
+
+  get allAirports() {
+    // Combine default and dynamic airports
+    return [...this.defaultAirports, ...this.airportss];
   }
 
   initializeForms() {
@@ -89,7 +109,7 @@ export class FlightSearchComponent implements OnInit {
         child: [0],
         infant: [0],
       }),
-      selectedClass: [this.selectedClass]
+      selectedClass: [this.selectedClass],
     });
 
     this.returnForm = this.fb.group({
@@ -104,7 +124,7 @@ export class FlightSearchComponent implements OnInit {
         child: [0],
         infant: [0],
       }),
-      selectedClass: [this.selectedClass]
+      selectedClass: [this.selectedClass],
     });
   }
 
@@ -113,7 +133,9 @@ export class FlightSearchComponent implements OnInit {
       console.log('formdata', this.oneWayForm.value);
       const formattedData = {
         ...this.oneWayForm.value,
-        departureDate: this.formatDate(this.oneWayForm.value.onewaydepartureDate),
+        departureDate: this.formatDate(
+          this.oneWayForm.value.onewaydepartureDate
+        ),
         passengers: {
           adult: this.oneWayForm.get(['passengers', 'adult'])?.value || 1,
           child: this.oneWayForm.get(['passengers', 'child'])?.value || 0,
@@ -153,7 +175,9 @@ export class FlightSearchComponent implements OnInit {
 
       const formattedData = {
         ...this.returnForm.value,
-        departureDate: this.formatDate(this.returnForm.value.returndepartureDate),
+        departureDate: this.formatDate(
+          this.returnForm.value.returndepartureDate
+        ),
         returnDate: this.formatDate(this.returnForm.value.returnreturnDate),
       };
 
@@ -173,7 +197,6 @@ export class FlightSearchComponent implements OnInit {
     }
   }
 
-
   increment(type: string, form: FormGroup): void {
     const control = form.get(['passengers', type]);
     if (control) {
@@ -192,16 +215,14 @@ export class FlightSearchComponent implements OnInit {
 
   updateTotalTravellers(form: FormGroup): void {
     const passengers = form.get('passengers')?.value;
-    this.totalTravellers = passengers.adult + passengers.child + passengers.infant;
+    this.totalTravellers =
+      passengers.adult + passengers.child + passengers.infant;
   }
-
 
   selectClass(cabinClass: string, form: FormGroup): void {
     form.get('selectedClass')?.setValue(cabinClass);
     this.selectedClass = cabinClass;
   }
-
-
 
   toggleDropdown(): void {
     this.isDropdownOpen = !this.isDropdownOpen;
@@ -210,5 +231,4 @@ export class FlightSearchComponent implements OnInit {
   toggleReturnDropdown(): void {
     this.isReturnDropdownOpen = !this.isReturnDropdownOpen;
   }
-
 }
