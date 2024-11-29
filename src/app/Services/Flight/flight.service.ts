@@ -52,12 +52,6 @@ export class FlightService {
     // Define headers
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token.access_token}`,
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
-      XAUTH_TRAVELPORT_ACCESSGROUP: '{{XAUTH_TRAVELPORT_ACCESSGROUP_1G}}',
-      'Accept-Version': '11',
-      'Content-Version': '11',
-      taxBreakDown: 'true',
     });
 
     const url = `${this.apiUrl}FlightSearch/one-way`;
