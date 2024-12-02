@@ -31,34 +31,36 @@ export class ResultContentComponent implements OnInit {
   constructor(public dialog: MatDialog) {}
 
   ngOnInit(): void {
-    if (this.searchResults && this.searchResults.CatalogProductOfferingsResponse && this.searchResults.CatalogProductOfferingsResponse.CatalogProductOfferings) {
-      this.flightOptions = this.searchResults.CatalogProductOfferingsResponse.CatalogProductOfferings.CatalogProductOffering;
-    }
+    // if (this.searchResults && this.searchResults.CatalogProductOfferingsResponse && this.searchResults.CatalogProductOfferingsResponse.CatalogProductOfferings) {
+    //   this.flightOptions = this.searchResults.CatalogProductOfferingsResponse.CatalogProductOfferings.CatalogProductOffering;
+    // }
+    this.flightOptions = this.searchResults.flightOffers;
+    console.log(this.flightOptions);
    // Reinitialize panel states
-   this.panelState = new Array(this.flightOptions.length).fill(false);
-   this.tariffPanelState = new Array(this.flightOptions.length).fill(false);
+  //  this.panelState = new Array(this.flightOptions.length).fill(false);
+  //  this.tariffPanelState = new Array(this.flightOptions.length).fill(false);
   }
 
 
 
-  closePanel(panel: MatExpansionPanel, event: MouseEvent): void {
-    event.stopPropagation();
-    panel.close();
-  }
+//   closePanel(panel: MatExpansionPanel, event: MouseEvent): void {
+//     event.stopPropagation();
+//     panel.close();
+//   }
 
-  togglePanel(index: number): void {
-    this.panelState[index] = !this.panelState[index];
-  }
+//   togglePanel(index: number): void {
+//     this.panelState[index] = !this.panelState[index];
+//   }
 
-  toggleTariffPanel(index: number): void {
-    this.tariffPanelState[index] = !this.tariffPanelState[index];
-  }
+//   toggleTariffPanel(index: number): void {
+//     this.tariffPanelState[index] = !this.tariffPanelState[index];
+//   }
 
-  openBaggageConditionsDialog(): void {
-    const dialogRef = this.dialog.open(BaggageConditionsDialogComponent, {
-        width: '80%',
-        maxHeight: '100vh',
-        panelClass: 'custom-dialog-container'
-    });
-}
+//   openBaggageConditionsDialog(): void {
+//     const dialogRef = this.dialog.open(BaggageConditionsDialogComponent, {
+//         width: '80%',
+//         maxHeight: '100vh',
+//         panelClass: 'custom-dialog-container'
+//     });
+// }
 }

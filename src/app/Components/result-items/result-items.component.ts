@@ -1,14 +1,78 @@
-import { Component, Input } from '@angular/core';
-import { FlightOption } from '../../Models/flight-option.model';
-import {MatButtonModule} from '@angular/material/button';
-import {MatDividerModule} from '@angular/material/divider';
+import { MatButtonModule } from '@angular/material/button';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Input,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { MatDividerModule } from '@angular/material/divider';
+import {
+  MatAccordion,
+  MatExpansionModule,
+  MatExpansionPanel,
+} from '@angular/material/expansion';
+import { MatDialog } from '@angular/material/dialog';
+import { BaggageConditionsDialogComponent } from '../baggage-conditions-dialog/baggage-conditions-dialog.component';
+
 @Component({
   selector: 'app-result-items',
   standalone: true,
-  imports: [MatButtonModule, MatDividerModule],
+  imports: [
+    MatButtonModule,
+    MatDividerModule,
+    CommonModule,
+    MatExpansionModule,
+  ],
   templateUrl: './result-items.component.html',
-  styleUrl: './result-items.component.scss'
+  styleUrl: './result-items.component.scss',
 })
 export class ResultItemsComponent {
-  @Input() flight!: FlightOption;
+  @Input() flight: any; // Accept the flight object
+  @Input() index: number | undefined; // Accept the index  @ViewChild('accordion') accordion!: MatAccordion;
+  @ViewChild('tariffPanel') tariffPanel!: MatExpansionPanel;
+  allPanelsExpanded = false;
+  panelState: boolean[] = [];
+  tariffPanelState: boolean[] = [];
+  flightOptions: any[] = [];
+  i: number | undefined;
+
+  constructor(public dialog: MatDialog) {}
+
+  ngOnInit(): void {
+    this.flightOptions = this.flight;
+    this.i = this.index;
+   this.panelState = new Array(this.flightOptions.length).fill(false);
+   this.tariffPanelState = new Array(this.flightOptions.length).fill(false);
+  }
+
+  closePanel(panel: MatExpansionPanel, event: MouseEvent): void {
+    event.stopPropagation();
+    panel.close();
+  }
+
+  togglePanel(): void {
+    this.panelState[1] = !this.panelState;
+  }
+
+  toggleTariffPanel(): void {
+    this.tariffPanelState[1] = !this.tariffPanelState;
+  }
+
+  // togglePanel(index: number): void {
+  //   this.panelState[index] = !this.panelState[index];
+  // }
+
+  // toggleTariffPanel(index: number): void {
+  //   this.tariffPanelState[index] = !this.tariffPanelState[index];
+  // }
+
+  openBaggageConditionsDialog(): void {
+    const dialogRef = this.dialog.open(BaggageConditionsDialogComponent, {
+      width: '80%',
+      maxHeight: '100vh',
+      panelClass: 'custom-dialog-container',
+    });
+  }
 }

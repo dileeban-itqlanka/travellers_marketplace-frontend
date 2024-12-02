@@ -1,145 +1,80 @@
-
-
-
-<!-- result-content.component.html -->
 <div class="flight-results">
   <h2 class="mb-5 mt-4">Available Flights</h2>
   <div *ngFor="let flight of flightOptions; let i = index">
-    <div class="flight-card">
-  <!-- <div class="options-header">
-    <div class="option-item active">
-      <span class="material-symbols-outlined"> work </span>Economy Light
-    </div>
-    <div class="option-item">
-      <span class="material-symbols-outlined"> arrow_drop_down </span>More
-      options
-    </div>
-  </div> -->
 
-  <div class="body-container">
-    <div class="row">
-      <div class="col-lg-9 left-panel">
-        <div class="dept-info">
-          <div class="left-panel">
-            <span class="material-symbols-outlined"> flight_takeoff </span>
-            Departure | {{ flight.Departure }}
-            <div class="time">{{ flight.SearchCriteriaFlight?.departureDate }}.</div>
-            <div class="day">Wednesday</div>
-          </div>
-          <div class="right-panel" (click)="togglePanel(i)">
-            Flight Details
-            <span class="material-symbols-outlined">arrow_drop_down</span>
-          </div>
+    <app-result-items [flight]="flight" [index]="i"></app-result-items>
+<!--
+    <div *ngFor="let offer of flightOptions" class="offer-card">
+      <h2>Flight Sequence: {{ offer.Sequence }}</h2>
+      <p><strong>Departure:</strong> {{ offer.Departure }}</p>
+      <p><strong>Arrival:</strong> {{ offer.Arrival }}</p>
+
+      <div
+        *ngFor="let option of offer.ProductBrandOptions"
+        class="brand-option"
+      >
+        <h3>Product Brand Option</h3>
+        <p>
+          <strong>Flight References:</strong> {{ option.FlightRefs.join(", ") }}
+        </p>
+
+        <div
+          *ngFor="let offering of option.ProductBrandOfferings"
+          class="offering"
+        >
+          <h4>Brand Reference: {{ offering.BrandRef }}</h4>
+          <p>
+            <strong>Base Price:</strong>
+            {{ offering.Price.Base | currency : offering.Price.Currency }}
+          </p>
+          <p>
+            <strong>Total Taxes:</strong>
+            {{ offering.Price.TotalTaxes | currency : offering.Price.Currency }}
+          </p>
+          <p>
+            <strong>Total Price:</strong>
+            {{ offering.Price.TotalPrice | currency : offering.Price.Currency }}
+          </p>
+
+          <h5>Price Breakdown:</h5>
+          <ul>
+            <li *ngFor="let breakdown of offering.PriceBreakdowns">
+              {{ breakdown.PassengerType }}: Base
+              {{ breakdown.Base | currency : offering.Price.Currency }}, Taxes
+              {{ breakdown.Taxes | currency : offering.Price.Currency }}, Total
+              {{ breakdown.Total | currency : offering.Price.Currency }}
+            </li>
+          </ul>
+
+          <h5>Taxes:</h5>
+          <ul>
+            <li *ngFor="let tax of offering.Taxes">
+              {{ tax.TaxCode }}:
+              {{ tax.Value | currency : offering.Price.Currency }}
+            </li>
+          </ul>
+
+          <h5>Baggage Details:</h5>
+          <ul>
+            <li *ngFor="let baggage of offering.BaggageDetails">
+              {{ baggage.Allowance }}
+            </li>
+          </ul>
+
+          <h5>Terms and Conditions:</h5>
+          <p>{{ offering.TermsAndConditionsText || "No terms available" }}</p>
+
+          <h5>Flights:</h5>
+          <ul>
+            <li *ngFor="let flight of offering.Flights">
+              Ref: {{ flight.FlightRef }}, Departure: {{ flight.Departure }},
+              Arrival: {{ flight.Arrival }}
+            </li>
+          </ul>
         </div>
       </div>
-      <div class="col-lg-3 right-panel">
-        <span class="text">Per 1 passenger</span>
-        <span class="price mb-2">LKR {{ flight.ProductBrandOptions[0].ProductBrandOffering[0].Price.TotalPrice }}</span>
-        <button mat-raised-button color="primary">CHOOSE FLIGHT</button>
-      </div>
-    </div>
+    </div> -->
 
-    <div class="row">
-      <div class="segment-info">
-
-      </div>
-      <div class="airline-logo"></div>
-    </div>
-    <mat-accordion class="result-container" #accordion="matAccordion" multi>
-      <mat-expansion-panel [expanded]="panelState[i]" (opened)="togglePanel(i)">
-        <div class="time-info">
-          <span class="material-symbols-outlined">access_time</span>
-          Journey time: 20 h 30 min
-        </div>
-
-        <div class="flight-segment">
-          <div class="segment-details">
-            <span class="material-symbols-outlined circle">circle</span>
-            <span class="flight-time">07:35 | 05.10. Saturday</span>
-            <span class="flight-location">Sydney - Kingsford Smith (SYD)</span>
-            <br/>
-            <span class="material-symbols-outlined circle">circle</span>
-            <span class="flight-time">15:05 | 05.10. Saturday</span>
-            <span class="flight-location">Hong Kong (HKG)</span>
-            <div class="flight-details">
-              <span class="material-symbols-outlined">flight</span>
-              <br/>
-              <span>Flight duration: 9 h 30 min</span>
-              <br/>
-              <span>Airline: CATHAY PACIFIC | Flight number: CX110 | Class: S</span>
-              <br/>
-              <span>Plane type: Airbus A350-900</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="transfer-info">
-          <span class="material-symbols-outlined">sync_alt</span>
-          Transfer time: 5 h 45 min
-        </div>
-
-        <div class="flight-segment">
-          <div class="segment-details">
-            <span class="material-symbols-outlined circle">circle</span>
-            <span class="flight-time">07:35 | 05.10. Saturday</span>
-            <span class="flight-location">Sydney - Kingsford Smith (SYD)</span>
-            <br/>
-            <span class="material-symbols-outlined circle">circle</span>
-            <span class="flight-time">15:05 | 05.10. Saturday</span>
-            <span class="flight-location">Hong Kong (HKG)</span>
-            <div class="flight-details">
-              <span class="material-symbols-outlined">flight</span>
-              <br/>
-              <span>Flight duration: 9 h 30 min</span>
-              <br/>
-              <span>Airline: CATHAY PACIFIC | Flight number: CX110 | Class: S</span>
-              <br/>
-              <span>Plane type: Airbus A350-900</span>
-            </div>
-          </div>
-        </div>
-      </mat-expansion-panel>
-    </mat-accordion>
-
-    <mat-divider></mat-divider>
-  </div>
-
-  <div class="footer-container">
-    <div class="left-footer">
-      <span class="material-symbols-outlined"> work </span>
-      1 pc(s)
-    </div>
-    <div class="right-footer">
-      <div class="utility-link" (click)="toggleTariffPanel(i)">
-        Tariff Conditions
-      </div>
-      <div class="utility-link" (click)="openBaggageConditionsDialog()">Baggage Conditions</div>
-      <div class="utility-link">Share</div>
-    </div>
-  </div>
-
-  <mat-accordion class="tariff-conditions-container">
-    <mat-expansion-panel [expanded]="tariffPanelState[i]">
-      <div class="tariff-details">
-        <h2>Tariff Conditions</h2>
-        <h3>Tariff: LLOWAU1</h3>
-        <ul>
-          <li>APPLICATION AND OTHER CONDITIONS</li>
-          <li>SEASONALITY</li>
-          <li>FLIGHT APPLICATION</li>
-          <li>ADVANCE RES/TICKETING</li>
-          <li>MINIMUM STAY</li>
-          <li>MAXIMUM STAY</li>
-          <li>STOPOVERS</li>
-          <li>TRANSFERS</li>
-          <li>PERMITTED COMBINATIONS</li>
-          <li>SURCHARGES</li>
-        </ul>
-      </div>
-    </mat-expansion-panel>
-  </mat-accordion>
-
-</div>
 
   </div>
 </div>
