@@ -56,15 +56,16 @@ export class FlightSearchComponent implements OnInit {
   defaultAirports = [
     { iata: 'DXB', country: 'UAE' },
     { iata: 'CMB', country: 'LK' },
+    { iata: 'CCU', country: 'Kolkata' },
+    { iata: 'PBH', country: 'Nepal' },
   ];
 
   airportss = [
     { iata: 'ORD', country: 'USA' },
     { iata: 'DEN', country: 'USA' },
     { iata: 'SYD', country: 'Australia' },
-    { iata: 'DXB', country: 'UAE' }
+    { iata: 'DXB', country: 'UAE' },
   ];
-
 
   constructor(
     private flightService: FlightService,

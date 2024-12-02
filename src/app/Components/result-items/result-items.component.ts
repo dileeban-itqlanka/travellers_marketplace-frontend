@@ -35,7 +35,7 @@ export class ResultItemsComponent {
   allPanelsExpanded = false;
   panelState: boolean[] = [];
   tariffPanelState: boolean[] = [];
-  flightOptions: any[] = [];
+  flightOptions: any;
   i: number | undefined;
 
   constructor(public dialog: MatDialog) {}
