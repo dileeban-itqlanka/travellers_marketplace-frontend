@@ -1,4 +1,4 @@
-<div class="flight-card">
+<!-- <div class="flight-card">
   <div class="body-container">
     <div class="row">
       <div class="col-lg-9 left-panel">
@@ -122,4 +122,96 @@
     </mat-expansion-panel>
   </mat-accordion>
 
+</div> -->
+
+<div class="flight-card">
+  <div class="body-container">
+    <div class="row">
+      <div class="col-lg-9 left-panel">
+        <div class="dept-info">
+          <div class="left-panel">
+            <span class="material-symbols-outlined"> flight_takeoff </span>
+            Departure | {{ flight.Departure }}
+            <div class="time">{{ flight.SearchCriteriaFlight?.departureDate }}</div>
+            <div class="day">{{ flight.SearchCriteriaFlight?.departureDay || 'Unknown' }}</div>
+          </div>
+          <div class="right-panel" (click)="togglePanel()">
+            Flight Details
+            <span class="material-symbols-outlined">arrow_drop_down</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 right-panel">
+        <span class="text">Per 1 passenger</span>
+        <span class="price mb-2">
+          LKR {{ flight.ProductBrandOptions[0]?.ProductBrandOfferings[0]?.Price?.TotalPrice }}
+        </span>
+        <button mat-raised-button color="primary">CHOOSE FLIGHT</button>
+      </div>
+    </div>
+
+    <mat-accordion class="result-container" #accordion="matAccordion" multi>
+      <mat-expansion-panel [expanded]="panelState[1]">
+        <div class="time-info">
+          <span class="material-symbols-outlined">access_time</span>
+          Journey time: {{ flight.JourneyTime || 'N/A' }}
+        </div>
+
+        <div class="flight-segment" *ngFor="let segment of flight.FlightSegments">
+          <div class="segment-details">
+            <span class="material-symbols-outlined circle">circle</span>
+            <span class="flight-time">{{ segment.DepartureTime }}</span>
+            <span class="flight-location">{{ segment.DepartureLocation }}</span>
+            <br />
+            <span class="material-symbols-outlined circle">circle</span>
+            <span class="flight-time">{{ segment.ArrivalTime }}</span>
+            <span class="flight-location">{{ segment.ArrivalLocation }}</span>
+            <div class="flight-details">
+              <span class="material-symbols-outlined">flight</span>
+              <br />
+              <span>Flight duration: {{ segment.Duration }}</span>
+              <br />
+              <span>
+                Airline: {{ segment.Airline }} | Flight number: {{ segment.FlightNumber }}
+                | Class: {{ segment.Class }}
+              </span>
+              <br />
+              <span>Plane type: {{ segment.PlaneType }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="transfer-info" *ngIf="flight.TransferTime">
+          <span class="material-symbols-outlined">sync_alt</span>
+          Transfer time: {{ flight.TransferTime }}
+        </div>
+      </mat-expansion-panel>
+    </mat-accordion>
+
+    <mat-divider></mat-divider>
+  </div>
+
+  <div class="footer-container">
+    <div class="left-footer">
+      <span class="material-symbols-outlined">work</span>
+      {{ flight.BaggageDetails[0]?.Allowance || 'N/A' }}
+    </div>
+    <div class="right-footer">
+      <div class="utility-link" (click)="toggleTariffPanel()">Tariff Conditions</div>
+      <div class="utility-link" (click)="openBaggageConditionsDialog()">Baggage Conditions</div>
+      <div class="utility-link">Share</div>
+    </div>
+  </div>
+
+  <mat-accordion class="tariff-conditions-container">
+    <mat-expansion-panel [expanded]="tariffPanelState[1]">
+      <div class="tariff-details">
+        <h2>Tariff Conditions</h2>
+        <h3>Tariff: {{ flight.TariffCode || 'N/A' }}</h3>
+        <ul>
+          <li *ngFor="let condition of flight.TariffConditions">{{ condition }}</li>
+        </ul>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
 </div>

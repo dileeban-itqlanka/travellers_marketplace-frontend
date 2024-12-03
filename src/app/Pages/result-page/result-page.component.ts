@@ -34,6 +34,5 @@ export class ResultPageComponent implements OnInit {
 
     ngOnInit(): void {
       this.searchResults = history.state.data;
-      console.log('Received Search Results:', this.searchResults);
     }
 }

@@ -184,7 +184,6 @@ export class FlightSearchComponent implements OnInit {
 
       this.flightService.bookReturnFlight(formattedData).subscribe(
         (results) => {
-          console.log('Search Results:', results);
           this.router.navigate(['/result'], { state: { data: results } });
         },
         (error) => {

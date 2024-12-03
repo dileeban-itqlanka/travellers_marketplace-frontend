@@ -27,40 +27,16 @@ export class ResultContentComponent implements OnInit {
   tariffPanelState: boolean[] = [];
   flightOptions: any[] = [];
   @Input() searchResults: any;
+  transactionId: any;
 
   constructor(public dialog: MatDialog) {}
 
   ngOnInit(): void {
-    // if (this.searchResults && this.searchResults.CatalogProductOfferingsResponse && this.searchResults.CatalogProductOfferingsResponse.CatalogProductOfferings) {
-    //   this.flightOptions = this.searchResults.CatalogProductOfferingsResponse.CatalogProductOfferings.CatalogProductOffering;
-    // }
-    this.flightOptions = this.searchResults.flightOffers;
-    console.log(this.flightOptions);
-   // Reinitialize panel states
-  //  this.panelState = new Array(this.flightOptions.length).fill(false);
-  //  this.tariffPanelState = new Array(this.flightOptions.length).fill(false);
+    if (this.searchResults && this.searchResults.CatalogProductOfferingsResponse && this.searchResults.CatalogProductOfferingsResponse.CatalogProductOfferings) {
+      this.flightOptions = this.searchResults.CatalogProductOfferingsResponse;
+      this.transactionId = this.searchResults.CatalogProductOfferingsResponse.transactionId;
+      console.log("flightttt", this.flightOptions)
+      console.log("transid", this.transactionId)
+    }
   }
-
-
-
-//   closePanel(panel: MatExpansionPanel, event: MouseEvent): void {
-//     event.stopPropagation();
-//     panel.close();
-//   }
-
-//   togglePanel(index: number): void {
-//     this.panelState[index] = !this.panelState[index];
-//   }
-
-//   toggleTariffPanel(index: number): void {
-//     this.tariffPanelState[index] = !this.tariffPanelState[index];
-//   }
-
-//   openBaggageConditionsDialog(): void {
-//     const dialogRef = this.dialog.open(BaggageConditionsDialogComponent, {
-//         width: '80%',
-//         maxHeight: '100vh',
-//         panelClass: 'custom-dialog-container'
-//     });
-// }
 }
