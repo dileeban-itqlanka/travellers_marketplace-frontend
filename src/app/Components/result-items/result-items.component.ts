@@ -42,6 +42,7 @@ export class ResultItemsComponent {
 
   ngOnInit(): void {
     this.flightOptions = this.flight;
+    console.log("flight-item ", this.index, " data ", this.flightOptions);
     this.i = this.index;
    this.panelState = new Array(this.flightOptions.length).fill(false);
    this.tariffPanelState = new Array(this.flightOptions.length).fill(false);
