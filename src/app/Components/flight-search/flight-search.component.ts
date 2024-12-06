@@ -50,11 +50,13 @@ export class FlightSearchComponent implements OnInit {
   readonly maxAdults = 5;
   readonly maxChildren = 3;
   readonly maxInfants = 2;
+  readonly maxStudents = 2
   airports: any[] = [];
   minDate: Date | undefined;
   totalTravellers = 1;
   defaultAirports = [
     { iata: 'DXB', country: 'UAE' },
+    { iata: 'LHR', country: 'LON'},
     { iata: 'CMB', country: 'LK' },
     { iata: 'CCU', country: 'Kolkata' },
     { iata: 'PBH', country: 'Nepal' },
@@ -62,6 +64,7 @@ export class FlightSearchComponent implements OnInit {
 
   airportss = [
     { iata: 'ORD', country: 'USA' },
+    { iata: 'LHR', country: 'LON'},
     { iata: 'DEN', country: 'USA' },
     { iata: 'SYD', country: 'Australia' },
     { iata: 'DXB', country: 'UAE' },
@@ -106,9 +109,10 @@ export class FlightSearchComponent implements OnInit {
       onewayflexibility: [0],
       onewaydirectFlights: [false],
       passengers: this.fb.group({
-        adult: [1],
+        adult: [0],
         child: [0],
         infant: [0],
+        student: [0]
       }),
       selectedClass: [this.selectedClass],
     });
@@ -121,9 +125,10 @@ export class FlightSearchComponent implements OnInit {
       returnflexibility: [0],
       returndirectFlights: [false],
       passengers: this.fb.group({
-        adult: [1],
+        adult: [0],
         child: [0],
         infant: [0],
+        student: [0]
       }),
       selectedClass: [this.selectedClass],
     });
@@ -138,15 +143,14 @@ export class FlightSearchComponent implements OnInit {
           this.oneWayForm.value.onewaydepartureDate
         ),
         passengers: {
-          adult: this.oneWayForm.get(['passengers', 'adult'])?.value || 1,
+          adult: this.oneWayForm.get(['passengers', 'adult'])?.value || 0,
           child: this.oneWayForm.get(['passengers', 'child'])?.value || 0,
           infant: this.oneWayForm.get(['passengers', 'infant'])?.value || 0,
+          student: this.oneWayForm.get(['passengers', 'student'])?.value || 0
         },
       };
       this.flightService.bookOneWayFlight(formattedData).subscribe(
         (results) => {
-          console.log('3');
-          console.log('Search Results:', results);
           this.router.navigate(['/result'], { state: { data: results } });
         },
         (error) => {
@@ -216,7 +220,7 @@ export class FlightSearchComponent implements OnInit {
   updateTotalTravellers(form: FormGroup): void {
     const passengers = form.get('passengers')?.value;
     this.totalTravellers =
-      passengers.adult + passengers.child + passengers.infant;
+      passengers.adult + passengers.child + passengers.infant + passengers.student;
   }
 
   selectClass(cabinClass: string, form: FormGroup): void {

@@ -61,7 +61,6 @@
               </mat-option>
             </mat-select>
           </mat-form-field>
-
         </div>
         <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-4">
           <!-- <mat-form-field appearance="outline">
@@ -178,6 +177,28 @@
                   <button
                     class="plus"
                     (click)="increment('infant', oneWayForm)"
+                    type="button"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+              <div class="traveller-row">
+                <span>Student</span>
+                <div class="traveller-count">
+                  <button
+                    class="minus"
+                    (click)="decrement('student', oneWayForm)"
+                    type="button"
+                  >
+                    −
+                  </button>
+                  <span>{{
+                    oneWayForm.get(["passengers", "student"])?.value
+                  }}</span>
+                  <button
+                    class="plus"
+                    (click)="increment('student', oneWayForm)"
                     type="button"
                   >
                     +
@@ -336,7 +357,11 @@
 
         <div class="traveller-container">
           <div class="traveller-header">
-            <button class="traveller-button" type="button" (click)="toggleReturnDropdown()">
+            <button
+              class="traveller-button"
+              type="button"
+              (click)="toggleReturnDropdown()"
+            >
               {{ totalTravellers }} Traveller(s),
               {{ selectedClass }}
             </button>
@@ -356,7 +381,11 @@
                   <span>{{
                     returnForm.get(["passengers", "adult"])?.value
                   }}</span>
-                  <button class="plus" (click)="increment('adult', returnForm)" type="button">
+                  <button
+                    class="plus"
+                    (click)="increment('adult', returnForm)"
+                    type="button"
+                  >
                     +
                   </button>
                 </div>
@@ -374,7 +403,11 @@
                   <span>{{
                     returnForm.get(["passengers", "child"])?.value
                   }}</span>
-                  <button class="plus" (click)="increment('child', returnForm)" type="button">
+                  <button
+                    class="plus"
+                    (click)="increment('child', returnForm)"
+                    type="button"
+                  >
                     +
                   </button>
                 </div>
@@ -401,6 +434,28 @@
                   </button>
                 </div>
               </div>
+              <div class="traveller-row">
+                <span>Student</span>
+                <div class="traveller-count">
+                  <button
+                    class="minus"
+                    (click)="decrement('student', returnForm)"
+                    type="button"
+                  >
+                    −
+                  </button>
+                  <span>{{
+                    returnForm.get(["passengers", "student"])?.value
+                  }}</span>
+                  <button
+                    class="plus"
+                    (click)="increment('student', returnForm)"
+                    type="button"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
             </div>
             <div class="class-options">
               <button
@@ -414,7 +469,11 @@
               </button>
             </div>
             <div class="done-button-container">
-              <button class="done-button" type="button" (click)="toggleReturnDropdown()">
+              <button
+                class="done-button"
+                type="button"
+                (click)="toggleReturnDropdown()"
+              >
                 Done
               </button>
             </div>
