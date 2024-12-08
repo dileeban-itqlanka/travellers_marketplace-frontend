@@ -1,45 +1,47 @@
-<ul class="nav nav-tabs" id="myTab" role="tablist">
-  <li class="nav-item" role="presentation">
-    <button
-      class="nav-link active"
-      id="one-way-tab"
-      data-bs-toggle="tab"
-      data-bs-target="#one-way"
-      type="button"
-      role="tab"
-      aria-controls="one-way"
-      aria-selected="true"
-    >
-      One Way
-    </button>
-  </li>
-  <li class="nav-item" role="presentation">
-    <button
-      class="nav-link"
-      id="return-tab"
-      data-bs-toggle="tab"
-      data-bs-target="#return"
-      type="button"
-      role="tab"
-      aria-controls="return"
-      aria-selected="false"
-    >
-      Return
-    </button>
-  </li>
-</ul>
+<div class="container">
+  <ul class="nav nav-tabs" id="myTab" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button
+        class="nav-link active"
+        id="one-way-tab"
+        data-bs-toggle="tab"
+        data-bs-target="#one-way"
+        type="button"
+        role="tab"
+        aria-controls="one-way"
+        aria-selected="true"
+      >
+        One Way
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button
+        class="nav-link"
+        id="return-tab"
+        data-bs-toggle="tab"
+        data-bs-target="#return"
+        type="button"
+        role="tab"
+        aria-controls="return"
+        aria-selected="false"
+      >
+        Return
+      </button>
+    </li>
+  </ul>
 
-<div class="tab-content" id="myTabContent">
-  <div
-    class="tab-pane fade show active"
-    id="one-way"
-    role="tabpanel"
-    aria-labelledby="one-way-tab"
-  >
-    <form class="form" [formGroup]="oneWayForm" (ngSubmit)="onSubmitOneWay()">
-      <div class="row mb-2">
-        <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-4">
-          <!-- <mat-form-field appearance="outline">
+  <div class="tab-content" id="myTabContent">
+    <!-- One Way Form -->
+    <div
+      class="tab-pane fade show active"
+      id="one-way"
+      role="tabpanel"
+      aria-labelledby="one-way-tab"
+    >
+      <form class="form" [formGroup]="oneWayForm" (ngSubmit)="onSubmitOneWay()">
+        <div class="row mb-2">
+          <div class="col-12 col-md-6 col-lg-4">
+            <!-- <mat-form-field appearance="outline">
             <mat-label>Departure</mat-label>
             <mat-select formControlName="onewaydeparture">
               <mat-option
@@ -50,20 +52,21 @@
               </mat-option>
             </mat-select>
           </mat-form-field> -->
-          <mat-form-field appearance="outline">
-            <mat-label>Departure</mat-label>
-            <mat-select formControlName="onewaydeparture">
-              <mat-option
-                *ngFor="let airport of allAirports"
-                [value]="airport.iata.trim()"
-              >
-                {{ airport.iata.trim() }} ({{ airport.country }})
-              </mat-option>
-            </mat-select>
-          </mat-form-field>
-        </div>
-        <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-4">
-          <!-- <mat-form-field appearance="outline">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Departure</mat-label>
+              <mat-select formControlName="onewaydeparture">
+                <mat-option
+                  *ngFor="let airport of allAirports"
+                  [value]="airport.iata.trim()"
+                >
+                  {{ airport.iata.trim() }} ({{ airport.country }})
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <!-- <mat-form-field appearance="outline">
             <mat-label>Destination</mat-label>
             <mat-select formControlName="onewaydestination">
               <mat-option
@@ -74,437 +77,460 @@
               </mat-option>
             </mat-select>
           </mat-form-field> -->
-          <mat-form-field appearance="outline">
-            <mat-label>Departure</mat-label>
-            <mat-select formControlName="onewaydestination">
-              <mat-option
-                *ngFor="let airport of allAirports"
-                [value]="airport.iata.trim()"
-              >
-                {{ airport.iata.trim() }} ({{ airport.country }})
-              </mat-option>
-            </mat-select>
-          </mat-form-field>
-        </div>
-        <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-3">
-          <mat-form-field appearance="outline">
-            <mat-label>Departure Date</mat-label>
-            <input
-              matInput
-              [matDatepicker]="pickerOneWay"
-              placeholder="Choose a date"
-              formControlName="onewaydepartureDate"
-              [min]="minDate"
-            />
-            <mat-datepicker-toggle
-              matSuffix
-              [for]="pickerOneWay"
-            ></mat-datepicker-toggle>
-            <mat-datepicker #pickerOneWay></mat-datepicker>
-          </mat-form-field>
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Destination</mat-label>
+              <mat-select formControlName="onewaydestination">
+                <mat-option
+                  *ngFor="let airport of allAirports"
+                  [value]="airport.iata.trim()"
+                >
+                  {{ airport.iata.trim() }} ({{ airport.country }})
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-3">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Departure Date</mat-label>
+              <input
+                matInput
+                [matDatepicker]="pickerOneWay"
+                placeholder="Choose a date"
+                formControlName="onewaydepartureDate"
+                [min]="minDate"
+              />
+              <mat-datepicker-toggle
+                matSuffix
+                [for]="pickerOneWay"
+              ></mat-datepicker-toggle>
+              <mat-datepicker #pickerOneWay></mat-datepicker>
+            </mat-form-field>
+          </div>
         </div>
 
-        <div class="traveller-container">
-          <div class="traveller-header">
+        <!-- Traveller Container -->
+        <div class="row">
+          <div class="col-12">
+            <div class="traveller-container">
+              <div class="traveller-header">
+                <button
+                  class="traveller-button w-100 text-start"
+                  (click)="toggleDropdown()"
+                  type="button"
+                >
+                  {{ totalTravellers }} Traveller(s), {{ selectedClass }}
+                </button>
+              </div>
+              <div class="traveller-dropdown" *ngIf="isDropdownOpen">
+                <div class="traveller-options">
+                  <div class="traveller-row d-flex justify-content-between">
+                    <span>Adults</span>
+                    <div class="traveller-count">
+                      <button
+                        class="btn btn-outline-secondary btn-sm"
+                        (click)="decrement('adult', oneWayForm)"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <span>{{
+                        oneWayForm.get(["passengers", "adult"])?.value
+                      }}</span>
+                      <button
+                        class="btn btn-outline-secondary btn-sm"
+                        (click)="increment('adult', oneWayForm)"
+                        type="button"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+                  <div class="traveller-row d-flex justify-content-between">
+                    <span>Child</span>
+                    <div class="traveller-count">
+                      <button
+                        class="btn btn-outline-secondary btn-sm"
+                        (click)="decrement('child', oneWayForm)"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <span>{{
+                        oneWayForm.get(["passengers", "child"])?.value
+                      }}</span>
+                      <button
+                        class="btn btn-outline-secondary btn-sm"
+                        (click)="increment('child', oneWayForm)"
+                        type="button"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+                  <div class="traveller-row d-flex justify-content-between">
+                    <span>Infant (Below 2 YRS)</span>
+                    <div class="traveller-count">
+                      <button
+                        class="btn btn-outline-secondary btn-sm"
+                        (click)="decrement('infant', oneWayForm)"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <span>{{
+                        oneWayForm.get(["passengers", "infant"])?.value
+                      }}</span>
+                      <button
+                        class="btn btn-outline-secondary btn-sm"
+                        (click)="increment('infant', oneWayForm)"
+                        type="button"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+                  <div class="traveller-row d-flex justify-content-between">
+                    <span>Student</span>
+                    <div class="traveller-count">
+                      <button
+                        class="btn btn-outline-secondary btn-sm"
+                        (click)="decrement('student', oneWayForm)"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <span>{{
+                        oneWayForm.get(["passengers", "student"])?.value
+                      }}</span>
+                      <button
+                        class="btn btn-outline-secondary btn-sm"
+                        (click)="increment('student', oneWayForm)"
+                        type="button"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="class-options">
+                  <button
+                    class="class-button btn btn-outline-primary btn-sm"
+                    *ngFor="let cabinClass of cabinClasses"
+                    [class.active]="
+                      oneWayForm.get('selectedClass')?.value === cabinClass
+                    "
+                    (click)="selectClass(cabinClass, oneWayForm)"
+                    type="button"
+                  >
+                    {{ cabinClass }}
+                  </button>
+                </div>
+                <div class="done-button-container mt-2">
+                  <button
+                    class="btn btn-primary w-100"
+                    (click)="toggleDropdown()"
+                    type="button"
+                  >
+                    Done
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="row align-items-center mt-3">
+          <div class="col-12 col-md-6 col-lg-4">
             <button
-              class="traveller-button"
-              (click)="toggleDropdown()"
-              type="button"
+              color="primary"
+              type="submit"
+              class="btn btn-primary btn-block w-100"
             >
-              {{ totalTravellers }} Traveller(s),
-              {{ selectedClass }}
+              Search
             </button>
           </div>
-          <div class="traveller-dropdown" *ngIf="isDropdownOpen">
-            <div class="traveller-options">
-              <div class="traveller-row">
-                <span>Adults</span>
-                <div class="traveller-count">
-                  <button
-                    class="minus"
-                    (click)="decrement('adult', oneWayForm)"
-                    type="button"
-                  >
-                    −
-                  </button>
-                  <span>{{
-                    oneWayForm.get(["passengers", "adult"])?.value
-                  }}</span>
-                  <button
-                    class="plus"
-                    (click)="increment('adult', oneWayForm)"
-                    type="button"
-                  >
-                    +
-                  </button>
-                </div>
-              </div>
-              <div class="traveller-row">
-                <span>Child (2-11 YRS)</span>
-                <div class="traveller-count">
-                  <button
-                    class="minus"
-                    (click)="decrement('child', oneWayForm)"
-                    type="button"
-                  >
-                    −
-                  </button>
-                  <span>{{
-                    oneWayForm.get(["passengers", "child"])?.value
-                  }}</span>
-                  <button
-                    class="plus"
-                    (click)="increment('child', oneWayForm)"
-                    type="button"
-                  >
-                    +
-                  </button>
-                </div>
-              </div>
-              <div class="traveller-row">
-                <span>Infant (Below 2 YRS)</span>
-                <div class="traveller-count">
-                  <button
-                    class="minus"
-                    (click)="decrement('infant', oneWayForm)"
-                    type="button"
-                  >
-                    −
-                  </button>
-                  <span>{{
-                    oneWayForm.get(["passengers", "infant"])?.value
-                  }}</span>
-                  <button
-                    class="plus"
-                    (click)="increment('infant', oneWayForm)"
-                    type="button"
-                  >
-                    +
-                  </button>
-                </div>
-              </div>
-              <div class="traveller-row">
-                <span>Student</span>
-                <div class="traveller-count">
-                  <button
-                    class="minus"
-                    (click)="decrement('student', oneWayForm)"
-                    type="button"
-                  >
-                    −
-                  </button>
-                  <span>{{
-                    oneWayForm.get(["passengers", "student"])?.value
-                  }}</span>
-                  <button
-                    class="plus"
-                    (click)="increment('student', oneWayForm)"
-                    type="button"
-                  >
-                    +
-                  </button>
-                </div>
-              </div>
-            </div>
-            <div class="class-options">
-              <button
-                class="class-button"
-                *ngFor="let cabinClass of cabinClasses"
-                [class.active]="
-                  oneWayForm.get('selectedClass')?.value === cabinClass
-                "
-                (click)="selectClass(cabinClass, oneWayForm)"
-                type="button"
-              >
-                {{ cabinClass }}
-              </button>
-            </div>
+          <div class="col-12 col-lg-4 mt-2 mt-lg-0">
+            <label class="control control--checkbox">
+              <input type="checkbox" formControlName="onewaydirectFlights" />
+              <span class="caption">Only Direct Flights</span>
+              <div class="control__indicator"></div>
+            </label>
+          </div>
+          <div class="col-12 col-lg-4 mt-2 mt-lg-0">
+            <input
+              type="number"
+              class="form-control"
+              placeholder="Flexibility"
+              min="0"
+              max="3"
+              step="1"
+              formControlName="onewayflexibility"
+            />
+          </div>
+        </div>
+      </form>
+    </div>
 
-            <div class="done-button-container">
-              <button
-                class="done-button"
-                (click)="toggleDropdown()"
-                type="button"
-              >
-                Done
-              </button>
+    <!-- Return Form -->
+    <div
+      class="tab-pane fade"
+      id="return"
+      role="tabpanel"
+      aria-labelledby="return-tab"
+    >
+      <form class="form" [formGroup]="returnForm" (ngSubmit)="onSubmitReturn()">
+        <div class="row mb-2">
+          <div class="col-12 col-md-6 col-lg-4">
+            <!-- <mat-form-field appearance="outline">
+          <mat-label>Departure</mat-label>
+          <mat-select formControlName="onewaydeparture">
+            <mat-option
+              *ngFor="let airport of airports"
+              [value]="airport.iata.trim()"
+            >
+              {{ airport.iata.trim() }} ({{ airport.country }})
+            </mat-option>
+          </mat-select>
+        </mat-form-field> -->
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Departure</mat-label>
+              <mat-select formControlName="returndeparture">
+                <mat-option
+                  *ngFor="let airport of allAirports"
+                  [value]="airport.iata.trim()"
+                >
+                  {{ airport.iata.trim() }} ({{ airport.country }})
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <!-- <mat-form-field appearance="outline">
+          <mat-label>Destination</mat-label>
+          <mat-select formControlName="onewaydestination">
+            <mat-option
+              *ngFor="let airport of airports"
+              [value]="airport.iata.trim()"
+            >
+              {{ airport.iata.trim() }} ({{ airport.country }})
+            </mat-option>
+          </mat-select>
+        </mat-form-field> -->
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Destination</mat-label>
+              <mat-select formControlName="returndestination">
+                <mat-option
+                  *ngFor="let airport of allAirports"
+                  [value]="airport.iata.trim()"
+                >
+                  {{ airport.iata.trim() }} ({{ airport.country }})
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-3">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Departure Date</mat-label>
+              <input
+                matInput
+                [matDatepicker]="pickerOneWay"
+                placeholder="Choose a date"
+                formControlName="returndepartureDate"
+                [min]="minDate"
+              />
+              <mat-datepicker-toggle
+                matSuffix
+                [for]="pickerOneWay"
+              ></mat-datepicker-toggle>
+              <mat-datepicker #pickerOneWay></mat-datepicker>
+            </mat-form-field>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Return Date</mat-label>
+              <input
+                matInput
+                [matDatepicker]="pickerOneWay"
+                placeholder="Choose a date"
+                formControlName="returnreturnDate"
+                [min]="minDate"
+              />
+              <mat-datepicker-toggle
+                matSuffix
+                [for]="pickerOneWay"
+              ></mat-datepicker-toggle>
+              <mat-datepicker #pickerOneWay></mat-datepicker>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <!-- Traveller Container -->
+        <div class="row">
+          <div class="col-12">
+            <div class="traveller-container">
+              <div class="traveller-header">
+                <button
+                  class="traveller-button w-100 text-start"
+                  (click)="toggleDropdown()"
+                  type="button"
+                >
+                  {{ totalTravellers }} Traveller(s), {{ selectedClass }}
+                </button>
+              </div>
+              <div class="traveller-dropdown" *ngIf="isDropdownOpen">
+                <div class="traveller-options">
+                  <div class="traveller-row d-flex justify-content-between">
+                    <span>Adults</span>
+                    <div class="traveller-count">
+                      <button
+                        class="btn btn-outline-secondary btn-sm"
+                        (click)="decrement('adult', returnForm)"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <span>{{
+                        returnForm.get(["passengers", "adult"])?.value
+                      }}</span>
+                      <button
+                        class="btn btn-outline-secondary btn-sm"
+                        (click)="increment('adult', returnForm)"
+                        type="button"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+                  <div class="traveller-row d-flex justify-content-between">
+                    <span>Child</span>
+                    <div class="traveller-count">
+                      <button
+                        class="btn btn-outline-secondary btn-sm"
+                        (click)="decrement('child', returnForm)"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <span>{{
+                        returnForm.get(["passengers", "child"])?.value
+                      }}</span>
+                      <button
+                        class="btn btn-outline-secondary btn-sm"
+                        (click)="increment('child', returnForm)"
+                        type="button"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+                  <div class="traveller-row d-flex justify-content-between">
+                    <span>Infant (Below 2 YRS)</span>
+                    <div class="traveller-count">
+                      <button
+                        class="btn btn-outline-secondary btn-sm"
+                        (click)="decrement('infant', returnForm)"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <span>{{
+                        returnForm.get(["passengers", "infant"])?.value
+                      }}</span>
+                      <button
+                        class="btn btn-outline-secondary btn-sm"
+                        (click)="increment('infant', returnForm)"
+                        type="button"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+                  <div class="traveller-row d-flex justify-content-between">
+                    <span>Student</span>
+                    <div class="traveller-count">
+                      <button
+                        class="btn btn-outline-secondary btn-sm"
+                        (click)="decrement('student', returnForm)"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <span>{{
+                        returnForm.get(["passengers", "student"])?.value
+                      }}</span>
+                      <button
+                        class="btn btn-outline-secondary btn-sm"
+                        (click)="increment('student', returnForm)"
+                        type="button"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+                  <!-- Repeat for child, infant, and student -->
+                </div>
+                <div class="class-options">
+                  <button
+                    class="class-button btn btn-outline-primary btn-sm"
+                    *ngFor="let cabinClass of cabinClasses"
+                    [class.active]="
+                      returnForm.get('selectedClass')?.value === cabinClass
+                    "
+                    (click)="selectClass(cabinClass, returnForm)"
+                    type="button"
+                  >
+                    {{ cabinClass }}
+                  </button>
+                </div>
+                <div class="done-button-container mt-2">
+                  <button
+                    class="btn btn-primary w-100"
+                    (click)="toggleDropdown()"
+                    type="button"
+                  >
+                    Done
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-      <div class="row align-items-center">
-        <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-4">
-          <button
-            color="primary"
-            type="submit"
-            class="btn btn-primary btn-block"
-          >
-            Search
-          </button>
-        </div>
-        <div class="col-lg-4">
-          <label class="control control--checkbox mt-3">
-            <span class="caption">Only Direct Flights</span>
-            <input type="checkbox" formControlName="onewaydirectFlights" />
-            <div class="control__indicator"></div>
-          </label>
-        </div>
-        <div class="col-lg-4">
-          <input
-            type="number"
-            class="form-control"
-            placeholder="Flexibility"
-            min="0"
-            max="3"
-            step="1"
-            formControlName="onewayflexibility"
-          />
-        </div>
-      </div>
-    </form>
-  </div>
 
-  <div
-    class="tab-pane fade"
-    id="return"
-    role="tabpanel"
-    aria-labelledby="return-tab"
-  >
-    <form class="form" [formGroup]="returnForm" (ngSubmit)="onSubmitReturn()">
-      <div class="row mb-2">
-        <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-4">
-          <!-- <mat-form-field appearance="outline">
-            <mat-label>Departure</mat-label>
-            <mat-select formControlName="returndeparture">
-              <mat-option
-                *ngFor="let airport of airports"
-                [value]="airport.iata.trim()"
-              >
-                {{ airport.iata.trim() }} ({{ airport.country }})
-              </mat-option>
-            </mat-select>
-          </mat-form-field> -->
-          <mat-form-field appearance="outline">
-            <mat-label>Departure</mat-label>
-            <mat-select formControlName="returndeparture">
-              <mat-option
-                *ngFor="let airport of allAirports"
-                [value]="airport.iata.trim()"
-              >
-                {{ airport.iata.trim() }} ({{ airport.country }})
-              </mat-option>
-            </mat-select>
-          </mat-form-field>
-        </div>
-        <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-4">
-          <!-- <mat-form-field appearance="outline">
-            <mat-label>Destination</mat-label>
-            <mat-select formControlName="returndestination">
-              <mat-option
-                *ngFor="let airport of airports"
-                [value]="airport.iata.trim()"
-              >
-                {{ airport.iata.trim() }} ({{ airport.country }})
-              </mat-option>
-            </mat-select>
-          </mat-form-field> -->
-          <mat-form-field appearance="outline">
-            <mat-label>Destination</mat-label>
-            <mat-select formControlName="returndestination">
-              <mat-option
-                *ngFor="let airport of allAirports"
-                [value]="airport.iata.trim()"
-              >
-                {{ airport.iata.trim() }} ({{ airport.country }})
-              </mat-option>
-            </mat-select>
-          </mat-form-field>
-        </div>
-        <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-3">
-          <mat-form-field appearance="outline">
-            <mat-label>Departure Date</mat-label>
-            <input
-              matInput
-              [matDatepicker]="pickerReturnDeparture"
-              placeholder="Choose a departure date"
-              formControlName="returndepartureDate"
-              [min]="minDate"
-            />
-            <mat-datepicker-toggle
-              matSuffix
-              [for]="pickerReturnDeparture"
-            ></mat-datepicker-toggle>
-            <mat-datepicker #pickerReturnDeparture></mat-datepicker>
-          </mat-form-field>
-        </div>
-        <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-3">
-          <mat-form-field appearance="outline">
-            <mat-label>Return Date</mat-label>
-            <input
-              matInput
-              [matDatepicker]="pickerReturn"
-              placeholder="Choose a return date"
-              formControlName="returnreturnDate"
-              [min]="minDate"
-            />
-            <mat-datepicker-toggle
-              matSuffix
-              [for]="pickerReturn"
-            ></mat-datepicker-toggle>
-            <mat-datepicker #pickerReturn></mat-datepicker>
-          </mat-form-field>
-        </div>
-
-        <div class="traveller-container">
-          <div class="traveller-header">
+        <!-- Actions -->
+        <div class="row align-items-center mt-3">
+          <div class="col-12 col-md-6 col-lg-4">
             <button
-              class="traveller-button"
-              type="button"
-              (click)="toggleReturnDropdown()"
+              color="primary"
+              type="submit"
+              class="btn btn-primary btn-block w-100"
             >
-              {{ totalTravellers }} Traveller(s),
-              {{ selectedClass }}
+              Search
             </button>
           </div>
-          <div class="traveller-dropdown" *ngIf="isReturnDropdownOpen">
-            <div class="traveller-options">
-              <div class="traveller-row">
-                <span>Adults</span>
-                <div class="traveller-count">
-                  <button
-                    class="minus"
-                    (click)="decrement('adult', returnForm)"
-                    type="button"
-                  >
-                    −
-                  </button>
-                  <span>{{
-                    returnForm.get(["passengers", "adult"])?.value
-                  }}</span>
-                  <button
-                    class="plus"
-                    (click)="increment('adult', returnForm)"
-                    type="button"
-                  >
-                    +
-                  </button>
-                </div>
-              </div>
-              <div class="traveller-row">
-                <span>Child (2-11 YRS)</span>
-                <div class="traveller-count">
-                  <button
-                    class="minus"
-                    (click)="decrement('child', returnForm)"
-                    type="button"
-                  >
-                    −
-                  </button>
-                  <span>{{
-                    returnForm.get(["passengers", "child"])?.value
-                  }}</span>
-                  <button
-                    class="plus"
-                    (click)="increment('child', returnForm)"
-                    type="button"
-                  >
-                    +
-                  </button>
-                </div>
-              </div>
-              <div class="traveller-row">
-                <span>Infant (Below 2 YRS)</span>
-                <div class="traveller-count">
-                  <button
-                    class="minus"
-                    (click)="decrement('infant', returnForm)"
-                    type="button"
-                  >
-                    −
-                  </button>
-                  <span>{{
-                    returnForm.get(["passengers", "infant"])?.value
-                  }}</span>
-                  <button
-                    class="plus"
-                    (click)="increment('infant', returnForm)"
-                    type="button"
-                  >
-                    +
-                  </button>
-                </div>
-              </div>
-              <div class="traveller-row">
-                <span>Student</span>
-                <div class="traveller-count">
-                  <button
-                    class="minus"
-                    (click)="decrement('student', returnForm)"
-                    type="button"
-                  >
-                    −
-                  </button>
-                  <span>{{
-                    returnForm.get(["passengers", "student"])?.value
-                  }}</span>
-                  <button
-                    class="plus"
-                    (click)="increment('student', returnForm)"
-                    type="button"
-                  >
-                    +
-                  </button>
-                </div>
-              </div>
-            </div>
-            <div class="class-options">
-              <button
-                class="class-button"
-                *ngFor="let cabinClass of cabinClasses"
-                [class.active]="selectedClass === cabinClass"
-                (click)="selectClass(cabinClass, returnForm)"
-                type="button"
-              >
-                {{ cabinClass }}
-              </button>
-            </div>
-            <div class="done-button-container">
-              <button
-                class="done-button"
-                type="button"
-                (click)="toggleReturnDropdown()"
-              >
-                Done
-              </button>
-            </div>
+          <div class="col-12 col-lg-4 mt-2 mt-lg-0">
+            <label class="control control--checkbox">
+              <input type="checkbox" formControlName="returndirectFlights" />
+              <span class="caption">Only Direct Flights</span>
+              <div class="control__indicator"></div>
+            </label>
+          </div>
+          <div class="col-12 col-lg-4 mt-2 mt-lg-0">
+            <input
+              type="number"
+              class="form-control"
+              placeholder="Flexibility"
+              min="0"
+              max="3"
+              step="1"
+              formControlName="returnflexibility"
+            />
           </div>
         </div>
-      </div>
-      <div class="row align-items-center">
-        <div class="col-sm-12 col-md-6 mb-3 mb-lg-0 col-lg-4">
-          <button type="submit" class="btn btn-primary btn-block">
-            Search
-          </button>
-        </div>
-        <div class="col-lg-4">
-          <label class="control control--checkbox mt-3">
-            <span class="caption">Only Direct Flights</span>
-            <input type="checkbox" formControlName="returndirectFlights" />
-            <div class="control__indicator"></div>
-          </label>
-        </div>
-        <div class="col-lg-4">
-          <input
-            type="number"
-            class="form-control"
-            placeholder="Flexibility"
-            min="0"
-            max="3"
-            step="1"
-            formControlName="returnflexibility"
-          />
-        </div>
-      </div>
-    </form>
+      </form>
+    </div>
   </div>
 </div>

@@ -29,50 +29,6 @@
     <mat-accordion class="result-container" #accordion="matAccordion" multi>
       <mat-expansion-panel [expanded]="panelState[index ?? 0]">
 
-        <div *ngFor="let flightdata of flight.MatchedFlights">
-          <div class="time-info">
-            <span class="material-symbols-outlined" aria-label="Journey time">access_time</span>
-            Departure: {{ flightdata.Departure.location || 'N/A' }}
-          </div>
-
-          <div class="time-info">
-            <span class="material-symbols-outlined" aria-label="Journey time">access_time</span>
-            Time: {{ flightdata.Departure.date}}/{{flightdata.Departure.time || 'N/A'}}
-          </div>
-
-          <div class="time-info">
-            <span class="material-symbols-outlined" aria-label="Journey time">access_time</span>
-            Arrival: {{ flightdata.Arrival.location || 'N/A' }}
-          </div>
-
-          <div class="time-info">
-            <span class="material-symbols-outlined" aria-label="Journey time">access_time</span>
-            Time: {{ flightdata.Arrival.date || 'N/A' }}/{{flightdata.Arrival.time || 'N/A'}}
-          </div>
-
-          <div class="time-info">
-            <span class="material-symbols-outlined" aria-label="Journey time">access_time</span>
-            Journey time: {{ flightdata.distance || 'N/A' }}
-          </div>
-
-          <div class="time-info">
-            <span class="material-symbols-outlined" aria-label="Duration time">access_time</span>
-            Duration time: {{ flightdata.duration || 'N/A' }}
-          </div>
-
-          <div class="time-info">
-            <span class="material-symbols-outlined" aria-label="Carrier">flight</span>
-            Carrier: {{ flightdata.carrier || 'N/A' }}
-          </div>
-
-          <div class="time-info">
-            <span class="material-symbols-outlined" aria-label="Flight number">flight</span>
-            Flight number: {{ flightdata.number || 'N/A' }}
-          </div>
-          <mat-divider></mat-divider>
-        </div>
-
-
         <div class="flight-segment" *ngFor="let segment of flight.MatchedFlights">
           <div class="segment-details">
             <span class="material-symbols-outlined circle">circle</span>
@@ -82,18 +38,20 @@
             <span class="material-symbols-outlined circle">circle</span>
             <span class="flight-time">Time: {{ segment.Arrival.date || 'N/A' }}/{{segment.Arrival.time || 'N/A'}}</span>
             <span class="flight-location">Arrival: {{ segment.Arrival.location || 'N/A' }}</span>
-            <!-- <div class="flight-details">
+            <div class="flight-details">
               <span class="material-symbols-outlined">flight</span>
               <br />
-              <span>Flight duration: {{ segment.Duration }}</span>
+              <span>Flight duration: {{ segment.duration || 'N/A' }}</span>
+              <br />
+              <span>Flight distance: {{ segment.distance || 'N/A' }}</span>
               <br />
               <span>
-                Airline: {{ segment.Airline }} | Flight number: {{ segment.FlightNumber }}
+                Airline: {{ segment.carrier }} | Flight number: {{ segment.number }}
                 | Class: {{ segment.Class }}
               </span>
               <br />
-              <span>Plane type: {{ segment.PlaneType }}</span>
-            </div> -->
+              <!-- <span>Plane type: {{ segment.PlaneType }}</span> -->
+            </div>
           </div>
         </div>
 
