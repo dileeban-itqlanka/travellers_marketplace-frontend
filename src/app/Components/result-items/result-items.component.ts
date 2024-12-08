@@ -38,6 +38,7 @@ export class ResultItemsComponent {
   flightOptions: any;
   i: number | undefined;
 
+
   constructor(public dialog: MatDialog) {}
 
   ngOnInit(): void {
@@ -53,8 +54,17 @@ export class ResultItemsComponent {
     panel.close();
   }
 
-  togglePanel(): void {
-    this.panelState[1] = !this.panelState;
+  // togglePanel(): void {
+  //   this.panelState[1] = !this.panelState;
+  // }
+  togglePanel(index: number | undefined): void {
+    if (index === undefined) {
+      console.error('Index is undefined. Cannot toggle panel.');
+      return;
+    }
+
+    // Toggle the panel state for the given index
+    this.panelState[index] = !this.panelState[index];
   }
 
   toggleTariffPanel(): void {
