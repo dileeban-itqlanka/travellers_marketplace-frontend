@@ -34,6 +34,7 @@ export class ResultItemsComponent {
   @ViewChild('tariffPanel') tariffPanel!: MatExpansionPanel;
   allPanelsExpanded = false;
   panelState: boolean[] = [];
+  farebreakdownState: boolean[] = [];
   tariffPanelState: boolean[] = [];
   flightOptions: any;
   i: number | undefined;
@@ -54,6 +55,17 @@ export class ResultItemsComponent {
     panel.close();
   }
 
+  toggleBreakdownPanel(index: number | undefined): void {
+    if (index === undefined) {
+      console.error('Index is undefined. Cannot toggle panel.');
+      return;
+    }
+    // Ensure that the array is large enough to hold the index
+    if (this.farebreakdownState[index] === undefined) {
+      this.farebreakdownState[index] = false;  // Initialize the state if it's undefined
+    }
+    this.farebreakdownState[index] = !this.farebreakdownState[index];
+  }
   // togglePanel(): void {
   //   this.panelState[1] = !this.panelState;
   // }
@@ -62,13 +74,12 @@ export class ResultItemsComponent {
       console.error('Index is undefined. Cannot toggle panel.');
       return;
     }
-
     // Toggle the panel state for the given index
     this.panelState[index] = !this.panelState[index];
   }
 
   toggleTariffPanel(): void {
-    this.tariffPanelState[1] = !this.tariffPanelState;
+    this.tariffPanelState[1] = !this.tariffPanelState[1];
   }
 
   // togglePanel(index: number): void {

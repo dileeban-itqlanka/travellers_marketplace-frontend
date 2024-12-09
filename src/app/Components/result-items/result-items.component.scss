@@ -59,6 +59,22 @@
           cursor: pointer;
         }
       }
+      .FareBreakdown{
+        display: flex;
+        flex-direction: row;
+        font-size: 12px;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 30px;
+        cursor: pointer;
+      }
+
+      .FareBreakdown::after {
+        content: "";
+        flex-grow: 1;
+        margin: 0 10px; /* Adds space between text and the dotted line */
+        border-bottom: 1px dotted #000; /* Dotted line */
+      }
     }
 
     .right-panel {

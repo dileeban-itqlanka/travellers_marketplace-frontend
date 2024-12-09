@@ -15,6 +15,10 @@
             <span class="material-symbols-outlined">arrow_drop_down</span>
           </div>
         </div>
+        <div class="FareBreakdown" (click)="toggleBreakdownPanel(index ?? 0)">
+          <div class="text">FareBreakdown</div>
+          <span class="material-symbols-outlined arrow">arrow_drop_down</span>
+        </div>
       </div>
       <div class="col-lg-3 right-panel">
         <span class="text">Fare</span>
@@ -25,6 +29,17 @@
       </div>
     </div>
 
+    <mat-accordion class="tariff-conditions-container">
+      <mat-expansion-panel [expanded]="farebreakdownState[index ?? 0]">
+        <div class="tariff-details">
+          <h2>Fare Breakdown</h2>
+          <!-- <h3>Tariff: {{ flight.TariffCode || 'N/A' }}</h3> -->
+          <!-- <ul>
+            <li *ngFor="let condition of flight.TariffConditions">{{ condition }}</li>
+          </ul> -->
+        </div>
+      </mat-expansion-panel>
+    </mat-accordion>
 
     <mat-accordion class="result-container" #accordion="matAccordion" multi>
       <mat-expansion-panel [expanded]="panelState[index ?? 0]">
@@ -50,6 +65,8 @@
                 | Class: {{ segment.Class }}
               </span>
               <br />
+              <span>Operayting Carrrier: {{ segment.distance || 'N/A' }}</span>
+              <br />
               <!-- <span>Plane type: {{ segment.PlaneType }}</span> -->
             </div>
           </div>
@@ -65,27 +82,27 @@
     <mat-divider></mat-divider>
   </div>
 
-  <!-- <div class="footer-container">
+  <div class="footer-container">
     <div class="left-footer">
-      <span class="material-symbols-outlined">work</span>
-      {{ flight.BaggageDetails[0]?.Allowance || 'N/A' }}
+      <!-- <span class="material-symbols-outlined">work</span> -->
+      <!-- {{ flight.BaggageDetails[0]?.Allowance || 'N/A' }} -->
     </div>
     <div class="right-footer">
       <div class="utility-link" (click)="toggleTariffPanel()">Tariff Conditions</div>
       <div class="utility-link" (click)="openBaggageConditionsDialog()">Baggage Conditions</div>
       <div class="utility-link">Share</div>
     </div>
-  </div> -->
+  </div>
 
-  <!-- <mat-accordion class="tariff-conditions-container">
+  <mat-accordion class="tariff-conditions-container">
     <mat-expansion-panel [expanded]="tariffPanelState[1]">
       <div class="tariff-details">
         <h2>Tariff Conditions</h2>
-        <h3>Tariff: {{ flight.TariffCode || 'N/A' }}</h3>
-        <ul>
+        <!-- <h3>Tariff: {{ flight.TariffCode || 'N/A' }}</h3> -->
+        <!-- <ul>
           <li *ngFor="let condition of flight.TariffConditions">{{ condition }}</li>
-        </ul>
+        </ul> -->
       </div>
     </mat-expansion-panel>
-  </mat-accordion> -->
+  </mat-accordion>
 </div>

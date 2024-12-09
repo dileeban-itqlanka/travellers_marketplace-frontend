@@ -4,10 +4,12 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import {
+  AbstractControl,
   FormBuilder,
   FormGroup,
   FormsModule,
   ReactiveFormsModule,
+  ValidatorFn,
   Validators,
 } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -50,13 +52,13 @@ export class FlightSearchComponent implements OnInit {
   readonly maxAdults = 5;
   readonly maxChildren = 3;
   readonly maxInfants = 2;
-  readonly maxStudents = 2
+  readonly maxStudents = 2;
   airports: any[] = [];
   minDate: Date | undefined;
-  totalTravellers = 1;
+  totalTravellers = 0;
   defaultAirports = [
     { iata: 'DXB', country: 'UAE' },
-    { iata: 'LHR', country: 'LON'},
+    { iata: 'LHR', country: 'LON' },
     { iata: 'CMB', country: 'LK' },
     { iata: 'CCU', country: 'Kolkata' },
     { iata: 'PBH', country: 'Nepal' },
@@ -64,7 +66,7 @@ export class FlightSearchComponent implements OnInit {
 
   airportss = [
     { iata: 'ORD', country: 'USA' },
-    { iata: 'LHR', country: 'LON'},
+    { iata: 'LHR', country: 'LON' },
     { iata: 'DEN', country: 'USA' },
     { iata: 'SYD', country: 'Australia' },
     { iata: 'DXB', country: 'UAE' },
@@ -108,12 +110,15 @@ export class FlightSearchComponent implements OnInit {
       onewaydepartureDate: ['', Validators.required],
       onewayflexibility: [0],
       onewaydirectFlights: [false],
-      passengers: this.fb.group({
-        adult: [0],
-        child: [0],
-        infant: [0],
-        student: [0]
-      }),
+      passengers: this.fb.group(
+        {
+          adult: [0],
+          child: [0],
+          infant: [0],
+          student: [0],
+        },
+        { validators: this.passengerValidator() } // Add the custom validator here
+      ),
       selectedClass: [this.selectedClass],
     });
 
@@ -124,14 +129,30 @@ export class FlightSearchComponent implements OnInit {
       returnreturnDate: ['', Validators.required],
       returnflexibility: [0],
       returndirectFlights: [false],
-      passengers: this.fb.group({
-        adult: [0],
-        child: [0],
-        infant: [0],
-        student: [0]
-      }),
+      passengers: this.fb.group(
+        {
+          adult: [0],
+          child: [0],
+          infant: [0],
+          student: [0],
+        },
+        { validators: this.passengerValidator() } // Add the custom validator here
+      ),
       selectedClass: [this.selectedClass],
     });
+  }
+
+  passengerValidator(): ValidatorFn {
+    return (control: AbstractControl): { [key: string]: any } | null => {
+      const passengers = control.value;
+      const totalPassengers =
+        (passengers.adult || 0) +
+        (passengers.child || 0) +
+        (passengers.infant || 0) +
+        (passengers.student || 0);
+
+      return totalPassengers >= 1 ? null : { noPassengers: true }; // Return error if no passengers
+    };
   }
 
   onSubmitOneWay(): void {
@@ -146,7 +167,7 @@ export class FlightSearchComponent implements OnInit {
           adult: this.oneWayForm.get(['passengers', 'adult'])?.value || 0,
           child: this.oneWayForm.get(['passengers', 'child'])?.value || 0,
           infant: this.oneWayForm.get(['passengers', 'infant'])?.value || 0,
-          student: this.oneWayForm.get(['passengers', 'student'])?.value || 0
+          student: this.oneWayForm.get(['passengers', 'student'])?.value || 0,
         },
       };
       this.flightService.bookOneWayFlight(formattedData).subscribe(
@@ -220,7 +241,10 @@ export class FlightSearchComponent implements OnInit {
   updateTotalTravellers(form: FormGroup): void {
     const passengers = form.get('passengers')?.value;
     this.totalTravellers =
-      passengers.adult + passengers.child + passengers.infant + passengers.student;
+      passengers.adult +
+      passengers.child +
+      passengers.infant +
+      passengers.student;
   }
 
   selectClass(cabinClass: string, form: FormGroup): void {
