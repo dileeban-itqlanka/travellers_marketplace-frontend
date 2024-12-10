@@ -48,10 +48,10 @@ export class FlightService {
   // Method to book a one-way flight
   bookOneWayFlight(request: OneWayFlightRequest): Observable<any> {
     const token = this.get('accessToken'); // Replace with the actual token
-    console.log("token try", token.access_token);
+    console.log("token try", token.token);
     // Define headers
     const headers = new HttpHeaders({
-      Authorization: `Bearer ${token.access_token}`,
+      Authorization: `Bearer ${token.token}`,
     });
 
     const url = `${this.apiUrl}FlightSearch/one-way`;
