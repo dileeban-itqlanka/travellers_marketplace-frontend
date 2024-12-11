@@ -47,7 +47,8 @@ export class ResultContentComponent implements OnInit {
   ngOnInit(): void {
     this.http.get<any[]>('../../../assets/data.json').subscribe(
       (data) => {
-        console.log("Demo data:", data); // Logs the fetched data
+        this.flightOptions = data;
+        console.log("Demo data:", this.flightOptions); // Logs the fetched data
       },
       (error) => {
         console.error("Error fetching data:", error); // Logs any errors

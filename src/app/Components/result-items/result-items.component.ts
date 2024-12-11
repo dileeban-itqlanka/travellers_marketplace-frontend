@@ -38,13 +38,17 @@ export class ResultItemsComponent {
   tariffPanelState: boolean[] = [];
   flightOptions: any;
   i: number | undefined;
+  id: string = "";
+  Departure: undefined;
+  Arrival: undefined;
+  Brand: any;
 
 
   constructor(public dialog: MatDialog) {}
 
   ngOnInit(): void {
     this.flightOptions = this.flight;
-    console.log("flight-item ", this.index, " data ", this.flightOptions);
+   console.log("flight-item ", this.index, " data ", this.flightOptions);
     this.i = this.index;
    this.panelState = new Array(this.flightOptions.length).fill(false);
    this.tariffPanelState = new Array(this.flightOptions.length).fill(false);
