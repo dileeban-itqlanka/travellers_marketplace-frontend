@@ -1,117 +1,149 @@
-<div *ngfor="let BrandOption in flight">
-  
+<div *ngFor="let BrandOption of flight.ProductBrandOptions">
+  <div *ngFor="let BrandOffering of BrandOption.ProductBrandOffering">
+    <div class="flight-card">
+      <div class="body-container">
+        <div class="row">
+          <div class="col-lg-9 left-panel">
+            <div class="dept-info">
+              <div class="left-panel">
+                <span class="material-symbols-outlined"> flight_takeoff </span>
+                {{ this.Departure }} - {{ this.Arrival }}
+                <!-- <div class="time">
+                  {{ flight.SearchCriteriaFlight?.departureDate }}
+                </div>
+                <div class="day">
+                  {{ flight.SearchCriteriaFlight?.departureDay || "Unknown" }}
+                </div> -->
+              </div>
 
-</div>
-
-
-
-
-<!-- Below is the proper card and above is the test  -->
-<div class="flight-card">
-  <div class="body-container">
-    <div class="row">
-      <div class="col-lg-9 left-panel">
-        <div class="dept-info">
-          <div class="left-panel">
-            <span class="material-symbols-outlined"> flight_takeoff </span>
-            {{ flight.Departure }} - {{ flight.Arrival }}
-            <!-- <div class="time">{{ flight.SearchCriteriaFlight?.departureDate }}</div>
-            <div class="day">{{ flight.SearchCriteriaFlight?.departureDay || 'Unknown' }}</div> -->
-          </div>
-
-          <div class="right-panel" (click)="togglePanel(index ?? 0)">
-            Flight Details
-            <span class="material-symbols-outlined">arrow_drop_down</span>
-          </div>
-        </div>
-        <div class="FareBreakdown" (click)="toggleBreakdownPanel(index ?? 0)">
-          <div class="text">FareBreakdown</div>
-          <span class="material-symbols-outlined arrow">arrow_drop_down</span>
-        </div>
-      </div>
-      <div class="col-lg-3 right-panel">
-        <span class="text">Fare</span>
-        <span class="price mb-2">
-          <!-- LKR {{ flight.ProductBrandOptions[0]?.ProductBrandOfferings[0]?.Price?.TotalPrice }} -->
-        </span>
-        <button mat-raised-button color="primary">CHOOSE FLIGHT</button>
-      </div>
-    </div>
-
-    <mat-accordion class="tariff-conditions-container">
-      <mat-expansion-panel [expanded]="farebreakdownState[index ?? 0]">
-        <div class="tariff-details">
-          <h2>Fare Breakdown</h2>
-          <!-- <h3>Tariff: {{ flight.TariffCode || 'N/A' }}</h3> -->
-          <!-- <ul>
-            <li *ngFor="let condition of flight.TariffConditions">{{ condition }}</li>
-          </ul> -->
-        </div>
-      </mat-expansion-panel>
-    </mat-accordion>
-
-    <mat-accordion class="result-container" #accordion="matAccordion" multi>
-      <mat-expansion-panel [expanded]="panelState[index ?? 0]">
-
-        <div class="flight-segment" *ngFor="let segment of flight.MatchedFlights">
-          <div class="segment-details">
-            <span class="material-symbols-outlined circle">circle</span>
-            <span class="flight-time">Time: {{ segment.Departure.date}}/{{segment.Departure.time || 'N/A'}}</span>
-            <span class="flight-location">Departure: {{ segment.Departure.location || 'N/A' }}</span>
-            <br />
-            <span class="material-symbols-outlined circle">circle</span>
-            <span class="flight-time">Time: {{ segment.Arrival.date || 'N/A' }}/{{segment.Arrival.time || 'N/A'}}</span>
-            <span class="flight-location">Arrival: {{ segment.Arrival.location || 'N/A' }}</span>
-            <div class="flight-details">
-              <span class="material-symbols-outlined">flight</span>
-              <br />
-              <span>Flight duration: {{ segment.duration || 'N/A' }}</span>
-              <br />
-              <span>Flight distance: {{ segment.distance || 'N/A' }}</span>
-              <br />
-              <span>
-                Airline: {{ segment.carrier }} | Flight number: {{ segment.number }}
-                | Class: {{ segment.Class }}
-              </span>
-              <br />
-              <span>Operayting Carrrier: {{ segment.distance || 'N/A' }}</span>
-              <br />
-              <!-- <span>Plane type: {{ segment.PlaneType }}</span> -->
+              <div class="right-panel" (click)="togglePanel(index ?? 0)">
+                Flight Details
+                <span class="material-symbols-outlined">arrow_drop_down</span>
+              </div>
+            </div>
+            <div
+              class="FareBreakdown"
+              (click)="toggleBreakdownPanel(index ?? 0)"
+            >
+              <div class="text">FareBreakdown</div>
+              <span class="material-symbols-outlined arrow"
+                >arrow_drop_down</span
+              >
             </div>
           </div>
+          <div class="col-lg-3 right-panel">
+            <span class="text">Fare</span>
+            <!-- <span class="price mb-2">
+              LKR
+              {{
+                flight.ProductBrandOptions[0]?.ProductBrandOfferings[0]?.Price
+                  ?.TotalPrice
+              }}
+            </span> -->
+            <button mat-raised-button color="primary">CHOOSE FLIGHT</button>
+          </div>
         </div>
 
-        <div class="transfer-info" *ngIf="flight.TransferTime">
-          <span class="material-symbols-outlined">sync_alt</span>
-          <!-- Transfer time: {{ flight.TransferTime }} -->
-        </div>
-      </mat-expansion-panel>
-    </mat-accordion>
+        <mat-accordion class="tariff-conditions-container">
+          <mat-expansion-panel [expanded]="farebreakdownState[index ?? 0]">
+            <div class="tariff-details">
+              <h2>Fare Breakdown</h2>
+              <h3>Tariff: {{ flight.TariffCode || "N/A" }}</h3>
+              <ul>
+                <!-- <li *ngFor="let condition of flight.TariffConditions">
+                  {{ condition }}
+                </li> -->
+              </ul>
+            </div>
+          </mat-expansion-panel>
+        </mat-accordion>
 
-    <mat-divider></mat-divider>
-  </div>
+        <mat-accordion class="result-container" #accordion="matAccordion" multi>
+          <mat-expansion-panel [expanded]="panelState[index ?? 0]">
+            <!-- <div
+              class="flight-segment"
+              *ngFor="let segment of flight.MatchedFlights"
+            >
+              <div class="segment-details">
+                <span class="material-symbols-outlined circle">circle</span>
+                <span class="flight-time"
+                  >Time: {{ segment.Departure.date }}/{{
+                    segment.Departure.time || "N/A"
+                  }}</span
+                >
+                <span class="flight-location"
+                  >Departure: {{ segment.Departure.location || "N/A" }}</span
+                >
+                <br />
+                <span class="material-symbols-outlined circle">circle</span>
+                <span class="flight-time"
+                  >Time: {{ segment.Arrival.date || "N/A" }}/{{
+                    segment.Arrival.time || "N/A"
+                  }}</span
+                >
+                <span class="flight-location"
+                  >Arrival: {{ segment.Arrival.location || "N/A" }}</span
+                >
+                <div class="flight-details">
+                  <span class="material-symbols-outlined">flight</span>
+                  <br />
+                  <span>Flight duration: {{ segment.duration || "N/A" }}</span>
+                  <br />
+                  <span>Flight distance: {{ segment.distance || "N/A" }}</span>
+                  <br />
+                  <span>
+                    Airline: {{ segment.carrier }} | Flight number:
+                    {{ segment.number }} | Class: {{ segment.Class }}
+                  </span>
+                  <br />
+                  <span
+                    >Operayting Carrrier: {{ segment.distance || "N/A" }}</span
+                  >
+                  <br />
+                  <span>Plane type: {{ segment.PlaneType }}</span>
+                </div>
+              </div>
+            </div> -->
 
-  <div class="footer-container">
-    <div class="left-footer">
-      <!-- <span class="material-symbols-outlined">work</span> -->
-      <!-- {{ flight.BaggageDetails[0]?.Allowance || 'N/A' }} -->
-    </div>
-    <div class="right-footer">
-      <div class="utility-link" (click)="toggleTariffPanel()">Tariff Conditions</div>
-      <div class="utility-link" (click)="openBaggageConditionsDialog()">Baggage Conditions</div>
-      <div class="utility-link">Share</div>
-    </div>
-  </div>
+            <div class="transfer-info" *ngIf="flight.TransferTime">
+              <span class="material-symbols-outlined">sync_alt</span>
+              <!-- Transfer time: {{ flight.TransferTime }} -->
+            </div>
+          </mat-expansion-panel>
+        </mat-accordion>
 
-  <mat-accordion class="tariff-conditions-container">
-    <mat-expansion-panel [expanded]="tariffPanelState[1]">
-      <div class="tariff-details">
-        <h2>Tariff Conditions</h2>
-        <!-- <h3>Tariff: {{ flight.TariffCode || 'N/A' }}</h3> -->
-        <!-- <ul>
-          <li *ngFor="let condition of flight.TariffConditions">{{ condition }}</li>
-        </ul> -->
+        <mat-divider></mat-divider>
       </div>
-    </mat-expansion-panel>
-  </mat-accordion>
+
+      <div class="footer-container">
+        <div class="left-footer">
+          <!-- <span class="material-symbols-outlined">work</span> -->
+          <!-- {{ flight.BaggageDetails[0]?.Allowance || 'N/A' }} -->
+        </div>
+        <div class="right-footer">
+          <div class="utility-link" (click)="toggleTariffPanel()">
+            Tariff Conditions
+          </div>
+          <div class="utility-link" (click)="openBaggageConditionsDialog()">
+            Baggage Conditions
+          </div>
+          <div class="utility-link">Share</div>
+        </div>
+      </div>
+
+      <mat-accordion class="tariff-conditions-container">
+        <mat-expansion-panel [expanded]="tariffPanelState[1]">
+          <div class="tariff-details">
+            <h2>Tariff Conditions</h2>
+            <!-- <h3>Tariff: {{ flight.TariffCode || 'N/A' }}</h3> -->
+            <ul>
+              <!-- <li *ngFor="let condition of flight.TariffConditions">
+                {{ condition }}
+              </li> -->
+            </ul>
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </div>
+  </div>
 </div>

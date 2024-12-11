@@ -47,9 +47,12 @@ export class ResultItemsComponent {
   constructor(public dialog: MatDialog) {}
 
   ngOnInit(): void {
-    this.flightOptions = this.flight;
+   this.flightOptions = this.flight;
+   this.Arrival = this.flightOptions.Arrival;
+   this.Departure = this.flightOptions.Departure;
+   console.log("arraival", this.Arrival, "Dept", this.Departure);
    console.log("flight-item ", this.index, " data ", this.flightOptions);
-    this.i = this.index;
+   this.i = this.index;
    this.panelState = new Array(this.flightOptions.length).fill(false);
    this.tariffPanelState = new Array(this.flightOptions.length).fill(false);
   }
