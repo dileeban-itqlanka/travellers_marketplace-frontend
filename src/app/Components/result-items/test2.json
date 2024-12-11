@@ -157,7 +157,8 @@
                   },
                   "Brand": {
                       "@type": "BrandID",
-                      "BrandRef":                   {
+                      "BrandRef":
+                      {
                         "@type": "Brand",
                         "name": "Standard Economy",
                         "tier": 2,
