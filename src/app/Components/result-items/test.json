@@ -1,5 +1,2732 @@
-catalogproductoffering{
-  catalogproductoffering{
-    
+[
+  {
+    "CatalogProductOffering": {
+      "@type": "CatalogProductOffering",
+      "sequence": 1,
+      "id": "o1",
+      "Departure": "CMB",
+      "Arrival": "LHR",
+      "Brand": [
+        {
+          "@type": "BrandID",
+          "BrandRef": "b0"
+        },
+        {
+          "@type": "BrandID",
+          "BrandRef": "b1"
+        },
+        {
+          "@type": "BrandID",
+          "BrandRef": "b2"
+        },
+        {
+          "@type": "BrandID",
+          "BrandRef": "b3"
+        },
+        {
+          "@type": "BrandID",
+          "BrandRef": "b4"
+        },
+        {
+          "@type": "BrandID",
+          "BrandRef": "b5"
+        },
+        {
+          "@type": "BrandID",
+          "BrandRef": "b6"
+        },
+        {
+          "@type": "BrandID",
+          "BrandRef": "b7"
+        },
+        {
+          "@type": "BrandID",
+          "BrandRef": "b8"
+        },
+        {
+          "@type": "BrandID",
+          "BrandRef": "b9"
+        }
+      ],
+      "ProductBrandOptions": [
+        {
+          "@type": "ProductBrandOptions",
+          "flightRefs": [
+            {
+              "@type": "FlightDetail",
+              "distance": 442,
+              "duration": "PT1H25M",
+              "carrier": "UL",
+              "number": "173",
+              "equipment": "320",
+              "id": "s2",
+              "Departure": {
+                "@type": "DepartureDetail",
+                "location": "CMB",
+                "date": "2024-12-25",
+                "time": "01:10:00"
+              },
+              "Arrival": {
+                "@type": "ArrivalDetail",
+                "terminal": "2",
+                "location": "BLR",
+                "date": "2024-12-25",
+                "time": "02:35:00"
+              },
+              "AvailabilitySourceCode": "S"
+            },
+            {
+              "@type": "FlightDetail",
+              "distance": 4600,
+              "duration": "PT10H5M",
+              "carrier": "LH",
+              "number": "755",
+              "equipment": "74H",
+              "id": "s3",
+              "Departure": {
+                "@type": "DepartureDetail",
+                "terminal": "2",
+                "location": "BLR",
+                "date": "2024-12-25",
+                "time": "03:35:00"
+              },
+              "Arrival": {
+                "@type": "ArrivalDetail",
+                "terminal": "1",
+                "location": "FRA",
+                "date": "2024-12-25",
+                "time": "09:10:00"
+              },
+              "AvailabilitySourceCode": "A"
+            },
+            {
+              "@type": "FlightDetail",
+              "distance": 395,
+              "duration": "PT1H45M",
+              "carrier": "LH",
+              "number": "906",
+              "equipment": "32N",
+              "id": "s4",
+              "Departure": {
+                "@type": "DepartureDetail",
+                "terminal": "1",
+                "location": "FRA",
+                "date": "2024-12-25",
+                "time": "12:00:00"
+              },
+              "Arrival": {
+                "@type": "ArrivalDetail",
+                "terminal": "2",
+                "location": "LHR",
+                "date": "2024-12-25",
+                "time": "12:45:00"
+              },
+              "AvailabilitySourceCode": "A"
+            }
+          ],
+          "ProductBrandOffering": [
+            {
+              "@type": "ProductBrandOffering",
+              "Price": {
+                "@type": "PriceDetail",
+                "CurrencyCode": {
+                  "decimalPlace": 0,
+                  "value": "LKR"
+                },
+                "Base": 150900,
+                "TotalTaxes": 88265,
+                "TotalFees": 0,
+                "TotalPrice": 239165,
+                "PriceBreakdown": [
+                  {
+                    "@type": "PriceBreakdownAir",
+                    "quantity": 1,
+                    "requestedPassengerType": "ADT",
+                    "Amount": {
+                      "@type": "Amount",
+                      "CurrencyCode": {
+                        "decimalPlace": 0,
+                        "value": "LKR"
+                      },
+                      "Base": 150900,
+                      "Taxes": {
+                        "@type": "TaxesDetail",
+                        "TotalTaxes": 88265,
+                        "Tax": [
+                          {
+                            "taxCode": "LK",
+                            "value": 17887
+                          },
+                          {
+                            "taxCode": "DE",
+                            "value": 3219
+                          },
+                          {
+                            "taxCode": "RA",
+                            "value": 8256
+                          },
+                          {
+                            "taxCode": "YQ",
+                            "value": 51500
+                          },
+                          {
+                            "taxCode": "YR",
+                            "value": 7403
+                          }
+                        ]
+                      },
+                      "Fees": {
+                        "@type": "FeesDetail",
+                        "TotalFees": 0
+                      },
+                      "Total": 239165
+                    }
+                  }
+                ]
+              },
+              "Brand": {
+                "@type": "BrandID",
+                "BrandRef": {
+                  "@type": "Brand",
+                  "name": "Economy Saver",
+                  "tier": 3,
+                  "shelfNumbers": [],
+                  "code": "ECOSAVER",
+                  "id": "b0",
+                  "Identifier": {
+                    "value": "1613451"
+                  },
+                  "BrandAttribute": [
+                    {
+                      "@type": "BrandAttribute",
+                      "classification": "Rebooking",
+                      "inclusion": "Chargeable",
+                      "groupCode": "BF",
+                      "subGroupCode": "VC",
+                      "subCode": "06I"
+                    },
+                    {
+                      "@type": "BrandAttribute",
+                      "classification": "Refund",
+                      "inclusion": "Not Offered",
+                      "groupCode": "BF",
+                      "subGroupCode": "VR",
+                      "subCode": "06L"
+                    },
+                    {
+                      "@type": "BrandAttribute",
+                      "classification": "CarryOn",
+                      "inclusion": "Included",
+                      "groupCode": "BG",
+                      "subGroupCode": "CY",
+                      "subCode": "09Q"
+                    },
+                    {
+                      "@type": "BrandAttribute",
+                      "classification": "Meals",
+                      "inclusion": "Not Offered",
+                      "groupCode": "ML",
+                      "subGroupCode": "SN",
+                      "subCode": "0AT"
+                    },
+                    {
+                      "@type": "BrandAttribute",
+                      "classification": "WiFi",
+                      "inclusion": "Chargeable",
+                      "groupCode": "IE",
+                      "subGroupCode": "IT",
+                      "subCode": "0CL"
+                    },
+                    {
+                      "@type": "BrandAttribute",
+                      "classification": "CheckedBag",
+                      "inclusion": "Included",
+                      "groupCode": "BG",
+                      "subCode": "FBY"
+                    },
+                    {
+                      "@type": "BrandAttribute",
+                      "classification": "SeatAssignment",
+                      "inclusion": "Chargeable",
+                      "groupCode": "BF",
+                      "subGroupCode": "SE",
+                      "subCode": "050"
+                    }
+                  ],
+                  "AdditionalBrandAttribute": [
+                    {
+                      "@type": "AdditionalBrandAttribute",
+                      "groupCode": "TS",
+                      "subGroupCode": "PO",
+                      "subCode": "03P",
+                      "Classification": "Priority CheckIn",
+                      "Inclusion": "Not Offered"
+                    },
+                    {
+                      "@type": "AdditionalBrandAttribute",
+                      "groupCode": "BF",
+                      "subGroupCode": "FR",
+                      "subCode": "057",
+                      "Classification": "Mileage Accrual",
+                      "Inclusion": "Included"
+                    },
+                    {
+                      "@type": "AdditionalBrandAttribute",
+                      "groupCode": "LG",
+                      "subCode": "0BX",
+                      "Classification": "Lounge Access",
+                      "Inclusion": "Chargeable"
+                    },
+                    {
+                      "@type": "AdditionalBrandAttribute",
+                      "groupCode": "TS",
+                      "subGroupCode": "PR",
+                      "subCode": "0G6",
+                      "Classification": "Priority Boarding",
+                      "Inclusion": "Not Offered"
+                    },
+                    {
+                      "@type": "AdditionalBrandAttribute",
+                      "groupCode": "TS",
+                      "subGroupCode": "PY",
+                      "subCode": "0LF",
+                      "Classification": "Priority Baggage",
+                      "Inclusion": "Not Offered"
+                    },
+                    {
+                      "@type": "AdditionalBrandAttribute",
+                      "groupCode": "TS",
+                      "subGroupCode": "SY",
+                      "subCode": "0LW",
+                      "Classification": "Priority Security",
+                      "Inclusion": "Not Offered"
+                    },
+                    {
+                      "@type": "AdditionalBrandAttribute",
+                      "groupCode": "IE",
+                      "subCode": "0B1",
+                      "Classification": "In Flight Entertainment",
+                      "Inclusion": "Included"
+                    }
+                  ]
+                }
+              },
+              "Product": [
+                {
+                  "@type": "ProductID",
+                  "productRef": {
+                    "@type": "ProductAir",
+                    "totalDuration": "PT17H5M",
+                    "id": "p0",
+                    "Quantity": 9,
+                    "FlightSegment": [
+                      {
+                        "@type": "FlightSegment",
+                        "sequence": 1,
+                        "connectionDuration": "PT1H",
+                        "boundFlightsInd": true,
+                        "Flight": {
+                          "@type": "FlightID",
+                          "FlightRef": "s2"
+                        }
+                      },
+                      {
+                        "@type": "FlightSegment",
+                        "sequence": 2,
+                        "connectionDuration": "PT2H50M",
+                        "boundFlightsInd": true,
+                        "Flight": {
+                          "@type": "FlightID",
+                          "FlightRef": "s3"
+                        }
+                      },
+                      {
+                        "@type": "FlightSegment",
+                        "sequence": 3,
+                        "Flight": {
+                          "@type": "FlightID",
+                          "FlightRef": "s4"
+                        }
+                      }
+                    ],
+                    "PassengerFlight": [
+                      {
+                        "@type": "PassengerFlight",
+                        "passengerQuantity": 1,
+                        "passengerTypeCode": "ADT",
+                        "FlightProduct": [
+                          {
+                            "@type": "FlightProduct",
+                            "segmentSequence": [
+                              1
+                            ],
+                            "classOfService": "L",
+                            "cabin": "Economy",
+                            "fareBasisCode": "UNCOWLK",
+                            "fareType": "PublicFare",
+                            "fareTypeCode": "XOF",
+                            "Brand": {
+                              "@type": "BrandID",
+                              "BrandRef": "b0"
+                            }
+                          },
+                          {
+                            "@type": "FlightProduct",
+                            "segmentSequence": [
+                              2,
+                              3
+                            ],
+                            "classOfService": "U",
+                            "cabin": "Economy",
+                            "fareBasisCode": "UNCOWLK",
+                            "fareType": "PublicFare",
+                            "fareTypeCode": "XOF",
+                            "Brand": {
+                              "@type": "BrandID",
+                              "BrandRef": "b0"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "TermsAndConditions": {
+                "@type": "TermsAndConditionsID",
+                "termsAndConditionsRef": {
+                  "@type": "TermsAndConditionsAir",
+                  "secureFlightPassengerDataRequiredInd": true,
+                  "id": "T0",
+                  "BaggageAllowance": [
+                    {
+                      "@type": "BaggageAllowanceDetail",
+                      "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/LH",
+                      "passengerTypeCodes": [
+                        "ADT"
+                      ],
+                      "baggageType": "FirstCheckedBag",
+                      "validatingAirlineCode": "LH",
+                      "ProductRef": [
+                        "p0"
+                      ],
+                      "BaggageItem": [
+                        {
+                          "@type": "BaggageItem",
+                          "quantity": 1,
+                          "BaggageFee": {
+                            "code": "LKR",
+                            "approximateInd": true,
+                            "value": 0
+                          },
+                          "Text": "UPTO50LB/23KG AND UPTO62LI/158LCM"
+                        }
+                      ],
+                      "SegmentSequenceList": [
+                        1,
+                        2,
+                        3
+                      ],
+                      "Text": [
+                        "1P"
+                      ]
+                    },
+                    {
+                      "@type": "BaggageAllowanceDetail",
+                      "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/LH",
+                      "passengerTypeCodes": [
+                        "ADT"
+                      ],
+                      "baggageType": "SecondCheckedBag",
+                      "validatingAirlineCode": "LH",
+                      "ProductRef": [
+                        "p0"
+                      ],
+                      "BaggageItem": [
+                        {
+                          "@type": "BaggageItem",
+                          "quantity": 1,
+                          "BaggageFee": {
+                            "code": "LKR",
+                            "approximateInd": true,
+                            "value": 71600
+                          },
+                          "Text": "UPTO50LB/23KG AND UPTO62LI/158LCM"
+                        }
+                      ],
+                      "SegmentSequenceList": [
+                        1,
+                        2,
+                        3
+                      ],
+                      "Text": [
+                        "1P"
+                      ]
+                    },
+                    {
+                      "@type": "BaggageAllowanceDetail",
+                      "passengerTypeCodes": [
+                        "ADT"
+                      ],
+                      "baggageType": "CarryOn",
+                      "validatingAirlineCode": "UL",
+                      "ProductRef": [
+                        "p0"
+                      ],
+                      "BaggageItem": [
+                        {
+                          "@type": "BaggageItem",
+                          "quantity": 1,
+                          "BaggageFee": {
+                            "code": "LKR",
+                            "approximateInd": true,
+                            "value": 0
+                          },
+                          "Text": "CARRYON HAND BAGGAGE ALLOWANCE"
+                        }
+                      ],
+                      "SegmentSequenceList": [
+                        1
+                      ],
+                      "Text": [
+                        "1P"
+                      ]
+                    },
+                    {
+                      "@type": "BaggageAllowanceDetail",
+                      "passengerTypeCodes": [
+                        "ADT"
+                      ],
+                      "baggageType": "CarryOn",
+                      "validatingAirlineCode": "LH",
+                      "ProductRef": [
+                        "p0"
+                      ],
+                      "BaggageItem": [
+                        {
+                          "@type": "BaggageItem",
+                          "quantity": 1,
+                          "BaggageFee": {
+                            "code": "LKR",
+                            "approximateInd": true,
+                            "value": 0
+                          },
+                          "Text": "UPTO18LB/8KG AND UPTO46LI/118LCM"
+                        }
+                      ],
+                      "SegmentSequenceList": [
+                        2,
+                        3
+                      ],
+                      "Text": [
+                        "1P"
+                      ]
+                    }
+                  ],
+                  "ValidatingAirline": [
+                    {
+                      "@type": "ValidatingAirline",
+                      "ValidatingAirline": "LH"
+                    }
+                  ],
+                  "TicketingAgency": [
+                    {
+                      "@type": "TicketingAgency",
+                      "Code": "790T",
+                      "ProductRef": [
+                        "p0"
+                      ]
+                    }
+                  ],
+                  "PaymentTimeLimit": "2024-12-18T23:59:00Z",
+                  "Penalties": [
+                    {
+                      "@type": "Penalties",
+                      "Change": [
+                        {
+                          "@type": "ChangePermitted",
+                          "penaltyTypes": [
+                            "Anytime"
+                          ],
+                          "PenaltyAppliesTo": "PerTicket",
+                          "Penalty": [
+                            {
+                              "@type": "PenaltyAmount",
+                              "Amount": {
+                                "code": "LKR",
+                                "minorUnit": 0,
+                                "value": 48300
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "Cancel": [
+                        {
+                          "@type": "CancelPermitted",
+                          "penaltyTypes": [
+                            "Anytime"
+                          ],
+                          "PenaltyAppliesTo": "PerTicket",
+                          "Penalty": [
+                            {
+                              "@type": "PenaltyPercent",
+                              "Percent": 100
+                            }
+                          ]
+                        }
+                      ],
+                      "PassengerTypeCodes": [
+                        "ADT"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "CombinabilityCode": [
+                "j1"
+              ],
+              "BestCombinablePrice": {
+                "@type": "BestCombinablePriceDetail",
+                "CurrencyCode": {
+                  "decimalPlace": 0,
+                  "value": "LKR"
+                },
+                "Base": 150900,
+                "TotalTaxes": 88265,
+                "TotalFees": 0,
+                "TotalPrice": 239165,
+                "PriceBreakdown": [
+                  {
+                    "@type": "PriceBreakdownAir",
+                    "quantity": 1,
+                    "requestedPassengerType": "ADT",
+                    "Amount": {
+                      "@type": "Amount",
+                      "CurrencyCode": {
+                        "decimalPlace": 0,
+                        "value": "LKR"
+                      },
+                      "Base": 150900,
+                      "Taxes": {
+                        "@type": "TaxesDetail",
+                        "TotalTaxes": 88265,
+                        "Tax": [
+                          {
+                            "taxCode": "LK",
+                            "value": 17887
+                          },
+                          {
+                            "taxCode": "DE",
+                            "value": 3219
+                          },
+                          {
+                            "taxCode": "RA",
+                            "value": 8256
+                          },
+                          {
+                            "taxCode": "YQ",
+                            "value": 51500
+                          },
+                          {
+                            "taxCode": "YR",
+                            "value": 7403
+                          }
+                        ]
+                      },
+                      "Fees": {
+                        "@type": "FeesDetail",
+                        "TotalFees": 0
+                      },
+                      "Total": 239165
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "ProductBrandOffering",
+              "Price": {
+                "@type": "PriceDetail",
+                "CurrencyCode": {
+                  "decimalPlace": 0,
+                  "value": "LKR"
+                },
+                "Base": 167900,
+                "TotalTaxes": 88265,
+                "TotalFees": 0,
+                "TotalPrice": 256165,
+                "PriceBreakdown": [
+                  {
+                    "@type": "PriceBreakdownAir",
+                    "quantity": 1,
+                    "requestedPassengerType": "ADT",
+                    "Amount": {
+                      "@type": "Amount",
+                      "CurrencyCode": {
+                        "decimalPlace": 0,
+                        "value": "LKR"
+                      },
+                      "Base": 167900,
+                      "Taxes": {
+                        "@type": "TaxesDetail",
+                        "TotalTaxes": 88265,
+                        "Tax": [
+                          {
+                            "taxCode": "LK",
+                            "value": 17887
+                          },
+                          {
+                            "taxCode": "DE",
+                            "value": 3219
+                          },
+                          {
+                            "taxCode": "RA",
+                            "value": 8256
+                          },
+                          {
+                            "taxCode": "YQ",
+                            "value": 51500
+                          },
+                          {
+                            "taxCode": "YR",
+                            "value": 7403
+                          }
+                        ]
+                      },
+                      "Fees": {
+                        "@type": "FeesDetail",
+                        "TotalFees": 0
+                      },
+                      "Total": 256165
+                    }
+                  }
+                ]
+              },
+              "Brand": {
+                "@type": "BrandID",
+                "BrandRef":                   {
+                  "@type": "Brand",
+                  "name": "Economy Base",
+                  "tier": 5,
+                  "shelfNumbers": [],
+                  "code": "ECOBASE",
+                  "id": "b6",
+                  "Identifier": {
+                      "value": "1613449"
+                  },
+                  "BrandAttribute": [
+                      {
+                          "@type": "BrandAttribute",
+                          "classification": "Rebooking",
+                          "inclusion": "Chargeable",
+                          "groupCode": "BF",
+                          "subGroupCode": "VC",
+                          "subCode": "06I"
+                      },
+                      {
+                          "@type": "BrandAttribute",
+                          "classification": "Refund",
+                          "inclusion": "Chargeable",
+                          "groupCode": "BF",
+                          "subGroupCode": "VR",
+                          "subCode": "06K"
+                      },
+                      {
+                          "@type": "BrandAttribute",
+                          "classification": "CarryOn",
+                          "inclusion": "Included",
+                          "groupCode": "BG",
+                          "subGroupCode": "CY",
+                          "subCode": "09Q"
+                      },
+                      {
+                          "@type": "BrandAttribute",
+                          "classification": "Meals",
+                          "inclusion": "Not Offered",
+                          "groupCode": "ML",
+                          "subGroupCode": "SN",
+                          "subCode": "0AT"
+                      },
+                      {
+                          "@type": "BrandAttribute",
+                          "classification": "WiFi",
+                          "inclusion": "Chargeable",
+                          "groupCode": "IE",
+                          "subGroupCode": "IT",
+                          "subCode": "0CL"
+                      },
+                      {
+                          "@type": "BrandAttribute",
+                          "classification": "CheckedBag",
+                          "inclusion": "Included",
+                          "groupCode": "BG",
+                          "subCode": "FBY"
+                      },
+                      {
+                          "@type": "BrandAttribute",
+                          "classification": "SeatAssignment",
+                          "inclusion": "Chargeable",
+                          "groupCode": "BF",
+                          "subGroupCode": "SE",
+                          "subCode": "050"
+                      }
+                  ],
+                  "AdditionalBrandAttribute": [
+                      {
+                          "@type": "AdditionalBrandAttribute",
+                          "groupCode": "TS",
+                          "subGroupCode": "PO",
+                          "subCode": "03P",
+                          "Classification": "Priority CheckIn",
+                          "Inclusion": "Not Offered"
+                      },
+                      {
+                          "@type": "AdditionalBrandAttribute",
+                          "groupCode": "BF",
+                          "subGroupCode": "FR",
+                          "subCode": "057",
+                          "Classification": "Mileage Accrual",
+                          "Inclusion": "Included"
+                      },
+                      {
+                          "@type": "AdditionalBrandAttribute",
+                          "groupCode": "LG",
+                          "subCode": "0BX",
+                          "Classification": "Lounge Access",
+                          "Inclusion": "Chargeable"
+                      },
+                      {
+                          "@type": "AdditionalBrandAttribute",
+                          "groupCode": "TS",
+                          "subGroupCode": "PR",
+                          "subCode": "0G6",
+                          "Classification": "Priority Boarding",
+                          "Inclusion": "Not Offered"
+                      },
+                      {
+                          "@type": "AdditionalBrandAttribute",
+                          "groupCode": "TS",
+                          "subGroupCode": "PY",
+                          "subCode": "0LF",
+                          "Classification": "Priority Baggage",
+                          "Inclusion": "Not Offered"
+                      },
+                      {
+                          "@type": "AdditionalBrandAttribute",
+                          "groupCode": "TS",
+                          "subGroupCode": "SY",
+                          "subCode": "0LW",
+                          "Classification": "Priority Security",
+                          "Inclusion": "Not Offered"
+                      },
+                      {
+                          "@type": "AdditionalBrandAttribute",
+                          "groupCode": "IE",
+                          "subCode": "0B1",
+                          "Classification": "In Flight Entertainment",
+                          "Inclusion": "Included"
+                      }
+                  ]
+              }
+              },
+              "Product": [
+                {
+                  "@type": "ProductID",
+                  "productRef":                   {
+                    "@type": "ProductAir",
+                    "totalDuration": "PT17H5M",
+                    "id": "p1",
+                    "Quantity": 9,
+                    "FlightSegment": [
+                        {
+                            "@type": "FlightSegment",
+                            "sequence": 1,
+                            "connectionDuration": "PT1H",
+                            "boundFlightsInd": true,
+                            "Flight": {
+                                "@type": "FlightID",
+                                "FlightRef": "s2"
+                            }
+                        },
+                        {
+                            "@type": "FlightSegment",
+                            "sequence": 2,
+                            "connectionDuration": "PT2H50M",
+                            "boundFlightsInd": true,
+                            "Flight": {
+                                "@type": "FlightID",
+                                "FlightRef": "s3"
+                            }
+                        },
+                        {
+                            "@type": "FlightSegment",
+                            "sequence": 3,
+                            "Flight": {
+                                "@type": "FlightID",
+                                "FlightRef": "s4"
+                            }
+                        }
+                    ],
+                    "PassengerFlight": [
+                        {
+                            "@type": "PassengerFlight",
+                            "passengerQuantity": 1,
+                            "passengerTypeCode": "ADT",
+                            "FlightProduct": [
+                                {
+                                    "@type": "FlightProduct",
+                                    "segmentSequence": [
+                                        1
+                                    ],
+                                    "classOfService": "L",
+                                    "cabin": "Economy",
+                                    "fareBasisCode": "URCOWLK",
+                                    "fareType": "PublicFare",
+                                    "fareTypeCode": "XOF",
+                                    "Brand": {
+                                        "@type": "BrandID",
+                                        "BrandRef": "b6"
+                                    }
+                                },
+                                {
+                                    "@type": "FlightProduct",
+                                    "segmentSequence": [
+                                        2,
+                                        3
+                                    ],
+                                    "classOfService": "U",
+                                    "cabin": "Economy",
+                                    "fareBasisCode": "URCOWLK",
+                                    "fareType": "PublicFare",
+                                    "fareTypeCode": "XOF",
+                                    "Brand": {
+                                        "@type": "BrandID",
+                                        "BrandRef": "b6"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+                }
+              ],
+              "TermsAndConditions": {
+                "@type": "TermsAndConditionsID",
+                "termsAndConditionsRef":                   {
+                  "@type": "TermsAndConditionsAir",
+                  "secureFlightPassengerDataRequiredInd": true,
+                  "id": "T1",
+                  "BaggageAllowance": [
+                      {
+                          "@type": "BaggageAllowanceDetail",
+                          "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/LH",
+                          "passengerTypeCodes": [
+                              "ADT"
+                          ],
+                          "baggageType": "FirstCheckedBag",
+                          "validatingAirlineCode": "LH",
+                          "ProductRef": [
+                              "p1"
+                          ],
+                          "BaggageItem": [
+                              {
+                                  "@type": "BaggageItem",
+                                  "quantity": 1,
+                                  "BaggageFee": {
+                                      "code": "LKR",
+                                      "approximateInd": true,
+                                      "value": 0
+                                  },
+                                  "Text": "UPTO50LB/23KG AND UPTO62LI/158LCM"
+                              }
+                          ],
+                          "SegmentSequenceList": [
+                              1,
+                              2,
+                              3
+                          ],
+                          "Text": [
+                              "1P"
+                          ]
+                      },
+                      {
+                          "@type": "BaggageAllowanceDetail",
+                          "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/LH",
+                          "passengerTypeCodes": [
+                              "ADT"
+                          ],
+                          "baggageType": "SecondCheckedBag",
+                          "validatingAirlineCode": "LH",
+                          "ProductRef": [
+                              "p1"
+                          ],
+                          "BaggageItem": [
+                              {
+                                  "@type": "BaggageItem",
+                                  "quantity": 1,
+                                  "BaggageFee": {
+                                      "code": "LKR",
+                                      "approximateInd": true,
+                                      "value": 71600
+                                  },
+                                  "Text": "UPTO50LB/23KG AND UPTO62LI/158LCM"
+                              }
+                          ],
+                          "SegmentSequenceList": [
+                              1,
+                              2,
+                              3
+                          ],
+                          "Text": [
+                              "1P"
+                          ]
+                      },
+                      {
+                          "@type": "BaggageAllowanceDetail",
+                          "passengerTypeCodes": [
+                              "ADT"
+                          ],
+                          "baggageType": "CarryOn",
+                          "validatingAirlineCode": "UL",
+                          "ProductRef": [
+                              "p1"
+                          ],
+                          "BaggageItem": [
+                              {
+                                  "@type": "BaggageItem",
+                                  "quantity": 1,
+                                  "BaggageFee": {
+                                      "code": "LKR",
+                                      "approximateInd": true,
+                                      "value": 0
+                                  },
+                                  "Text": "CARRYON HAND BAGGAGE ALLOWANCE"
+                              }
+                          ],
+                          "SegmentSequenceList": [
+                              1
+                          ],
+                          "Text": [
+                              "1P"
+                          ]
+                      },
+                      {
+                          "@type": "BaggageAllowanceDetail",
+                          "passengerTypeCodes": [
+                              "ADT"
+                          ],
+                          "baggageType": "CarryOn",
+                          "validatingAirlineCode": "LH",
+                          "ProductRef": [
+                              "p1"
+                          ],
+                          "BaggageItem": [
+                              {
+                                  "@type": "BaggageItem",
+                                  "quantity": 1,
+                                  "BaggageFee": {
+                                      "code": "LKR",
+                                      "approximateInd": true,
+                                      "value": 0
+                                  },
+                                  "Text": "UPTO18LB/8KG AND UPTO46LI/118LCM"
+                              }
+                          ],
+                          "SegmentSequenceList": [
+                              2,
+                              3
+                          ],
+                          "Text": [
+                              "1P"
+                          ]
+                      }
+                  ],
+                  "ValidatingAirline": [
+                      {
+                          "@type": "ValidatingAirline",
+                          "ValidatingAirline": "LH"
+                      }
+                  ],
+                  "PaymentTimeLimit": "2024-12-18T23:59:00Z",
+                  "Penalties": [
+                      {
+                          "@type": "Penalties",
+                          "Change": [
+                              {
+                                  "@type": "ChangePermitted",
+                                  "penaltyTypes": [
+                                      "Anytime"
+                                  ],
+                                  "PenaltyAppliesTo": "PerTicket",
+                                  "Penalty": [
+                                      {
+                                          "@type": "PenaltyAmount",
+                                          "Amount": {
+                                              "code": "LKR",
+                                              "minorUnit": 0,
+                                              "value": 38700
+                                          }
+                                      }
+                                  ]
+                              }
+                          ],
+                          "Cancel": [
+                              {
+                                  "@type": "CancelPermitted",
+                                  "penaltyTypes": [
+                                      "NoShow"
+                                  ],
+                                  "ProductRefs": [],
+                                  "SegmentSequence": [],
+                                  "PenaltyAppliesTo": "PerTicket",
+                                  "Penalty": [
+                                      {
+                                          "@type": "PenaltyAmount",
+                                          "Amount": {
+                                              "code": "LKR",
+                                              "minorUnit": 0,
+                                              "value": 61200
+                                          }
+                                      }
+                                  ]
+                              }
+                          ],
+                          "PassengerTypeCodes": [
+                              "ADT"
+                          ]
+                      }
+                  ]
+              }
+              },
+              "CombinabilityCode": [
+                "j2"
+              ],
+              "BestCombinablePrice": {
+                "@type": "BestCombinablePriceDetail",
+                "CurrencyCode": {
+                  "decimalPlace": 0,
+                  "value": "LKR"
+                },
+                "Base": 167900,
+                "TotalTaxes": 88265,
+                "TotalFees": 0,
+                "TotalPrice": 256165,
+                "PriceBreakdown": [
+                  {
+                    "@type": "PriceBreakdownAir",
+                    "quantity": 1,
+                    "requestedPassengerType": "ADT",
+                    "Amount": {
+                      "@type": "Amount",
+                      "CurrencyCode": {
+                        "decimalPlace": 0,
+                        "value": "LKR"
+                      },
+                      "Base": 167900,
+                      "Taxes": {
+                        "@type": "TaxesDetail",
+                        "TotalTaxes": 88265,
+                        "Tax": [
+                          {
+                            "taxCode": "LK",
+                            "value": 17887
+                          },
+                          {
+                            "taxCode": "DE",
+                            "value": 3219
+                          },
+                          {
+                            "taxCode": "RA",
+                            "value": 8256
+                          },
+                          {
+                            "taxCode": "YQ",
+                            "value": 51500
+                          },
+                          {
+                            "taxCode": "YR",
+                            "value": 7403
+                          }
+                        ]
+                      },
+                      "Fees": {
+                        "@type": "FeesDetail",
+                        "TotalFees": 0
+                      },
+                      "Total": 256165
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "ProductBrandOffering",
+              "Price": {
+                "@type": "PriceDetail",
+                "CurrencyCode": {
+                  "decimalPlace": 0,
+                  "value": "LKR"
+                },
+                "Base": 185200,
+                "TotalTaxes": 88265,
+                "TotalFees": 0,
+                "TotalPrice": 273465,
+                "PriceBreakdown": [
+                  {
+                    "@type": "PriceBreakdownAir",
+                    "quantity": 1,
+                    "requestedPassengerType": "ADT",
+                    "Amount": {
+                      "@type": "Amount",
+                      "CurrencyCode": {
+                        "decimalPlace": 0,
+                        "value": "LKR"
+                      },
+                      "Base": 185200,
+                      "Taxes": {
+                        "@type": "TaxesDetail",
+                        "TotalTaxes": 88265,
+                        "Tax": [
+                          {
+                            "taxCode": "LK",
+                            "value": 17887
+                          },
+                          {
+                            "taxCode": "DE",
+                            "value": 3219
+                          },
+                          {
+                            "taxCode": "RA",
+                            "value": 8256
+                          },
+                          {
+                            "taxCode": "YQ",
+                            "value": 51500
+                          },
+                          {
+                            "taxCode": "YR",
+                            "value": 7403
+                          }
+                        ]
+                      },
+                      "Fees": {
+                        "@type": "FeesDetail",
+                        "TotalFees": 0
+                      },
+                      "Total": 273465
+                    }
+                  }
+                ]
+              },
+              "Brand": {
+                "@type": "BrandID",
+                "BrandRef":                   {
+                  "@type": "Brand",
+                  "name": "Economy Flex",
+                  "tier": 8,
+                  "shelfNumbers": [],
+                  "code": "ECOFLEX",
+                  "id": "b7",
+                  "Identifier": {
+                      "value": "1613446"
+                  },
+                  "BrandAttribute": [
+                      {
+                          "@type": "BrandAttribute",
+                          "classification": "Rebooking",
+                          "inclusion": "Included",
+                          "groupCode": "BF",
+                          "subGroupCode": "VC",
+                          "subCode": "06I"
+                      },
+                      {
+                          "@type": "BrandAttribute",
+                          "classification": "Refund",
+                          "inclusion": "Included",
+                          "groupCode": "BF",
+                          "subGroupCode": "VR",
+                          "subCode": "06K"
+                      },
+                      {
+                          "@type": "BrandAttribute",
+                          "classification": "CarryOn",
+                          "inclusion": "Included",
+                          "groupCode": "BG",
+                          "subGroupCode": "CY",
+                          "subCode": "09Q"
+                      },
+                      {
+                          "@type": "BrandAttribute",
+                          "classification": "Meals",
+                          "inclusion": "Not Offered",
+                          "groupCode": "ML",
+                          "subGroupCode": "SN",
+                          "subCode": "0AT"
+                      },
+                      {
+                          "@type": "BrandAttribute",
+                          "classification": "WiFi",
+                          "inclusion": "Chargeable",
+                          "groupCode": "IE",
+                          "subGroupCode": "IT",
+                          "subCode": "0CL"
+                      },
+                      {
+                          "@type": "BrandAttribute",
+                          "classification": "CheckedBag",
+                          "inclusion": "Included",
+                          "groupCode": "BG",
+                          "subCode": "FBY"
+                      },
+                      {
+                          "@type": "BrandAttribute",
+                          "classification": "SeatAssignment",
+                          "inclusion": "Included",
+                          "groupCode": "BF",
+                          "subGroupCode": "SE",
+                          "subCode": "050"
+                      }
+                  ],
+                  "AdditionalBrandAttribute": [
+                      {
+                          "@type": "AdditionalBrandAttribute",
+                          "groupCode": "TS",
+                          "subGroupCode": "PO",
+                          "subCode": "03P",
+                          "Classification": "Priority CheckIn",
+                          "Inclusion": "Not Offered"
+                      },
+                      {
+                          "@type": "AdditionalBrandAttribute",
+                          "groupCode": "BF",
+                          "subGroupCode": "FR",
+                          "subCode": "057",
+                          "Classification": "Mileage Accrual",
+                          "Inclusion": "Included"
+                      },
+                      {
+                          "@type": "AdditionalBrandAttribute",
+                          "groupCode": "LG",
+                          "subCode": "0BX",
+                          "Classification": "Lounge Access",
+                          "Inclusion": "Chargeable"
+                      },
+                      {
+                          "@type": "AdditionalBrandAttribute",
+                          "groupCode": "TS",
+                          "subGroupCode": "PR",
+                          "subCode": "0G6",
+                          "Classification": "Priority Boarding",
+                          "Inclusion": "Not Offered"
+                      },
+                      {
+                          "@type": "AdditionalBrandAttribute",
+                          "groupCode": "TS",
+                          "subGroupCode": "PY",
+                          "subCode": "0LF",
+                          "Classification": "Priority Baggage",
+                          "Inclusion": "Not Offered"
+                      },
+                      {
+                          "@type": "AdditionalBrandAttribute",
+                          "groupCode": "TS",
+                          "subGroupCode": "SY",
+                          "subCode": "0LW",
+                          "Classification": "Priority Security",
+                          "Inclusion": "Not Offered"
+                      },
+                      {
+                          "@type": "AdditionalBrandAttribute",
+                          "groupCode": "IE",
+                          "subCode": "0B1",
+                          "Classification": "In Flight Entertainment",
+                          "Inclusion": "Included"
+                      }
+                  ]
+              }
+              },
+              "Product": [
+                {
+                  "@type": "ProductID",
+                  "productRef":                   {
+                    "@type": "ProductAir",
+                    "totalDuration": "PT17H5M",
+                    "id": "p2",
+                    "Quantity": 9,
+                    "FlightSegment": [
+                        {
+                            "@type": "FlightSegment",
+                            "sequence": 1,
+                            "connectionDuration": "PT1H",
+                            "boundFlightsInd": true,
+                            "Flight": {
+                                "@type": "FlightID",
+                                "FlightRef": "s2"
+                            }
+                        },
+                        {
+                            "@type": "FlightSegment",
+                            "sequence": 2,
+                            "connectionDuration": "PT2H50M",
+                            "boundFlightsInd": true,
+                            "Flight": {
+                                "@type": "FlightID",
+                                "FlightRef": "s3"
+                            }
+                        },
+                        {
+                            "@type": "FlightSegment",
+                            "sequence": 3,
+                            "Flight": {
+                                "@type": "FlightID",
+                                "FlightRef": "s4"
+                            }
+                        }
+                    ],
+                    "PassengerFlight": [
+                        {
+                            "@type": "PassengerFlight",
+                            "passengerQuantity": 1,
+                            "passengerTypeCode": "ADT",
+                            "FlightProduct": [
+                                {
+                                    "@type": "FlightProduct",
+                                    "segmentSequence": [
+                                        1
+                                    ],
+                                    "classOfService": "L",
+                                    "cabin": "Economy",
+                                    "fareBasisCode": "UFFOWLK",
+                                    "fareType": "PublicFare",
+                                    "fareTypeCode": "XOF",
+                                    "Brand": {
+                                        "@type": "BrandID",
+                                        "BrandRef": "b7"
+                                    }
+                                },
+                                {
+                                    "@type": "FlightProduct",
+                                    "segmentSequence": [
+                                        2,
+                                        3
+                                    ],
+                                    "classOfService": "U",
+                                    "cabin": "Economy",
+                                    "fareBasisCode": "UFFOWLK",
+                                    "fareType": "PublicFare",
+                                    "fareTypeCode": "XOF",
+                                    "Brand": {
+                                        "@type": "BrandID",
+                                        "BrandRef": "b7"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+                }
+              ],
+              "TermsAndConditions": {
+                "@type": "TermsAndConditionsID",
+                "termsAndConditionsRef":                   {
+                  "@type": "TermsAndConditionsAir",
+                  "secureFlightPassengerDataRequiredInd": true,
+                  "id": "T2",
+                  "BaggageAllowance": [
+                      {
+                          "@type": "BaggageAllowanceDetail",
+                          "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/LH",
+                          "passengerTypeCodes": [
+                              "ADT"
+                          ],
+                          "baggageType": "FirstCheckedBag",
+                          "validatingAirlineCode": "LH",
+                          "ProductRef": [
+                              "p2"
+                          ],
+                          "BaggageItem": [
+                              {
+                                  "@type": "BaggageItem",
+                                  "quantity": 1,
+                                  "BaggageFee": {
+                                      "code": "LKR",
+                                      "approximateInd": true,
+                                      "value": 0
+                                  },
+                                  "Text": "UPTO50LB/23KG AND UPTO62LI/158LCM"
+                              }
+                          ],
+                          "SegmentSequenceList": [
+                              1,
+                              2,
+                              3
+                          ],
+                          "Text": [
+                              "1P"
+                          ]
+                      },
+                      {
+                          "@type": "BaggageAllowanceDetail",
+                          "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/LH",
+                          "passengerTypeCodes": [
+                              "ADT"
+                          ],
+                          "baggageType": "SecondCheckedBag",
+                          "validatingAirlineCode": "LH",
+                          "ProductRef": [
+                              "p2"
+                          ],
+                          "BaggageItem": [
+                              {
+                                  "@type": "BaggageItem",
+                                  "quantity": 1,
+                                  "BaggageFee": {
+                                      "code": "LKR",
+                                      "approximateInd": true,
+                                      "value": 71600
+                                  },
+                                  "Text": "UPTO50LB/23KG AND UPTO62LI/158LCM"
+                              }
+                          ],
+                          "SegmentSequenceList": [
+                              1,
+                              2,
+                              3
+                          ],
+                          "Text": [
+                              "1P"
+                          ]
+                      },
+                      {
+                          "@type": "BaggageAllowanceDetail",
+                          "passengerTypeCodes": [
+                              "ADT"
+                          ],
+                          "baggageType": "CarryOn",
+                          "validatingAirlineCode": "UL",
+                          "ProductRef": [
+                              "p2"
+                          ],
+                          "BaggageItem": [
+                              {
+                                  "@type": "BaggageItem",
+                                  "quantity": 1,
+                                  "BaggageFee": {
+                                      "code": "LKR",
+                                      "approximateInd": true,
+                                      "value": 0
+                                  },
+                                  "Text": "CARRYON HAND BAGGAGE ALLOWANCE"
+                              }
+                          ],
+                          "SegmentSequenceList": [
+                              1
+                          ],
+                          "Text": [
+                              "1P"
+                          ]
+                      },
+                      {
+                          "@type": "BaggageAllowanceDetail",
+                          "passengerTypeCodes": [
+                              "ADT"
+                          ],
+                          "baggageType": "CarryOn",
+                          "validatingAirlineCode": "LH",
+                          "ProductRef": [
+                              "p2"
+                          ],
+                          "BaggageItem": [
+                              {
+                                  "@type": "BaggageItem",
+                                  "quantity": 1,
+                                  "BaggageFee": {
+                                      "code": "LKR",
+                                      "approximateInd": true,
+                                      "value": 0
+                                  },
+                                  "Text": "UPTO18LB/8KG AND UPTO46LI/118LCM"
+                              }
+                          ],
+                          "SegmentSequenceList": [
+                              2,
+                              3
+                          ],
+                          "Text": [
+                              "1P"
+                          ]
+                      }
+                  ],
+                  "ValidatingAirline": [
+                      {
+                          "@type": "ValidatingAirline",
+                          "ValidatingAirline": "LH"
+                      }
+                  ],
+                  "PaymentTimeLimit": "2024-12-18T23:59:00Z",
+                  "Penalties": [
+                      {
+                          "@type": "Penalties",
+                          "Change": [
+                              {
+                                  "@type": "ChangePermitted",
+                                  "penaltyTypes": [
+                                      "Anytime"
+                                  ],
+                                  "PenaltyAppliesTo": "PerTicket",
+                                  "Penalty": [
+                                      {
+                                          "@type": "PenaltyAmount",
+                                          "Amount": {
+                                              "value": 0
+                                          }
+                                      }
+                                  ]
+                              }
+                          ],
+                          "Cancel": [
+                              {
+                                  "@type": "CancelPermitted",
+                                  "penaltyTypes": [
+                                      "Anytime"
+                                  ],
+                                  "PenaltyAppliesTo": "PerTicket",
+                                  "Penalty": [
+                                      {
+                                          "@type": "PenaltyAmount",
+                                          "Amount": {
+                                              "value": 0
+                                          }
+                                      }
+                                  ]
+                              }
+                          ],
+                          "PassengerTypeCodes": [
+                              "ADT"
+                          ]
+                      }
+                  ]
+              }
+              },
+              "CombinabilityCode": [
+                "j3"
+              ],
+              "BestCombinablePrice": {
+                "@type": "BestCombinablePriceDetail",
+                "CurrencyCode": {
+                  "decimalPlace": 0,
+                  "value": "LKR"
+                },
+                "Base": 185200,
+                "TotalTaxes": 88265,
+                "TotalFees": 0,
+                "TotalPrice": 273465,
+                "PriceBreakdown": [
+                  {
+                    "@type": "PriceBreakdownAir",
+                    "quantity": 1,
+                    "requestedPassengerType": "ADT",
+                    "Amount": {
+                      "@type": "Amount",
+                      "CurrencyCode": {
+                        "decimalPlace": 0,
+                        "value": "LKR"
+                      },
+                      "Base": 185200,
+                      "Taxes": {
+                        "@type": "TaxesDetail",
+                        "TotalTaxes": 88265,
+                        "Tax": [
+                          {
+                            "taxCode": "LK",
+                            "value": 17887
+                          },
+                          {
+                            "taxCode": "DE",
+                            "value": 3219
+                          },
+                          {
+                            "taxCode": "RA",
+                            "value": 8256
+                          },
+                          {
+                            "taxCode": "YQ",
+                            "value": 51500
+                          },
+                          {
+                            "taxCode": "YR",
+                            "value": 7403
+                          }
+                        ]
+                      },
+                      "Fees": {
+                        "@type": "FeesDetail",
+                        "TotalFees": 0
+                      },
+                      "Total": 273465
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "ProductBrandOffering",
+              "Price": {
+                "@type": "PriceDetail",
+                "CurrencyCode": {
+                  "decimalPlace": 0,
+                  "value": "LKR"
+                },
+                "Base": 317500,
+                "TotalTaxes": 88265,
+                "TotalFees": 0,
+                "TotalPrice": 405765,
+                "PriceBreakdown": [
+                  {
+                    "@type": "PriceBreakdownAir",
+                    "quantity": 1,
+                    "requestedPassengerType": "ADT",
+                    "Amount": {
+                      "@type": "Amount",
+                      "CurrencyCode": {
+                        "decimalPlace": 0,
+                        "value": "LKR"
+                      },
+                      "Base": 317500,
+                      "Taxes": {
+                        "@type": "TaxesDetail",
+                        "TotalTaxes": 88265,
+                        "Tax": [
+                          {
+                            "taxCode": "LK",
+                            "value": 17887
+                          },
+                          {
+                            "taxCode": "DE",
+                            "value": 3219
+                          },
+                          {
+                            "taxCode": "RA",
+                            "value": 8256
+                          },
+                          {
+                            "taxCode": "YQ",
+                            "value": 51500
+                          },
+                          {
+                            "taxCode": "YR",
+                            "value": 7403
+                          }
+                        ]
+                      },
+                      "Fees": {
+                        "@type": "FeesDetail",
+                        "TotalFees": 0
+                      },
+                      "Total": 405765
+                    }
+                  }
+                ]
+              },
+              "Brand": {
+                "@type": "BrandID",
+                "BrandRef":                   {
+                  "@type": "Brand",
+                  "name": "Premium Economy Saver",
+                  "tier": 10,
+                  "shelfNumbers": [],
+                  "code": "PRESAVER",
+                  "id": "b8",
+                  "Identifier": {
+                      "value": "1613444"
+                  },
+                  "BrandAttribute": [
+                      {
+                          "@type": "BrandAttribute",
+                          "classification": "Rebooking",
+                          "inclusion": "Chargeable",
+                          "groupCode": "BF",
+                          "subGroupCode": "VC",
+                          "subCode": "06I"
+                      },
+                      {
+                          "@type": "BrandAttribute",
+                          "classification": "Refund",
+                          "inclusion": "Not Offered",
+                          "groupCode": "BF",
+                          "subGroupCode": "VR",
+                          "subCode": "06L"
+                      },
+                      {
+                          "@type": "BrandAttribute",
+                          "classification": "CarryOn",
+                          "inclusion": "Included",
+                          "groupCode": "BG",
+                          "subGroupCode": "CY",
+                          "subCode": "09Q"
+                      },
+                      {
+                          "@type": "BrandAttribute",
+                          "classification": "Meals",
+                          "inclusion": "Not Offered",
+                          "groupCode": "ML",
+                          "subGroupCode": "SN",
+                          "subCode": "0AT"
+                      },
+                      {
+                          "@type": "BrandAttribute",
+                          "classification": "WiFi",
+                          "inclusion": "Chargeable",
+                          "groupCode": "IE",
+                          "subGroupCode": "IT",
+                          "subCode": "0CL"
+                      },
+                      {
+                          "@type": "BrandAttribute",
+                          "classification": "CheckedBag",
+                          "inclusion": "Included",
+                          "groupCode": "BG",
+                          "subCode": "FBP"
+                      },
+                      {
+                          "@type": "BrandAttribute",
+                          "classification": "SeatAssignment",
+                          "inclusion": "Chargeable",
+                          "groupCode": "BF",
+                          "subGroupCode": "SE",
+                          "subCode": "050"
+                      }
+                  ],
+                  "AdditionalBrandAttribute": [
+                      {
+                          "@type": "AdditionalBrandAttribute",
+                          "groupCode": "TS",
+                          "subGroupCode": "PO",
+                          "subCode": "03P",
+                          "Classification": "Priority CheckIn",
+                          "Inclusion": "Not Offered"
+                      },
+                      {
+                          "@type": "AdditionalBrandAttribute",
+                          "groupCode": "BF",
+                          "subGroupCode": "FR",
+                          "subCode": "057",
+                          "Classification": "Mileage Accrual",
+                          "Inclusion": "Included"
+                      },
+                      {
+                          "@type": "AdditionalBrandAttribute",
+                          "groupCode": "LG",
+                          "subCode": "0BX",
+                          "Classification": "Lounge Access",
+                          "Inclusion": "Chargeable"
+                      },
+                      {
+                          "@type": "AdditionalBrandAttribute",
+                          "groupCode": "TS",
+                          "subGroupCode": "PR",
+                          "subCode": "0G6",
+                          "Classification": "Priority Boarding",
+                          "Inclusion": "Not Offered"
+                      },
+                      {
+                          "@type": "AdditionalBrandAttribute",
+                          "groupCode": "TS",
+                          "subGroupCode": "PY",
+                          "subCode": "0LF",
+                          "Classification": "Priority Baggage",
+                          "Inclusion": "Not Offered"
+                      },
+                      {
+                          "@type": "AdditionalBrandAttribute",
+                          "groupCode": "TS",
+                          "subGroupCode": "SY",
+                          "subCode": "0LW",
+                          "Classification": "Priority Security",
+                          "Inclusion": "Not Offered"
+                      },
+                      {
+                          "@type": "AdditionalBrandAttribute",
+                          "groupCode": "IE",
+                          "subCode": "0B1",
+                          "Classification": "In Flight Entertainment",
+                          "Inclusion": "Included"
+                      }
+                  ]
+              }
+              },
+              "Product": [
+                {
+                  "@type": "ProductID",
+                  "productRef":                   {
+                    "@type": "ProductAir",
+                    "totalDuration": "PT17H5M",
+                    "id": "p3",
+                    "Quantity": 9,
+                    "FlightSegment": [
+                        {
+                            "@type": "FlightSegment",
+                            "sequence": 1,
+                            "connectionDuration": "PT1H",
+                            "boundFlightsInd": true,
+                            "Flight": {
+                                "@type": "FlightID",
+                                "FlightRef": "s2"
+                            }
+                        },
+                        {
+                            "@type": "FlightSegment",
+                            "sequence": 2,
+                            "connectionDuration": "PT2H50M",
+                            "boundFlightsInd": true,
+                            "Flight": {
+                                "@type": "FlightID",
+                                "FlightRef": "s3"
+                            }
+                        },
+                        {
+                            "@type": "FlightSegment",
+                            "sequence": 3,
+                            "Flight": {
+                                "@type": "FlightID",
+                                "FlightRef": "s4"
+                            }
+                        }
+                    ],
+                    "PassengerFlight": [
+                        {
+                            "@type": "PassengerFlight",
+                            "passengerQuantity": 1,
+                            "passengerTypeCode": "ADT",
+                            "FlightProduct": [
+                                {
+                                    "@type": "FlightProduct",
+                                    "segmentSequence": [
+                                        1
+                                    ],
+                                    "classOfService": "L",
+                                    "cabin": "Economy",
+                                    "fareBasisCode": "ENCOWLK",
+                                    "fareType": "PublicFare",
+                                    "fareTypeCode": "ZZP",
+                                    "Brand": {
+                                        "@type": "BrandID",
+                                        "BrandRef": "b8"
+                                    }
+                                },
+                                {
+                                    "@type": "FlightProduct",
+                                    "segmentSequence": [
+                                        2
+                                    ],
+                                    "classOfService": "E",
+                                    "cabin": "PremiumEconomy",
+                                    "fareBasisCode": "ENCOWLK",
+                                    "fareType": "PublicFare",
+                                    "fareTypeCode": "ZZP",
+                                    "Brand": {
+                                        "@type": "BrandID",
+                                        "BrandRef": "b8"
+                                    }
+                                },
+                                {
+                                    "@type": "FlightProduct",
+                                    "segmentSequence": [
+                                        3
+                                    ],
+                                    "classOfService": "Y",
+                                    "cabin": "Economy",
+                                    "fareBasisCode": "ENCOWLK",
+                                    "fareType": "PublicFare",
+                                    "fareTypeCode": "ZZP",
+                                    "Brand": {
+                                        "@type": "BrandID",
+                                        "BrandRef": "b8"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+                }
+              ],
+              "TermsAndConditions": {
+                "@type": "TermsAndConditionsID",
+                "termsAndConditionsRef":                   {
+                  "@type": "TermsAndConditionsAir",
+                  "secureFlightPassengerDataRequiredInd": true,
+                  "id": "T3",
+                  "BaggageAllowance": [
+                      {
+                          "@type": "BaggageAllowanceDetail",
+                          "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/LH",
+                          "passengerTypeCodes": [
+                              "ADT"
+                          ],
+                          "baggageType": "FirstCheckedBag",
+                          "validatingAirlineCode": "LH",
+                          "ProductRef": [
+                              "p3"
+                          ],
+                          "BaggageItem": [
+                              {
+                                  "@type": "BaggageItem",
+                                  "quantity": 1,
+                                  "BaggageFee": {
+                                      "code": "LKR",
+                                      "approximateInd": true,
+                                      "value": 0
+                                  },
+                                  "Text": "UPTO50LB/23KG AND UPTO62LI/158LCM"
+                              }
+                          ],
+                          "SegmentSequenceList": [
+                              1,
+                              2,
+                              3
+                          ],
+                          "Text": [
+                              "2P"
+                          ]
+                      },
+                      {
+                          "@type": "BaggageAllowanceDetail",
+                          "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/LH",
+                          "passengerTypeCodes": [
+                              "ADT"
+                          ],
+                          "baggageType": "SecondCheckedBag",
+                          "validatingAirlineCode": "LH",
+                          "ProductRef": [
+                              "p3"
+                          ],
+                          "BaggageItem": [
+                              {
+                                  "@type": "BaggageItem",
+                                  "quantity": 1,
+                                  "BaggageFee": {
+                                      "code": "LKR",
+                                      "approximateInd": true,
+                                      "value": 0
+                                  },
+                                  "Text": "UPTO50LB/23KG AND UPTO62LI/158LCM"
+                              }
+                          ],
+                          "SegmentSequenceList": [
+                              1,
+                              2,
+                              3
+                          ],
+                          "Text": [
+                              "2P"
+                          ]
+                      },
+                      {
+                          "@type": "BaggageAllowanceDetail",
+                          "passengerTypeCodes": [
+                              "ADT"
+                          ],
+                          "baggageType": "CarryOn",
+                          "validatingAirlineCode": "UL",
+                          "ProductRef": [
+                              "p3"
+                          ],
+                          "BaggageItem": [
+                              {
+                                  "@type": "BaggageItem",
+                                  "quantity": 1,
+                                  "BaggageFee": {
+                                      "code": "LKR",
+                                      "approximateInd": true,
+                                      "value": 0
+                                  },
+                                  "Text": "CARRYON HAND BAGGAGE ALLOWANCE"
+                              }
+                          ],
+                          "SegmentSequenceList": [
+                              1
+                          ],
+                          "Text": [
+                              "1P"
+                          ]
+                      },
+                      {
+                          "@type": "BaggageAllowanceDetail",
+                          "passengerTypeCodes": [
+                              "ADT"
+                          ],
+                          "baggageType": "CarryOn",
+                          "validatingAirlineCode": "LH",
+                          "ProductRef": [
+                              "p3"
+                          ],
+                          "BaggageItem": [
+                              {
+                                  "@type": "BaggageItem",
+                                  "quantity": 1,
+                                  "BaggageFee": {
+                                      "code": "LKR",
+                                      "approximateInd": true,
+                                      "value": 0
+                                  },
+                                  "Text": "UPTO18LB/8KG AND UPTO46LI/118LCM"
+                              }
+                          ],
+                          "SegmentSequenceList": [
+                              2,
+                              3
+                          ],
+                          "Text": [
+                              "1P"
+                          ]
+                      }
+                  ],
+                  "ValidatingAirline": [
+                      {
+                          "@type": "ValidatingAirline",
+                          "ValidatingAirline": "LH"
+                      }
+                  ],
+                  "PaymentTimeLimit": "2024-12-15T23:59:00Z",
+                  "Penalties": [
+                      {
+                          "@type": "Penalties",
+                          "Change": [
+                              {
+                                  "@type": "ChangePermitted",
+                                  "penaltyTypes": [
+                                      "Anytime"
+                                  ],
+                                  "PenaltyAppliesTo": "PerTicket",
+                                  "Penalty": [
+                                      {
+                                          "@type": "PenaltyAmount",
+                                          "Amount": {
+                                              "code": "LKR",
+                                              "minorUnit": 0,
+                                              "value": 64400
+                                          }
+                                      }
+                                  ]
+                              }
+                          ],
+                          "Cancel": [
+                              {
+                                  "@type": "CancelPermitted",
+                                  "penaltyTypes": [
+                                      "Anytime"
+                                  ],
+                                  "PenaltyAppliesTo": "PerTicket",
+                                  "Penalty": [
+                                      {
+                                          "@type": "PenaltyPercent",
+                                          "Percent": 100
+                                      }
+                                  ]
+                              }
+                          ],
+                          "PassengerTypeCodes": [
+                              "ADT"
+                          ]
+                      }
+                  ]
+              }
+              },
+              "CombinabilityCode": [
+                "j4"
+              ],
+              "BestCombinablePrice": {
+                "@type": "BestCombinablePriceDetail",
+                "CurrencyCode": {
+                  "decimalPlace": 0,
+                  "value": "LKR"
+                },
+                "Base": 317500,
+                "TotalTaxes": 88265,
+                "TotalFees": 0,
+                "TotalPrice": 405765,
+                "PriceBreakdown": [
+                  {
+                    "@type": "PriceBreakdownAir",
+                    "quantity": 1,
+                    "requestedPassengerType": "ADT",
+                    "Amount": {
+                      "@type": "Amount",
+                      "CurrencyCode": {
+                        "decimalPlace": 0,
+                        "value": "LKR"
+                      },
+                      "Base": 317500,
+                      "Taxes": {
+                        "@type": "TaxesDetail",
+                        "TotalTaxes": 88265,
+                        "Tax": [
+                          {
+                            "taxCode": "LK",
+                            "value": 17887
+                          },
+                          {
+                            "taxCode": "DE",
+                            "value": 3219
+                          },
+                          {
+                            "taxCode": "RA",
+                            "value": 8256
+                          },
+                          {
+                            "taxCode": "YQ",
+                            "value": 51500
+                          },
+                          {
+                            "taxCode": "YR",
+                            "value": 7403
+                          }
+                        ]
+                      },
+                      "Fees": {
+                        "@type": "FeesDetail",
+                        "TotalFees": 0
+                      },
+                      "Total": 405765
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "ProductBrandOffering",
+              "Price": {
+                "@type": "PriceDetail",
+                "CurrencyCode": {
+                  "decimalPlace": 0,
+                  "value": "LKR"
+                },
+                "Base": 338400,
+                "TotalTaxes": 88265,
+                "TotalFees": 0,
+                "TotalPrice": 426665,
+                "PriceBreakdown": [
+                  {
+                    "@type": "PriceBreakdownAir",
+                    "quantity": 1,
+                    "requestedPassengerType": "ADT",
+                    "Amount": {
+                      "@type": "Amount",
+                      "CurrencyCode": {
+                        "decimalPlace": 0,
+                        "value": "LKR"
+                      },
+                      "Base": 338400,
+                      "Taxes": {
+                        "@type": "TaxesDetail",
+                        "TotalTaxes": 88265,
+                        "Tax": [
+                          {
+                            "taxCode": "LK",
+                            "value": 17887
+                          },
+                          {
+                            "taxCode": "DE",
+                            "value": 3219
+                          },
+                          {
+                            "taxCode": "RA",
+                            "value": 8256
+                          },
+                          {
+                            "taxCode": "YQ",
+                            "value": 51500
+                          },
+                          {
+                            "taxCode": "YR",
+                            "value": 7403
+                          }
+                        ]
+                      },
+                      "Fees": {
+                        "@type": "FeesDetail",
+                        "TotalFees": 0
+                      },
+                      "Total": 426665
+                    }
+                  }
+                ]
+              },
+              "Brand": {
+                "@type": "BrandID",
+                "BrandRef":                   {
+                  "@type": "Brand",
+                  "name": "Premium Economy Base",
+                  "tier": 12,
+                  "shelfNumbers": [],
+                  "code": "PREBASE",
+                  "id": "b9",
+                  "Identifier": {
+                      "value": "1613442"
+                  },
+                  "BrandAttribute": [
+                      {
+                          "@type": "BrandAttribute",
+                          "classification": "Rebooking",
+                          "inclusion": "Chargeable",
+                          "groupCode": "BF",
+                          "subGroupCode": "VC",
+                          "subCode": "06I"
+                      },
+                      {
+                          "@type": "BrandAttribute",
+                          "classification": "Refund",
+                          "inclusion": "Chargeable",
+                          "groupCode": "BF",
+                          "subGroupCode": "VR",
+                          "subCode": "06K"
+                      },
+                      {
+                          "@type": "BrandAttribute",
+                          "classification": "CarryOn",
+                          "inclusion": "Included",
+                          "groupCode": "BG",
+                          "subGroupCode": "CY",
+                          "subCode": "09Q"
+                      },
+                      {
+                          "@type": "BrandAttribute",
+                          "classification": "Meals",
+                          "inclusion": "Not Offered",
+                          "groupCode": "ML",
+                          "subGroupCode": "SN",
+                          "subCode": "0AT"
+                      },
+                      {
+                          "@type": "BrandAttribute",
+                          "classification": "WiFi",
+                          "inclusion": "Chargeable",
+                          "groupCode": "IE",
+                          "subGroupCode": "IT",
+                          "subCode": "0CL"
+                      },
+                      {
+                          "@type": "BrandAttribute",
+                          "classification": "CheckedBag",
+                          "inclusion": "Included",
+                          "groupCode": "BG",
+                          "subCode": "FBP"
+                      },
+                      {
+                          "@type": "BrandAttribute",
+                          "classification": "SeatAssignment",
+                          "inclusion": "Chargeable",
+                          "groupCode": "BF",
+                          "subGroupCode": "SE",
+                          "subCode": "050"
+                      }
+                  ],
+                  "AdditionalBrandAttribute": [
+                      {
+                          "@type": "AdditionalBrandAttribute",
+                          "groupCode": "TS",
+                          "subGroupCode": "PO",
+                          "subCode": "03P",
+                          "Classification": "Priority CheckIn",
+                          "Inclusion": "Not Offered"
+                      },
+                      {
+                          "@type": "AdditionalBrandAttribute",
+                          "groupCode": "BF",
+                          "subGroupCode": "FR",
+                          "subCode": "057",
+                          "Classification": "Mileage Accrual",
+                          "Inclusion": "Included"
+                      },
+                      {
+                          "@type": "AdditionalBrandAttribute",
+                          "groupCode": "LG",
+                          "subCode": "0BX",
+                          "Classification": "Lounge Access",
+                          "Inclusion": "Chargeable"
+                      },
+                      {
+                          "@type": "AdditionalBrandAttribute",
+                          "groupCode": "TS",
+                          "subGroupCode": "PR",
+                          "subCode": "0G6",
+                          "Classification": "Priority Boarding",
+                          "Inclusion": "Not Offered"
+                      },
+                      {
+                          "@type": "AdditionalBrandAttribute",
+                          "groupCode": "TS",
+                          "subGroupCode": "PY",
+                          "subCode": "0LF",
+                          "Classification": "Priority Baggage",
+                          "Inclusion": "Not Offered"
+                      },
+                      {
+                          "@type": "AdditionalBrandAttribute",
+                          "groupCode": "TS",
+                          "subGroupCode": "SY",
+                          "subCode": "0LW",
+                          "Classification": "Priority Security",
+                          "Inclusion": "Not Offered"
+                      },
+                      {
+                          "@type": "AdditionalBrandAttribute",
+                          "groupCode": "IE",
+                          "subCode": "0B1",
+                          "Classification": "In Flight Entertainment",
+                          "Inclusion": "Included"
+                      }
+                  ]
+              }
+              },
+              "Product": [
+                {
+                  "@type": "ProductID",
+                  "productRef":                   {
+                    "@type": "ProductAir",
+                    "totalDuration": "PT17H5M",
+                    "id": "p4",
+                    "Quantity": 9,
+                    "FlightSegment": [
+                        {
+                            "@type": "FlightSegment",
+                            "sequence": 1,
+                            "connectionDuration": "PT1H",
+                            "boundFlightsInd": true,
+                            "Flight": {
+                                "@type": "FlightID",
+                                "FlightRef": "s2"
+                            }
+                        },
+                        {
+                            "@type": "FlightSegment",
+                            "sequence": 2,
+                            "connectionDuration": "PT2H50M",
+                            "boundFlightsInd": true,
+                            "Flight": {
+                                "@type": "FlightID",
+                                "FlightRef": "s3"
+                            }
+                        },
+                        {
+                            "@type": "FlightSegment",
+                            "sequence": 3,
+                            "Flight": {
+                                "@type": "FlightID",
+                                "FlightRef": "s4"
+                            }
+                        }
+                    ],
+                    "PassengerFlight": [
+                        {
+                            "@type": "PassengerFlight",
+                            "passengerQuantity": 1,
+                            "passengerTypeCode": "ADT",
+                            "FlightProduct": [
+                                {
+                                    "@type": "FlightProduct",
+                                    "segmentSequence": [
+                                        1
+                                    ],
+                                    "classOfService": "L",
+                                    "cabin": "Economy",
+                                    "fareBasisCode": "ERCOWLK",
+                                    "fareType": "PublicFare",
+                                    "fareTypeCode": "ZAP",
+                                    "Brand": {
+                                        "@type": "BrandID",
+                                        "BrandRef": "b9"
+                                    }
+                                },
+                                {
+                                    "@type": "FlightProduct",
+                                    "segmentSequence": [
+                                        2
+                                    ],
+                                    "classOfService": "E",
+                                    "cabin": "PremiumEconomy",
+                                    "fareBasisCode": "ERCOWLK",
+                                    "fareType": "PublicFare",
+                                    "fareTypeCode": "ZAP",
+                                    "Brand": {
+                                        "@type": "BrandID",
+                                        "BrandRef": "b9"
+                                    }
+                                },
+                                {
+                                    "@type": "FlightProduct",
+                                    "segmentSequence": [
+                                        3
+                                    ],
+                                    "classOfService": "Y",
+                                    "cabin": "Economy",
+                                    "fareBasisCode": "ERCOWLK",
+                                    "fareType": "PublicFare",
+                                    "fareTypeCode": "ZAP",
+                                    "Brand": {
+                                        "@type": "BrandID",
+                                        "BrandRef": "b9"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+                }
+              ],
+              "TermsAndConditions": {
+                "@type": "TermsAndConditionsID",
+                "termsAndConditionsRef":                   {
+                  "@type": "TermsAndConditionsAir",
+                  "secureFlightPassengerDataRequiredInd": true,
+                  "id": "T4",
+                  "BaggageAllowance": [
+                      {
+                          "@type": "BaggageAllowanceDetail",
+                          "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/LH",
+                          "passengerTypeCodes": [
+                              "ADT"
+                          ],
+                          "baggageType": "FirstCheckedBag",
+                          "validatingAirlineCode": "LH",
+                          "ProductRef": [
+                              "p4"
+                          ],
+                          "BaggageItem": [
+                              {
+                                  "@type": "BaggageItem",
+                                  "quantity": 1,
+                                  "BaggageFee": {
+                                      "code": "LKR",
+                                      "approximateInd": true,
+                                      "value": 0
+                                  },
+                                  "Text": "UPTO50LB/23KG AND UPTO62LI/158LCM"
+                              }
+                          ],
+                          "SegmentSequenceList": [
+                              1,
+                              2,
+                              3
+                          ],
+                          "Text": [
+                              "2P"
+                          ]
+                      },
+                      {
+                          "@type": "BaggageAllowanceDetail",
+                          "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/LH",
+                          "passengerTypeCodes": [
+                              "ADT"
+                          ],
+                          "baggageType": "SecondCheckedBag",
+                          "validatingAirlineCode": "LH",
+                          "ProductRef": [
+                              "p4"
+                          ],
+                          "BaggageItem": [
+                              {
+                                  "@type": "BaggageItem",
+                                  "quantity": 1,
+                                  "BaggageFee": {
+                                      "code": "LKR",
+                                      "approximateInd": true,
+                                      "value": 0
+                                  },
+                                  "Text": "UPTO50LB/23KG AND UPTO62LI/158LCM"
+                              }
+                          ],
+                          "SegmentSequenceList": [
+                              1,
+                              2,
+                              3
+                          ],
+                          "Text": [
+                              "2P"
+                          ]
+                      },
+                      {
+                          "@type": "BaggageAllowanceDetail",
+                          "passengerTypeCodes": [
+                              "ADT"
+                          ],
+                          "baggageType": "CarryOn",
+                          "validatingAirlineCode": "UL",
+                          "ProductRef": [
+                              "p4"
+                          ],
+                          "BaggageItem": [
+                              {
+                                  "@type": "BaggageItem",
+                                  "quantity": 1,
+                                  "BaggageFee": {
+                                      "code": "LKR",
+                                      "approximateInd": true,
+                                      "value": 0
+                                  },
+                                  "Text": "CARRYON HAND BAGGAGE ALLOWANCE"
+                              }
+                          ],
+                          "SegmentSequenceList": [
+                              1
+                          ],
+                          "Text": [
+                              "1P"
+                          ]
+                      },
+                      {
+                          "@type": "BaggageAllowanceDetail",
+                          "passengerTypeCodes": [
+                              "ADT"
+                          ],
+                          "baggageType": "CarryOn",
+                          "validatingAirlineCode": "LH",
+                          "ProductRef": [
+                              "p4"
+                          ],
+                          "BaggageItem": [
+                              {
+                                  "@type": "BaggageItem",
+                                  "quantity": 1,
+                                  "BaggageFee": {
+                                      "code": "LKR",
+                                      "approximateInd": true,
+                                      "value": 0
+                                  },
+                                  "Text": "UPTO18LB/8KG AND UPTO46LI/118LCM"
+                              }
+                          ],
+                          "SegmentSequenceList": [
+                              2,
+                              3
+                          ],
+                          "Text": [
+                              "1P"
+                          ]
+                      }
+                  ],
+                  "ValidatingAirline": [
+                      {
+                          "@type": "ValidatingAirline",
+                          "ValidatingAirline": "LH"
+                      }
+                  ],
+                  "PaymentTimeLimit": "2024-12-15T23:59:00Z",
+                  "Penalties": [
+                      {
+                          "@type": "Penalties",
+                          "Change": [
+                              {
+                                  "@type": "ChangePermitted",
+                                  "penaltyTypes": [
+                                      "Anytime"
+                                  ],
+                                  "PenaltyAppliesTo": "PerTicket",
+                                  "Penalty": [
+                                      {
+                                          "@type": "PenaltyAmount",
+                                          "Amount": {
+                                              "code": "LKR",
+                                              "minorUnit": 0,
+                                              "value": 48300
+                                          }
+                                      }
+                                  ]
+                              }
+                          ],
+                          "Cancel": [
+                              {
+                                  "@type": "CancelPermitted",
+                                  "penaltyTypes": [
+                                      "NoShow"
+                                  ],
+                                  "ProductRefs": [],
+                                  "SegmentSequence": [],
+                                  "PenaltyAppliesTo": "PerTicket",
+                                  "Penalty": [
+                                      {
+                                          "@type": "PenaltyAmount",
+                                          "Amount": {
+                                              "code": "LKR",
+                                              "minorUnit": 0,
+                                              "value": 61200
+                                          }
+                                      }
+                                  ]
+                              }
+                          ],
+                          "PassengerTypeCodes": [
+                              "ADT"
+                          ]
+                      }
+                  ]
+              }
+              },
+              "CombinabilityCode": [
+                "j5"
+              ],
+              "BestCombinablePrice": {
+                "@type": "BestCombinablePriceDetail",
+                "CurrencyCode": {
+                  "decimalPlace": 0,
+                  "value": "LKR"
+                },
+                "Base": 338400,
+                "TotalTaxes": 88265,
+                "TotalFees": 0,
+                "TotalPrice": 426665,
+                "PriceBreakdown": [
+                  {
+                    "@type": "PriceBreakdownAir",
+                    "quantity": 1,
+                    "requestedPassengerType": "ADT",
+                    "Amount": {
+                      "@type": "Amount",
+                      "CurrencyCode": {
+                        "decimalPlace": 0,
+                        "value": "LKR"
+                      },
+                      "Base": 338400,
+                      "Taxes": {
+                        "@type": "TaxesDetail",
+                        "TotalTaxes": 88265,
+                        "Tax": [
+                          {
+                            "taxCode": "LK",
+                            "value": 17887
+                          },
+                          {
+                            "taxCode": "DE",
+                            "value": 3219
+                          },
+                          {
+                            "taxCode": "RA",
+                            "value": 8256
+                          },
+                          {
+                            "taxCode": "YQ",
+                            "value": 51500
+                          },
+                          {
+                            "taxCode": "YR",
+                            "value": 7403
+                          }
+                        ]
+                      },
+                      "Fees": {
+                        "@type": "FeesDetail",
+                        "TotalFees": 0
+                      },
+                      "Total": 426665
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
   }
-}
+]
