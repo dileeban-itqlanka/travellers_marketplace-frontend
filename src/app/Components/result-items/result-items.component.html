@@ -32,14 +32,10 @@
             </div>
           </div>
           <div class="col-lg-3 right-panel">
-            <span class="text">Fare</span>
-            <!-- <span class="price mb-2">
-              LKR
-              {{
-                flight.ProductBrandOptions[0]?.ProductBrandOfferings[0]?.Price
-                  ?.TotalPrice
-              }}
-            </span> -->
+            <span class="text">{{BrandOffering.Price.CurrencyCode.value}}</span>
+            <span class="price mb-2">
+              {{BrandOffering.Price.TotalPrice}}
+            </span>
             <button mat-raised-button color="primary">CHOOSE FLIGHT</button>
           </div>
         </div>
@@ -48,11 +44,41 @@
           <mat-expansion-panel [expanded]="farebreakdownState[index ?? 0]">
             <div class="tariff-details">
               <h2>Fare Breakdown</h2>
-              <h3>Tariff: {{ flight.TariffCode || "N/A" }}</h3>
+              <!-- <h3>Tariff: {{ flight.TariffCode || "N/A" }}</h3> -->
               <ul>
-                <!-- <li *ngFor="let condition of flight.TariffConditions">
-                  {{ condition }}
-                </li> -->
+                <div *ngFor="let breakdown of BrandOffering.Price.PriceBreakdown" class="price-breakdown">
+                  <h3>Passenger: {{ breakdown.requestedPassengerType }} (Quantity: {{ breakdown.quantity }})</h3>
+
+                  <div class="amount-details">
+                    <h4>Amount Details</h4>
+                    <p><strong>Currency:</strong> {{ breakdown.Amount.CurrencyCode.value }}</p>
+                    <p><strong>Base Fare:</strong> {{ breakdown.Amount.Base | currency:breakdown.Amount.CurrencyCode.value }}</p>
+                    <p><strong>Total Taxes:</strong> {{ breakdown.Amount.Taxes.TotalTaxes | currency:breakdown.Amount.CurrencyCode.value }}</p>
+
+                    <h5>Tax Breakdown:</h5>
+                    <ul>
+                      <li *ngFor="let tax of breakdown.Amount.Taxes.Tax">
+                        {{ tax.taxCode }}: {{ tax.value | currency:breakdown.Amount.CurrencyCode.value }}
+                      </li>
+                    </ul>
+
+                    <p><strong>Total Fees:</strong> {{ breakdown.Amount.Fees.TotalFees | currency:breakdown.Amount.CurrencyCode.value }}</p>
+                    <p><strong>Total Amount:</strong> {{ breakdown.Amount.Total | currency:breakdown.Amount.CurrencyCode.value }}</p>
+                  </div>
+
+                  <div class="surcharges">
+                    <h4>Surcharges</h4>
+                    <p><strong>Approximate:</strong> {{ breakdown.Surcharges.approximateInd ? 'Yes' : 'No' }}</p>
+                    <p><strong>Total Surcharges:</strong> {{ breakdown.Surcharges.TotalSurcharges | currency:breakdown.Amount.CurrencyCode.value }}</p>
+
+                    <h5>Surcharge Breakdown:</h5>
+                    <ul>
+                      <li *ngFor="let surcharge of breakdown.Surcharges.Surcharge">
+                        Purpose: {{ surcharge.purpose }} - Amount: {{ surcharge.value | currency:surcharge.currencyCode }}
+                      </li>
+                    </ul>
+                  </div>
+                </div>
               </ul>
             </div>
           </mat-expansion-panel>
@@ -60,9 +86,9 @@
 
         <mat-accordion class="result-container" #accordion="matAccordion" multi>
           <mat-expansion-panel [expanded]="panelState[index ?? 0]">
-            <!-- <div
+            <div
               class="flight-segment"
-              *ngFor="let segment of flight.MatchedFlights"
+              *ngFor="let segment of BrandOption.flightRefs"
             >
               <div class="segment-details">
                 <span class="material-symbols-outlined circle">circle</span>
@@ -100,10 +126,10 @@
                     >Operayting Carrrier: {{ segment.distance || "N/A" }}</span
                   >
                   <br />
-                  <span>Plane type: {{ segment.PlaneType }}</span>
+                  <span>Plane type: {{ segment.equipment }}</span>
                 </div>
               </div>
-            </div> -->
+            </div>
 
             <div class="transfer-info" *ngIf="flight.TransferTime">
               <span class="material-symbols-outlined">sync_alt</span>
@@ -127,7 +153,7 @@
           <div class="utility-link" (click)="openBaggageConditionsDialog()">
             Baggage Conditions
           </div>
-          <div class="utility-link">Share</div>
+          <!-- <div class="utility-link">Share</div> -->
         </div>
       </div>
 
@@ -135,12 +161,70 @@
         <mat-expansion-panel [expanded]="tariffPanelState[1]">
           <div class="tariff-details">
             <h2>Tariff Conditions</h2>
-            <!-- <h3>Tariff: {{ flight.TariffCode || 'N/A' }}</h3> -->
-            <ul>
-              <!-- <li *ngFor="let condition of flight.TariffConditions">
-                {{ condition }}
-              </li> -->
-            </ul>
+            <div *ngIf="BrandOffering.TermsAndConditions as terms">
+              <h2>Terms and Conditions</h2>
+
+              <div>
+                <h3>Baggage Allowance</h3>
+                <div *ngFor="let baggage of terms.termsAndConditionsRef.BaggageAllowance">
+                  <p><strong>Baggage Type:</strong> {{ baggage.baggageType }}</p>
+                  <p><strong>Validating Airline Code:</strong> {{ baggage.validatingAirlineCode }}</p>
+                  <p><strong>URL:</strong> <a [href]="baggage.url" target="_blank">View Policy</a></p>
+                  <div *ngFor="let item of baggage.BaggageItem">
+                    <p><strong>Quantity:</strong> {{ item.quantity }}</p>
+                    <p><strong>Baggage Fee:</strong> {{ item.BaggageFee.value | currency: item.BaggageFee.code }}</p>
+                    <p><strong>Details:</strong> {{ item.Text }}</p>
+                  </div>
+                  <p><strong>Segment Sequence:</strong> {{ baggage.SegmentSequenceList.join(', ') }}</p>
+                </div>
+              </div>
+
+              <div>
+                <h3>Validating Airline</h3>
+                <p *ngFor="let airline of terms.termsAndConditionsRef.ValidatingAirline">
+                  {{ airline.ValidatingAirline }}
+                </p>
+              </div>
+
+              <div>
+                <h3>Ticketing Agency</h3>
+                <div *ngFor="let agency of terms.termsAndConditionsRef.TicketingAgency">
+                  <p><strong>Code:</strong> {{ agency.Code }}</p>
+                  <p><strong>Products:</strong> {{ agency.ProductRef.join(', ') }}</p>
+                </div>
+              </div>
+
+              <div>
+                <h3>Payment Time Limit</h3>
+                <p>{{ terms.termsAndConditionsRef.PaymentTimeLimit | date:'medium' }}</p>
+              </div>
+
+              <div>
+                <h3>Penalties</h3>
+                <div *ngFor="let penalty of terms.termsAndConditionsRef.Penalties">
+                  <div>
+                    <h4>Change</h4>
+                    <div *ngFor="let change of penalty.Change">
+                      <p><strong>Penalty Applies To:</strong> {{ change.PenaltyAppliesTo }}</p>
+                      <div *ngFor="let penaltyAmount of change.Penalty">
+                        <p><strong>Penalty Amount:</strong> {{ penaltyAmount.Amount.value | currency: penaltyAmount.Amount.code }}</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4>Cancel</h4>
+                    <div *ngFor="let cancel of penalty.Cancel">
+                      <p><strong>Penalty Applies To:</strong> {{ cancel.PenaltyAppliesTo }}</p>
+                      <div *ngFor="let penaltyAmount of cancel.Penalty">
+                        <p><strong>Penalty Amount:</strong> {{ penaltyAmount.Amount.value | currency: penaltyAmount.Amount.code }}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
           </div>
         </mat-expansion-panel>
       </mat-accordion>
