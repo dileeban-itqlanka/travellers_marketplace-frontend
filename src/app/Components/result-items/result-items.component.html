@@ -1,5 +1,5 @@
-<div *ngFor="let BrandOption of flight.ProductBrandOptions">
-  <div *ngFor="let BrandOffering of BrandOption.ProductBrandOffering">
+<div *ngFor="let BrandOption of flight.ProductBrandOptions; let i = index">
+  <div *ngFor="let BrandOffering of BrandOption.ProductBrandOffering; let j = index">
     <div class="flight-card">
       <div class="body-container">
         <div class="row">
@@ -8,28 +8,91 @@
               <div class="left-panel">
                 <span class="material-symbols-outlined"> flight_takeoff </span>
                 {{ this.Departure }} - {{ this.Arrival }}
-                <!-- <div class="time">
-                  {{ flight.SearchCriteriaFlight?.departureDate }}
-                </div>
-                <div class="day">
-                  {{ flight.SearchCriteriaFlight?.departureDay || "Unknown" }}
-                </div> -->
               </div>
 
-              <div class="right-panel" (click)="togglePanel(index ?? 0)">
+              <div class="right-panel" (click)="togglePanel(i, j)">
                 Flight Details
                 <span class="material-symbols-outlined">arrow_drop_down</span>
               </div>
             </div>
-            <div
-              class="FareBreakdown"
-              (click)="toggleBreakdownPanel(index ?? 0)"
-            >
+            <!-- <div class="FareBreakdown" (click)="toggleBreakdownPanel(i, j)">
               <div class="text">FareBreakdown</div>
-              <span class="material-symbols-outlined arrow"
-                >arrow_drop_down</span
-              >
-            </div>
+              <span class="material-symbols-outlined arrow">arrow_drop_down</span>
+            </div> -->
+            <mat-accordion class="result-container" #accordion="matAccordion" multi>
+              <mat-expansion-panel [expanded]="panelState[i]?.[j]">
+                <div class="flight-segment" *ngFor="let segment of BrandOption.flightRefs">
+                  <span class="material-symbols-outlined">flight</span>
+                  <div class="segment-details">
+                    <span class="material-symbols-outlined circle">circle</span>
+                    <span class="flight-time">Time: {{ segment.Departure.date }}/{{
+                      segment.Departure.time || "N/A"
+                      }}</span>
+                    <span class="flight-location">Departure: {{ segment.Departure.location || "N/A" }}</span>
+                    <br />
+                    <span class="material-symbols-outlined circle">circle</span>
+                    <span class="flight-time">Time: {{ segment.Arrival.date || "N/A" }}/{{
+                      segment.Arrival.time || "N/A"
+                      }}</span>
+                    <span class="flight-location">Arrival: {{ segment.Arrival.location || "N/A" }}</span>
+                    <div class="flight-details">
+                      <span>Flight duration: {{ segment.duration || "N/A" }}</span>
+                      <br />
+                      <span>Flight distance: {{ segment.distance || "N/A" }}</span>
+                      <br />
+                      <span>
+                        Airline: {{ segment.carrier }} | Flight number:
+                        {{ segment.number }} | Class: {{ segment.Class }} | Terminal {{segment.Arrival.terminal}}
+                      </span>
+                      <br />
+                      <span>Operayting Carrrier: {{ segment.distance || "N/A" }}</span>
+                      <br />
+                      <span>Plane type: {{ segment.equipment }}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="transfer-info">
+                  <span class="material-symbols-outlined">sync_alt</span>
+                  <span>Fare Info</span>
+                </div>
+                <br />
+                <div *ngFor="let info of BrandOffering.Product">
+                  <span>Total Duration {{info.productRef.totalDuration}}</span>
+                  <br />
+                  <span>Quantity {{info.productRef.Quantity}}</span>
+                  <br />
+                  <span style="margin-top: 20px;">Product Segments</span>
+                  <br />
+                  <div *ngFor="let infoflight of info.productRef.FlightSegment">
+                    <span>sequence {{ infoflight.sequence}}</span>
+                    <br />
+                    <span>connectionDuration {{infoflight.connectionDuration || 'NA'}}</span>
+                    <br />
+                    <span>boundFlightsInd {{ infoflight.boundFlightsInd || "false"}}</span>
+                    <br />
+                  </div>
+                  <span style="margin-top: 20px;">PassengerFlight</span>
+                  <div *ngFor="let Passenger of info.productRef.PassengerFlight">
+                    <br />
+                    <span>passengerQuantity {{Passenger.passengerQuantity}}</span>
+                    <br />
+                    <span>passengerTypeCode {{Passenger.passengerTypeCode}}</span>
+                    <br />
+                    <div *ngFor=" let segment of Passenger.FlightProduct">
+                      <br />
+                      <span>Class {{segment.classOfService}}</span>
+                      <br />
+                      <span>Cabin {{segment.cabin}}</span>
+                      <br />
+                      <span>FB Code {{segment.fareBasisCode}}</span>
+                    </div>
+                  </div>
+
+
+                </div>
+              </mat-expansion-panel>
+            </mat-accordion>
           </div>
           <div class="col-lg-3 right-panel">
             <span class="text">{{BrandOffering.Price.CurrencyCode.value}}</span>
@@ -41,10 +104,9 @@
         </div>
 
         <mat-accordion class="tariff-conditions-container">
-          <mat-expansion-panel [expanded]="farebreakdownState[index ?? 0]">
+          <mat-expansion-panel [expanded]="farebreakdownState[i]?.[j]">
             <div class="tariff-details">
               <h2>Fare Breakdown</h2>
-              <!-- <h3>Tariff: {{ flight.TariffCode || "N/A" }}</h3> -->
               <ul>
                 <div *ngFor="let breakdown of BrandOffering.Price.PriceBreakdown" class="price-breakdown">
                   <h3>Passenger: {{ breakdown.requestedPassengerType }} (Quantity: {{ breakdown.quantity }})</h3>
@@ -52,8 +114,10 @@
                   <div class="amount-details">
                     <h4>Amount Details</h4>
                     <p><strong>Currency:</strong> {{ breakdown.Amount.CurrencyCode.value }}</p>
-                    <p><strong>Base Fare:</strong> {{ breakdown.Amount.Base | currency:breakdown.Amount.CurrencyCode.value }}</p>
-                    <p><strong>Total Taxes:</strong> {{ breakdown.Amount.Taxes.TotalTaxes | currency:breakdown.Amount.CurrencyCode.value }}</p>
+                    <p><strong>Base Fare:</strong> {{ breakdown.Amount.Base |
+                      currency:breakdown.Amount.CurrencyCode.value }}</p>
+                    <p><strong>Total Taxes:</strong> {{ breakdown.Amount.Taxes.TotalTaxes |
+                      currency:breakdown.Amount.CurrencyCode.value }}</p>
 
                     <h5>Tax Breakdown:</h5>
                     <ul>
@@ -62,19 +126,23 @@
                       </li>
                     </ul>
 
-                    <p><strong>Total Fees:</strong> {{ breakdown.Amount.Fees.TotalFees | currency:breakdown.Amount.CurrencyCode.value }}</p>
-                    <p><strong>Total Amount:</strong> {{ breakdown.Amount.Total | currency:breakdown.Amount.CurrencyCode.value }}</p>
+                    <p><strong>Total Fees:</strong> {{ breakdown.Amount.Fees.TotalFees |
+                      currency:breakdown.Amount.CurrencyCode.value }}</p>
+                    <p><strong>Total Amount:</strong> {{ breakdown.Amount.Total |
+                      currency:breakdown.Amount.CurrencyCode.value }}</p>
                   </div>
 
                   <div class="surcharges">
                     <h4>Surcharges</h4>
                     <p><strong>Approximate:</strong> {{ breakdown.Surcharges.approximateInd ? 'Yes' : 'No' }}</p>
-                    <p><strong>Total Surcharges:</strong> {{ breakdown.Surcharges.TotalSurcharges | currency:breakdown.Amount.CurrencyCode.value }}</p>
+                    <p><strong>Total Surcharges:</strong> {{ breakdown.Surcharges.TotalSurcharges |
+                      currency:breakdown.Amount.CurrencyCode.value }}</p>
 
                     <h5>Surcharge Breakdown:</h5>
                     <ul>
                       <li *ngFor="let surcharge of breakdown.Surcharges.Surcharge">
-                        Purpose: {{ surcharge.purpose }} - Amount: {{ surcharge.value | currency:surcharge.currencyCode }}
+                        Purpose: {{ surcharge.purpose }} - Amount: {{ surcharge.value | currency:surcharge.currencyCode
+                        }}
                       </li>
                     </ul>
                   </div>
@@ -84,70 +152,21 @@
           </mat-expansion-panel>
         </mat-accordion>
 
-        <mat-accordion class="result-container" #accordion="matAccordion" multi>
-          <mat-expansion-panel [expanded]="panelState[index ?? 0]">
-            <div
-              class="flight-segment"
-              *ngFor="let segment of BrandOption.flightRefs"
-            >
-              <div class="segment-details">
-                <span class="material-symbols-outlined circle">circle</span>
-                <span class="flight-time"
-                  >Time: {{ segment.Departure.date }}/{{
-                    segment.Departure.time || "N/A"
-                  }}</span
-                >
-                <span class="flight-location"
-                  >Departure: {{ segment.Departure.location || "N/A" }}</span
-                >
-                <br />
-                <span class="material-symbols-outlined circle">circle</span>
-                <span class="flight-time"
-                  >Time: {{ segment.Arrival.date || "N/A" }}/{{
-                    segment.Arrival.time || "N/A"
-                  }}</span
-                >
-                <span class="flight-location"
-                  >Arrival: {{ segment.Arrival.location || "N/A" }}</span
-                >
-                <div class="flight-details">
-                  <span class="material-symbols-outlined">flight</span>
-                  <br />
-                  <span>Flight duration: {{ segment.duration || "N/A" }}</span>
-                  <br />
-                  <span>Flight distance: {{ segment.distance || "N/A" }}</span>
-                  <br />
-                  <span>
-                    Airline: {{ segment.carrier }} | Flight number:
-                    {{ segment.number }} | Class: {{ segment.Class }}
-                  </span>
-                  <br />
-                  <span
-                    >Operayting Carrrier: {{ segment.distance || "N/A" }}</span
-                  >
-                  <br />
-                  <span>Plane type: {{ segment.equipment }}</span>
-                </div>
-              </div>
-            </div>
 
-            <div class="transfer-info" *ngIf="flight.TransferTime">
-              <span class="material-symbols-outlined">sync_alt</span>
-              <!-- Transfer time: {{ flight.TransferTime }} -->
-            </div>
-          </mat-expansion-panel>
-        </mat-accordion>
-
+        <br />
         <mat-divider></mat-divider>
       </div>
 
       <div class="footer-container">
         <div class="left-footer">
           <!-- <span class="material-symbols-outlined">work</span> -->
-          <!-- {{ flight.BaggageDetails[0]?.Allowance || 'N/A' }} -->
+          <!-- {{  flight|| 'N/A' }} -->
         </div>
         <div class="right-footer">
-          <div class="utility-link" (click)="toggleTariffPanel()">
+          <div class="utility-link" (click)="toggleBreakdownPanel(i, j)">
+            Fare Details
+          </div>
+          <div class="utility-link" (click)="toggleTariffPanel(i, j)">
             Tariff Conditions
           </div>
           <div class="utility-link" (click)="openBaggageConditionsDialog()">
@@ -158,7 +177,7 @@
       </div>
 
       <mat-accordion class="tariff-conditions-container">
-        <mat-expansion-panel [expanded]="tariffPanelState[1]">
+        <mat-expansion-panel [expanded]="tariffPanelState[i]?.[j]">
           <div class="tariff-details">
             <h2>Tariff Conditions</h2>
             <div *ngIf="BrandOffering.TermsAndConditions as terms">
@@ -207,7 +226,8 @@
                     <div *ngFor="let change of penalty.Change">
                       <p><strong>Penalty Applies To:</strong> {{ change.PenaltyAppliesTo }}</p>
                       <div *ngFor="let penaltyAmount of change.Penalty">
-                        <p><strong>Penalty Amount:</strong> {{ penaltyAmount.Amount.value | currency: penaltyAmount.Amount.code }}</p>
+                        <p><strong>Penalty Amount:</strong> {{ penaltyAmount.Amount.value | currency:
+                          penaltyAmount.Amount.code }}</p>
                       </div>
                     </div>
                   </div>
@@ -217,7 +237,8 @@
                     <div *ngFor="let cancel of penalty.Cancel">
                       <p><strong>Penalty Applies To:</strong> {{ cancel.PenaltyAppliesTo }}</p>
                       <div *ngFor="let penaltyAmount of cancel.Penalty">
-                        <p><strong>Penalty Amount:</strong> {{ penaltyAmount.Amount.value | currency: penaltyAmount.Amount.code }}</p>
+                        <p><strong>Penalty Amount:</strong> {{ penaltyAmount.Amount.value | currency:
+                          penaltyAmount.Amount.code }}</p>
                       </div>
                     </div>
                   </div>

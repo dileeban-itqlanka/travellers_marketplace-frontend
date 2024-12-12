@@ -4,14 +4,18 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatSliderModule } from '@angular/material/slider';
 import { MatSelectModule } from '@angular/material/select';
-import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import { FlightService } from '../../Services/Flight/flight.service';
+import { UtilityService } from '../../Services/Utility/utility.service';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-result-sidebar',
   standalone: true,
   imports: [
     MatIconModule,
+    CommonModule,
     MatButtonModule,
     MatCheckboxModule,
     FormsModule,
@@ -27,8 +31,13 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 export class ResultSidebarComponent {
   readonly airlinesForm: FormGroup;
   private readonly _formBuilder = inject(FormBuilder);
+  toppings = new FormControl('');
+  toppingList: string[] = ['Sri Lankan', 'Qatar', 'Emirates', 'Singapore', 'Fits', 'Air Asia'];
+  airports: any[] = [];
+  form: FormGroup | undefined;
 
-  constructor() {
+
+  constructor(private flightService: FlightService, private utilityService: UtilityService) {
     this.airlinesForm = this._formBuilder.group({
       'AIR INDIA': false,
       'CATHAY PACIFIC': false,
@@ -44,4 +53,24 @@ export class ResultSidebarComponent {
 
     return `${value}`;
   }
+
+  ngOnInit() {
+    this.form = new FormGroup({
+      onewaydeparture: new FormControl(null, Validators.required), // For Airport From
+      onewayarrival: new FormControl(null, Validators.required),   // For Airport To
+    });
+  }
+
+
+  fetch() {
+    this.utilityService.fetchAirports().subscribe(
+      (data) => {
+        this.airports = data;
+      },
+      (error) => {
+        console.error('Error fetching airport data', error);
+      }
+    );
+  }
+
 }

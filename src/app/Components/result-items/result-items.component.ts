@@ -15,6 +15,7 @@ import {
 } from '@angular/material/expansion';
 import { MatDialog } from '@angular/material/dialog';
 import { BaggageConditionsDialogComponent } from '../baggage-conditions-dialog/baggage-conditions-dialog.component';
+import { FlightService } from '../../Services/Flight/flight.service';
 
 @Component({
   selector: 'app-result-items',
@@ -29,13 +30,13 @@ import { BaggageConditionsDialogComponent } from '../baggage-conditions-dialog/b
   styleUrl: './result-items.component.scss',
 })
 export class ResultItemsComponent {
-  @Input() flight: any; // Accept the flight object
-  @Input() index: number | undefined; // Accept the index  @ViewChild('accordion') accordion!: MatAccordion;
+  @Input() flight: any;
+  @Input() index: number | undefined;
   @ViewChild('tariffPanel') tariffPanel!: MatExpansionPanel;
   allPanelsExpanded = false;
-  panelState: boolean[] = [];
-  farebreakdownState: boolean[] = [];
-  tariffPanelState: boolean[] = [];
+  panelState: boolean[][] = []; // Nested array for panel state
+  farebreakdownState: boolean[][] = []; // Nested array for fare breakdown state
+  tariffPanelState: boolean[][] = [];
   flightOptions: any;
   i: number | undefined;
   id: string = "";
@@ -52,8 +53,8 @@ export class ResultItemsComponent {
    this.Departure = this.flightOptions.Departure;
    console.log("arraival", this.Arrival, "Dept", this.Departure);
    console.log("flight-item ", this.index, " data ", this.flightOptions);
-   this.i = this.index;
    this.panelState = new Array(this.flightOptions.length).fill(false);
+   this.farebreakdownState = new Array(this.flightOptions.length).fill(false);
    this.tariffPanelState = new Array(this.flightOptions.length).fill(false);
   }
 
@@ -62,40 +63,22 @@ export class ResultItemsComponent {
     panel.close();
   }
 
-  toggleBreakdownPanel(index: number | undefined): void {
-    if (index === undefined) {
-      console.error('Index is undefined. Cannot toggle panel.');
-      return;
-    }
-    // Ensure that the array is large enough to hold the index
-    if (this.farebreakdownState[index] === undefined) {
-      this.farebreakdownState[index] = false;  // Initialize the state if it's undefined
-    }
-    this.farebreakdownState[index] = !this.farebreakdownState[index];
-  }
-  // togglePanel(): void {
-  //   this.panelState[1] = !this.panelState;
-  // }
-  togglePanel(index: number | undefined): void {
-    if (index === undefined) {
-      console.error('Index is undefined. Cannot toggle panel.');
-      return;
-    }
-    // Toggle the panel state for the given index
-    this.panelState[index] = !this.panelState[index];
+  togglePanel(cardIndex: number, panelIndex: number): void {
+    this.panelState[cardIndex] = this.panelState[cardIndex] || [];
+    this.panelState[cardIndex][panelIndex] = !this.panelState[cardIndex][panelIndex];
   }
 
-  toggleTariffPanel(): void {
-    this.tariffPanelState[1] = !this.tariffPanelState[1];
+  toggleBreakdownPanel(cardIndex: number, panelIndex: number): void {
+    // Ensure the array exists
+    this.farebreakdownState[cardIndex] = this.farebreakdownState[cardIndex] || [];
+    // Toggle the specific breakdown state
+    this.farebreakdownState[cardIndex][panelIndex] = !this.farebreakdownState[cardIndex][panelIndex];
   }
 
-  // togglePanel(index: number): void {
-  //   this.panelState[index] = !this.panelState[index];
-  // }
-
-  // toggleTariffPanel(index: number): void {
-  //   this.tariffPanelState[index] = !this.tariffPanelState[index];
-  // }
+  toggleTariffPanel(cardIndex: number, panelIndex: number): void {
+    this.tariffPanelState[cardIndex] = this.tariffPanelState[cardIndex] || [];
+    this.tariffPanelState[cardIndex][panelIndex] = !this.tariffPanelState[cardIndex][panelIndex];
+  }
 
   openBaggageConditionsDialog(): void {
     const dialogRef = this.dialog.open(BaggageConditionsDialogComponent, {
