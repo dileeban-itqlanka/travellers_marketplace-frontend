@@ -35,6 +35,7 @@ export class ResultSidebarComponent {
   toppingList: string[] = ['Sri Lankan', 'Qatar', 'Emirates', 'Singapore', 'Fits', 'Air Asia'];
   airports: any[] = [];
   form: FormGroup | undefined;
+  maxTransfers: number = 2; // Default value
 
 
   constructor(private flightService: FlightService, private utilityService: UtilityService) {
@@ -56,9 +57,10 @@ export class ResultSidebarComponent {
 
   ngOnInit() {
     this.form = new FormGroup({
-      onewaydeparture: new FormControl(null, Validators.required), // For Airport From
-      onewayarrival: new FormControl(null, Validators.required),   // For Airport To
+      departure: new FormControl(null, Validators.required), // For Airport From
+      destination: new FormControl(null, Validators.required),   // For Airport To
     });
+    this.fetch();
   }
 
 
@@ -66,11 +68,24 @@ export class ResultSidebarComponent {
     this.utilityService.fetchAirports().subscribe(
       (data) => {
         this.airports = data;
+        console.log("airport data", this.airports);
       },
       (error) => {
         console.error('Error fetching airport data', error);
       }
     );
+  }
+
+  incrementTransfers(): void {
+    if (this.maxTransfers < 4) { // Set an upper limit if needed
+      this.maxTransfers++;
+    }
+  }
+
+  decrementTransfers(): void {
+    if (this.maxTransfers > 0) { // Prevent going below 0
+      this.maxTransfers--;
+    }
   }
 
 }
