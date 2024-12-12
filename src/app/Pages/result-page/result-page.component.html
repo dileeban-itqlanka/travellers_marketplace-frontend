@@ -1,21 +1,8 @@
 <div class="result-container">
+  <div class="herofares"></div>
+
   <div class="container">
-    <div class="row">
-      <div class="col-3">
-        <app-result-sidebar></app-result-sidebar>
-      </div>
-      <div class="col-9">
-
-          <!-- <app-option-panel></app-option-panel> -->
-
-          <app-result-content [searchResults]="searchResults"></app-result-content>
-
-          <div class="more-results my-5">
-            No More Results
-          </div>
-
-      </div>
-    </div>
+    <!-- <app-option-panel></app-option-panel> -->
+    <app-result-content [searchResults]="searchResults"></app-result-content>
   </div>
 </div>
-

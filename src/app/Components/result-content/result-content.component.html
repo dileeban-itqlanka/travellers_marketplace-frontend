@@ -1,7 +1,17 @@
-<div class="flight-results">
-  <h2 class="mb-5 mt-4">Available Flights</h2>
-    <app-result-items [flight]="flightOptions" [index]="0"></app-result-items>
-  <!-- <div *ngFor="let flight of flightOptions.CatalogProductOfferings.CatalogProductOffering; let i = index">
-    <app-result-items [flight]="flight" [index]="i"></app-result-items>
-  </div> -->
+<div class="row">
+  <div class="col-3">
+    <app-result-sidebar></app-result-sidebar>
+  </div>
+  <div class="col-9">
+    <div class="flight-results">
+      <h2 class="mb-5 mt-4">Available Flights</h2>
+        <app-result-items [flight]="flightOptions" [index]="0"></app-result-items>
+      <!-- <div *ngFor="let flight of flightOptions.CatalogProductOfferings.CatalogProductOffering; let i = index">
+        <app-result-items [flight]="flight" [index]="i"></app-result-items>
+      </div> -->
+      <div class="more-results my-5">
+        No More Results
+      </div>
+    </div>
+  </div>
 </div>

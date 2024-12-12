@@ -17,6 +17,7 @@ import { ResultItemsComponent } from '../result-items/result-items.component';
 import { BaggageConditionsDialogComponent } from '../baggage-conditions-dialog/baggage-conditions-dialog.component';
 import { Observable } from 'rxjs/internal/Observable';
 import { HttpClient } from '@angular/common/http';
+import { ResultSidebarComponent } from "../result-sidebar/result-sidebar.component";
 
 @Component({
   selector: 'app-result-content',
@@ -26,7 +27,8 @@ import { HttpClient } from '@angular/common/http';
     CommonModule,
     MatDividerModule,
     MatExpansionModule,
-  ],
+    ResultSidebarComponent
+],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './result-content.component.html',
   styleUrls: ['./result-content.component.scss'],

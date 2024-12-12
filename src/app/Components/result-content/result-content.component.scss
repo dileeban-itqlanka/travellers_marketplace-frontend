@@ -3,6 +3,18 @@
   width: 80%;
 }
 
+.more-results{
+  width: 100%;
+  border-radius: 4px;
+  color: orangered;
+  text-align: center;
+  padding: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+
 // .flight-card {
 //   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
 //   border-radius: 4px;
