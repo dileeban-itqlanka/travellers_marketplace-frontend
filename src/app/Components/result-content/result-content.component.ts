@@ -45,25 +45,25 @@ export class ResultContentComponent implements OnInit {
   data$: Observable<any[]> | undefined;
 
   constructor(public dialog: MatDialog, private http: HttpClient) {
-    // this.http.get<any[]>('../../../assets/data.json').subscribe(
-    //   (data) => {
-    //     this.flightOptions = data;
-    //     console.log("Demo data:", this.flightOptions); // Logs the fetched data
-    //   },
-    //   (error) => {
-    //     console.error("Error fetching data:", error); // Logs any errors
-    //   }
-    // );
+    this.http.get<any[]>('../../../assets/data.json').subscribe(
+      (data) => {
+        this.flightOptions = data;
+        console.log("Demo data:", this.flightOptions); // Logs the fetched data
+      },
+      (error) => {
+        console.error("Error fetching data:", error); // Logs any errors
+      }
+    );
   }
 
   ngOnInit(): void {
 
-    if(this.searchResults.CatalogProductOfferingsResponse.Result["@type"] === "Result"){
-      const catalogProductOfferings =  this.searchResults.CatalogProductOfferingsResponse.CatalogProductOfferings?.CatalogProductOffering;
-      this.transactionId = this.searchResults.CatalogProductOfferingsResponse.transactionId;
-      const brandReferenceList = this.searchResults?.CatalogProductOfferingsResponse.ReferenceList?.[3]?.Brand || [];
-      const ReferenceTermsList = this.searchResults?.CatalogProductOfferingsResponse.ReferenceList?.[2]?.TermsAndConditions || [];
-      const ReferenceProductList = this.searchResults?.CatalogProductOfferingsResponse.ReferenceList?.[1]?.Product || [];
+    if(this.flightOptions.CatalogProductOfferingsResponse.Result["@type"] === "Result"){
+      const catalogProductOfferings =  this.flightOptions.CatalogProductOfferingsResponse.CatalogProductOfferings?.CatalogProductOffering;
+      this.transactionId = this.flightOptions.CatalogProductOfferingsResponse.transactionId;
+      const brandReferenceList = this.flightOptions?.CatalogProductOfferingsResponse.ReferenceList?.[3]?.Brand || [];
+      const ReferenceTermsList = this.flightOptions?.CatalogProductOfferingsResponse.ReferenceList?.[2]?.TermsAndConditions || [];
+      const ReferenceProductList = this.flightOptions?.CatalogProductOfferingsResponse.ReferenceList?.[1]?.Product || [];
 
       catalogProductOfferings.forEach((CatalogProductOffering: any) => {
          const flightRefs = CatalogProductOffering?.ProductBrandOptions[0]?.flightRefs || [];
@@ -114,11 +114,6 @@ export class ResultContentComponent implements OnInit {
                   })
                 }
           });
-        // } else {
-        //   console.warn(
-        //     'ProductBrandOffering is not an array or is undefined:',
-        //     productBrandOfferings
-        //   );
         }
        });
        this.flightOptions = this.searchResults.CatalogProductOfferingsResponse;
