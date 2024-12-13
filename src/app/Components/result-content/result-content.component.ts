@@ -48,8 +48,7 @@ export class ResultContentComponent implements OnInit {
     this.http.get<any[]>('../../../assets/data.json').subscribe(
       (data) => {
         this.flightOptions = data;
-        console.log("Demo data:", this.flightOptions); // Logs the fetched data
-      },
+        },
       (error) => {
         console.error("Error fetching data:", error); // Logs any errors
       }
@@ -60,63 +59,65 @@ export class ResultContentComponent implements OnInit {
 
     if(this.flightOptions.CatalogProductOfferingsResponse.Result["@type"] === "Result"){
       const catalogProductOfferings =  this.flightOptions.CatalogProductOfferingsResponse.CatalogProductOfferings?.CatalogProductOffering;
+      // console.log("catalogProductOffering", catalogProductOfferings);
       this.transactionId = this.flightOptions.CatalogProductOfferingsResponse.transactionId;
       const brandReferenceList = this.flightOptions?.CatalogProductOfferingsResponse.ReferenceList?.[3]?.Brand || [];
       const ReferenceTermsList = this.flightOptions?.CatalogProductOfferingsResponse.ReferenceList?.[2]?.TermsAndConditions || [];
       const ReferenceProductList = this.flightOptions?.CatalogProductOfferingsResponse.ReferenceList?.[1]?.Product || [];
 
       catalogProductOfferings.forEach((CatalogProductOffering: any) => {
-         const flightRefs = CatalogProductOffering?.ProductBrandOptions[0]?.flightRefs || [];
-         const referenceListFlight = this.searchResults.CatalogProductOfferingsResponse.ReferenceList?.[0]?.Flight || [];
+        const productBrandOptions = CatalogProductOffering.ProductBrandOptions || [];
+        if (Array.isArray(productBrandOptions) && productBrandOptions[0]) {
+          const flightRefs = productBrandOptions[0].flightRefs || [];
+          const referenceListFlight = this.searchResults.CatalogProductOfferingsResponse.ReferenceList?.[0]?.Flight || [];
 
-          const matchedFlights = Array.isArray(flightRefs)? flightRefs.map((ref: any) =>
-            referenceListFlight.find((flight: any) => flight.id === ref)
-              )
+          const matchedFlights = Array.isArray(flightRefs)
+            ? flightRefs.map((ref: any) => referenceListFlight.find((flight: any) => flight.id === ref))
             : [];
 
-          CatalogProductOffering.MatchedFlights = matchedFlights;
-          // console.log("matchedflights", matchedFlights);
+          productBrandOptions[0].flightRefs = matchedFlights; // Safe assignment
+          console.log("processed flights", productBrandOptions[0].flightRefs);
+          // const productBrandOfferings = CatalogProductOffering?.ProductBrandOptions || [];
 
-          const productBrandOfferings = CatalogProductOffering?.ProductBrandOptions || [];
-          // console.log("brandrefs", productBrandOfferings);
+          //   if (Array.isArray(productBrandOfferings)) {
+          //     productBrandOfferings.forEach((BrandOffering: any) => {
+          //       const BrandReff = BrandOffering?.ProductBrandOffering || [];
 
-            if (Array.isArray(productBrandOfferings)) {
-              productBrandOfferings.forEach((BrandOffering: any) => {
-                // Match brands
-                //  console.log("brandrefsSINGLE", BrandOffering);
+          //       if (Array.isArray(BrandReff)) {
+          //         BrandReff.forEach((brand: any) => {
+          //           if (brand?.Brand) {
+          //             const brandmapref = brand.Brand.BrandRef || "b0";
+          //             const matchedBrand = Array.isArray(brandmapref)
+          //               ? brandmapref.map((ref: any) => brandReferenceList.find((b: any) => b.id === ref))
+          //               : brandReferenceList.find((b: any) => b.id === brandmapref);
 
-                const BrandReff = BrandOffering?.ProductBrandOffering || [];
-                // console.log("brandref code", BrandReff);
+          //             brand.Brand.BrandRef = Array.isArray(matchedBrand) ? matchedBrand : [matchedBrand];
+          //           }
 
-                if (Array.isArray(BrandReff)) {
-                  BrandReff.forEach((brand: any) => {
-                    const brandmapref = brand?.Brand?.BrandRef || "b0";
-                    //  console.log("brand code", brandmapref);
-                    // console.log("brandlist", brandReferenceList);
-                    const matchedBrand = Array.isArray(brandmapref)? brandmapref.map((ref: any) => brandReferenceList.find((brand: any) => brand.id === ref))
-                    : brandReferenceList.find((brand: any) => brand.id === brandmapref); // Fallback for non-array BrandRef
+          //           if (brand?.TermsAndConditions) {
+          //             const TermsRef = brand.TermsAndConditions.termsAndConditionsRef || [];
+          //             const matchedTerm = Array.isArray(TermsRef)
+          //               ? TermsRef.map((ref: any) => ReferenceTermsList.find((term: any) => term.id === ref))
+          //               : ReferenceTermsList.find((term: any) => term.id === TermsRef);
 
-                  // Ensure MatchedBrands is an array, even if a single brand is matched
-                  BrandOffering.MatchedBrands = Array.isArray(matchedBrand) ? matchedBrand : [matchedBrand];
-                  BrandOffering.MatchedBrands = matchedBrand;
+          //             brand.TermsAndConditions.termsAndConditionsRef = matchedTerm;
+          //           }
 
+          //           if (Array.isArray(brand?.Product) && brand.Product[0]) {
+          //             const ProductRef = brand.Product[0].productRef || null;
+          //             const matchedProduct = Array.isArray(ProductRef)
+          //               ? ProductRef.map((ref: any) => ReferenceProductList.find((prod: any) => prod.id === ref))
+          //               : ReferenceProductList.find((prod: any) => prod.id === ProductRef);
 
-                  const TermsRef = brand?.TermsAndConditions?.termsAndConditionsRef || [];
-                  const matchedTerm = Array.isArray(TermsRef)? TermsRef.map((ref: any) => ReferenceTermsList.find((Term: any) => Term.id === ref))
-                  : ReferenceTermsList.find((Term: any) => Term.id === TermsRef);
-                   BrandOffering.MatchedTerms = matchedTerm;
-
-                          // Match products
-                          const ProductRef = brand?.Product?.[0]?.productRef || null;
-                            const matchedProduct = Array.isArray(ProductRef)? ProductRef.map((ref: any) => ReferenceProductList.find((Product: any) => Product.id === ref))
-                            : ReferenceProductList.find((Product: any) => Product.id === ProductRef);
-                          BrandOffering.MatchedProducts = matchedProduct;
-                  })
-                }
-          });
+          //             brand.Product[0].productRef = matchedProduct;
+          //           }
+          //         })
+          //       }
+          // });
         }
        });
        this.flightOptions = this.searchResults.CatalogProductOfferingsResponse;
+       console.log("final data after processing", this.flightOptions);
     }
     else{
       console.log("No Flight Results for your Requirements");

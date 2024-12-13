@@ -1,4 +1,5 @@
-<div *ngFor="let BrandOption of flight.ProductBrandOptions; let i = index">
+<!-- <div *ngFor="let BrandOption of flight.ProductBrandOptions; let i = index">
+
   <div *ngFor="let BrandOffering of BrandOption.ProductBrandOffering; let j = index">
     <div class="flight-card">
       <div class="body-container">
@@ -15,10 +16,6 @@
                 <span class="material-symbols-outlined">arrow_drop_down</span>
               </div>
             </div>
-            <!-- <div class="FareBreakdown" (click)="toggleBreakdownPanel(i, j)">
-              <div class="text">FareBreakdown</div>
-              <span class="material-symbols-outlined arrow">arrow_drop_down</span>
-            </div> -->
             <mat-accordion class="result-container" #accordion="matAccordion" multi>
               <mat-expansion-panel [expanded]="panelState[i]?.[j]">
                 <div class="flight-segment" *ngFor="let segment of BrandOption.flightRefs">
@@ -159,8 +156,6 @@
 
       <div class="footer-container">
         <div class="left-footer">
-          <!-- <span class="material-symbols-outlined">work</span> -->
-          <!-- {{  flight|| 'N/A' }} -->
         </div>
         <div class="right-footer">
           <div class="utility-link" (click)="toggleBreakdownPanel(i, j)">
@@ -172,7 +167,6 @@
           <div class="utility-link" (click)="openBaggageConditionsDialog()">
             Baggage Conditions
           </div>
-          <!-- <div class="utility-link">Share</div> -->
         </div>
       </div>
 
@@ -250,5 +244,13 @@
         </mat-expansion-panel>
       </mat-accordion>
     </div>
+  </div>
+
+
+</div> -->
+
+<div *ngFor="let Productoffering of flight.CatalogProductOfferings.CatalogProductOffering; let i = index">
+  <div *ngFor="let offering of Productoffering.ProductBrandOptions; let j = index">
+    dvdfbfdbd
   </div>
 </div>

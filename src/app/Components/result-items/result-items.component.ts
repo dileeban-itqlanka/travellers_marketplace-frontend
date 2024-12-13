@@ -31,7 +31,6 @@ import { FlightService } from '../../Services/Flight/flight.service';
 })
 export class ResultItemsComponent {
   @Input() flight: any;
-  @Input() index: number | undefined;
   @ViewChild('tariffPanel') tariffPanel!: MatExpansionPanel;
   allPanelsExpanded = false;
   panelState: boolean[][] = []; // Nested array for panel state
@@ -49,7 +48,7 @@ export class ResultItemsComponent {
 
   ngOnInit(): void {
    this.flightOptions = this.flight;
-   console.log("flight-item ", this.index, " data ", this.flightOptions);
+   console.log(" data ", this.flightOptions);
    this.panelState = new Array(this.flightOptions.length).fill(false);
    this.farebreakdownState = new Array(this.flightOptions.length).fill(false);
    this.tariffPanelState = new Array(this.flightOptions.length).fill(false);
