@@ -326,10 +326,13 @@
                 <div class="tariff-details">
                   <h2>Tariff Conditions</h2>
                   <div
-                    *ngFor="let segmentdetail of Productoffering.ProductBrandOptions[j].ProductBrandOffering[
+                    *ngFor="let termdetail of Productoffering.ProductBrandOptions[j].ProductBrandOffering[
                   activeTabs[i]?.[j] ?? 0
                 ]?.TermsAndConditions?.termsAndConditionsRef?.FlightSegment ; let index = index"
-                  ></div>
+                  >
+                  <li></li>
+
+                </div>
                 </div>
               </mat-expansion-panel>
             </mat-accordion>
