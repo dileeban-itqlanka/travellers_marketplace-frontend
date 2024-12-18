@@ -1,6 +1,7 @@
 import { MatButtonModule } from '@angular/material/button';
 import {
   ChangeDetectionStrategy,
+  ChangeDetectorRef,
   Component,
   Input,
   OnInit,
@@ -26,7 +27,7 @@ import {MatTabsModule} from '@angular/material/tabs';
     MatDividerModule,
     CommonModule,
     MatExpansionModule,
-    MatTabsModule
+    MatTabsModule,
   ],
   templateUrl: './result-items.component.html',
   styleUrl: './result-items.component.scss',
@@ -39,15 +40,17 @@ export class ResultItemsComponent {
   panelState: boolean[][] = []; // Nested array for panel state
   farebreakdownState: boolean[][] = []; // Nested array for fare breakdown state
   tariffPanelState: boolean[][] = [];
+  activeTabs: number[][] = [];  // For tracking active tabs
   flightOptions: any;
   i: number | undefined;
   id: string = "";
   Departure: undefined;
   Arrival: undefined;
   Brand: any;
+  activeProductDetail: any;
 
 
-  constructor(public dialog: MatDialog) {}
+  constructor(public dialog: MatDialog, private cdr: ChangeDetectorRef) {}
 
   ngOnInit(): void {
    this.flightOptions = this.flight.CatalogProductOfferingsResponse;
@@ -55,6 +58,11 @@ export class ResultItemsComponent {
    this.panelState = new Array(this.flightOptions.length).fill(false);
    this.farebreakdownState = new Array(this.flightOptions.length).fill(false);
    this.tariffPanelState = new Array(this.flightOptions.length).fill(false);
+
+   this.activeTabs = this.flightOptions.CatalogProductOfferings.CatalogProductOffering.map(
+    (offering: any) =>
+      offering.ProductBrandOptions.map(() => 0) // Default to the first tab for each card
+  );
   }
 
   closePanel(panel: MatExpansionPanel, event: MouseEvent): void {
@@ -87,10 +95,9 @@ export class ResultItemsComponent {
     });
   }
 
-  Productoffering: any = 'P30M'; // Example value
-
-  logAndReturn(value: any) {
-    console.log('Productoffering:', value);
-    return value;
+  setActiveTab(cardIndex: number, groupIndex: number, tabIndex: number): void {
+    this.activeTabs[cardIndex] = this.activeTabs[cardIndex] || [];
+    this.activeTabs[cardIndex][groupIndex] = tabIndex; // Set the active tab index for the group
   }
+
 }
