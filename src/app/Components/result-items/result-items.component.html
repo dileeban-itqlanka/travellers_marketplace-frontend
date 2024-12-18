@@ -248,9 +248,379 @@
 
 
 </div> -->
+<!-- <div
+  *ngFor="
+    let Productoffering of flightOptions.CatalogProductOfferings
+      .CatalogProductOffering;
+    let i = index
+  "
+>
+  <div
+    *ngFor="let offering of Productoffering.ProductBrandOptions; let j = index"
+  >
+    <ul class="nav nav-tabs" id="productTabs-{{ i }}" role="tablist">
+      <li
+        class="nav-item"
+        *ngFor="
+          let productdetail of offering.ProductBrandOffering;
+          let a = index
+        "
+        role="presentation"
+      >
+        <button
+          class="nav-link"
+          [class.active]="j === 0"
+          id="tab-{{ i }}-{{ j }}-tab"
+          data-bs-toggle="tab"
+          [attr.data-bs-target]="'#tab-{{i}}-{{j}}'"
+          type="button"
+          role="tab"
+          [attr.aria-controls]="'tab-{{i}}-{{j}}'"
+          [attr.aria-selected]="j === 0 ? 'true' : 'false'"
+        >
+          {{ offering.Name }}
+        </button>
+      </li>
+    </ul>
 
-<div *ngFor="let Productoffering of flight.CatalogProductOfferings.CatalogProductOffering; let i = index">
+    <div class="tab-content" id="productTabsContent-{{ i }}">
+      <div
+        class="tab-pane fade"
+        *ngFor="
+          let offering of Productoffering.ProductBrandOptions;
+          let x = index
+        "
+        [class.show]="x === 0"
+        [class.active]="x === 0"
+        id="tab-{{ i }}-{{ x }}"
+        role="tabpanel"
+        [attr.aria-labelledby]="'tab-{{i}}-{{x}}-tab'"
+      >
+        <div class="flight-card">
+          <div class="body-container">
+            <div class="row">
+              <div class="col-lg-9 left-panel">
+                <div class="dept-info">
+                  <div class="left-panel">
+                    <span class="material-symbols-outlined">
+                      flight_takeoff
+                    </span>
+                    {{ Productoffering.Departure }} -
+                    {{ Productoffering.Arrival }} {{ x }}
+                  </div>
+
+                  <div class="right-panel" (click)="togglePanel(i, j)">
+                    Flight Details
+                    <span class="material-symbols-outlined"
+                      >arrow_drop_down</span
+                    >
+                  </div>
+                </div>
+                <mat-accordion
+                  class="result-container"
+                  #accordion="matAccordion"
+                  multi
+                >
+                  <mat-expansion-panel [expanded]="panelState[i]?.[j]">
+                    <div
+                      class="flight-segment"
+                      *ngFor="let segment of offering.flightRefs"
+                    >
+                      <span class="material-symbols-outlined">flight</span>
+                      <div class="segment-details">
+                        <span class="material-symbols-outlined circle"
+                          >circle</span
+                        >
+                        <span class="flight-time"
+                          >Time: {{ segment.Departure?.date }}/{{
+                            segment.Departure?.time || "N/A"
+                          }}</span
+                        >
+                        <span class="flight-location"
+                          >Departure:
+                          {{ segment.Departure?.location || "N/A" }}</span
+                        >
+                        <br />
+                        <span class="material-symbols-outlined circle"
+                          >circle</span
+                        >
+                        <span class="flight-time"
+                          >Time: {{ segment.Arrival?.date || "N/A" }}/{{
+                            segment.Arrival?.time || "N/A"
+                          }}</span
+                        >
+                        <span class="flight-location"
+                          >Arrival:
+                          {{ segment.Arrival?.location || "N/A" }}</span
+                        >
+                        <div class="flight-details">
+                          <span
+                            >Flight duration:
+                            {{ segment.duration || "N/A" }}</span
+                          >
+                          <br />
+                          <span
+                            >Flight distance:
+                            {{ segment.distance || "N/A" }}</span
+                          >
+                          <br />
+                          <span>
+                            Airline: {{ segment.carrier }} | Flight number:
+                            {{ segment.number }} | Class: {{ segment.Class }} |
+                            Terminal {{ segment.Arrival?.terminal }}
+                          </span>
+                          <br />
+                          <span
+                            >Operayting Carrrier:
+                            {{ segment.distance || "N/A" }}</span
+                          >
+                          <br />
+                          <span>Plane type: {{ segment.equipment }}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="transfer-info">
+                      <span class="material-symbols-outlined">sync_alt</span>
+                      <span>Fare Info</span>
+                    </div>
+                    <br />
+
+
+                    <div class="flight-details">
+                      <span
+                        >Total Duration:
+                        {{ offering.Product?.[0]?.productRef?.totalDuration || 'N/A' }}</span
+                      >
+                      <br />
+                      <br />
+                      <span style="margin-top: 20px">Product Segments</span>
+                      <br />
+                    </div>
+                  </mat-expansion-panel>
+                </mat-accordion>
+              </div>
+              <div class="col-lg-3 right-panel">
+                <button mat-raised-button color="primary">CHOOSE FLIGHT</button>
+              </div>
+            </div>
+
+            <mat-accordion class="tariff-conditions-container">
+              <mat-expansion-panel [expanded]="farebreakdownState[i]?.[j]">
+                <div class="tariff-details">
+                  <h2>Fare Breakdown</h2>
+                  <ul></ul>
+                </div>
+              </mat-expansion-panel>
+            </mat-accordion>
+
+            <br />
+            <mat-divider></mat-divider>
+          </div>
+
+          <div class="footer-container">
+            <div class="left-footer"></div>
+            <div class="right-footer">
+              <div class="utility-link" (click)="toggleBreakdownPanel(i, j)">
+                Fare Details
+              </div>
+              <div class="utility-link" (click)="toggleTariffPanel(i, j)">
+                Tariff Conditions
+              </div>
+              <div class="utility-link" (click)="openBaggageConditionsDialog()">
+                Baggage Conditions
+              </div>
+            </div>
+          </div>
+
+          <mat-accordion class="tariff-conditions-container">
+            <mat-expansion-panel [expanded]="tariffPanelState[i]?.[j]">
+              <div class="tariff-details">
+                <h2>Tariff Conditions</h2>
+              </div>
+            </mat-expansion-panel>
+          </mat-accordion>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+
+
+<div
+  *ngFor="let Productoffering of flightOptions.CatalogProductOfferings.CatalogProductOffering; let i = index"
+>
+  <!-- Card for each ProductBrandOptions -->
   <div *ngFor="let offering of Productoffering.ProductBrandOptions; let j = index">
-    dvdfbfdbd
+    <div class="card">
+      <!-- Navigation Tabs for ProductBrandOffering -->
+      <ul class="nav nav-tabs" id="productTabs-{{ i }}-{{ j }}" role="tablist">
+        <li
+          class="nav-item"
+          *ngFor="let productdetail of offering.ProductBrandOffering; let a = index"
+          role="presentation"
+        >
+          <button
+            class="nav-link"
+            [class.active]="a === 0"
+            id="tab-{{ i }}-{{ j }}-{{ a }}-tab"
+            data-bs-toggle="tab"
+            [attr.data-bs-target]="'#tab-{{i}}-{{j}}-{{a}}'"
+            type="button"
+            role="tab"
+            [attr.aria-controls]="'tab-{{i}}-{{j}}-{{a}}'"
+            [attr.aria-selected]="a === 0 ? 'true' : 'false'"
+          >
+            {{ productdetail.Brand?.BrandRef[0]?.name || 'Basic ' + (a + 1) }}
+          </button>
+        </li>
+      </ul>
+
+      <!-- Tab Content for ProductBrandOffering -->
+      <div
+        class="tab-content"
+        id="productTabsContent-{{ i }}-{{ j }}"
+      >
+        <div
+          class="tab-pane fade"
+          *ngFor="let productdetail of offering.ProductBrandOffering; let a = index"
+          [class.show]="a === 0"
+          [class.active]="a === 0"
+          id="tab-{{ i }}-{{ j }}-{{ a }}"
+          role="tabpanel"
+          [attr.aria-labelledby]="'tab-{{i}}-{{j}}-{{a}}-tab'"
+        >
+        <div class="flight-card">
+          <div class="body-container">
+            <div class="row">
+              <div class="col-lg-9 left-panel">
+                <div class="dept-info">
+                  <div class="left-panel">
+                    <span class="material-symbols-outlined">
+                      flight_takeoff
+                    </span>
+                    {{ Productoffering.Departure }} -
+                    {{ Productoffering.Arrival }}
+                  </div>
+
+                  <div class="right-panel" (click)="togglePanel(i, j)">
+                    Flight Details
+                    <span class="material-symbols-outlined"
+                      >arrow_drop_down</span
+                    >
+                  </div>
+                </div>
+                <mat-accordion
+                  class="result-container"
+                  #accordion="matAccordion"
+                  multi
+                >
+                  <mat-expansion-panel [expanded]="panelState[i]?.[j]">
+                    <div
+                      class="flight-segment"
+                      *ngFor="let segment of offering.flightRefs let o = index"
+                    >
+                      <span class="material-symbols-outlined">flight</span>
+                      <span style="margin-left: 20px;">Segment {{o+1}}</span>
+                      <div class="segment-details">
+                        <span class="material-symbols-outlined circle"
+                          >circle</span
+                        >
+                        <span class="flight-time"
+                          >Time: {{ segment.Departure?.date }}/{{
+                            segment.Departure?.time || "N/A"
+                          }}</span
+                        >
+                        <span class="flight-location"
+                          >Departure:
+                          {{ segment.Departure?.location || "N/A" }}</span
+                        >
+                        <br />
+                        <span class="material-symbols-outlined circle"
+                          >circle</span
+                        >
+                        <span class="flight-time"
+                          >Time: {{ segment.Arrival?.date || "N/A" }}/{{
+                            segment.Arrival?.time || "N/A"
+                          }}</span
+                        >
+                        <span class="flight-location"
+                          >Arrival:
+                          {{ segment.Arrival?.location || "N/A" }}</span
+                        >
+                        <div class="flight-details">
+                          <span
+                            >Flight duration:
+                            {{ segment.duration || "N/A" }}</span
+                          >
+                          <br />
+                          <span
+                            >Flight distance:
+                            {{ segment.distance || "N/A" }}</span
+                          >
+                          <br />
+                          <span>
+                            Airline: {{ segment.carrier }} | Flight number:
+                            {{ segment.number }} | Class: {{ segment.Class }} |
+                            Terminal {{ segment.Arrival?.terminal }}
+                          </span>
+                          <br />
+                          <span
+                            >Operayting Carrrier:
+                            {{ segment.distance || "N/A" }}</span
+                          >
+                          <br />
+                          <span>Plane type: {{ segment.equipment }}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </mat-expansion-panel>
+                </mat-accordion>
+              </div>
+              <div class="col-lg-3 right-panel">
+                <button mat-raised-button color="primary">CHOOSE FLIGHT</button>
+              </div>
+            </div>
+
+            <mat-accordion class="tariff-conditions-container">
+              <mat-expansion-panel [expanded]="farebreakdownState[i]?.[j]">
+                <div class="tariff-details">
+                  <h2>Fare Breakdown</h2>
+                  <ul></ul>
+                </div>
+              </mat-expansion-panel>
+            </mat-accordion>
+
+            <br />
+            <mat-divider></mat-divider>
+          </div>
+
+          <div class="footer-container">
+            <div class="left-footer"></div>
+            <div class="right-footer">
+              <div class="utility-link" (click)="toggleBreakdownPanel(i, j)">
+                Fare Details
+              </div>
+              <div class="utility-link" (click)="toggleTariffPanel(i, j)">
+                Tariff Conditions
+              </div>
+              <div class="utility-link" (click)="openBaggageConditionsDialog()">
+                Baggage Conditions
+              </div>
+            </div>
+          </div>
+
+          <mat-accordion class="tariff-conditions-container">
+            <mat-expansion-panel [expanded]="tariffPanelState[i]?.[j]">
+              <div class="tariff-details">
+                <h2>Tariff Conditions</h2>
+              </div>
+            </mat-expansion-panel>
+          </mat-accordion>
+        </div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>

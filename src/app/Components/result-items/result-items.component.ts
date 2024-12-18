@@ -16,6 +16,7 @@ import {
 import { MatDialog } from '@angular/material/dialog';
 import { BaggageConditionsDialogComponent } from '../baggage-conditions-dialog/baggage-conditions-dialog.component';
 import { FlightService } from '../../Services/Flight/flight.service';
+import {MatTabsModule} from '@angular/material/tabs';
 
 @Component({
   selector: 'app-result-items',
@@ -25,11 +26,13 @@ import { FlightService } from '../../Services/Flight/flight.service';
     MatDividerModule,
     CommonModule,
     MatExpansionModule,
+    MatTabsModule
   ],
   templateUrl: './result-items.component.html',
   styleUrl: './result-items.component.scss',
 })
 export class ResultItemsComponent {
+[x: string]: any;
   @Input() flight: any;
   @ViewChild('tariffPanel') tariffPanel!: MatExpansionPanel;
   allPanelsExpanded = false;
@@ -47,7 +50,7 @@ export class ResultItemsComponent {
   constructor(public dialog: MatDialog) {}
 
   ngOnInit(): void {
-   this.flightOptions = this.flight;
+   this.flightOptions = this.flight.CatalogProductOfferingsResponse;
    console.log(" data ", this.flightOptions);
    this.panelState = new Array(this.flightOptions.length).fill(false);
    this.farebreakdownState = new Array(this.flightOptions.length).fill(false);
@@ -82,5 +85,12 @@ export class ResultItemsComponent {
       maxHeight: '100vh',
       panelClass: 'custom-dialog-container',
     });
+  }
+
+  Productoffering: any = 'P30M'; // Example value
+
+  logAndReturn(value: any) {
+    console.log('Productoffering:', value);
+    return value;
   }
 }

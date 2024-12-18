@@ -82,9 +82,9 @@
     </mat-tab>
   </mat-tab-group> -->
 
+
   <!-- Airports -->
-  <div class="section">
-    <!-- Airport From -->
+  <div class="section" [formGroup]="form">
     <mat-form-field appearance="outline">
       <mat-label>Airport From</mat-label>
       <mat-select formControlName="departure">

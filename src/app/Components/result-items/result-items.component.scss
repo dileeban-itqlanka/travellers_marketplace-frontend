@@ -1,8 +1,17 @@
+.card{
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
+    margin: 20px 0px;
+    padding: 20px;
+    background-color: white;
+}
+
 .flight-card {
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+  // box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
   border-radius: 4px;
-  margin: 20px 0px;
+  margin: 0px;
   padding: 20px;
+  background-color: white;
 
   .options-header {
     display: flex;
@@ -32,7 +41,7 @@
         flex-direction: row;
         justify-content: space-between;
         margin: 8px;
-        background-color: #f2f2f2;
+        // background-color: #f2f2f2;
         border-radius: 12px;
         padding: 4px 12px;
         height: 40px;
@@ -253,4 +262,75 @@
       }
     }
   }
+}
+
+
+
+
+/**/
+/* Styling for the tab container */
+.nav-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  border-bottom: 2px solid #ddd;
+  overflow-x: auto;
+  padding: 10px 0;
+  margin-bottom: 15px;
+}
+
+/* Styling for each tab item */
+.nav-item {
+  margin-right: 5px;
+}
+
+.nav-link {
+  font-size: 14px;
+  padding: 10px 15px;
+  text-align: center;
+  text-transform: capitalize;
+  color: #001b3f;
+  background-color: #f8f9fa;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.nav-link.active {
+  background-color: #001b3f;
+  color: #fff;
+  border-color: #001b3f;
+}
+
+.nav-link:hover {
+  background-color: #e9ecef;
+  color: #001b3f;
+}
+
+/* Add responsiveness */
+.nav-tabs::-webkit-scrollbar {
+  height: 6px;
+}
+
+.nav-tabs::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 3px;
+}
+
+.nav-tabs::-webkit-scrollbar-thumb:hover {
+  background-color: #aaa;
+}
+
+.nav-tabs {
+  scrollbar-width: thin;
+  scrollbar-color: #ccc transparent;
+}
+
+.nav-tabs .nav-link {
+  flex-shrink: 0;
+}
+
+/* Adjust active tab size */
+.nav-link.active {
+  font-weight: bold;
+  padding: 10px 20px;
 }

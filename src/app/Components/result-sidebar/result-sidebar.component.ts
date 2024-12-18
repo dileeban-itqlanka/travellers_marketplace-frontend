@@ -48,8 +48,8 @@ export class ResultSidebarComponent {
     'Air Asia',
   ];
   airports: any[] = [];
-  form: FormGroup | undefined;
   maxTransfers: number = 2; // Default value
+  form: FormGroup;
 
   constructor(
     private flightService: FlightService,
@@ -62,6 +62,11 @@ export class ResultSidebarComponent {
       EMIRATES: false,
       'ETIHAD AIRWAYS': false,
     });
+    this.form = new FormGroup({
+      departure: new FormControl(null, Validators.required), // For Airport From
+      destination: new FormControl(null, Validators.required), // For Airport To
+    });
+    this.fetch();
   }
   checked: any;
   formatLabel(value: number): string {
@@ -70,14 +75,6 @@ export class ResultSidebarComponent {
     }
 
     return `${value}`;
-  }
-
-  ngOnInit() {
-    this.form = new FormGroup({
-      departure: new FormControl(null, Validators.required), // For Airport From
-      destination: new FormControl(null, Validators.required), // For Airport To
-    });
-    this.fetch();
   }
 
   fetch() {

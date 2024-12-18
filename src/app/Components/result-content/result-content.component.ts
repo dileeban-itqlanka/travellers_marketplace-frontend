@@ -45,25 +45,24 @@ export class ResultContentComponent implements OnInit {
   data$: Observable<any[]> | undefined;
 
   constructor(public dialog: MatDialog, private http: HttpClient) {
-    this.http.get<any[]>('../../../assets/data.json').subscribe(
-      (data) => {
-        this.flightOptions = data;
-        },
-      (error) => {
-        console.error("Error fetching data:", error); // Logs any errors
-      }
-    );
+    // this.http.get<any[]>('../../../assets/data.json').subscribe(
+    //   (data) => {
+    //     this.flightOptions = data;
+    //     },
+    //   (error) => {
+    //     console.error("Error fetching data:", error); // Logs any errors
+    //   }
+    // );
   }
 
   ngOnInit(): void {
 
-    if(this.flightOptions.CatalogProductOfferingsResponse.Result["@type"] === "Result"){
-      const catalogProductOfferings =  this.flightOptions.CatalogProductOfferingsResponse.CatalogProductOfferings?.CatalogProductOffering;
-      // console.log("catalogProductOffering", catalogProductOfferings);
-      this.transactionId = this.flightOptions.CatalogProductOfferingsResponse.transactionId;
-      const brandReferenceList = this.flightOptions?.CatalogProductOfferingsResponse.ReferenceList?.[3]?.Brand || [];
-      const ReferenceTermsList = this.flightOptions?.CatalogProductOfferingsResponse.ReferenceList?.[2]?.TermsAndConditions || [];
-      const ReferenceProductList = this.flightOptions?.CatalogProductOfferingsResponse.ReferenceList?.[1]?.Product || [];
+    if(this.searchResults.CatalogProductOfferingsResponse.Result["@type"] === "Result"){
+      const catalogProductOfferings =  this.searchResults.CatalogProductOfferingsResponse.CatalogProductOfferings?.CatalogProductOffering;
+      this.transactionId = this.searchResults.CatalogProductOfferingsResponse.transactionId;
+      const brandReferenceList = this.searchResults?.CatalogProductOfferingsResponse.ReferenceList?.[3]?.Brand || [];
+      const ReferenceTermsList = this.searchResults?.CatalogProductOfferingsResponse.ReferenceList?.[2]?.TermsAndConditions || [];
+      const ReferenceProductList = this.searchResults?.CatalogProductOfferingsResponse.ReferenceList?.[1]?.Product || [];
 
       catalogProductOfferings.forEach((CatalogProductOffering: any) => {
         const productBrandOptions = CatalogProductOffering.ProductBrandOptions || [];
@@ -76,47 +75,47 @@ export class ResultContentComponent implements OnInit {
             : [];
 
           productBrandOptions[0].flightRefs = matchedFlights; // Safe assignment
-          console.log("processed flights", productBrandOptions[0].flightRefs);
-          // const productBrandOfferings = CatalogProductOffering?.ProductBrandOptions || [];
+          const productBrandOfferings = CatalogProductOffering?.ProductBrandOptions || [];
 
-          //   if (Array.isArray(productBrandOfferings)) {
-          //     productBrandOfferings.forEach((BrandOffering: any) => {
-          //       const BrandReff = BrandOffering?.ProductBrandOffering || [];
+            if (Array.isArray(productBrandOfferings)) {
+              productBrandOfferings.forEach((BrandOffering: any) => {
+                const BrandReff = BrandOffering?.ProductBrandOffering || [];
 
-          //       if (Array.isArray(BrandReff)) {
-          //         BrandReff.forEach((brand: any) => {
-          //           if (brand?.Brand) {
-          //             const brandmapref = brand.Brand.BrandRef || "b0";
-          //             const matchedBrand = Array.isArray(brandmapref)
-          //               ? brandmapref.map((ref: any) => brandReferenceList.find((b: any) => b.id === ref))
-          //               : brandReferenceList.find((b: any) => b.id === brandmapref);
+                if (Array.isArray(BrandReff)) {
+                  BrandReff.forEach((brand: any) => {
+                    if (brand?.Brand) {
+                      const brandmapref = brand.Brand.BrandRef || "b0";
+                      const matchedBrand = Array.isArray(brandmapref)
+                        ? brandmapref.map((ref: any) => brandReferenceList.find((b: any) => b.id === ref))
+                        : brandReferenceList.find((b: any) => b.id === brandmapref);
 
-          //             brand.Brand.BrandRef = Array.isArray(matchedBrand) ? matchedBrand : [matchedBrand];
-          //           }
+                      brand.Brand.BrandRef = Array.isArray(matchedBrand) ? matchedBrand : [matchedBrand];
+                    }
 
-          //           if (brand?.TermsAndConditions) {
-          //             const TermsRef = brand.TermsAndConditions.termsAndConditionsRef || [];
-          //             const matchedTerm = Array.isArray(TermsRef)
-          //               ? TermsRef.map((ref: any) => ReferenceTermsList.find((term: any) => term.id === ref))
-          //               : ReferenceTermsList.find((term: any) => term.id === TermsRef);
+                    if (brand?.TermsAndConditions) {
+                      const TermsRef = brand.TermsAndConditions.termsAndConditionsRef || [];
+                      const matchedTerm = Array.isArray(TermsRef)
+                        ? TermsRef.map((ref: any) => ReferenceTermsList.find((term: any) => term.id === ref))
+                        : ReferenceTermsList.find((term: any) => term.id === TermsRef);
 
-          //             brand.TermsAndConditions.termsAndConditionsRef = matchedTerm;
-          //           }
+                      brand.TermsAndConditions.termsAndConditionsRef = matchedTerm;
+                    }
 
-          //           if (Array.isArray(brand?.Product) && brand.Product[0]) {
-          //             const ProductRef = brand.Product[0].productRef || null;
-          //             const matchedProduct = Array.isArray(ProductRef)
-          //               ? ProductRef.map((ref: any) => ReferenceProductList.find((prod: any) => prod.id === ref))
-          //               : ReferenceProductList.find((prod: any) => prod.id === ProductRef);
+                    if (Array.isArray(brand?.Product) && brand.Product[0]) {
+                      const ProductRef = brand.Product[0].productRef || null;
+                      const matchedProduct = Array.isArray(ProductRef)
+                        ? ProductRef.map((ref: any) => ReferenceProductList.find((prod: any) => prod.id === ref))
+                        : ReferenceProductList.find((prod: any) => prod.id === ProductRef);
 
-          //             brand.Product[0].productRef = matchedProduct;
-          //           }
-          //         })
-          //       }
-          // });
+                      brand.Product[0].productRef = matchedProduct;
+                    }
+                  })
+                }
+          });
+        }
         }
        });
-       this.flightOptions = this.searchResults.CatalogProductOfferingsResponse;
+       this.flightOptions = this.searchResults;
        console.log("final data after processing", this.flightOptions);
     }
     else{
