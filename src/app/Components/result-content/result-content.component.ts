@@ -43,17 +43,10 @@ export class ResultContentComponent implements OnInit {
   @Input() searchResults: any;
   transactionId: any;
   data$: Observable<any[]> | undefined;
+  allFlights: any[] = []; // Original flight data
 
-  constructor(public dialog: MatDialog, private http: HttpClient) {
-    // this.http.get<any[]>('../../../assets/data.json').subscribe(
-    //   (data) => {
-    //     this.flightOptions = data;
-    //     },
-    //   (error) => {
-    //     console.error("Error fetching data:", error); // Logs any errors
-    //   }
-    // );
-  }
+
+  constructor(public dialog: MatDialog, private http: HttpClient) {}
 
   ngOnInit(): void {
 
@@ -88,7 +81,6 @@ export class ResultContentComponent implements OnInit {
                       const matchedBrand = Array.isArray(brandmapref)
                         ? brandmapref.map((ref: any) => brandReferenceList.find((b: any) => b.id === ref))
                         : brandReferenceList.find((b: any) => b.id === brandmapref);
-
                       brand.Brand.BrandRef = Array.isArray(matchedBrand) ? matchedBrand : [matchedBrand];
                     }
 
@@ -97,7 +89,6 @@ export class ResultContentComponent implements OnInit {
                       const matchedTerm = Array.isArray(TermsRef)
                         ? TermsRef.map((ref: any) => ReferenceTermsList.find((term: any) => term.id === ref))
                         : ReferenceTermsList.find((term: any) => term.id === TermsRef);
-
                       brand.TermsAndConditions.termsAndConditionsRef = matchedTerm;
                     }
 
@@ -106,7 +97,6 @@ export class ResultContentComponent implements OnInit {
                       const matchedProduct = Array.isArray(ProductRef)
                         ? ProductRef.map((ref: any) => ReferenceProductList.find((prod: any) => prod.id === ref))
                         : ReferenceProductList.find((prod: any) => prod.id === ProductRef);
-
                       brand.Product[0].productRef = matchedProduct;
                     }
                   })
@@ -121,5 +111,18 @@ export class ResultContentComponent implements OnInit {
     else{
       console.log("No Flight Results for your Requirements");
     }
+  }
+  updateFilters(filters: any) {
+    this.searchResults = this.allFlights.filter((flight) => {
+      const matchesAirline = filters.airlines.length
+        ? filters.airlines.includes(flight.airline)
+        : true;
+      const matchesAirport = filters.airports.length
+        ? filters.airports.includes(flight.departureAirport)
+        : true;
+      const matchesTransfers =
+        flight.transfers <= filters.maxTransfers;
+      return matchesAirline && matchesAirport && matchesTransfers;
+    });
   }
 }

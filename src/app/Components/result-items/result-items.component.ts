@@ -35,6 +35,7 @@ import {MatTabsModule} from '@angular/material/tabs';
 export class ResultItemsComponent {
 [x: string]: any;
   @Input() flight: any;
+  @Input() filteredData: any[] = [];
   @ViewChild('tariffPanel') tariffPanel!: MatExpansionPanel;
   allPanelsExpanded = false;
   panelState: boolean[][] = []; // Nested array for panel state

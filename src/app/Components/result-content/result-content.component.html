@@ -1,14 +1,17 @@
 <div class="row">
   <div class="col-3">
-    <app-result-sidebar></app-result-sidebar>
+    <!-- Sidebar -->
+    <app-result-sidebar
+      (filtersChanged)="updateFilters($event)"
+    ></app-result-sidebar>
   </div>
   <div class="col-9">
     <div class="flight-results">
       <h2 class="mb-5 mt-4">Available Flights</h2>
-        <app-result-items [flight]="flightOptions"></app-result-items>
-      <div class="more-results my-5">
-        No More Results
-      </div>
+      <!-- <app-result-items [flight]="flightOptions"></app-result-items> -->
+      <!-- Result Items -->
+      <app-result-items [flight]="searchResults"></app-result-items>
+      <div class="more-results my-5">No More Results</div>
     </div>
   </div>
 </div>

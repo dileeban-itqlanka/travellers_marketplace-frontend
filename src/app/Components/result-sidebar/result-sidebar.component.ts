@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, inject, Output } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTabsModule } from '@angular/material/tabs';
@@ -37,6 +37,7 @@ import { CommonModule } from '@angular/common';
 })
 export class ResultSidebarComponent {
   readonly airlinesForm: FormGroup;
+  @Output() filtersChanged = new EventEmitter<any>();
   private readonly _formBuilder = inject(FormBuilder);
   toppings = new FormControl('');
   toppingList: string[] = [
@@ -50,6 +51,8 @@ export class ResultSidebarComponent {
   airports: any[] = [];
   maxTransfers: number = 2; // Default value
   form: FormGroup;
+  selectedAirports: string[] = [];
+
 
   constructor(
     private flightService: FlightService,
@@ -88,17 +91,30 @@ export class ResultSidebarComponent {
     );
   }
 
+  emitFilters() {
+    const airlines = Object.keys(this.airlinesForm.value).filter(
+      (key) => this.airlinesForm.value[key]
+    );
+    const filters = {
+      airlines,
+      airports: this.selectedAirports,
+      maxTransfers: this.maxTransfers,
+    };
+    this.filtersChanged.emit(filters);
+  }
+
+
   incrementTransfers(): void {
     if (this.maxTransfers < 4) {
-      // Set an upper limit if needed
       this.maxTransfers++;
+      this.emitFilters();
     }
   }
 
   decrementTransfers(): void {
     if (this.maxTransfers > 0) {
-      // Prevent going below 0
       this.maxTransfers--;
+      this.emitFilters();
     }
   }
 }

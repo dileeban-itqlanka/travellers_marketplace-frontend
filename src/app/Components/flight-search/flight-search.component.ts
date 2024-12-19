@@ -19,12 +19,12 @@ import { Router, RouterModule } from '@angular/router';
 import { ResultPageComponent } from '../../Pages/result-page/result-page.component';
 import { FlightService } from '../../Services/Flight/flight.service';
 import { HttpClient } from '@angular/common/http';
+import { LoaderComponent } from '../loader/loader.component';
 
 @Component({
   selector: 'app-flight-search',
   standalone: true,
   imports: [
-    ResultPageComponent,
     RouterModule,
     MatDatepickerModule,
     MatNativeDateModule,
@@ -33,7 +33,9 @@ import { HttpClient } from '@angular/common/http';
     ReactiveFormsModule,
     MatSelectModule,
     CommonModule,
-  ],
+    LoaderComponent,
+    ResultPageComponent
+],
   templateUrl: './flight-search.component.html',
   styleUrl: './flight-search.component.scss',
 })
@@ -49,6 +51,7 @@ export class FlightSearchComponent implements OnInit {
   selectedClass = 'Economy';
   isDropdownOpen = false;
   isReturnDropdownOpen = false;
+  loading: boolean = false; // New property for loading state
   readonly maxAdults = 5;
   readonly maxChildren = 3;
   readonly maxInfants = 2;
@@ -157,7 +160,7 @@ export class FlightSearchComponent implements OnInit {
 
   onSubmitOneWay(): void {
     if (this.oneWayForm.valid) {
-      console.log('formdata', this.oneWayForm.value);
+      this.loading = true; // Start loading
       const formattedData = {
         ...this.oneWayForm.value,
         departureDate: this.formatDate(
@@ -172,9 +175,11 @@ export class FlightSearchComponent implements OnInit {
       };
       this.flightService.bookOneWayFlight(formattedData).subscribe(
         (results) => {
+          this.loading = false; // Stop loading
           this.router.navigate(['/result'], { state: { data: results } });
         },
         (error) => {
+          this.loading = false; // Stop loading
           console.error('Error searching flights:', error);
         }
       );
