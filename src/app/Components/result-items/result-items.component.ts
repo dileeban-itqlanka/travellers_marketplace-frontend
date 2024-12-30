@@ -88,17 +88,25 @@ export class ResultItemsComponent {
     this.tariffPanelState[cardIndex][panelIndex] = !this.tariffPanelState[cardIndex][panelIndex];
   }
 
-  openBaggageConditionsDialog(): void {
+  openBaggageConditionsDialog(baggageDetails: any): void {
     const dialogRef = this.dialog.open(BaggageConditionsDialogComponent, {
       width: '80%',
       maxHeight: '100vh',
       panelClass: 'custom-dialog-container',
+      data: baggageDetails,
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        console.log('Dialog result:', result);
+      }
     });
   }
 
+
   setActiveTab(cardIndex: number, groupIndex: number, tabIndex: number): void {
     this.activeTabs[cardIndex] = this.activeTabs[cardIndex] || [];
-    this.activeTabs[cardIndex][groupIndex] = tabIndex; // Set the active tab index for the group
+    this.activeTabs[cardIndex][groupIndex] = tabIndex;
   }
 
 }

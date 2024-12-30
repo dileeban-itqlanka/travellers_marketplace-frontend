@@ -1,15 +1,25 @@
-import { Component } from '@angular/core';
-import { MatDialogModule } from '@angular/material/dialog';  
+import { Component, Inject } from '@angular/core';
+import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogModule } from '@angular/material/dialog';
+import {MatTableModule} from '@angular/material/table';
+import { CommonModule } from '@angular/common';
+import { NgModule } from '@angular/core';
 
 @Component({
   selector: 'app-baggage-conditions-dialog',
   standalone: true,
-  imports: [MatDialogModule],  
+  imports: [MatDialogModule, MatTableModule, CommonModule],
   templateUrl: './baggage-conditions-dialog.component.html',
   styleUrls: ['./baggage-conditions-dialog.component.scss']
 })
 export class BaggageConditionsDialogComponent {
   unit = 'kg';
+  displayedColumns: string[] = ['type', 'text', 'measurement'];
+  baggageInfo: any;
+  constructor(@Inject(MAT_DIALOG_DATA) public data: any) {
+    this.baggageInfo = data;
+    console.log('Dialog Data:', this.baggageInfo);
+  }
 
   toggleUnit(newUnit: string): void {
       this.unit = newUnit;

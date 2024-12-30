@@ -1,9 +1,9 @@
-<div class="baggage-conditions">
+<!-- <div class="baggage-conditions">
     <h2>Allowed baggage, parameters and prices (per one passenger)</h2>
 
     <div class="weight-toggle">
         <button class="toggle-btn" [class.active]="unit === 'kg'" (click)="toggleUnit('kg')">kg</button>
-        <button class="toggle-btn" [class.active]="unit === 'lb'" (click)="toggleUnit('lb')">lb</button>        
+        <button class="toggle-btn" [class.active]="unit === 'lb'" (click)="toggleUnit('lb')">lb</button>
     </div>
 
     <table>
@@ -14,7 +14,7 @@
                 <th>BAGGAGE TO BE CHECKED IN</th>
                 <th>ADDITIONAL BAGGAGE TO CHECK IN</th>
                 <th>CARRY-ON BAGGAGE</th>
-                <th>LINK</th> 
+                <th>LINK</th>
             </tr>
         </thead>
         <tbody>
@@ -24,9 +24,83 @@
                 <td>Free 30 kg</td>
                 <td>-</td>
                 <td>Free 1 pc(s)</td>
-                <td><a href="#" class="info-link">Link</a></td> 
+                <td><a href="#" class="info-link">Link</a></td>
             </tr>
         </tbody>
     </table>
     <p>Detail not provided by the airline. Baggage for check-in is handed over to the airline at the counter before departure...</p>
-</div>
+</div> -->
+
+<!--
+<div class="baggage-conditions">
+  <h2>Baggage Conditions</h2>
+
+  <table mat-table [dataSource]="data.BaggageItem" class="mat-elevation-z8">
+    <ng-container matColumnDef="type">
+      <th mat-header-cell *matHeaderCellDef> Type </th>
+      <td mat-cell *matCellDef="let item"> {{ item['@type'] }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="text">
+      <th mat-header-cell *matHeaderCellDef> Text </th>
+      <td mat-cell *matCellDef="let item"> {{ item.Text }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="measurement">
+      <th mat-header-cell *matHeaderCellDef> Measurement </th>
+      <td mat-cell *matCellDef="let item">
+        <ul>
+          <li *ngFor="let measure of item.Measurement">
+            {{ measure.measurementType }}: {{ measure.value }} {{ measure.unit }}
+          </li>
+        </ul>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+
+  <div class="additional-details">
+    <h3>Additional Details</h3>
+    <p><strong>URL:</strong> <a [href]="data.url" target="_blank">{{ data.url }}</a></p>
+    <p><strong>Baggage Type:</strong> {{ data.baggageType }}</p>
+    <p><strong>Validating Airline Code:</strong> {{ data.validatingAirlineCode }}</p>
+  </div>
+</div> -->
+
+<table class="table table-bordered">
+  <thead>
+      <tr>
+          <th>#</th>
+          <th>Passenger Type</th>
+          <th>Baggage Type</th>
+          <th>Validating Airline</th>
+          <th>Weight (kg)</th>
+          <th>Notes</th>
+          <th>Segment Sequences</th>
+          <th>Details Link</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr *NgFor="let item of baggageInfo; let i = index">
+         <td>sdvgsgrd</td>
+         <td>sdvgsgrd</td>
+         <td>sdvgsgrd</td>
+         <td>sdvgsgrd</td>
+         <td>sdvgsgrd</td>
+         <td>sdvgsgrd</td>
+         <td>sdvgsgrd</td>
+         <td>sdvgsgrd</td>
+
+          <!-- <td>{{ i + 1 }}</td>
+          <td>{{ item.passengerTypeCodes.join(', ') }}</td>
+          <td>{{ item.baggageType }}</td>
+          <td>{{ item.validatingAirlineCode }}</td>
+          <td>{{ item.BaggageItem[0].Measurement[0].value }}</td>
+          <td>{{ item.BaggageItem[0].Text }}</td>
+          <td>{{ item.SegmentSequenceList.join(', ') }}</td>
+          <td><a *NgIf="item.url" [href]="item.url" target="_blank">Details</a><span *NgIf="!item.url">N/A</span></td> -->
+      </tr>
+  </tbody>
+</table>

@@ -18,6 +18,7 @@ import { BaggageConditionsDialogComponent } from '../baggage-conditions-dialog/b
 import { Observable } from 'rxjs/internal/Observable';
 import { HttpClient } from '@angular/common/http';
 import { ResultSidebarComponent } from "../result-sidebar/result-sidebar.component";
+import { match } from 'node:assert';
 
 @Component({
   selector: 'app-result-content',
@@ -59,15 +60,20 @@ export class ResultContentComponent implements OnInit {
 
       catalogProductOfferings.forEach((CatalogProductOffering: any) => {
         const productBrandOptions = CatalogProductOffering.ProductBrandOptions || [];
-        if (Array.isArray(productBrandOptions) && productBrandOptions[0]) {
-          const flightRefs = productBrandOptions[0].flightRefs || [];
-          const referenceListFlight = this.searchResults.CatalogProductOfferingsResponse.ReferenceList?.[0]?.Flight || [];
+        if (Array.isArray(productBrandOptions)) {
 
-          const matchedFlights = Array.isArray(flightRefs)
-            ? flightRefs.map((ref: any) => referenceListFlight.find((flight: any) => flight.id === ref))
-            : [];
+          productBrandOptions.forEach(option => {
+            if (option.flightRefs) {
+              const flightRefs = option?.flightRefs || [];
+              const referenceListFlight = this.searchResults.CatalogProductOfferingsResponse.ReferenceList?.[0]?.Flight || [];
+              const matchedFlights = Array.isArray(flightRefs)
+                ? flightRefs.map((ref: any) => referenceListFlight.find((flight: any) => flight.id === ref))
+                : [];
+               console.log("matched flights", matchedFlights);
+               option.flightRefs = matchedFlights;
+              }
+            });
 
-          productBrandOptions[0].flightRefs = matchedFlights; // Safe assignment
           const productBrandOfferings = CatalogProductOffering?.ProductBrandOptions || [];
 
             if (Array.isArray(productBrandOfferings)) {

@@ -270,7 +270,9 @@
                 </div>
                 <div
                   class="utility-link"
-                  (click)="openBaggageConditionsDialog()"
+                  (click)="openBaggageConditionsDialog(Productoffering.ProductBrandOptions[j].ProductBrandOffering[
+                  activeTabs[i]?.[j] ?? 0
+                ]?.TermsAndConditions?.termsAndConditionsRef?.BaggageAllowance)"
                 >
                   Baggage Conditions
                 </div>
@@ -286,27 +288,23 @@
                     activeTabs[i]?.[j] ?? 0
                   ]?.TermsAndConditions?.termsAndConditionsRef?.Penalties; let index = index"
                 >
-                  <ul>
-                    <!-- Display Change Penalties -->
-                    <li *ngFor="let change of termdetail.Change">
+                 <ul>
+                    <li *ngFor="let change of termdetail?.Change">
                       <strong>Change Penalty Type:</strong> {{ change['@type'] }}<br />
                       <strong>Applies To:</strong> {{ change.PenaltyAppliesTo }}<br />
                       <strong>Penalty Types:</strong> {{ change.penaltyTypes.join(', ') }}<br />
-                      <strong>Amount:</strong>
-                      {{ change.Penalty[0]?.Amount.code }} {{ change.Penalty[0]?.Amount.value }}
-                      <!-- -->
+                      <!-- <strong>Amount:</strong>
+                      {{ change.Penalty[0]?.Amount.code }} {{ change.Penalty[0]?.Amount.value }} -->
                     </li>
 
-                    <!-- Display Cancel Penalties -->
-                    <li *ngFor="let cancel of termdetail.Cancel">
+                    <li *ngFor="let cancel of termdetail?.Cancel">
                       <strong>Cancel Penalty Type:</strong> {{ cancel['@type'] }}<br />
                       <strong>Applies To:</strong> {{ cancel.PenaltyAppliesTo }}<br />
                       <strong>Penalty Types:</strong> {{ cancel.penaltyTypes.join(', ') }}<br />
                       <strong>Amount:</strong>
                       {{ cancel?.Penalty[0]?.Amount?.code }} {{ cancel?.Penalty[0]?.Amount?.value }}
-                      <!--  -->
                     </li>
-                    <li>Passenger Type {{termdetail.PassengerTypeCodes}}</li>
+                    <li>Passenger Type {{termdetail?.PassengerTypeCodes || 'NA'}}</li>
                   </ul>
                 </div>
                 </div>
