@@ -76,7 +76,9 @@
                     #accordion="matAccordion"
                     multi
                   >
-                    <mat-expansion-panel [expanded]="panelState[i]?.[j]">
+                    <mat-expansion-panel [expanded]="panelState[i]?.[j]"
+                    style="margin-bottom: 20px;"
+                    >
                       <div
                         class="flight-segment"
                         *ngFor="
@@ -159,7 +161,8 @@
                       ]?.Price.TotalPrice | number: '1.2-2'
                       }}
                   </span>
-                  <button mat-raised-button color="primary">
+                  <button mat-raised-button color="primary" (click)="chooseflight(Productoffering.ProductBrandOptions[j].ProductBrandOffering[
+                  activeTabs[i]?.[j]?? 0]?.Product[0]?.productRef, offering.flightRefs);">
                     CHOOSE FLIGHT
                   </button>
                 </div>
@@ -243,8 +246,21 @@
                           </li>
 
                         </ul>
-                      </div>
+                      </div >
                     </ng-container>
+
+                    <div *ngFor="let pricedetail of Productoffering.ProductBrandOptions[j].ProductBrandOffering[
+                    activeTabs[i]?.[j] ?? 0
+                  ]?.Price?.PriceBreakdown; let index = index"
+                  class="segment-details" class="flight-product-details">
+                  <h3>Price Breakdown {{pricedetail.requestedPassengerType}}</h3>
+                      <ul>
+                        <li><strong>QTY</strong> {{pricedetail.quantity}}</li>
+                        <li><strong>Base Amount</strong> {{pricedetail.Amount.CurrencyCode.value}} {{pricedetail.Amount.Base}}</li>
+                        <li><strong>Total Taxes</strong> {{pricedetail.Amount.CurrencyCode.value}} {{pricedetail.Amount.Taxes.TotalTaxes}}</li>
+                        <li><strong>Total Fare</strong> {{pricedetail.Amount.CurrencyCode.value}} {{pricedetail.Amount.Total}}</li>
+                      </ul>
+                    </div>
                   </div>
                 </mat-expansion-panel>
               </mat-accordion>
@@ -293,8 +309,11 @@
                       <strong>Change Penalty Type:</strong> {{ change['@type'] }}<br />
                       <strong>Applies To:</strong> {{ change.PenaltyAppliesTo }}<br />
                       <strong>Penalty Types:</strong> {{ change.penaltyTypes.join(', ') }}<br />
-                      <!-- <strong>Amount:</strong>
-                      {{ change.Penalty[0]?.Amount.code }} {{ change.Penalty[0]?.Amount.value }} -->
+                      <strong>Amount:</strong>
+                      <!-- {{ change.Penalty?.Amount.code }} {{ change.Penalty?.Amount.value }} -->
+                      {{ change.Penalty[0]?.Amount ?
+                        (change.Penalty[0]?.Amount.value === 0 ? 'Free' : change.Penalty[0]?.Amount.code + ' ' + change.Penalty[0]?.Amount.value)
+                        : (change.Penalty[0]?.Percent ? change.Penalty[0]?.Percent + '%' : '') }}
                     </li>
 
                     <li *ngFor="let cancel of termdetail?.Cancel">
@@ -302,7 +321,10 @@
                       <strong>Applies To:</strong> {{ cancel.PenaltyAppliesTo }}<br />
                       <strong>Penalty Types:</strong> {{ cancel.penaltyTypes.join(', ') }}<br />
                       <strong>Amount:</strong>
-                      {{ cancel?.Penalty[0]?.Amount?.code }} {{ cancel?.Penalty[0]?.Amount?.value }}
+                      <!-- {{ cancel?.Penalty?.Amount?.code }} {{ cancel?.Penalty?.Amount?.value }} -->
+                      {{ cancel.Penalty[0]?.Amount ?
+                        (cancel.Penalty[0]?.Amount.value === 0 ? 'Free' : cancel.Penalty[0]?.Amount.code + ' ' + cancel.Penalty[0]?.Amount.value)
+                        : (cancel.Penalty[0]?.Percent ? cancel.Penalty[0]?.Percent + '%' : '') }}
                     </li>
                     <li>Passenger Type {{termdetail?.PassengerTypeCodes || 'NA'}}</li>
                   </ul>

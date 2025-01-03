@@ -59,7 +59,13 @@ export class FlightService {
 
   // Method to book a return flight
   bookReturnFlight(request: ReturnFlightRequest): Observable<any> {
+    const token = this.get('accessToken'); // Replace with the actual token
+
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token.token}`,
+    });
+
     const url = `${this.apiUrl}FlightSearch/return`; // API endpoint for return flight booking
-    return this.http.post(url, request);
+    return this.http.post(url, request, { headers });
   }
 }

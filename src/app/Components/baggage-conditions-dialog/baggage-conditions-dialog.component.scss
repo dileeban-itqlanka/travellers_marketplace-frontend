@@ -1,8 +1,8 @@
 .baggage-conditions {
     padding: 20px;
     font-family: Arial, sans-serif;
-    width: 80%;
     height: auto;
+    overflow: auto;
 
     h2 {
         font-size: 18px;
@@ -31,6 +31,8 @@
         width: 100%;
         border-collapse: collapse;
         margin-bottom: 15px;
+        overflow: auto;
+
 
         th, td {
             border: 1px solid #ccc;
@@ -56,20 +58,7 @@
     }
 }
 
-
-.baggage-conditions {
-  margin: 20px;
+table{
+  overflow: auto;
 }
 
-table {
-  width: 100%;
-}
-
-.additional-details {
-  margin-top: 20px;
-}
-
-.additional-details a {
-  color: blue;
-  text-decoration: underline;
-}

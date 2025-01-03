@@ -194,10 +194,10 @@ export class FlightSearchComponent implements OnInit {
 
   onSubmitReturn(): void {
     if (this.returnForm.valid) {
+      this.loading = true; // Start loading
       const departureDate = new Date(this.returnForm.value.returndepartureDate);
       const returnDate = new Date(this.returnForm.value.returnreturnDate);
 
-      // Check if return date is greater than departure date
       if (returnDate <= departureDate) {
         console.error('Return date must be greater than departure date.');
         alert('Return date must be after the departure date.');
@@ -209,11 +209,19 @@ export class FlightSearchComponent implements OnInit {
         departureDate: this.formatDate(
           this.returnForm.value.returndepartureDate
         ),
-        returnDate: this.formatDate(this.returnForm.value.returnreturnDate),
+        returnDate: this.formatDate(
+          this.returnForm.value.returndepartureDate
+        ),
+        passengers: {
+          adult: this.returnForm.get(['passengers', 'adult'])?.value || 0,
+          child: this.returnForm.get(['passengers', 'child'])?.value || 0,
+          infant: this.returnForm.get(['passengers', 'infant'])?.value || 0,
+          student: this.returnForm.get(['passengers', 'student'])?.value || 0,
+        },
       };
-
       this.flightService.bookReturnFlight(formattedData).subscribe(
         (results) => {
+          this.loading = false; // Stop loading
           this.router.navigate(['/result'], { state: { data: results } });
         },
         (error) => {

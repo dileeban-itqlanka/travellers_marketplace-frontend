@@ -16,8 +16,54 @@ import {
 } from '@angular/material/expansion';
 import { MatDialog } from '@angular/material/dialog';
 import { BaggageConditionsDialogComponent } from '../baggage-conditions-dialog/baggage-conditions-dialog.component';
-import { FlightService } from '../../Services/Flight/flight.service';
 import {MatTabsModule} from '@angular/material/tabs';
+import { PriceService } from '../../Services/Price/price.service';
+import { Route, Router } from '@angular/router';
+
+interface FlightDetail {
+  carrier: string;
+  number: string;
+  id: string;
+  Departure: {
+    location: string;
+    date: string;
+    time: string;
+  };
+  Arrival: {
+    location: string;
+    date: string;
+    time: string;
+  };
+  AvailabilitySourceCode: string;
+}
+
+
+
+interface FlightProduct {
+  classOfService: string;
+  cabin: string;
+  segmentSequence: number[];
+  fareBasisCode: string;
+  fareType: string;
+  fareTypeCode: string;
+}
+
+interface PassengerFlight {
+  passengerQuantity: number;
+  passengerTypeCode: string;
+  FlightProduct: FlightProduct[];
+}
+
+interface ProductAir {
+  totalDuration: string;
+  id: string;
+  Quantity: number;
+  FlightSegment: {
+    sequence: number;
+  }[];
+  PassengerFlight: PassengerFlight[];
+}
+
 
 @Component({
   selector: 'app-result-items',
@@ -51,7 +97,7 @@ export class ResultItemsComponent {
   activeProductDetail: any;
 
 
-  constructor(public dialog: MatDialog, private cdr: ChangeDetectorRef) {}
+constructor(public dialog: MatDialog, private cdr: ChangeDetectorRef, private airprice: PriceService, private router: Router) {}
 
   ngOnInit(): void {
    this.flightOptions = this.flight.CatalogProductOfferingsResponse;
@@ -62,7 +108,7 @@ export class ResultItemsComponent {
 
    this.activeTabs = this.flightOptions.CatalogProductOfferings.CatalogProductOffering.map(
     (offering: any) =>
-      offering.ProductBrandOptions.map(() => 0) // Default to the first tab for each card
+      offering.ProductBrandOptions.map(() => 0)
   );
   }
 
@@ -77,9 +123,7 @@ export class ResultItemsComponent {
   }
 
   toggleBreakdownPanel(cardIndex: number, panelIndex: number): void {
-    // Ensure the array exists
     this.farebreakdownState[cardIndex] = this.farebreakdownState[cardIndex] || [];
-    // Toggle the specific breakdown state
     this.farebreakdownState[cardIndex][panelIndex] = !this.farebreakdownState[cardIndex][panelIndex];
   }
 
@@ -90,8 +134,8 @@ export class ResultItemsComponent {
 
   openBaggageConditionsDialog(baggageDetails: any): void {
     const dialogRef = this.dialog.open(BaggageConditionsDialogComponent, {
-      width: '80%',
-      maxHeight: '100vh',
+      width: '90vw',
+      maxHeight: '80vh',
       panelClass: 'custom-dialog-container',
       data: baggageDetails,
     });
@@ -108,5 +152,38 @@ export class ResultItemsComponent {
     this.activeTabs[cardIndex] = this.activeTabs[cardIndex] || [];
     this.activeTabs[cardIndex][groupIndex] = tabIndex;
   }
+
+  chooseflight(data: any , flight: FlightDetail[]){
+    const extractedData = this.extractData(data);
+    console.log("data for airpricing", extractedData, flight);
+
+    console.log("priceData", extractedData)
+    this.airprice.AirPrice(extractedData).subscribe(
+      (results) => {
+        this.router.navigate(['/prebooking'], { state: { data: results } });
+      },
+      (error) => {
+        console.error('Error airprice:', error);
+        alert('Failed to airprice. Please try again.');
+      }
+    );
+  }
+
+  extractData(productAir: ProductAir) {
+    const flightProduct = {
+      classOfService: productAir.PassengerFlight[0].FlightProduct[0].classOfService,
+      cabin: productAir.PassengerFlight[0].FlightProduct[0].cabin,
+      segmentSequence: productAir.FlightSegment[0].sequence,
+    };
+
+    const passengerCriteria = productAir.PassengerFlight.map((passenger) => ({
+      "@type": "PassengerCriteria",
+      number: passenger.passengerQuantity,
+      passengerTypeCode: passenger.passengerTypeCode,
+    }));
+
+    return { flightProduct, passengerCriteria };
+  }
+
 
 }
