@@ -1,1 +1,40 @@
-<p>pre-booking works!</p>
+<div class="prebooking-container">
+  <div class="prebooking-header"></div>
+
+  <div class="summary-container">
+    <h2 class="summary-title mb-3">Fare Summary</h2>
+
+    <div class="summary-fare-container mb-5">
+      <div class="flight-details">
+        <h2>Flight Details</h2>
+        <p><strong>Carrier:</strong> {{ priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight.carrier }}</p>
+        <p><strong>Flight Number:</strong> {{ priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight.number }}</p>
+        <p><strong>From:</strong> {{ priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight.Departure.location }},
+          {{ priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight.Departure.date }}
+          {{ priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight.Departure.time }}
+        </p>
+        <p><strong>To:</strong> {{ priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight.Arrival.location }},
+          {{ priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight.Arrival.date }}
+          {{ priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight.Arrival.time }}
+        </p>
+        <p><strong>Duration:</strong> {{ priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight.duration }}</p>
+      </div>
+      <div class="passenger-details">
+        <h2>Passenger Details</h2>
+        <p><strong>Passenger Type:</strong> {{ priceResponse.OfferID[0].Product[0].PassengerFlight[0].passengerTypeCode }}</p>
+        <p><strong>Cabin:</strong> {{ priceResponse.OfferID[0].Product[0].PassengerFlight[0].FlightProduct[0].cabin }}</p>
+      </div>
+      <div class="fare-breakdown">
+        <h2>Fare Breakdown</h2>
+        <p><strong>Base Fare:</strong> {{ priceResponse.OfferID[0].Price.CurrencyCode.value }} {{ priceResponse.OfferID[0].Price.Base }}</p>
+        <p><strong>Taxes:</strong> {{ priceResponse.OfferID[0].Price.CurrencyCode.value }} {{ priceResponse.OfferID[0].Price.TotalTaxes }}</p>
+        <p><strong>Total Fare:</strong> {{ priceResponse.OfferID[0].Price.CurrencyCode.value }} {{ priceResponse.OfferID[0].Price.TotalPrice }}</p>
+      </div>
+      <div class="terms-conditions">
+        <h2>Terms & Conditions</h2>
+        <!-- <p>{{ priceResponse.OfferID[0].TermsAndConditionsFull[0].Restriction.map(r => r.value).join(', ') }}</p> -->
+      </div>
+    </div>
+
+  </div>
+</div>

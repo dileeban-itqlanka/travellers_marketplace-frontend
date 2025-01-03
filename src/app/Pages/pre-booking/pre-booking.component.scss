@@ -1,0 +1,38 @@
+.prebooking-container{
+  min-height: 100vh;
+  height: 100%;
+
+  .prebooking-header{
+    padding: 3rem 0 3rem 0;
+    background: #6998ab;
+    margin-bottom: 20px;
+  }
+
+  .summary-container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    padding: 50px;
+    text-align: center;
+
+    .summary-title{
+
+    }
+
+    .summary-fare-container{
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      margin: 20px;
+      padding: 20px;
+      border-radius: 4px;
+      box-shadow: 4px 4px 10px #6998ab;
+      width: 80%;
+      height: 100%;
+      height: overflow;
+    }
+  }
+}
