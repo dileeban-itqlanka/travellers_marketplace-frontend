@@ -32,8 +32,24 @@
       </div>
       <div class="terms-conditions">
         <h2>Terms & Conditions</h2>
-        <!-- <p>{{ priceResponse.OfferID[0].TermsAndConditionsFull[0].Restriction.map(r => r.value).join(', ') }}</p> -->
+        <p *ngIf="priceResponse.OfferID[0].TermsAndConditionsFull[0].Restriction">
+          <!-- {{ priceResponse.OfferID[0].TermsAndConditionsFull[0].Restriction.map(restriction => restriction.value).join(', ') }} -->
+        </p>
+        <h3>Baggage Allowance</h3>
+        <div *ngIf="priceResponse.OfferID[0].TermsAndConditionsFull[0].BaggageAllowance">
+          <div *ngFor="let baggage of priceResponse.OfferID[0].TermsAndConditionsFull[0].BaggageAllowance">
+            <p><strong>Baggage Type:</strong> {{ baggage.baggageType }}</p>
+            <p *ngIf="baggage.BaggageItem && baggage.BaggageItem.length > 0">
+              <strong>Details:</strong>
+              <span *ngFor="let item of baggage.BaggageItem">
+                {{ item.Text }} ({{ item.quantity }} pcs,
+                <span *ngIf="item.Measurement">{{ item.Measurement[0].value }} {{ item.Measurement[0].unit }}</span>)
+              </span>
+            </p>
+          </div>
+        </div>
       </div>
+
     </div>
 
   </div>
