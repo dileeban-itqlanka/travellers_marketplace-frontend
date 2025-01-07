@@ -72,6 +72,7 @@ export class ResultSidebarComponent {
     this.fetch();
   }
   checked: any;
+  flightchecked: any;
   formatLabel(value: number): string {
     if (value >= 1000) {
       return Math.round(value / 1000) + 'k';

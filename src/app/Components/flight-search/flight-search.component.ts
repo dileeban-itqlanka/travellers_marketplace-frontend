@@ -102,7 +102,6 @@ export class FlightSearchComponent implements OnInit {
   }
 
   get allAirports() {
-    // Combine default and dynamic airports
     return [...this.defaultAirports, ...this.airportss];
   }
 
@@ -120,7 +119,7 @@ export class FlightSearchComponent implements OnInit {
           infant: [0],
           student: [0],
         },
-        { validators: this.passengerValidator() } // Add the custom validator here
+        { validators: this.passengerValidator() }
       ),
       selectedClass: [this.selectedClass],
     });
@@ -139,7 +138,7 @@ export class FlightSearchComponent implements OnInit {
           infant: [0],
           student: [0],
         },
-        { validators: this.passengerValidator() } // Add the custom validator here
+        { validators: this.passengerValidator() }
       ),
       selectedClass: [this.selectedClass],
     });
@@ -210,7 +209,7 @@ export class FlightSearchComponent implements OnInit {
           this.returnForm.value.returndepartureDate
         ),
         returnDate: this.formatDate(
-          this.returnForm.value.returndepartureDate
+          this.returnForm.value.returnreturnDate
         ),
         passengers: {
           adult: this.returnForm.get(['passengers', 'adult'])?.value || 0,

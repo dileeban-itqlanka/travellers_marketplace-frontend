@@ -12,7 +12,8 @@
       </button>
     </div>
 
-    <mat-checkbox class="example-margin" style="margin:25px auto;" [(ngModel)]="checked">Baggage Included</mat-checkbox>
+    <mat-checkbox class="example-margin" style="margin:5px auto;" [(ngModel)]="checked">Baggage Included</mat-checkbox>
+    <mat-checkbox class="example-margin" style="margin:15px auto;" [(ngModel)]="flightchecked">Direct Flights</mat-checkbox>
   </div>
 
   <!-- <mat-tab-group>
@@ -83,8 +84,7 @@
   </mat-tab-group> -->
 
 
-  <!-- Airports -->
-  <div class="section" [formGroup]="form">
+  <!-- <div class="section" [formGroup]="form">
     <mat-form-field appearance="outline">
       <mat-label>Airport From</mat-label>
       <mat-select formControlName="departure">
@@ -94,7 +94,6 @@
       </mat-select>
     </mat-form-field>
 
-    <!-- Airport To -->
     <mat-form-field appearance="outline">
       <mat-label>Airport To</mat-label>
       <mat-select formControlName="destination">
@@ -103,7 +102,7 @@
         </mat-option>
       </mat-select>
     </mat-form-field>
-  </div>
+  </div> -->
 
 
 

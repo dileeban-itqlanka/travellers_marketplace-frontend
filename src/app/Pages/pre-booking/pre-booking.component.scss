@@ -1,6 +1,7 @@
 .prebooking-container{
-  min-height: 100vh;
-  height: 100%;
+  // min-height: 100vh;
+  // height: 100%;
+  margin-bottom: 100px;
 
   .prebooking-header{
     padding: 3rem 0 3rem 0;
@@ -11,7 +12,7 @@
   .summary-container{
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    align-items: center;
     height: 100%;
     width: 100%;
     padding: 30px;
@@ -42,6 +43,15 @@
       border: 1px solid #ddd;
       border-radius: 10px;
       font-family: Arial, sans-serif;
+
+      .example-button-row {
+        background-color: transparent;
+        border: none;
+        box-shadow: none;
+        grid-column: span 2; /* This makes the button span across both columns */
+        width: 100%;         /* Ensures the button fills the full width of the grid column */
+        margin-top: 20px;    /* Adds some spacing above the button */
+      }
     }
 
     .summary-fare-container > div {
@@ -67,5 +77,40 @@
       color: #555;
     }
 
+    .stepper-container{
+      width: 90%;
+    }
+
+    .traveller-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+      padding: 20px;
+      gap: 30px;
+      justify-self: center; /* Center the button */
+    }
+
+    .traveller-form button {
+      grid-column: span 2; /* Make the button span across both columns */
+      justify-self: center; /* Center the button */
+    }
+
+    @media screen and (max-width: 768px) {
+      .traveller-form {
+        grid-template-columns: 1fr; /* Switch to a single column */
+        width: 100%; /* Adjust width for smaller screens */
+      }
+
+      .traveller-form button {
+        grid-column: span 1; /* Center the button in the single column layout */
+      }
+    }
+
   }
+}
+
+
+.stepper-container.disabled {
+  pointer-events: none; /* Disable interactions */
+  opacity: 0.5; /* Visual indication of disabled state */
 }

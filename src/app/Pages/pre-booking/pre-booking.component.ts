@@ -1,240 +1,143 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { MatButtonModule } from '@angular/material/button';
+import {FormBuilder, Validators, FormsModule, ReactiveFormsModule, FormControl, FormGroup, FormArray} from '@angular/forms';
+import {BreakpointObserver} from '@angular/cdk/layout';
+import {StepperOrientation, MatStepperModule} from '@angular/material/stepper';
+import {Observable} from 'rxjs';
+import {map} from 'rxjs/operators';
+import {MatInputModule} from '@angular/material/input';
+import {MatFormFieldModule} from '@angular/material/form-field';
+import {AsyncPipe} from '@angular/common';
+import { WorkbenchService } from '../../Services/Workbench/workbench.service';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
+import { MatSelectModule } from '@angular/material/select';
 
 @Component({
-  selector: 'app-pre-booking',
+  selector: 'app-prbooking',
   standalone: true,
-  imports: [],
+  imports: [CommonModule,
+    MatStepperModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
+    MatSelectModule,
+    AsyncPipe,],
   templateUrl: './pre-booking.component.html',
   styleUrl: './pre-booking.component.scss'
 })
 export class PreBookingComponent implements OnInit {
-  priceResponse: any = {
-    "@type": "OfferListResponse",
-    "transactionId": "32736753-2f32-4691-8653-091ba2e7231b:p",
-    "OfferID": [
-        {
-            "@type": "Offer",
-            "id": "o0",
-            "Product": [
-                {
-                    "@type": "ProductAir",
-                    "totalDuration": "PT4H40M",
-                    "id": "p0",
-                    "FlightSegment": [
-                        {
-                            "@type": "FlightSegment",
-                            "id": "s1",
-                            "sequence": 1,
-                            "Flight": {
-                                "@type": "FlightDetail",
-                                "distance": 2043,
-                                "duration": "PT4H40M",
-                                "carrier": "UL",
-                                "number": "225",
-                                "operatingCarrier": "UL",
-                                "operatingCarrierName": "SriLankan Airlines",
-                                "id": "f1",
-                                "Departure": {
-                                    "@type": "Departure",
-                                    "location": "CMB",
-                                    "date": "2025-01-04",
-                                    "time": "18:40:00"
-                                },
-                                "Arrival": {
-                                    "@type": "Arrival",
-                                    "location": "DXB",
-                                    "date": "2025-01-04",
-                                    "time": "21:50:00"
-                                },
-                                "AvailabilitySourceCode": "S"
-                            }
-                        }
-                    ],
-                    "PassengerFlight": [
-                        {
-                            "@type": "PassengerFlight",
-                            "passengerQuantity": 1,
-                            "passengerTypeCode": "ADT",
-                            "FlightProduct": [
-                                {
-                                    "@type": "FlightProduct",
-                                    "segmentSequence": [
-                                        1
-                                    ],
-                                    "classOfService": "I",
-                                    "cabin": "Business",
-                                    "fareBasisCode": "IOWLK",
-                                    "fareType": "PublicFare",
-                                    "fareTypeCode": "BR"
-                                }
-                            ]
-                        }
-                    ]
-                }
-            ],
-            "Price": {
-                "@type": "PriceDetail",
-                "id": "price0",
-                "CurrencyCode": {
-                    "decimalPlace": 0,
-                    "value": "LKR"
-                },
-                "Base": 253400,
-                "TotalTaxes": 33199,
-                "TotalFees": 0,
-                "TotalPrice": 286599,
-                "PriceBreakdown": [
-                    {
-                        "@type": "PriceBreakdownAir",
-                        "quantity": 1,
-                        "requestedPassengerType": "ADT",
-                        "Amount": {
-                            "@type": "Amount",
-                            "CurrencyCode": {
-                                "decimalPlace": 0,
-                                "value": "LKR"
-                            },
-                            "Base": 253400,
-                            "Taxes": {
-                                "@type": "TaxesDetail",
-                                "TotalTaxes": 33199,
-                                "Tax": [
-                                    {
-                                        "taxCode": "LK",
-                                        "value": 17887
-                                    },
-                                    {
-                                        "taxCode": "ZR",
-                                        "value": 406
-                                    },
-                                    {
-                                        "taxCode": "YQ",
-                                        "value": 14906
-                                    }
-                                ]
-                            },
-                            "Fees": {
-                                "@type": "FeesDetail",
-                                "TotalFees": 0
-                            },
-                            "Total": 286599
-                        },
-                        "FiledAmount": {
-                            "currencyCode": "USD",
-                            "decimalPlace": 2,
-                            "value": 850
-                        },
-                        "FareCalculation": "CMB UL DXB 850.00IOWLK NUC850.00END ROE1.0"
-                    }
-                ]
-            },
-            "TermsAndConditionsFull": [
-                {
-                    "@type": "TermsAndConditionsFullAir",
-                    "secureFlightPassengerDataRequiredInd": true,
-                    "ExpiryDate": "2025-01-04T00:00:00Z",
-                    "BaggageAllowance": [
-                        {
-                            "@type": "BaggageAllowanceDetail",
-                            "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/UL",
-                            "passengerTypeCodes": [
-                                "ADT"
-                            ],
-                            "baggageType": "FirstCheckedBag",
-                            "ProductRef": [
-                                "p0"
-                            ],
-                            "BaggageItem": [
-                                {
-                                    "@type": "BaggageItem",
-                                    "quantity": 2,
-                                    "Measurement": [
-                                        {
-                                            "measurementType": "Weight",
-                                            "unit": "Kilograms",
-                                            "value": 40
-                                        }
-                                    ],
-                                    "Text": "CHGS MAY APPLY IF BAGS EXCEED TTL WT ALLOWANCE"
-                                }
-                            ],
-                            "SegmentSequenceList": [
-                                1
-                            ],
-                            "Text": [
-                                "40K"
-                            ]
-                        },
-                        {
-                            "@type": "BaggageAllowanceDetail",
-                            "passengerTypeCodes": [
-                                "ADT"
-                            ],
-                            "baggageType": "CarryOn",
-                            "ProductRef": [
-                                "p0"
-                            ],
-                            "BaggageItem": [
-                                {
-                                    "@type": "BaggageItem",
-                                    "quantity": 2,
-                                    "BaggageFee": {
-                                        "code": "LKR",
-                                        "approximateInd": true,
-                                        "value": 0
-                                    },
-                                    "Text": "CARRYON HAND BAGGAGE ALLOWANCE"
-                                }
-                            ],
-                            "SegmentSequenceList": [
-                                1
-                            ],
-                            "Text": [
-                                "2P"
-                            ]
-                        }
-                    ],
-                    "Restriction": [
-                        {
-                            "value": "VALID ON UL ONLY"
-                        },
-                        {
-                            "value": "CHANGE FEE MAY APPLY"
-                        }
-                    ],
-                    "ValidatingAirline": [
-                        {
-                            "@type": "ValidatingAirline",
-                            "ValidatingAirline": "UL"
-                        }
-                    ],
-                    "TicketingAgency": [
-                        {
-                            "@type": "TicketingAgency",
-                            "Code": "790T"
-                        }
-                    ],
-                    "PaymentTimeLimit": "2025-01-04T16:40:00Z",
-                    "FareGuaranteePolicy": [
-                        {
-                            "@type": "FareGuaranteePolicy",
-                            "Code": {
-                                "value": "G"
-                            }
-                        }
-                    ]
-                }
-            ]
-        }
-    ],
-    "Identifier": {
-        "value": "32736753-2f32-4691-8653-091ba2e7231b:p_PC"
-    }
-  };
-  identifierValue = this.priceResponse.Identifier.value;
+  priceResponse: any;
+  identifierValue: string | undefined;
+  restrictions: string = '';
+  private _formBuilder = inject(FormBuilder);
+  travelerFormGroup: FormGroup;
+  maxTravelers = 3; // Maximum number of travelers allowed
+
+  firstFormGroup = this._formBuilder.group({
+    firstCtrl: ['', Validators.required],
+  });
+  secondFormGroup = this._formBuilder.group({
+    secondCtrl: ['', Validators.required],
+  });
+  thirdFormGroup = this._formBuilder.group({
+    thirdCtrl: ['', Validators.required],
+  });
+  stepperOrientation: Observable<StepperOrientation>;
+  stepperDisabled = true; // Initially disabled
+
+  constructor(private workbenchService: WorkbenchService, private fb: FormBuilder) {
+    const breakpointObserver = inject(BreakpointObserver);
+
+    this.stepperOrientation = breakpointObserver
+      .observe('(min-width: 800px)')
+      .pipe(map(({matches}) => (matches ? 'horizontal' : 'vertical')));
+
+      this.travelerFormGroup = this.fb.group({
+        travelers: this.fb.array([this.createTravelerForm()])
+      });
+      // this.travelerFormGroup = this.fb.group({
+      //   given: ['', Validators.required],
+      //   surname: ['', Validators.required],
+      //   birthDate: ['', Validators.required],
+      //   gender: ['', Validators.required],
+      //   phoneNumber: ['', Validators.required],
+      //   countryCode: [''],
+      //   email: ['', [Validators.required, Validators.email]],
+      //   docNumber: ['', Validators.required],
+      //   docType: ['', Validators.required],
+      //   issueCountry: ['', Validators.required],
+      //   expireDate: ['', Validators.required]
+      // });
+  }
 
   ngOnInit(): void {
-    this.priceResponse = history.state.data;
+    this.priceResponse = history.state.data.OfferListResponse;
+    this.identifierValue = this.priceResponse.Identifier.value;
+    console.log("price inteifier", this.identifierValue)
     console.log("price response", this.priceResponse)
+    if (this.priceResponse?.OfferID?.[0]?.TermsAndConditionsFullAir?.[0]?.Restriction) {
+      this.restrictions = this.priceResponse.OfferID[0].TermsAndConditionsFullAir[0].Restriction
+        .map((restriction: any) => restriction.value)
+        .join(', ');
+    }
+  }
+
+  getFormattedDuration(duration: string): string {
+    if (!duration) return '';
+    return duration.replace('PT', '').replace('H', ' Hours ').replace('M', ' Minutes');
+  }
+
+  onConfirmClick() {
+    this.workbenchService.StartSession().subscribe(
+      (results) => {
+        console.log("result", results);
+        this.stepperDisabled = false;
+      },
+      (error) => {
+        console.error('Error airprice:', error);
+        alert('Failed to airprice. Please try again.');
+      }
+    )
+  }
+
+   // Getter for the travelers FormArray
+   get travelers(): FormArray {
+    return this.travelerFormGroup.get('travelers') as FormArray;
+  }
+
+  // Create a new traveler FormGroup
+  createTravelerForm(): FormGroup {
+    return this.fb.group({
+      given: ['', Validators.required],
+      surname: ['', Validators.required],
+      birthDate: ['', Validators.required],
+      gender: ['', Validators.required],
+      phoneNumber: ['', Validators.required],
+      countryCode: [''],
+      email: ['', [Validators.required, Validators.email]],
+      docNumber: ['', Validators.required],
+      docType: ['', Validators.required],
+      issueCountry: ['', Validators.required],
+      expireDate: ['', Validators.required]
+    });
+  }
+
+  addTraveler(): void {
+    if (this.travelers.length < this.maxTravelers) {
+      this.travelers.push(this.createTravelerForm());
+    }
+  }
+
+  // Remove a traveler
+  removeTraveler(index: number): void {
+    if (this.travelers.length > 1) {
+      this.travelers.removeAt(index);
+    }
   }
 }
