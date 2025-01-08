@@ -95,6 +95,7 @@ export class ResultItemsComponent {
   Arrival: undefined;
   Brand: any;
   activeProductDetail: any;
+  passengerCount: number = 0;
 
 
 constructor(public dialog: MatDialog, private cdr: ChangeDetectorRef, private airprice: PriceService, private router: Router) {}
@@ -183,6 +184,21 @@ constructor(public dialog: MatDialog, private cdr: ChangeDetectorRef, private ai
     }));
 
     return { flightProduct, passengerCriteria };
+  }
+
+  extractPassengerCount(passengerFlights: any[]): number {
+    if (!passengerFlights || !Array.isArray(passengerFlights)) {
+      return 0; // Return 0 if the data is invalid or not an array
+    }
+
+    return passengerFlights.reduce((total, flight) => {
+      return total + (flight?.passengerQuantity || 0);
+    }, 0);
+  }
+
+
+  print(data: any){
+    console.log("data", data);
   }
 
 

@@ -57,11 +57,35 @@
                 <div class="col-lg-9 left-panel">
                   <div class="dept-info">
                     <div class="left-panel">
+                      <img
+                        src="../../../assets/Arabian-oryx_Qatar-Airways-removebg-preview.png"
+                        alt=""
+                        class="airline-logo"
+                      />
                       <span class="material-symbols-outlined">
                         flight_takeoff
                       </span>
-                      {{ Productoffering.Departure }} -
+                      {{ Productoffering.Departure }}
+                      <!-- <span class="material-symbols-outlined">
+                        connecting_airports
+                      </span> -->
+                      <svg
+                        width="180"
+                        height="80"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M 10 80 Q 100 50 190 80"
+                          stroke="black"
+                          stroke-dasharray="5,3"
+                          fill="none"
+                        />
+                      </svg>
+
                       {{ Productoffering.Arrival }}
+                      <span class="material-symbols-outlined">
+                        flight_land
+                      </span>
                     </div>
 
                     <div class="right-panel" (click)="togglePanel(i, j)">
@@ -76,8 +100,9 @@
                     #accordion="matAccordion"
                     multi
                   >
-                    <mat-expansion-panel [expanded]="panelState[i]?.[j]"
-                    style="margin-bottom: 20px;"
+                    <mat-expansion-panel
+                      [expanded]="panelState[i]?.[j]"
+                      style="margin-bottom: 20px"
                     >
                       <div
                         class="flight-segment"
@@ -139,7 +164,7 @@
                               {{ segment.distance || "N/A" }}</span
                             >
                             <br />
-                            <span>Plane type: {{ segment.equipment }}</span>
+                            <span>Aircraft: {{ segment.equipment }}</span>
                           </div>
                         </div>
                       </div>
@@ -155,14 +180,18 @@
                     }}
                   </span>
                   <span class="price mb-2">
-                      {{
+                    {{
                       Productoffering.ProductBrandOptions[j].ProductBrandOffering[
                         activeTabs[i]?.[j] ?? 0
                       ]?.Price.TotalPrice | number: '1.2-2'
-                      }}
+                    }}
                   </span>
-                  <button mat-raised-button color="primary" (click)="chooseflight(Productoffering.ProductBrandOptions[j].ProductBrandOffering[
-                  activeTabs[i]?.[j]?? 0]?.Product[0]?.productRef, offering.flightRefs);">
+                  <button
+                    mat-raised-button
+                    color="primary"
+                    (click)="chooseflight(Productoffering.ProductBrandOptions[j].ProductBrandOffering[
+                  activeTabs[i]?.[j]?? 0]?.Product[0]?.productRef, offering.flightRefs);"
+                  >
                     CHOOSE FLIGHT
                   </button>
                 </div>
@@ -203,19 +232,28 @@
                     >
                       <h3>Segment {{ index + 1 }}</h3>
                       <ul>
-                        <li><strong>Type:</strong> {{ segmentdetail["@type"] }}</li>
-                        <li><strong>Sequence:</strong> {{ segmentdetail.sequence }}</li>
+                        <li>
+                          <strong>Type:</strong> {{ segmentdetail["@type"] }}
+                        </li>
+                        <li>
+                          <strong>Sequence:</strong>
+                          {{ segmentdetail.sequence }}
+                        </li>
                         <li *ngIf="segmentdetail.connectionDuration">
-                          <strong>Connection Duration:</strong> {{ segmentdetail.connectionDuration }}
+                          <strong>Connection Duration:</strong>
+                          {{ segmentdetail.connectionDuration }}
                         </li>
                         <li *ngIf="segmentdetail.boundFlightsInd !== undefined">
-                          <strong>Bound Flights:</strong> {{ segmentdetail.boundFlightsInd ? "Yes" : "No" }}
+                          <strong>Bound Flights:</strong>
+                          {{ segmentdetail.boundFlightsInd ? "Yes" : "No" }}
                         </li>
-                        <li><strong>Flight Ref:</strong> {{ segmentdetail.Flight?.FlightRef || "N/A" }}</li>
+                        <li>
+                          <strong>Flight Ref:</strong>
+                          {{ segmentdetail.Flight?.FlightRef || "N/A" }}
+                        </li>
                       </ul>
                     </div>
 
-                    <!-- Passenger Flight Details -->
                     <ng-container
                       *ngFor="let passengerFlight of Productoffering.ProductBrandOptions[j].ProductBrandOffering[
                         activeTabs[i]?.[j] ?? 0
@@ -225,63 +263,127 @@
                       <h2>Passenger Flight Details</h2>
                       <ul>
                         <li>
-                          <strong>Passenger Quantity:</strong> {{ passengerFlight.passengerQuantity }}
+                          <strong>Passenger Quantity:</strong>
+                          {{ passengerFlight.passengerQuantity }}
                         </li>
                         <li>
-                          <strong>Passenger Type:</strong> {{ passengerFlight.passengerTypeCode }}
+                          <strong>Passenger Type:</strong>
+                          {{ passengerFlight.passengerTypeCode }}
                         </li>
                       </ul>
 
                       <!-- Flight Product Details -->
-                      <div *ngFor="let flightProduct of passengerFlight.FlightProduct" class="flight-product-details">
+                      <div
+                        *ngFor="
+                          let flightProduct of passengerFlight.FlightProduct
+                        "
+                        class="flight-product-details"
+                      >
                         <h3>Flight Product Details</h3>
                         <ul>
-                          <li><strong>Class of Service:</strong> {{ flightProduct.classOfService }}</li>
-                          <li><strong>Cabin:</strong> {{ flightProduct.cabin }}</li>
-                          <li><strong>Fare Basis Code:</strong> {{ flightProduct.fareBasisCode }}</li>
-                          <li><strong>Fare Type:</strong> {{ flightProduct.fareType }}</li>
-                          <li><strong>Fare Type Code:</strong> {{ flightProduct.fareTypeCode }}</li>
                           <li>
-                            <strong>Brand Reference:</strong> {{ flightProduct.Brand?.BrandRef || "N/A" }}
+                            <strong>Class of Service:</strong>
+                            {{ flightProduct.classOfService }}
                           </li>
-
+                          <li>
+                            <strong>Cabin:</strong> {{ flightProduct.cabin }}
+                          </li>
+                          <li>
+                            <strong>Fare Basis Code:</strong>
+                            {{ flightProduct.fareBasisCode }}
+                          </li>
+                          <li>
+                            <strong>Fare Type:</strong>
+                            {{ flightProduct.fareType }}
+                          </li>
+                          <li>
+                            <strong>Fare Type Code:</strong>
+                            {{ flightProduct.fareTypeCode }}
+                          </li>
+                          <li>
+                            <strong>Brand Reference:</strong>
+                            {{ flightProduct.Brand?.BrandRef || "N/A" }}
+                          </li>
                         </ul>
-                      </div >
+                      </div>
                     </ng-container>
 
-                    <div *ngFor="let pricedetail of Productoffering.ProductBrandOptions[j].ProductBrandOffering[
-                    activeTabs[i]?.[j] ?? 0
-                  ]?.Price?.PriceBreakdown; let index = index"
-                  class="segment-details" class="flight-product-details">
-                  <h3>Price Breakdown {{pricedetail.requestedPassengerType}}</h3>
+                    <div
+                      *ngFor="let pricedetail of Productoffering.ProductBrandOptions[j].ProductBrandOffering[
+                      activeTabs[i]?.[j] ?? 0
+                      ]?.Price?.PriceBreakdown; let index = index"
+                      class="segment-details"
+                      class="flight-product-details"
+                    >
+                      <h3>
+                        Price Breakdown {{ pricedetail.requestedPassengerType }}
+                      </h3>
                       <ul>
-                        <li><strong>QTY</strong> {{pricedetail.quantity}}</li>
-                        <li><strong>Base Amount</strong> {{pricedetail.Amount.CurrencyCode.value}} {{pricedetail.Amount.Base}}</li>
-                        <li><strong>Total Taxes</strong> {{pricedetail.Amount.CurrencyCode.value}} {{pricedetail.Amount.Taxes.TotalTaxes}}</li>
-                        <li><strong>Total Fare</strong> {{pricedetail.Amount.CurrencyCode.value}} {{pricedetail.Amount.Total}}</li>
+                        <li><strong>QTY</strong> {{ pricedetail.quantity }}</li>
+                        <li>
+                          <strong>Base Amount</strong>
+                          {{ pricedetail.Amount.CurrencyCode.value }}
+                          {{ pricedetail.Amount.Base }}
+                        </li>
+                        <li>
+                          <strong>Total Taxes</strong>
+                          {{ pricedetail.Amount.CurrencyCode.value }}
+                          {{ pricedetail.Amount.Taxes.TotalTaxes }}
+                        </li>
+                        <li>
+                          <strong>Total Fare</strong>
+                          {{ pricedetail.Amount.CurrencyCode.value }}
+                          {{ pricedetail.Amount.Total }}
+                        </li>
                       </ul>
                     </div>
                   </div>
                 </mat-expansion-panel>
               </mat-accordion>
 
-
-
               <br />
               <mat-divider></mat-divider>
             </div>
 
             <div class="footer-container">
-              <div class="left-footer"></div>
+              <div class="left-footer">
+                <div class="passenger">
+                  {{ extractPassengerCount(Productoffering?.ProductBrandOptions?.[j]?.ProductBrandOffering?.[
+                    activeTabs?.[i]?.[j] ?? 0
+                  ]?.Product?.[0]?.productRef?.PassengerFlight) }}
+                  <span class="material-symbols-outlined">
+                    person
+                    </span>
+                </div>
+                <div class="baggage">
+                  <span class="material-symbols-outlined"> work </span>
+                  <div
+                    *ngIf="
+                      Productoffering?.ProductBrandOptions?.[j]?.ProductBrandOffering?.[
+                        activeTabs?.[i]?.[j] ?? 0
+                      ]?.TermsAndConditions?.termsAndConditionsRef?.BaggageAllowance?.[0]?.BaggageItem?.[0]?.Measurement?.[0]?.value as baggageValue;
+                      else noValue
+                    "
+                  >
+                    {{ baggageValue }}kg
+                  </div>
+
+                  <ng-template #noValue> No value available </ng-template>
+                </div>
+              </div>
               <div class="right-footer">
-                <div class="utility-link"
-                [ngClass]="{ 'toggled': farebreakdownState[i]?.[j] }"
-                (click)="toggleBreakdownPanel(i, j)">
+                <div
+                  class="utility-link"
+                  [ngClass]="{ 'toggled': farebreakdownState[i]?.[j] }"
+                  (click)="toggleBreakdownPanel(i, j)"
+                >
                   Fare Details
                 </div>
-                <div class="utility-link"
-                [ngClass]="{ 'toggled': tariffPanelState[i]?.[j] }"
-                (click)="toggleTariffPanel(i, j)">
+                <div
+                  class="utility-link"
+                  [ngClass]="{ 'toggled': tariffPanelState[i]?.[j] }"
+                  (click)="toggleTariffPanel(i, j)"
+                >
                   Tariff Conditions
                 </div>
                 <div
@@ -300,35 +402,58 @@
                 <div class="tariff-details">
                   <h2>Tariff Conditions</h2>
                   <div
-                  *ngFor="let termdetail of Productoffering.ProductBrandOptions[j].ProductBrandOffering[
+                    *ngFor="let termdetail of Productoffering.ProductBrandOptions[j].ProductBrandOffering[
                     activeTabs[i]?.[j] ?? 0
                   ]?.TermsAndConditions?.termsAndConditionsRef?.Penalties; let index = index"
-                >
-                 <ul>
-                    <li *ngFor="let change of termdetail?.Change">
-                      <strong>Change Penalty Type:</strong> {{ change['@type'] }}<br />
-                      <strong>Applies To:</strong> {{ change.PenaltyAppliesTo }}<br />
-                      <strong>Penalty Types:</strong> {{ change.penaltyTypes.join(', ') }}<br />
-                      <strong>Amount:</strong>
-                      <!-- {{ change.Penalty?.Amount.code }} {{ change.Penalty?.Amount.value }} -->
-                      {{ change.Penalty[0]?.Amount ?
-                        (change.Penalty[0]?.Amount.value === 0 ? 'Free' : change.Penalty[0]?.Amount.code + ' ' + change.Penalty[0]?.Amount.value)
-                        : (change.Penalty[0]?.Percent ? change.Penalty[0]?.Percent + '%' : '') }}
-                    </li>
+                  >
+                    <ul>
+                      <li *ngFor="let change of termdetail?.Change">
+                        <strong>Change Penalty Type:</strong>
+                        {{ change["@type"] }}<br />
+                        <strong>Applies To:</strong> {{ change.PenaltyAppliesTo
+                        }}<br />
+                        <strong>Penalty Types:</strong>
+                        {{ change.penaltyTypes.join(", ") }}<br />
+                        <strong>Amount:</strong>
+                        {{
+                          change.Penalty[0]?.Amount
+                            ? change.Penalty[0]?.Amount.value === 0
+                              ? "Free"
+                              : change.Penalty[0]?.Amount.code +
+                                " " +
+                                change.Penalty[0]?.Amount.value
+                            : change.Penalty[0]?.Percent
+                            ? change.Penalty[0]?.Percent + "%"
+                            : ""
+                        }}
+                      </li>
 
-                    <li *ngFor="let cancel of termdetail?.Cancel">
-                      <strong>Cancel Penalty Type:</strong> {{ cancel['@type'] }}<br />
-                      <strong>Applies To:</strong> {{ cancel.PenaltyAppliesTo }}<br />
-                      <strong>Penalty Types:</strong> {{ cancel.penaltyTypes.join(', ') }}<br />
-                      <strong>Amount:</strong>
-                      <!-- {{ cancel?.Penalty?.Amount?.code }} {{ cancel?.Penalty?.Amount?.value }} -->
-                      {{ cancel.Penalty[0]?.Amount ?
-                        (cancel.Penalty[0]?.Amount.value === 0 ? 'Free' : cancel.Penalty[0]?.Amount.code + ' ' + cancel.Penalty[0]?.Amount.value)
-                        : (cancel.Penalty[0]?.Percent ? cancel.Penalty[0]?.Percent + '%' : '') }}
-                    </li>
-                    <li>Passenger Type {{termdetail?.PassengerTypeCodes || 'NA'}}</li>
-                  </ul>
-                </div>
+                      <li *ngFor="let cancel of termdetail?.Cancel">
+                        <strong>Cancel Penalty Type:</strong>
+                        {{ cancel["@type"] }}<br />
+                        <strong>Applies To:</strong> {{ cancel.PenaltyAppliesTo
+                        }}<br />
+                        <strong>Penalty Types:</strong>
+                        {{ cancel.penaltyTypes.join(", ") }}<br />
+                        <strong>Amount:</strong>
+                        {{
+                          cancel.Penalty[0]?.Amount
+                            ? cancel.Penalty[0]?.Amount.value === 0
+                              ? "Free"
+                              : cancel.Penalty[0]?.Amount.code +
+                                " " +
+                                cancel.Penalty[0]?.Amount.value
+                            : cancel.Penalty[0]?.Percent
+                            ? cancel.Penalty[0]?.Percent + "%"
+                            : ""
+                        }}
+                      </li>
+                      <li>
+                        Passenger Type
+                        {{ termdetail?.PassengerTypeCodes || "NA" }}
+                      </li>
+                    </ul>
+                  </div>
                 </div>
               </mat-expansion-panel>
             </mat-accordion>

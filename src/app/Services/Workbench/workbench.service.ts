@@ -26,4 +26,14 @@ export class WorkbenchService {
     return this.http.post(url, null, { headers });
   }
 
+  AddOffer(): Observable<any> {
+    const token = this.get('accessToken');
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token.token}`,
+    });
+
+    const url = `${this.apiUrl}Workbench/initialize`;
+    return this.http.post(url, null, { headers });
+  }
+
 }
