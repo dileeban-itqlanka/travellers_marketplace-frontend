@@ -97,6 +97,19 @@ export class PreBookingComponent implements OnInit {
     this.workbenchService.StartSession().subscribe(
       (results) => {
         console.log("result", results);
+        this.addOffer(results.id);
+      },
+      (error) => {
+        console.error('Error airprice:', error);
+        alert('Failed to airprice. Please try again.');
+      }
+    )
+  }
+
+  addOffer(workbenchId: any) {
+    this.workbenchService.StartSession().subscribe(
+      (results) => {
+        console.log("result", results);
         this.stepperDisabled = false;
       },
       (error) => {

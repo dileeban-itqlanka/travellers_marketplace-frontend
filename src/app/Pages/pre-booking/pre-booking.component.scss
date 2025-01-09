@@ -37,14 +37,16 @@
     .summary-fare-container {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 20px;
+      gap: 0px;
       padding: 20px;
       background: #f7f7f7;
       border: 1px solid #ddd;
-      border-radius: 10px;
       font-family: Arial, sans-serif;
 
       .example-button-row {
+        justify-content: center;
+        display: flex;
+        justify-content: center;
         background-color: transparent;
         border: none;
         box-shadow: none;
@@ -57,9 +59,9 @@
     .summary-fare-container > div {
       background: #ffffff;
       border: 1px solid #ccc;
-      border-radius: 8px;
       padding: 15px;
       box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+      text-align: left;
     }
 
     h2 {
