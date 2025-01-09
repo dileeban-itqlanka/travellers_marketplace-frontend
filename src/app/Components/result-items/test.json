@@ -1,59 +1,34 @@
-[
-  {
-      "@type": "BaggageAllowanceDetail",
-      "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/GF",
-      "passengerTypeCodes": [
-          "ADT"
-      ],
-      "baggageType": "FirstCheckedBag",
-      "validatingAirlineCode": "GF",
-      "ProductRef": [
-          "p0"
-      ],
-      "BaggageItem": [
-          {
-              "@type": "BaggageItem",
-              "Measurement": [
-                  {
-                      "measurementType": "Weight",
-                      "unit": "Kilograms",
-                      "value": 35
-                  }
-              ],
-              "Text": "CHGS MAY APPLY IF BAGS EXCEED TTL WT ALLOWANCE"
-          }
-      ],
-      "SegmentSequenceList": [
-          1,
-          2
-      ]
+{
+  "@type": "FlightDetail",
+  "distance": 2332,
+  "duration": "PT7H40M",
+  "carrier": "GF",
+  "number": "145",
+  "equipment": "32Q",
+  "id": "s12",
+  "Departure": {
+      "@type": "DepartureDetail",
+      "location": "CMB",
+      "date": "2025-01-21",
+      "time": "17:00:00"
   },
-  {
-      "@type": "BaggageAllowanceDetail",
-      "passengerTypeCodes": [
-          "ADT"
-      ],
-      "baggageType": "CarryOn",
-      "validatingAirlineCode": "GF",
-      "ProductRef": [
-          "p0"
-      ],
-      "BaggageItem": [
-          {
-              "@type": "BaggageItem",
-              "Measurement": [
-                  {
-                      "measurementType": "Weight",
-                      "unit": "Kilograms",
-                      "value": 6
-                  }
-              ],
-              "Text": "CHGS MAY APPLY IF BAGS EXCEED TTL WT ALLOWANCE"
-          }
-      ],
-      "SegmentSequenceList": [
-          1,
-          2
-      ]
-  }
-]
+  "Arrival": {
+      "@type": "ArrivalDetail",
+      "location": "BAH",
+      "date": "2025-01-21",
+      "time": "22:10:00"
+  },
+  "IntermediateStop": [
+      {
+          "arrivalFlightDuration": "PT1H30M",
+          "departureFlightDuration": "PT5H10M",
+          "duration": "PT1H",
+          "arrivalDate": "2025-01-21",
+          "departureDate": "2025-01-21",
+          "arrivalTime": "18:00:00",
+          "departurelTime": "19:00:00",
+          "value": "MLE"
+      }
+  ],
+  "AvailabilitySourceCode": "S"
+}

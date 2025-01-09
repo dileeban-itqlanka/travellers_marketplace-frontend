@@ -4,11 +4,22 @@
     height: auto;
     overflow: auto;
 
-    h2 {
-        font-size: 18px;
-        color: #333;
-        margin-bottom: 15px;
+    .baggage-header{
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+
+        h2 {
+          font-size: 18px;
+          color: #333;
+          margin-bottom: 15px;
+       }
+      span{
+        cursor: pointer;
+      }
     }
+
 
     .weight-toggle {
         position: absolute;

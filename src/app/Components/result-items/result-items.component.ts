@@ -19,6 +19,7 @@ import { BaggageConditionsDialogComponent } from '../baggage-conditions-dialog/b
 import {MatTabsModule} from '@angular/material/tabs';
 import { PriceService } from '../../Services/Price/price.service';
 import { Route, Router } from '@angular/router';
+import { LoaderComponent } from '../loader/loader.component';
 
 interface FlightDetail {
   carrier: string;
@@ -74,6 +75,7 @@ interface ProductAir {
     CommonModule,
     MatExpansionModule,
     MatTabsModule,
+    LoaderComponent
   ],
   templateUrl: './result-items.component.html',
   styleUrl: './result-items.component.scss',
@@ -96,6 +98,7 @@ export class ResultItemsComponent {
   Brand: any;
   activeProductDetail: any;
   passengerCount: number = 0;
+  loading: boolean = false; // New property for loading state
 
 
 constructor(public dialog: MatDialog, private cdr: ChangeDetectorRef, private airprice: PriceService, private router: Router) {}
@@ -155,15 +158,18 @@ constructor(public dialog: MatDialog, private cdr: ChangeDetectorRef, private ai
   }
 
   chooseflight(data: any , flight: FlightDetail[]){
+    this.loading = true; // Start loading
     const extractedData = this.extractData(data);
     console.log("data for airpricing", extractedData, flight);
 
     console.log("priceData", extractedData)
     this.airprice.AirPrice(extractedData).subscribe(
       (results) => {
+        this.loading = false; // Start loading
         this.router.navigate(['/prebooking'], { state: { data: results } });
       },
       (error) => {
+        this.loading = false; // Start loading
         console.error('Error airprice:', error);
         alert('Failed to airprice. Please try again.');
       }
@@ -196,6 +202,10 @@ constructor(public dialog: MatDialog, private cdr: ChangeDetectorRef, private ai
     }, 0);
   }
 
+  getFormattedDuration(duration: string): string {
+    if (!duration) return '';
+    return duration.replace('PT', '').replace('H', ' Hours ').replace('M', ' Minutes');
+  }
 
   print(data: any){
     console.log("data", data);

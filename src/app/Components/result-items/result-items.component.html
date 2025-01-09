@@ -1,3 +1,7 @@
+<div *ngIf="loading" class="loading-overlay">
+  <app-loader></app-loader>
+  <!-- Show a loader component -->
+</div>
 <div
   *ngFor="
     let Productoffering of flightOptions.CatalogProductOfferings
@@ -57,35 +61,64 @@
                 <div class="col-lg-9 left-panel">
                   <div class="dept-info">
                     <div class="left-panel">
-                      <img
-                        src="../../../assets/Arabian-oryx_Qatar-Airways-removebg-preview.png"
-                        alt=""
-                        class="airline-logo"
-                      />
-                      <span class="material-symbols-outlined">
-                        flight_takeoff
-                      </span>
-                      {{ Productoffering.Departure }}
-                      <!-- <span class="material-symbols-outlined">
-                        connecting_airports
-                      </span> -->
-                      <svg
-                        width="180"
-                        height="80"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          d="M 10 80 Q 100 50 190 80"
-                          stroke="black"
-                          stroke-dasharray="5,3"
-                          fill="none"
+                      <div class="airline-logo-container">
+                        <img
+                          src="../../../assets/Arabian-oryx_Qatar-Airways-removebg-preview.png"
+                          alt=""
+                          class="airline-logo"
                         />
-                      </svg>
+                      </div>
+                      <div class="origin-container">
+                        <div class="origin-top">
+                          <span class="material-symbols-outlined">
+                            flight_takeoff
+                          </span>
+                          {{ Productoffering.Arrival }}
+                        </div>
+                        <div class="origin-bottom">
+                          <span>{{ offering.flightRefs[0].Arrival.date }}</span>
+                          <span>{{ offering.flightRefs[0].Arrival.time }}</span>
+                        </div>
+                      </div>
 
-                      {{ Productoffering.Arrival }}
-                      <span class="material-symbols-outlined">
-                        flight_land
-                      </span>
+                      <div class="journey-container">
+                        <svg
+                          width="180"
+                          height="80"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M 0 40 Q 100 10 190 40"
+                            stroke="black"
+                            stroke-dasharray="5,3"
+                            fill="none"
+                          />
+                        </svg>
+                        <span class="journey-duration">{{
+                        getFormattedDuration( Productoffering.ProductBrandOptions[j].ProductBrandOffering[
+                          activeTabs[i]?.[j] ?? 0
+                        ]?.Product[0]?.productRef?.totalDuration || '')
+                        }}</span>
+                      </div>
+
+                      <div class="destination-container">
+                        <div class="destination-top">
+                          <span class="material-symbols-outlined">
+                            flight_land
+                          </span>
+                          {{ Productoffering.Arrival }}
+                        </div>
+                        <div class="destination-bottom">
+                          <span>{{
+                            offering.flightRefs[offering.flightRefs.length - 1]
+                              .Arrival.date
+                          }}</span>
+                          <span>{{
+                            offering.flightRefs[offering.flightRefs.length - 1]
+                              .Arrival.time
+                          }}</span>
+                        </div>
+                      </div>
                     </div>
 
                     <div class="right-panel" (click)="togglePanel(i, j)">
@@ -144,7 +177,9 @@
                           <div class="flight-details">
                             <span
                               >Flight duration:
-                              {{ segment.duration || "N/A" }}</span
+                              {{
+                                getFormattedDuration(segment.duration || "N/A")
+                              }}</span
                             >
                             <br />
                             <span
@@ -153,19 +188,73 @@
                             >
                             <br />
                             <span>
-                              Airline: {{ segment.carrier }} | Flight number:
-                              {{ segment.number }} | Class:
-                              {{ segment.Class }} | Terminal
-                              {{ segment.Arrival?.terminal }}
+                              Carrier: {{ segment.carrier }} | Flight number:{{
+                                segment.number
+                              }}
+                              | Terminal: {{ segment.Arrival?.terminal }}
                             </span>
                             <br />
+                            <span>Aircraft: {{ segment.equipment }}</span>
+                            <br />
                             <span
-                              >Operayting Carrrier:
-                              {{ segment.distance || "N/A" }}</span
+                              *ngIf="segment.operatingCarrierName">Operating Carrier:
+                              {{ segment.operatingCarrierName || "N/A" }}</span
                             >
                             <br />
-                            <span>Aircraft: {{ segment.equipment }}</span>
                           </div>
+                        </div>
+                        <div class="stops" *ngIf="segment.IntermediateStop">
+                          <br/>
+                          <span class="material-symbols-outlined">
+                            connecting_airports
+                            </span>
+                            <br/>
+                          <span
+                            >Arival Flight Duration:
+                            {{getFormattedDuration(segment.IntermediateStop[0].arrivalFlightDuration ||
+                                "N/A")
+                            }}</span
+                          >
+                          <br />
+                          <span
+                            >Departure Flight Duration:
+                            {{getFormattedDuration( segment.IntermediateStop[0]
+                                .departureFlightDuration || "N/A")
+                            }}</span
+                          >
+                          <br />
+                          <span
+                            >Stop Duration:
+                            {{getFormattedDuration(segment.IntermediateStop[0].duration || "N/A")
+                            }}</span
+                          >
+                          <br />
+                          <span
+                            >Stop:
+                            {{ segment.IntermediateStop[0].value || "N/A" }}</span
+                          >
+                          <br />
+                          <span
+                            >Arival Flight Date-Time:
+                            {{
+                              segment.IntermediateStop[0].arrivalDate ||
+                                "N/A"
+                            }}/{{
+                              segment.IntermediateStop[0].arrivalTime ||
+                                "N/A"
+                            }}</span
+                          >
+                          <br /><span
+                          >Departure Flight Date-Time:
+                          {{
+                            segment.IntermediateStop[0].departureDate ||
+                              "N/A"
+                          }}/{{
+                            segment.IntermediateStop[0].departurelTime ||
+                              "N/A"
+                          }}</span
+                        >
+                        <br />
                         </div>
                       </div>
                     </mat-expansion-panel>
@@ -200,15 +289,22 @@
               <mat-accordion class="tariff-conditions-container">
                 <mat-expansion-panel [expanded]="farebreakdownState[i]?.[j]">
                   <div class="tariff-details">
-                    <h2>Fare Breakdown</h2>
+                    <div class="tariff-header">
+                      <h2>Fare Breakdown</h2>
+                      <span
+                        class="material-symbols-outlined"
+                        (click)="toggleBreakdownPanel(i, j)"
+                      >
+                        close
+                      </span>
+                    </div>
                     <ul>
                       <!-- Total Duration -->
                       <li>
                         <strong>Total Duration:</strong>
-                        {{
-                          Productoffering.ProductBrandOptions[j].ProductBrandOffering[
-                            activeTabs[i]?.[j] ?? 0
-                          ]?.Product[0]?.productRef?.totalDuration || 'N/A'
+                        {{getFormattedDuration(Productoffering.ProductBrandOptions[j].ProductBrandOffering[
+                          activeTabs[i]?.[j] ?? 0
+                        ]?.Product[0]?.productRef?.totalDuration || 'N/A')
                         }}
                       </li>
 
@@ -241,15 +337,15 @@
                         </li>
                         <li *ngIf="segmentdetail.connectionDuration">
                           <strong>Connection Duration:</strong>
-                          {{ segmentdetail.connectionDuration }}
+                          {{
+                            getFormattedDuration(
+                              segmentdetail.connectionDuration
+                            )
+                          }}
                         </li>
                         <li *ngIf="segmentdetail.boundFlightsInd !== undefined">
                           <strong>Bound Flights:</strong>
                           {{ segmentdetail.boundFlightsInd ? "Yes" : "No" }}
-                        </li>
-                        <li>
-                          <strong>Flight Ref:</strong>
-                          {{ segmentdetail.Flight?.FlightRef || "N/A" }}
                         </li>
                       </ul>
                     </div>
@@ -300,10 +396,6 @@
                             <strong>Fare Type Code:</strong>
                             {{ flightProduct.fareTypeCode }}
                           </li>
-                          <li>
-                            <strong>Brand Reference:</strong>
-                            {{ flightProduct.Brand?.BrandRef || "N/A" }}
-                          </li>
                         </ul>
                       </div>
                     </ng-container>
@@ -351,13 +443,10 @@
                   {{ extractPassengerCount(Productoffering?.ProductBrandOptions?.[j]?.ProductBrandOffering?.[
                     activeTabs?.[i]?.[j] ?? 0
                   ]?.Product?.[0]?.productRef?.PassengerFlight) }}
-                  <span class="material-symbols-outlined">
-                    person
-                    </span>
+                  <span class="material-symbols-outlined"> person </span>
                 </div>
                 <div class="baggage">
-                  <span class="material-symbols-outlined"> work </span>
-                  <div
+                  <div style="display: flex; align-items: center;"
                     *ngIf="
                       Productoffering?.ProductBrandOptions?.[j]?.ProductBrandOffering?.[
                         activeTabs?.[i]?.[j] ?? 0
@@ -365,10 +454,12 @@
                       else noValue
                     "
                   >
+                  <span class="material-symbols-outlined">work</span>
+
                     {{ baggageValue }}kg
                   </div>
 
-                  <ng-template #noValue> No value available </ng-template>
+                  <ng-template #noValue></ng-template>
                 </div>
               </div>
               <div class="right-footer">
@@ -400,7 +491,15 @@
             <mat-accordion class="tariff-conditions-container">
               <mat-expansion-panel [expanded]="tariffPanelState[i]?.[j]">
                 <div class="tariff-details">
-                  <h2>Tariff Conditions</h2>
+                  <div class="tariff-header">
+                    <h2>Tariff Conditions</h2>
+                    <span
+                      class="material-symbols-outlined"
+                      (click)="toggleTariffPanel(i, j)"
+                    >
+                      close
+                    </span>
+                  </div>
                   <div
                     *ngFor="let termdetail of Productoffering.ProductBrandOptions[j].ProductBrandOffering[
                     activeTabs[i]?.[j] ?? 0

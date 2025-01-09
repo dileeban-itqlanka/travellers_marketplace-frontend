@@ -4,11 +4,12 @@ import { MatDialogModule } from '@angular/material/dialog';
 import {MatTableModule} from '@angular/material/table';
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
+import {MatIconModule} from '@angular/material/icon';
 
 @Component({
   selector: 'app-baggage-conditions-dialog',
   standalone: true,
-  imports: [MatDialogModule, MatTableModule, CommonModule],
+  imports: [MatDialogModule, MatTableModule, CommonModule, MatIconModule],
   templateUrl: './baggage-conditions-dialog.component.html',
   styleUrls: ['./baggage-conditions-dialog.component.scss']
 })
