@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -14,9 +15,17 @@ export class LoginComponent {
     password: '',
   };
 
+  constructor(private router: Router) {}
+
+
   onLogin() {
-    // Handle login logic here
-    console.log(this.loginData);
-    // You can send the loginData to your authentication service
+    // Simulate authentication logic
+    if (this.loginData.username === 'admin' && this.loginData.password === 'admin') {
+      // Redirect to admin page
+      this.router.navigate(['/admin']);
+    } else {
+      // Display an error or handle other cases
+      alert('Invalid username or password!');
+    }
   }
 }

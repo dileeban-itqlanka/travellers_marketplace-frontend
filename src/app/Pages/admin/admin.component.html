@@ -1,0 +1,55 @@
+<div class="prebooking-header"></div>
+
+<div class="admin-dashboard">
+  <!-- First Row: Charts -->
+  <div class="row">
+    <div class="col chart-container">
+      <h3>Frequent Searched Flights</h3>
+      <canvas id="frequentFlightsChart"></canvas>
+    </div>
+    <div class="col chart-container">
+      <h3>Site Activity</h3>
+      <canvas id="siteActivityChart"></canvas>
+    </div>
+    <div class="col chart-container">
+      <h3>Booking Activity</h3>
+      <canvas id="bookingActivityChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Second Row: Table -->
+  <div class="row">
+    <div class="col table-container">
+      <h3>Air Ticket Bookings</h3>
+      <table mat-table [dataSource]="bookings" class="mat-elevation-z8">
+        <ng-container matColumnDef="ticketNumber">
+          <th mat-header-cell *matHeaderCellDef> Ticket # </th>
+          <td mat-cell *matCellDef="let element"> {{ element.ticketNumber }} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="passengerName">
+          <th mat-header-cell *matHeaderCellDef> Passenger Name </th>
+          <td mat-cell *matCellDef="let element"> {{ element.passengerName }} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="destination">
+          <th mat-header-cell *matHeaderCellDef> Destination </th>
+          <td mat-cell *matCellDef="let element"> {{ element.destination }} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef> Date </th>
+          <td mat-cell *matCellDef="let element"> {{ element.date }} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef> Status </th>
+          <td mat-cell *matCellDef="let element"> {{ element.status }} </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    </div>
+  </div>
+</div>

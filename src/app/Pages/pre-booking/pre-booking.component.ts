@@ -79,8 +79,6 @@ export class PreBookingComponent implements OnInit {
   ngOnInit(): void {
     this.priceResponse = history.state.data.OfferListResponse;
     this.identifierValue = this.priceResponse.Identifier.value;
-    console.log("price inteifier", this.identifierValue)
-    console.log("price response", this.priceResponse)
     if (this.priceResponse?.OfferID?.[0]?.TermsAndConditionsFullAir?.[0]?.Restriction) {
       this.restrictions = this.priceResponse.OfferID[0].TermsAndConditionsFullAir[0].Restriction
         .map((restriction: any) => restriction.value)
@@ -107,7 +105,7 @@ export class PreBookingComponent implements OnInit {
   }
 
   addOffer(workbenchId: any) {
-    this.workbenchService.StartSession().subscribe(
+    this.workbenchService.AddOffer(workbenchId, this.priceResponse).subscribe(
       (results) => {
         console.log("result", results);
         this.stepperDisabled = false;

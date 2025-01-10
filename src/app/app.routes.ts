@@ -5,6 +5,7 @@ import { ResultPageComponent } from './Pages/result-page/result-page.component';
 import { LoginComponent } from './Components/login/login.component';
 import { SignupComponent } from './Components/signup/signup.component';
 import { PreBookingComponent } from './Pages/pre-booking/pre-booking.component';
+import { AdminComponent } from './Pages/admin/admin.component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -12,5 +13,6 @@ export const routes: Routes = [
   { path: 'result', component: ResultPageComponent },
   { path: 'login', component: LoginComponent },
   { path: 'signup', component: SignupComponent },
-  { path: 'prebooking', component: PreBookingComponent}
+  { path: 'prebooking', component: PreBookingComponent},
+  { path: 'admin', component: AdminComponent}
 ];
