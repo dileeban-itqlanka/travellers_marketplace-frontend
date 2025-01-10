@@ -45,7 +45,7 @@ export class ResultContentComponent implements OnInit {
   transactionId: any;
   data$: Observable<any[]> | undefined;
   allFlights: any[] = []; // Original flight data
-
+  identifier: any;
 
   constructor(public dialog: MatDialog, private http: HttpClient) {}
 
@@ -54,6 +54,7 @@ export class ResultContentComponent implements OnInit {
     if(this.searchResults.CatalogProductOfferingsResponse.Result["@type"] === "Result"){
       const catalogProductOfferings =  this.searchResults.CatalogProductOfferingsResponse.CatalogProductOfferings?.CatalogProductOffering;
       this.transactionId = this.searchResults.CatalogProductOfferingsResponse.transactionId;
+      this.identifier = this.searchResults.CatalogProductOfferingsResponse.CatalogProductOfferings?.Identifier?.value;
       const brandReferenceList = this.searchResults?.CatalogProductOfferingsResponse.ReferenceList?.[3]?.Brand || [];
       const ReferenceTermsList = this.searchResults?.CatalogProductOfferingsResponse.ReferenceList?.[2]?.TermsAndConditions || [];
       const ReferenceProductList = this.searchResults?.CatalogProductOfferingsResponse.ReferenceList?.[1]?.Product || [];
@@ -69,7 +70,6 @@ export class ResultContentComponent implements OnInit {
               const matchedFlights = Array.isArray(flightRefs)
                 ? flightRefs.map((ref: any) => referenceListFlight.find((flight: any) => flight.id === ref))
                 : [];
-               console.log("matched flights", matchedFlights);
                option.flightRefs = matchedFlights;
               }
             });

@@ -275,12 +275,20 @@
                       ]?.Price.TotalPrice | number: '1.2-2'
                     }}
                   </span>
-                  <button
+                  <!-- <button
                     mat-raised-button
                     color="primary"
                     (click)="chooseflight(Productoffering.ProductBrandOptions[j].ProductBrandOffering[
                   activeTabs[i]?.[j]?? 0]?.Product[0]?.productRef, offering.flightRefs);"
                   >
+                    CHOOSE FLIGHT
+                  </button> -->
+                  <button
+                    mat-raised-button
+                    color="primary"
+                    (click)="chooseflight(Productoffering.id, Productoffering.ProductBrandOptions[j].ProductBrandOffering[
+                    activeTabs[i]?.[j] ?? 0
+                  ]?.Product[0]?.productRef?.id);">
                     CHOOSE FLIGHT
                   </button>
                 </div>

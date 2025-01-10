@@ -84,6 +84,7 @@ export class ResultItemsComponent {
 [x: string]: any;
   @Input() flight: any;
   @Input() filteredData: any[] = [];
+  @Input() Identity: any;
   @ViewChild('tariffPanel') tariffPanel!: MatExpansionPanel;
   allPanelsExpanded = false;
   panelState: boolean[][] = []; // Nested array for panel state
@@ -105,7 +106,6 @@ constructor(public dialog: MatDialog, private cdr: ChangeDetectorRef, private ai
 
   ngOnInit(): void {
    this.flightOptions = this.flight.CatalogProductOfferingsResponse;
-   console.log(" data ", this.flightOptions);
    this.panelState = new Array(this.flightOptions.length).fill(false);
    this.farebreakdownState = new Array(this.flightOptions.length).fill(false);
    this.tariffPanelState = new Array(this.flightOptions.length).fill(false);
@@ -157,19 +157,22 @@ constructor(public dialog: MatDialog, private cdr: ChangeDetectorRef, private ai
     this.activeTabs[cardIndex][groupIndex] = tabIndex;
   }
 
-  chooseflight(data: any , flight: FlightDetail[]){
-    this.loading = true; // Start loading
-    const extractedData = this.extractData(data);
-    console.log("data for airpricing", extractedData, flight);
+  chooseflight(id: any , productId: any){
+    this.loading = true;
 
-    console.log("priceData", extractedData)
-    this.airprice.AirPrice(extractedData).subscribe(
+    const AirpriceData = {
+      identifier: this.Identity,
+      id: id,
+      pid: productId
+    }
+
+    this.airprice.AirPrice(AirpriceData).subscribe(
       (results) => {
-        this.loading = false; // Start loading
+        this.loading = false;
         this.router.navigate(['/prebooking'], { state: { data: results } });
       },
       (error) => {
-        this.loading = false; // Start loading
+        this.loading = false;
         console.error('Error airprice:', error);
         alert('Failed to airprice. Please try again.');
       }

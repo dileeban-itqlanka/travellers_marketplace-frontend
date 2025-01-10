@@ -3,20 +3,10 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
-export interface FlightProduct {
-  classOfService: string;
-  cabin: string;
-  segmentSequence: number;
-}
-
-export interface PassengerCriteria {
-  number: number;
-  passengerTypeCode: string;
-}
-
 export interface FlightRequest {
-  flightProduct: FlightProduct;
-  passengerCriteria: PassengerCriteria[];
+  identifier: any;
+  id: any;
+  pid: any
 }
 
 
