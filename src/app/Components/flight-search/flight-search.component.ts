@@ -20,6 +20,8 @@ import { ResultPageComponent } from '../../Pages/result-page/result-page.compone
 import { FlightService } from '../../Services/Flight/flight.service';
 import { HttpClient } from '@angular/common/http';
 import { LoaderComponent } from '../loader/loader.component';
+import {MatCheckboxModule} from '@angular/material/checkbox';
+
 
 @Component({
   selector: 'app-flight-search',
@@ -34,7 +36,8 @@ import { LoaderComponent } from '../loader/loader.component';
     MatSelectModule,
     CommonModule,
     LoaderComponent,
-    ResultPageComponent
+    ResultPageComponent,
+    MatCheckboxModule
 ],
   templateUrl: './flight-search.component.html',
   styleUrl: './flight-search.component.scss',

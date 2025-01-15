@@ -258,11 +258,9 @@
             </button>
           </div>
           <div class="col-12 col-lg-4 mt-2 mt-lg-0">
-            <label class="control control--checkbox">
-              <input type="checkbox" formControlName="onewaydirectFlights" />
-              <span class="caption">Only Direct Flights</span>
-              <div class="control__indicator"></div>
-            </label>
+            <mat-checkbox formControlName="onewaydirectFlights">
+              Only Direct Flights
+            </mat-checkbox>
           </div>
           <div class="col-12 col-lg-4 mt-2 mt-lg-0" style="display: none;">
             <input
@@ -416,7 +414,7 @@
                         type="button"
                       >
                         −
-                      </button>
+                      </button>n
                       <span>{{
                         returnForm.get(["passengers", "child"])?.value
                       }}</span>
@@ -514,11 +512,9 @@
             </button>
           </div>
           <div class="col-12 col-lg-4 mt-2 mt-lg-0">
-            <label class="control control--checkbox">
-              <input type="checkbox" formControlName="returndirectFlights" />
-              <span class="caption">Only Direct Flights</span>
-              <div class="control__indicator"></div>
-            </label>
+            <mat-checkbox formControlName="returndirectFlights">
+              Only Direct Flights
+            </mat-checkbox>
           </div>
           <div class="col-12 col-lg-4 mt-2 mt-lg-0" style="display: none;">
             <input

@@ -59,8 +59,34 @@ export class PreBookingComponent implements OnInit {
       .pipe(map(({matches}) => (matches ? 'horizontal' : 'vertical')));
 
       this.travelerFormGroup = this.fb.group({
-        travelers: this.fb.array([this.createTravelerForm()])
+        travelers: this.fb.array([
+          this.fb.group({
+            given: ['', Validators.required],
+            middle: [''],
+            surname: ['', Validators.required],
+            suffix: [''],
+            gender: ['', Validators.required],
+            birthDate: ['', Validators.required],
+            countryCode: ['', Validators.required],
+            areaCityCode: [''],
+            phoneNumber: ['', Validators.required],
+            extension: [''],
+            telephoneId: ['', Validators.required],
+            phoneRole: ['', Validators.required],
+            email: ['', Validators.required],
+            docNumber: ['', Validators.required],
+            docType: ['', Validators.required],
+            expireDate: ['', Validators.required],
+            issueCountry: ['', Validators.required],
+            docBirthDate: ['', Validators.required],
+            birthCountry: [''], // Required for INF
+            docGender: ['', Validators.required],
+            docGiven: ['', Validators.required],
+            docSurname: ['', Validators.required],
+          }),
+        ]),
       });
+
       // this.travelerFormGroup = this.fb.group({
       //   given: ['', Validators.required],
       //   surname: ['', Validators.required],
@@ -123,26 +149,26 @@ export class PreBookingComponent implements OnInit {
   }
 
   // Create a new traveler FormGroup
-  createTravelerForm(): FormGroup {
-    return this.fb.group({
-      given: ['', Validators.required],
-      surname: ['', Validators.required],
-      birthDate: ['', Validators.required],
-      gender: ['', Validators.required],
-      phoneNumber: ['', Validators.required],
-      countryCode: [''],
-      email: ['', [Validators.required, Validators.email]],
-      docNumber: ['', Validators.required],
-      docType: ['', Validators.required],
-      issueCountry: ['', Validators.required],
-      expireDate: ['', Validators.required]
-    });
-  }
+  // createTravelerForm(): FormGroup {
+  //   return this.fb.group({
+  //     given: ['', Validators.required],
+  //     surname: ['', Validators.required],
+  //     birthDate: ['', Validators.required],
+  //     gender: ['', Validators.required],
+  //     phoneNumber: ['', Validators.required],
+  //     countryCode: [''],
+  //     email: ['', [Validators.required, Validators.email]],
+  //     docNumber: ['', Validators.required],
+  //     docType: ['', Validators.required],
+  //     issueCountry: ['', Validators.required],
+  //     expireDate: ['', Validators.required]
+  //   });
+  // }
 
   addTraveler(): void {
-    if (this.travelers.length < this.maxTravelers) {
-      this.travelers.push(this.createTravelerForm());
-    }
+    // if (this.travelers.length < this.maxTravelers) {
+    //   this.travelers.push(this.createTravelerForm());
+    // }
   }
 
   // Remove a traveler
@@ -151,4 +177,27 @@ export class PreBookingComponent implements OnInit {
       this.travelers.removeAt(index);
     }
   }
+
+  setDynamicValidators(type: string, travelerGroup: FormGroup) {
+    // if (type === 'ADT') {
+    //   travelerGroup.get('countryCode').setValidators(Validators.required);
+    //   travelerGroup.get('email').setValidators(Validators.required);
+    // } else {
+    //   travelerGroup.get('countryCode').clearValidators();
+    //   travelerGroup.get('email').clearValidators();
+    // }
+
+    // if (type === 'INF') {
+    //   travelerGroup.get('birthCountry').setValidators(Validators.required);
+    // } else {
+    //   travelerGroup.get('birthCountry').clearValidators();
+    // }
+
+    // travelerGroup.updateValueAndValidity();
+  }
+
+  submitTravelers(){
+
+  }
+
 }
