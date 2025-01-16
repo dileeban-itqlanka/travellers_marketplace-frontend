@@ -113,6 +113,9 @@
               <mat-datepicker #pickerOneWay></mat-datepicker>
             </mat-form-field>
           </div>
+          <div class="warning" *ngIf="departureMatchesDestination">
+            <mat-error>Departure and Destination cannot be the same!</mat-error>
+          </div>
         </div>
 
         <!-- Traveller Container -->
@@ -218,6 +221,9 @@
                       </button>
                     </div>
                   </div>
+                </div>
+                <div *ngIf="warningMessage" class="alert alert-warning">
+                  {{ warningMessage }}
                 </div>
                 <div class="class-options">
                   <button
@@ -334,6 +340,9 @@
                 </mat-option>
               </mat-select>
             </mat-form-field>
+            <div class="warning" *ngIf="departureMatchesReturnDestination">
+              <mat-error>Departure and Destination cannot be the same!</mat-error>
+            </div>
           </div>
 
           <div class="col-12 col-md-6 col-lg-3">
@@ -414,7 +423,7 @@
                         type="button"
                       >
                         −
-                      </button>n
+                      </button>
                       <span>{{
                         returnForm.get(["passengers", "child"])?.value
                       }}</span>
@@ -472,6 +481,9 @@
                     </div>
                   </div>
                   <!-- Repeat for child, infant, and student -->
+                </div>
+                <div *ngIf="warningMessage" class="alert alert-warning">
+                  {{ warningMessage }}
                 </div>
                 <div class="class-options">
                   <button

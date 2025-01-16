@@ -20,8 +20,7 @@ import { ResultPageComponent } from '../../Pages/result-page/result-page.compone
 import { FlightService } from '../../Services/Flight/flight.service';
 import { HttpClient } from '@angular/common/http';
 import { LoaderComponent } from '../loader/loader.component';
-import {MatCheckboxModule} from '@angular/material/checkbox';
-
+import { MatCheckboxModule } from '@angular/material/checkbox';
 
 @Component({
   selector: 'app-flight-search',
@@ -37,8 +36,8 @@ import {MatCheckboxModule} from '@angular/material/checkbox';
     CommonModule,
     LoaderComponent,
     ResultPageComponent,
-    MatCheckboxModule
-],
+    MatCheckboxModule,
+  ],
   templateUrl: './flight-search.component.html',
   styleUrl: './flight-search.component.scss',
 })
@@ -62,6 +61,9 @@ export class FlightSearchComponent implements OnInit {
   airports: any[] = [];
   minDate: Date | undefined;
   totalTravellers = 0;
+  departureMatchesDestination: boolean = false;
+  departureMatchesReturnDestination: boolean = false;
+  warningMessage: string | null = null;
   defaultAirports = [
     { iata: 'DXB', country: 'UAE' },
     { iata: 'LHR', country: 'LON' },
@@ -91,6 +93,16 @@ export class FlightSearchComponent implements OnInit {
     this.initializeForms();
     this.fetch();
     this.minDate = new Date();
+
+    this.oneWayForm.valueChanges.subscribe((values) => {
+      const { onewaydeparture, onewaydestination } = values;
+      this.departureMatchesDestination = onewaydeparture === onewaydestination;
+    });
+    this.returnForm.valueChanges.subscribe((values) => {
+      const { returndeparture, returndestination } = values;
+      this.departureMatchesReturnDestination =
+        returndeparture === returndestination;
+    });
   }
 
   fetch() {
@@ -175,13 +187,19 @@ export class FlightSearchComponent implements OnInit {
           student: this.oneWayForm.get(['passengers', 'student'])?.value || 0,
         },
       };
+      const departure = this.oneWayForm.get('onewaydeparture')?.value;
+      const destination = this.oneWayForm.get('onewaydestination')?.value;
+
+      if (departure && destination && departure === destination) {
+        console.warn('Departure and Destination are the same.');
+      }
       this.flightService.bookOneWayFlight(formattedData).subscribe(
         (results) => {
-          this.loading = false; // Stop loading
+          this.loading = false;
           this.router.navigate(['/result'], { state: { data: results } });
         },
         (error) => {
-          this.loading = false; // Stop loading
+          this.loading = false;
           console.error('Error searching flights:', error);
         }
       );
@@ -211,9 +229,7 @@ export class FlightSearchComponent implements OnInit {
         departureDate: this.formatDate(
           this.returnForm.value.returndepartureDate
         ),
-        returnDate: this.formatDate(
-          this.returnForm.value.returnreturnDate
-        ),
+        returnDate: this.formatDate(this.returnForm.value.returnreturnDate),
         passengers: {
           adult: this.returnForm.get(['passengers', 'adult'])?.value || 0,
           child: this.returnForm.get(['passengers', 'child'])?.value || 0,
@@ -221,6 +237,12 @@ export class FlightSearchComponent implements OnInit {
           student: this.returnForm.get(['passengers', 'student'])?.value || 0,
         },
       };
+      const departure = this.returnForm.get('returndeparture')?.value;
+      const destination = this.returnForm.get('returndestination')?.value;
+
+      if (departure && destination && departure === destination) {
+        console.warn('Departure and Destination are the same.');
+      }
       this.flightService.bookReturnFlight(formattedData).subscribe(
         (results) => {
           this.loading = false; // Stop loading
@@ -237,21 +259,55 @@ export class FlightSearchComponent implements OnInit {
     }
   }
 
-  increment(type: string, form: FormGroup): void {
-    const control = form.get(['passengers', type]);
-    if (control) {
-      control.setValue(control.value + 1);
-      this.updateTotalTravellers(form);
-    }
-  }
+  // increment(type: string, form: FormGroup): void {
+  //   const control = form.get(['passengers', type]);
+  //   if (control) {
+  //     control.setValue(control.value + 1);
+  //     this.updateTotalTravellers(form);
+  //   }
+  // }
 
-  decrement(type: string, form: FormGroup): void {
-    const control = form.get(['passengers', type]);
-    if (control && control.value > 0) {
-      control.setValue(control.value - 1);
-      this.updateTotalTravellers(form);
+  // decrement(type: string, form: FormGroup): void {
+  //   const control = form.get(['passengers', type]);
+  //   if (control && control.value > 0) {
+  //     control.setValue(control.value - 1);
+  //     this.updateTotalTravellers(form);
+  //   }
+  // }
+
+increment(type: string, form: FormGroup): void {
+  const control = form.get(['passengers', type]);
+  const adultControl = form.get(['passengers', 'adult']);
+
+  if (control) {
+    if (type === 'infant' && (adultControl?.value || 0) === 0) {
+      this.warningMessage = 'An infant must be accompanied by at least one adult.';
+      setTimeout(() => (this.warningMessage = null), 3000); // Clear message after 3 seconds
+      return;
     }
+
+    control.setValue(control.value + 1);
+    this.updateTotalTravellers(form);
   }
+}
+
+decrement(type: string, form: FormGroup): void {
+  const control = form.get(['passengers', type]);
+  const infantControl = form.get(['passengers', 'infant']);
+  const adultControl = form.get(['passengers', 'adult']);
+
+  if (control && control.value > 0) {
+    if (type === 'adult' && control.value === 1 && (infantControl?.value || 0) > 0) {
+      this.warningMessage = 'You cannot remove the last adult when there are infants.';
+      setTimeout(() => (this.warningMessage = null), 3000); // Clear message after 3 seconds
+      return;
+    }
+
+    control.setValue(control.value - 1);
+    this.updateTotalTravellers(form);
+  }
+}
+
 
   updateTotalTravellers(form: FormGroup): void {
     const passengers = form.get('passengers')?.value;
