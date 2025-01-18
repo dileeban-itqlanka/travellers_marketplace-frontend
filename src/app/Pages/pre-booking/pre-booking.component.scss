@@ -39,8 +39,6 @@
       grid-template-columns: 1fr 1fr;
       gap: 0px;
       padding: 20px;
-      background: #f7f7f7;
-      border: 1px solid #ddd;
       font-family: Arial, sans-serif;
 
       .example-button-row {
@@ -81,6 +79,11 @@
 
     .stepper-container{
       width: 90%;
+      padding: 20px;
+
+      .example-stepper{
+        padding: 20px;
+      }
     }
 
     .traveller-form {

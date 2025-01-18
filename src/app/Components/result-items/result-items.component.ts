@@ -4,6 +4,7 @@ import {
   ChangeDetectorRef,
   Component,
   Input,
+  NgZone,
   OnInit,
   ViewChild,
 } from '@angular/core';
@@ -102,7 +103,7 @@ export class ResultItemsComponent {
   loading: boolean = false; // New property for loading state
 
 
-constructor(public dialog: MatDialog, private cdr: ChangeDetectorRef, private airprice: PriceService, private router: Router) {}
+constructor(public dialog: MatDialog, private cdr: ChangeDetectorRef, private airprice: PriceService, private router: Router, private ngZone: NgZone) {}
 
   ngOnInit(): void {
    this.flightOptions = this.flight.CatalogProductOfferingsResponse;
@@ -157,27 +158,37 @@ constructor(public dialog: MatDialog, private cdr: ChangeDetectorRef, private ai
     this.activeTabs[cardIndex][groupIndex] = tabIndex;
   }
 
-  chooseflight(id: any , productId: any){
+  chooseflight(id: any, productId: any) {
     this.loading = true;
 
     const AirpriceData = {
-      identifier: this.Identity,
-      id: id,
-      pid: productId
-    }
+        identifier: this.Identity,
+        id: id,
+        pid: productId
+    };
 
     this.airprice.AirPrice(AirpriceData).subscribe(
-      (results) => {
-        this.loading = false;
-        this.router.navigate(['/prebooking'], { state: { data: results } });
-      },
-      (error) => {
-        this.loading = false;
-        console.error('Error airprice:', error);
-        alert('Failed to airprice. Please try again.');
-      }
+        (results) => {
+            this.loading = false;
+            this.cdr.detectChanges(); // Force the UI to update
+            if (results) {
+                const error = results?.OfferListResponse?.Result?.Error;
+                if (error && error.length > 0) {
+                    const errorMessage = error[0]?.Message || 'An unknown error occurred.';
+                    alert(`Error: ${errorMessage}`);
+                    return;
+                }
+            }
+            this.router.navigate(['/prebooking'], { state: { data: results } });
+        },
+        (error) => {
+            this.loading = false;
+            this.cdr.detectChanges(); // Force the UI to update
+            console.error('Error airprice:', error);
+            alert('Failed to airprice. Please try again.');
+        }
     );
-  }
+}
 
   extractData(productAir: ProductAir) {
     const flightProduct = {

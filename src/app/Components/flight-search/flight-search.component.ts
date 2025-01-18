@@ -21,6 +21,7 @@ import { FlightService } from '../../Services/Flight/flight.service';
 import { HttpClient } from '@angular/common/http';
 import { LoaderComponent } from '../loader/loader.component';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import { SharedDataService } from '../../Services/shared/shared-data.service';
 
 @Component({
   selector: 'app-flight-search',
@@ -86,7 +87,8 @@ export class FlightSearchComponent implements OnInit {
     private http: HttpClient,
     @Inject(PLATFORM_ID) private platformId: Object,
     private router: Router,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private shared: SharedDataService
   ) {}
 
   ngOnInit(): void {
@@ -192,7 +194,13 @@ export class FlightSearchComponent implements OnInit {
 
       if (departure && destination && departure === destination) {
         console.warn('Departure and Destination are the same.');
+        this.oneWayForm.get('onewaydestination')?.setErrors({ sameAsDeparture: true });
+        return; // Prevent submission
       }
+
+      this.shared.setPassengerData(formattedData.passengers);
+      console.log('passed Passenger Data:', formattedData.passengers);
+
       this.flightService.bookOneWayFlight(formattedData).subscribe(
         (results) => {
           this.loading = false;
@@ -242,7 +250,11 @@ export class FlightSearchComponent implements OnInit {
 
       if (departure && destination && departure === destination) {
         console.warn('Departure and Destination are the same.');
+        this.returnForm.get('returndestination')?.setErrors({ sameAsDeparture: true });
+        return; // Prevent submission
       }
+
+      this.shared.setPassengerData(formattedData.passengers);
       this.flightService.bookReturnFlight(formattedData).subscribe(
         (results) => {
           this.loading = false; // Stop loading

@@ -1,6 +1,5 @@
 <div *ngIf="loading" class="loading-overlay">
   <app-loader></app-loader>
-  <!-- Show a loader component -->
 </div>
 <div
   *ngFor="
@@ -9,7 +8,6 @@
     let i = index
   "
 >
-  <!-- Card for each ProductBrandOptions -->
   <div
     *ngFor="let offering of Productoffering.ProductBrandOptions; let j = index"
   >
@@ -73,7 +71,7 @@
                           <span class="material-symbols-outlined">
                             flight_takeoff
                           </span>
-                          {{ Productoffering.Arrival }}
+                          {{ Productoffering.Departure }}
                         </div>
                         <div class="origin-bottom">
                           <span>{{ offering.flightRefs[0].Arrival.date }}</span>
@@ -215,6 +213,7 @@
                 </div>
               </div>
             </div>
+
             <mat-accordion
             class="result-container"
             #accordion="matAccordion"
@@ -349,37 +348,7 @@
             <mat-accordion class="tariff-conditions-container">
               <mat-expansion-panel [expanded]="farebreakdownState[i]?.[j]">
                 <div class="tariff-details">
-                  <div class="tariff-header">
-                    <h2>Fare Breakdown</h2>
-                    <span
-                      class="material-symbols-outlined"
-                      (click)="toggleBreakdownPanel(i, j)"
-                    >
-                      close
-                    </span>
-                  </div>
-                  <ul>
-                    <!-- Total Duration -->
-                    <li>
-                      <strong>Total Duration:</strong>
-                      {{getFormattedDuration(Productoffering.ProductBrandOptions[j].ProductBrandOffering[
-                        activeTabs[i]?.[j] ?? 0
-                      ]?.Product[0]?.productRef?.totalDuration || 'N/A')
-                      }}
-                    </li>
 
-                    <!-- Quantity -->
-                    <li>
-                      <strong>Quantity:</strong>
-                      {{
-                        Productoffering.ProductBrandOptions[j].ProductBrandOffering[
-                          activeTabs[i]?.[j] ?? 0
-                        ]?.Product[0]?.productRef?.Quantity || 'N/A'
-                      }}
-                    </li>
-                  </ul>
-
-                  <!-- Segment Details -->
                   <div
                     *ngFor="let segmentdetail of Productoffering.ProductBrandOptions[j].ProductBrandOffering[
                       activeTabs[i]?.[j] ?? 0
@@ -428,7 +397,6 @@
                       </li>
                     </ul>
 
-                    <!-- Flight Product Details -->
                     <div
                       *ngFor="
                         let flightProduct of passengerFlight.FlightProduct
@@ -443,18 +411,6 @@
                         </li>
                         <li>
                           <strong>Cabin:</strong> {{ flightProduct.cabin }}
-                        </li>
-                        <li>
-                          <strong>Fare Basis Code:</strong>
-                          {{ flightProduct.fareBasisCode }}
-                        </li>
-                        <li>
-                          <strong>Fare Type:</strong>
-                          {{ flightProduct.fareType }}
-                        </li>
-                        <li>
-                          <strong>Fare Type Code:</strong>
-                          {{ flightProduct.fareTypeCode }}
                         </li>
                       </ul>
                     </div>
@@ -471,17 +427,6 @@
                       Price Breakdown {{ pricedetail.requestedPassengerType }}
                     </h3>
                     <ul>
-                      <li><strong>QTY</strong> {{ pricedetail.quantity }}</li>
-                      <li>
-                        <strong>Base Amount</strong>
-                        {{ pricedetail.Amount.CurrencyCode.value }}
-                        {{ pricedetail.Amount.Base }}
-                      </li>
-                      <li>
-                        <strong>Total Taxes</strong>
-                        {{ pricedetail.Amount.CurrencyCode.value }}
-                        {{ pricedetail.Amount.Taxes.TotalTaxes }}
-                      </li>
                       <li>
                         <strong>Total Fare</strong>
                         {{ pricedetail.Amount.CurrencyCode.value }}
@@ -514,10 +459,6 @@
                       <li *ngFor="let change of termdetail?.Change">
                         <strong>Change Penalty Type:</strong>
                         {{ change["@type"] }}<br />
-                        <strong>Applies To:</strong> {{ change.PenaltyAppliesTo
-                        }}<br />
-                        <strong>Penalty Types:</strong>
-                        {{ change.penaltyTypes.join(", ") }}<br />
                         <strong>Amount:</strong>
                         {{
                           change.Penalty[0]?.Amount
@@ -535,10 +476,6 @@
                       <li *ngFor="let cancel of termdetail?.Cancel">
                         <strong>Cancel Penalty Type:</strong>
                         {{ cancel["@type"] }}<br />
-                        <strong>Applies To:</strong> {{ cancel.PenaltyAppliesTo
-                        }}<br />
-                        <strong>Penalty Types:</strong>
-                        {{ cancel.penaltyTypes.join(", ") }}<br />
                         <strong>Amount:</strong>
                         {{
                           cancel.Penalty[0]?.Amount
@@ -551,10 +488,6 @@
                             ? cancel.Penalty[0]?.Percent + "%"
                             : ""
                         }}
-                      </li>
-                      <li>
-                        Passenger Type
-                        {{ termdetail?.PassengerTypeCodes || "NA" }}
                       </li>
                     </ul>
                   </div>

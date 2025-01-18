@@ -1,90 +1,74 @@
-[
-  {
-      "@type": "Penalties",
-      "Change": [
-          {
-              "@type": "ChangePermitted",
-              "penaltyTypes": [
-                  "Anytime"
-              ],
-              "PenaltyAppliesTo": "PerTicket",
-              "Penalty": [
-                  {
-                      "@type": "PenaltyAmount",
-                      "Amount": {
-                          "code": "LKR",
-                          "minorUnit": 0,
-                          "value": 15000
-                      }
-                  }
-              ]
-          }
+{
+  "CatalogProductOfferingsQueryRequest": {
+    "CatalogProductOfferingsRequest": {
+      "@type": "CatalogProductOfferingsRequestAir",
+      "maxNumberOfUpsellsToReturn": 4,
+      "offersPerPage": 15,
+      "contentSourceList": [
+        "GDS"
       ],
-      "Cancel": [
-          {
-              "@type": "CancelPermitted",
-              "penaltyTypes": [
-                  "Anytime"
-              ],
-              "PenaltyAppliesTo": "PerTicket",
-              "Penalty": [
-                  {
-                      "@type": "PenaltyAmount",
-                      "Amount": {
-                          "code": "LKR",
-                          "minorUnit": 0,
-                          "value": 23900
-                      }
-                  }
-              ]
-          }
+      "PassengerCriteria": [
+        {
+          "@type": "PassengerCriteria",
+          "number": 1,
+          "passengerTypeCode": "ADT"
+        },
+        {
+          "@type": "PassengerCriteria",
+          "number": 0,
+          "passengerTypeCode": "CHD"
+        },
+        {
+          "@type": "PassengerCriteria",
+          "number": 0,
+          "passengerTypeCode": "INF"
+        },
+        {
+          "@type": "PassengerCriteria",
+          "number": 0,
+          "passengerTypeCode": "STU"
+        }
       ],
-      "PassengerTypeCodes": [
-          "ADT"
-      ]
-  },
-  {
-      "@type": "Penalties",
-      "Change": [
-          {
-              "@type": "ChangePermitted",
-              "penaltyTypes": [
-                  "Anytime"
-              ],
-              "PenaltyAppliesTo": "PerTicket",
-              "Penalty": [
-                  {
-                      "@type": "PenaltyAmount",
-                      "Amount": {
-                          "code": "LKR",
-                          "minorUnit": 0,
-                          "value": 15000
-                      }
-                  }
-              ]
+      "SearchCriteriaFlight": [
+        {
+          "@type": "SearchCriteriaFlight",
+          "departureDate": "2025-01-31",
+          "From": {
+            "value": "CMB"
+          },
+          "To": {
+            "value": "DXB"
           }
-      ],
-      "Cancel": [
-          {
-              "@type": "CancelPermitted",
-              "penaltyTypes": [
-                  "Anytime"
-              ],
-              "PenaltyAppliesTo": "PerTicket",
-              "Penalty": [
-                  {
-                      "@type": "PenaltyAmount",
-                      "Amount": {
-                          "code": "LKR",
-                          "minorUnit": 0,
-                          "value": 23900
-                      }
-                  }
-              ]
+        },
+        {
+          "@type": "SearchCriteriaFlight",
+          "departureDate": "2025-02-13",
+          "From": {
+            "value": "DXB"
+          },
+          "To": {
+            "value": "CMB"
           }
+        }
       ],
-      "PassengerTypeCodes": [
-          "CHD"
-      ]
+      "SearchModifiersAir": {
+        "@type": "SearchModifiersAir",
+        "CarrierPreference": null,
+        "CabinPreference": [
+          {
+            "@type": "CabinPreference",
+            "preferenceType": "Permitted",
+            "cabins": [
+              "Economy"
+            ]
+          }
+        ],
+        "ConnectionPreferences": null
+      },
+      "CustomResponseModifiersAir": {
+        "@type": "CustomResponseModifiersAir",
+        "SearchRepresentation": "Journey"
+      }
+    }
   }
-]
+}

@@ -1,0 +1,82 @@
+<div class="mt-5">
+  <form [formGroup]="travelerFormGroup">
+    <div
+      formArrayName="travelers"
+      *ngFor="let traveler of travelers.controls; let i = index"
+    >
+      <h2>Passenger {{ i + 1 }}</h2>
+      <div [formGroupName]="i" class="traveler-form">
+        <!-- Passenger Type -->
+        <mat-form-field appearance="outline">
+          <mat-label>Passenger Type</mat-label>
+          <mat-select formControlName="passengerTypeCode">
+            <mat-option value="ADT">Adult</mat-option>
+            <mat-option value="CNN">Child</mat-option>
+            <mat-option value="INF">Infant</mat-option>
+            <mat-option value="STU">Student</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <!-- Names -->
+        <mat-form-field appearance="outline">
+          <mat-label>First Name</mat-label>
+          <input matInput formControlName="given" placeholder="Enter first name" required />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Last Name</mat-label>
+          <input matInput formControlName="surname" placeholder="Enter last name" required />
+        </mat-form-field>
+
+        <!-- Additional Fields -->
+        <mat-form-field appearance="outline">
+          <mat-label>Gender</mat-label>
+          <mat-select formControlName="gender" required>
+            <mat-option value="Male">Male</mat-option>
+            <mat-option value="Female">Female</mat-option>
+            <mat-option value="Other">Other</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Birth Date</mat-label>
+          <input matInput [matDatepicker]="birthDatePicker" formControlName="birthDate" />
+          <mat-datepicker-toggle matSuffix [for]="birthDatePicker"></mat-datepicker-toggle>
+          <mat-datepicker #birthDatePicker></mat-datepicker>
+        </mat-form-field>
+
+        <!-- Contact Info -->
+        <mat-form-field appearance="outline">
+          <mat-label>Phone Number</mat-label>
+          <input matInput formControlName="phoneNumber" placeholder="Enter phone number" required />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" placeholder="Enter email address" />
+        </mat-form-field>
+
+        <!-- Document Info -->
+        <mat-form-field appearance="outline">
+          <mat-label>Document Number</mat-label>
+          <input matInput formControlName="docNumber" placeholder="Enter document number" required />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Document Type</mat-label>
+          <mat-select formControlName="docType" required>
+            <mat-option value="Passport">Passport</mat-option>
+            <mat-option value="Visa">Visa</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Expiration Date</mat-label>
+          <input matInput [matDatepicker]="expDatePicker" formControlName="expireDate" />
+          <mat-datepicker-toggle matSuffix [for]="expDatePicker"></mat-datepicker-toggle>
+          <mat-datepicker #expDatePicker></mat-datepicker>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="button-group">
+      <button mat-stroked-button (click)="submitTravelers()">Submit Travelers</button>
+    </div>
+  </form>
+</div>

@@ -1,9 +1,9 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import {FormBuilder, Validators, FormsModule, ReactiveFormsModule, FormControl, FormGroup, FormArray} from '@angular/forms';
 import {BreakpointObserver} from '@angular/cdk/layout';
-import {StepperOrientation, MatStepperModule} from '@angular/material/stepper';
+import {StepperOrientation, MatStepperModule, MatStepper} from '@angular/material/stepper';
 import {Observable} from 'rxjs';
 import {map} from 'rxjs/operators';
 import {MatInputModule} from '@angular/material/input';
@@ -13,6 +13,7 @@ import { WorkbenchService } from '../../Services/Workbench/workbench.service';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatSelectModule } from '@angular/material/select';
+import { TravelerFormComponent } from '../../Components/traveler-form/traveler-form.component';
 
 @Component({
   selector: 'app-prbooking',
@@ -27,6 +28,7 @@ import { MatSelectModule } from '@angular/material/select';
     MatDatepickerModule,
     MatNativeDateModule,
     MatSelectModule,
+    TravelerFormComponent,
     AsyncPipe,],
   templateUrl: './pre-booking.component.html',
   styleUrl: './pre-booking.component.scss'
@@ -38,6 +40,7 @@ export class PreBookingComponent implements OnInit {
   private _formBuilder = inject(FormBuilder);
   travelerFormGroup: FormGroup;
   maxTravelers = 3; // Maximum number of travelers allowed
+  @ViewChild('stepper') stepper!: MatStepper; // Reference to the stepper
 
   firstFormGroup = this._formBuilder.group({
     firstCtrl: ['', Validators.required],
@@ -120,27 +123,27 @@ export class PreBookingComponent implements OnInit {
   onConfirmClick() {
     this.workbenchService.StartSession().subscribe(
       (results) => {
-        console.log("result", results);
+        console.log('Session started:', results);
         this.addOffer(results.id);
       },
       (error) => {
-        console.error('Error airprice:', error);
-        alert('Failed to airprice. Please try again.');
+        console.error('Error starting session:', error);
+        alert('Failed to start session. Please try again.');
       }
-    )
+    );
   }
 
   addOffer(workbenchId: any) {
     this.workbenchService.AddOffer(workbenchId, this.priceResponse).subscribe(
       (results) => {
-        console.log("result", results);
-        this.stepperDisabled = false;
+        console.log('Offer added:', results);
+        this.stepper.next(); // Move to the next step
       },
       (error) => {
-        console.error('Error airprice:', error);
-        alert('Failed to airprice. Please try again.');
+        console.error('Error adding offer:', error);
+        alert('Failed to add offer. Please try again.');
       }
-    )
+    );
   }
 
    // Getter for the travelers FormArray
@@ -148,56 +151,5 @@ export class PreBookingComponent implements OnInit {
     return this.travelerFormGroup.get('travelers') as FormArray;
   }
 
-  // Create a new traveler FormGroup
-  // createTravelerForm(): FormGroup {
-  //   return this.fb.group({
-  //     given: ['', Validators.required],
-  //     surname: ['', Validators.required],
-  //     birthDate: ['', Validators.required],
-  //     gender: ['', Validators.required],
-  //     phoneNumber: ['', Validators.required],
-  //     countryCode: [''],
-  //     email: ['', [Validators.required, Validators.email]],
-  //     docNumber: ['', Validators.required],
-  //     docType: ['', Validators.required],
-  //     issueCountry: ['', Validators.required],
-  //     expireDate: ['', Validators.required]
-  //   });
-  // }
-
-  addTraveler(): void {
-    // if (this.travelers.length < this.maxTravelers) {
-    //   this.travelers.push(this.createTravelerForm());
-    // }
-  }
-
-  // Remove a traveler
-  removeTraveler(index: number): void {
-    if (this.travelers.length > 1) {
-      this.travelers.removeAt(index);
-    }
-  }
-
-  setDynamicValidators(type: string, travelerGroup: FormGroup) {
-    // if (type === 'ADT') {
-    //   travelerGroup.get('countryCode').setValidators(Validators.required);
-    //   travelerGroup.get('email').setValidators(Validators.required);
-    // } else {
-    //   travelerGroup.get('countryCode').clearValidators();
-    //   travelerGroup.get('email').clearValidators();
-    // }
-
-    // if (type === 'INF') {
-    //   travelerGroup.get('birthCountry').setValidators(Validators.required);
-    // } else {
-    //   travelerGroup.get('birthCountry').clearValidators();
-    // }
-
-    // travelerGroup.updateValueAndValidity();
-  }
-
-  submitTravelers(){
-
-  }
 
 }

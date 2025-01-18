@@ -2,334 +2,141 @@
   <div class="prebooking-header"></div>
 
   <div class="summary-container">
-    <h2 class="summary-title mb-3">Fare Summary</h2>
 
-    <div class="summary-fare-container mb-5">
-      <div class="flight-details">
-        <h2>Flight Details</h2>
-        <p>
-          <strong>Carrier:</strong>
-          {{
-            priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight.carrier
-          }}
-        </p>
-        <p>
-          <strong>Flight Number:</strong>
-          {{
-            priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight.number
-          }}
-        </p>
-        <p>
-          <strong>From:</strong>
-          {{
-            priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight
-              .Departure.location
-          }},
-          {{
-            priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight
-              .Departure.date
-          }}
-          {{
-            priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight
-              .Departure.time
-          }}
-        </p>
-        <p>
-          <strong>To:</strong>
-          {{
-            priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight.Arrival
-              .location
-          }},
-          {{
-            priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight.Arrival
-              .date
-          }}
-          {{
-            priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight.Arrival
-              .time
-          }}
-        </p>
-        <p>
-          <strong>Duration:</strong>
-          {{ getFormattedDuration(priceResponse?.OfferID?.[0]?.Product?.[0]?.FlightSegment?.[0]?.Flight?.duration) }}
-        </p>
-      </div>
-      <div class="passenger-details">
-        <h2>Passenger Details</h2>
-        <p>
-          <strong>Passenger Type:</strong>
-          {{
-            priceResponse.OfferID[0].Product[0].PassengerFlight[0]
-              .passengerTypeCode
-          }}
-        </p>
-        <p>
-          <strong>Cabin:</strong>
-          {{
-            priceResponse.OfferID[0].Product[0].PassengerFlight[0]
-              .FlightProduct[0].cabin
-          }}
-        </p>
-      </div>
-      <div class="fare-breakdown">
-        <h2>Fare Breakdown</h2>
-        <p>
-          <strong>Base Fare:</strong>
-          {{ priceResponse.OfferID[0].Price.CurrencyCode.value }}
-          {{ priceResponse.OfferID[0].Price.Base }}
-        </p>
-        <p>
-          <strong>Taxes:</strong>
-          {{ priceResponse.OfferID[0].Price.CurrencyCode.value }}
-          {{ priceResponse.OfferID[0].Price.TotalTaxes }}
-        </p>
-        <p>
-          <strong>Total Fare:</strong>
-          {{ priceResponse.OfferID[0].Price.CurrencyCode.value }}
-          {{ priceResponse.OfferID[0].Price.TotalPrice }}
-        </p>
-      </div>
-      <div class="terms-conditions">
-        <h2>Terms & Conditions</h2>
-        <p *ngIf="restrictions">
-          {{ restrictions }}
-        </p>
-        <h3>Baggage Allowance</h3>
-        <div
-          *ngIf="
-            priceResponse.OfferID[0].TermsAndConditionsFull[0].BaggageAllowance
-          "
-        >
-          <div
-            *ngFor="
-              let baggage of priceResponse.OfferID[0].TermsAndConditionsFull[0]
-                .BaggageAllowance
-            "
-          >
-            <p><strong>Baggage Type:</strong> {{ baggage.baggageType }}</p>
-            <p *ngIf="baggage.BaggageItem && baggage.BaggageItem.length > 0">
-              <strong>Details:</strong>
-              <span *ngFor="let item of baggage.BaggageItem">
-                {{ item.Text }} ({{ item.quantity }} pcs,
-                <span *ngIf="item.Measurement"
-                  >{{ item.Measurement[0].value }}
-                  {{ item.Measurement[0].unit }}</span
-                >)
-              </span>
-            </p>
-          </div>
-        </div>
-      </div>
-      <div class="example-button-row">
-        <button mat-flat-button (click)="onConfirmClick()">Confirm</button>
-      </div>
-    </div>
-
-    <div class="stepper-container" [ngClass]="{ disabled: stepperDisabled }">
+    <div class="stepper-container">
       <mat-stepper
         class="example-stepper"
         [orientation]="(stepperOrientation | async)!"
+        #stepper
       >
-      <mat-step [stepControl]="travelerFormGroup" label="Add Travelers">
-        <div class="mt-5">
-          <form [formGroup]="travelerFormGroup">
+      <mat-step [stepControl]="travelerFormGroup" label="Fare Summary">
+        <div class="summary-fare-container mb-5">
+          <div class="flight-details">
+            <h2>Flight Details</h2>
+            <p>
+              <strong>Carrier:</strong>
+              {{
+                priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight.carrier
+              }}
+            </p>
+            <p>
+              <strong>Flight Number:</strong>
+              {{
+                priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight.number
+              }}
+            </p>
+            <p>
+              <strong>From:</strong>
+              {{
+                priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight
+                  .Departure.location
+              }},
+              {{
+                priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight
+                  .Departure.date
+              }}
+              {{
+                priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight
+                  .Departure.time
+              }}
+            </p>
+            <p>
+              <strong>To:</strong>
+              {{
+                priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight.Arrival
+                  .location
+              }},
+              {{
+                priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight.Arrival
+                  .date
+              }}
+              {{
+                priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight.Arrival
+                  .time
+              }}
+            </p>
+            <p>
+              <strong>Duration:</strong>
+              {{ getFormattedDuration(priceResponse?.OfferID?.[0]?.Product?.[0]?.FlightSegment?.[0]?.Flight?.duration) }}
+            </p>
+          </div>
+          <div class="passenger-details">
+            <h2>Passenger Details</h2>
+            <p>
+              <strong>Passenger Type:</strong>
+              {{
+                priceResponse.OfferID[0].Product[0].PassengerFlight[0]
+                  .passengerTypeCode
+              }}
+            </p>
+            <p>
+              <strong>Cabin:</strong>
+              {{
+                priceResponse.OfferID[0].Product[0].PassengerFlight[0]
+                  .FlightProduct[0].cabin
+              }}
+            </p>
+          </div>
+          <div class="fare-breakdown">
+            <h2>Fare Breakdown</h2>
+            <p>
+              <strong>Base Fare:</strong>
+              {{ priceResponse.OfferID[0].Price.CurrencyCode.value }}
+              {{ priceResponse.OfferID[0].Price.Base }}
+            </p>
+            <p>
+              <strong>Taxes:</strong>
+              {{ priceResponse.OfferID[0].Price.CurrencyCode.value }}
+              {{ priceResponse.OfferID[0].Price.TotalTaxes }}
+            </p>
+            <p>
+              <strong>Total Fare:</strong>
+              {{ priceResponse.OfferID[0].Price.CurrencyCode.value }}
+              {{ priceResponse.OfferID[0].Price.TotalPrice }}
+            </p>
+          </div>
+          <div class="terms-conditions">
+            <h2>Terms & Conditions</h2>
+            <p *ngIf="restrictions">
+              {{ restrictions }}
+            </p>
+            <h3>Baggage Allowance</h3>
             <div
-              formArrayName="travelers"
-              *ngFor="let traveler of travelers.controls; let i = index"
+              *ngIf="
+                priceResponse.OfferID[0].TermsAndConditionsFull[0].BaggageAllowance
+              "
             >
-              <h2>Passenger {{ i + 1 }}</h2>
-              <div [formGroupName]="i" class="traveler-form">
-                <!-- Passenger Type -->
-                <mat-form-field appearance="outline">
-                  <mat-label>Passenger Type</mat-label>
-                  <mat-select formControlName="passengerTypeCode" required>
-                    <mat-option value="ADT">Adult</mat-option>
-                    <mat-option value="CNN">Child</mat-option>
-                    <mat-option value="INF">Infant</mat-option>
-                  </mat-select>
-                </mat-form-field>
-
-                <!-- Personal Details -->
-                <mat-form-field appearance="outline">
-                  <mat-label>First Name</mat-label>
-                  <input matInput placeholder="Enter first name" formControlName="given" required />
-                </mat-form-field>
-
-                <mat-form-field appearance="outline">
-                  <mat-label>Middle Name</mat-label>
-                  <input matInput placeholder="Enter middle name" formControlName="middle" />
-                </mat-form-field>
-
-                <mat-form-field appearance="outline">
-                  <mat-label>Last Name</mat-label>
-                  <input matInput placeholder="Enter last name" formControlName="surname" required />
-                </mat-form-field>
-
-                <mat-form-field appearance="outline">
-                  <mat-label>Suffix</mat-label>
-                  <input matInput placeholder="Enter suffix (e.g., Jr, Sr)" formControlName="suffix" />
-                </mat-form-field>
-
-                <mat-form-field appearance="outline">
-                  <mat-label>Gender</mat-label>
-                  <mat-select formControlName="gender" required>
-                    <mat-option value="Male">Male</mat-option>
-                    <mat-option value="Female">Female</mat-option>
-                    <mat-option value="Other">Other</mat-option>
-                  </mat-select>
-                </mat-form-field>
-
-                <mat-form-field appearance="outline">
-                  <mat-label>Birth Date</mat-label>
-                  <input
-                    matInput
-                    [matDatepicker]="birthDatePicker"
-                    formControlName="birthDate"
-                    required
-                  />
-                  <mat-datepicker-toggle matSuffix [for]="birthDatePicker"></mat-datepicker-toggle>
-                  <mat-datepicker #birthDatePicker></mat-datepicker>
-                </mat-form-field>
-
-                <!-- Telephone Details -->
-                <mat-form-field appearance="outline">
-                  <mat-label>Country Code</mat-label>
-                  <input matInput placeholder="Enter country code" formControlName="countryCode" />
-                </mat-form-field>
-
-                <mat-form-field appearance="outline">
-                  <mat-label>Area City Code</mat-label>
-                  <input matInput placeholder="Enter area city code" formControlName="areaCityCode" />
-                </mat-form-field>
-
-                <mat-form-field appearance="outline">
-                  <mat-label>Phone Number</mat-label>
-                  <input
-                    matInput
-                    placeholder="Enter phone number"
-                    formControlName="phoneNumber"
-                    required
-                  />
-                </mat-form-field>
-
-                <mat-form-field appearance="outline">
-                  <mat-label>Phone Extension</mat-label>
-                  <input matInput placeholder="Enter phone extension" formControlName="extension" />
-                </mat-form-field>
-
-                <mat-form-field appearance="outline">
-                  <mat-label>Phone Role</mat-label>
-                  <input matInput placeholder="Enter phone role" formControlName="phoneRole" />
-                </mat-form-field>
-
-                <!-- Email -->
-                <mat-form-field appearance="outline">
-                  <mat-label>Email</mat-label>
-                  <input matInput placeholder="Enter email address" formControlName="email" />
-                </mat-form-field>
-
-                <!-- Travel Document Details -->
-                <mat-form-field appearance="outline">
-                  <mat-label>Document Number</mat-label>
-                  <input
-                    matInput
-                    placeholder="Enter document number"
-                    formControlName="docNumber"
-                    required
-                  />
-                </mat-form-field>
-
-                <mat-form-field appearance="outline">
-                  <mat-label>Document Type</mat-label>
-                  <mat-select formControlName="docType" required>
-                    <mat-option value="Passport">Passport</mat-option>
-                    <mat-option value="Visa">Visa</mat-option>
-                  </mat-select>
-                </mat-form-field>
-
-                <mat-form-field appearance="outline">
-                  <mat-label>Issue Country</mat-label>
-                  <input
-                    matInput
-                    placeholder="Enter issue country"
-                    formControlName="issueCountry"
-                    required
-                  />
-                </mat-form-field>
-
-                <mat-form-field appearance="outline">
-                  <mat-label>Expiration Date</mat-label>
-                  <input
-                    matInput
-                    [matDatepicker]="expDatePicker"
-                    formControlName="expireDate"
-                    required
-                  />
-                  <mat-datepicker-toggle matSuffix [for]="expDatePicker"></mat-datepicker-toggle>
-                  <mat-datepicker #expDatePicker></mat-datepicker>
-                </mat-form-field>
-
-                <mat-form-field appearance="outline">
-                  <mat-label>Birth Country</mat-label>
-                  <input matInput placeholder="Enter birth country" formControlName="birthCountry" />
-                </mat-form-field>
+              <div
+                *ngFor="
+                  let baggage of priceResponse.OfferID[0].TermsAndConditionsFull[0]
+                    .BaggageAllowance
+                "
+              >
+                <p><strong>Baggage Type:</strong> {{ baggage.baggageType }}</p>
+                <p *ngIf="baggage.BaggageItem && baggage.BaggageItem.length > 0">
+                  <strong>Details:</strong>
+                  <span *ngFor="let item of baggage.BaggageItem">
+                    {{ item.Text }} ({{ item.quantity }} pcs,
+                    <span *ngIf="item.Measurement"
+                      >{{ item.Measurement[0].value }}
+                      {{ item.Measurement[0].unit }}</span
+                    >)
+                  </span>
+                </p>
               </div>
-
-              <!-- Remove Traveler Button -->
-              <button
-                mat-button
-                color="warn"
-                (click)="removeTraveler(i)"
-                *ngIf="travelers.length > 1"
-              >
-                Remove Traveler
-              </button>
             </div>
-
-            <!-- Add Traveler Button -->
-            <div style="display:flex; gap: 30px; flex-direction: row; width: 100%; justify-content: center;">
-              <button
-                mat-raised-button
-                color="primary"
-                (click)="addTraveler()"
-                [disabled]="travelers.length >= maxTravelers"
-              >
-                Add Traveler
-              </button>
-              <button
-                mat-raised-button
-                color="primary"
-                (click)="submitTravelers()"
-              >
-                Submit Travelers
-              </button>
-            </div>
-
-            <div class="mt-5">
-              <button mat-button matStepperNext>Next</button>
-            </div>
-          </form>
+          </div>
+          <div class="example-button-row">
+            <button mat-flat-button (click)="onConfirmClick()">Confirm</button>
+          </div>
         </div>
       </mat-step>
 
 
-        <mat-step [stepControl]="secondFormGroup" label="Summary">
-          <form [formGroup]="secondFormGroup">
-            <mat-form-field>
-              <mat-label>Address</mat-label>
-              <input
-                matInput
-                formControlName="secondCtrl"
-                placeholder="Ex. 1 Main St, New York, NY"
-                required
-              />
-            </mat-form-field>
-            <div>
-              <button mat-button matStepperPrevious>Back</button>
-              <button mat-button matStepperNext>Next</button>
-            </div>
-          </form>
+        <mat-step [stepControl]="secondFormGroup" label="Add Travelers">
+          <app-traveler-form></app-traveler-form>
         </mat-step>
+
         <mat-step [stepControl]="thirdFormGroup" label="Retrieve Ticket">
           <form [formGroup]="thirdFormGroup">
             <mat-form-field>
