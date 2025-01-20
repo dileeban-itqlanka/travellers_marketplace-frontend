@@ -23,7 +23,7 @@ export class PriceService {
     return value ? JSON.parse(value) : null; // Parse JSON or return null if not found
   }
 
-  AirPrice(data: FlightRequest): Observable<any> {
+  AirPrice(data: any): Observable<any> {
     const token = this.get('accessToken'); // Replace with the actual token
     // Define headers
     const headers = new HttpHeaders({

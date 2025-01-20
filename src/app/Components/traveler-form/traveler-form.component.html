@@ -9,13 +9,14 @@
         <!-- Passenger Type -->
         <mat-form-field appearance="outline">
           <mat-label>Passenger Type</mat-label>
-          <mat-select formControlName="passengerTypeCode">
+          <mat-select formControlName="passengerTypeCode" [disabled]="disableSelect">
             <mat-option value="ADT">Adult</mat-option>
             <mat-option value="CNN">Child</mat-option>
             <mat-option value="INF">Infant</mat-option>
             <mat-option value="STU">Student</mat-option>
           </mat-select>
         </mat-form-field>
+
 
         <!-- Names -->
         <mat-form-field appearance="outline">

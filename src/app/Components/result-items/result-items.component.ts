@@ -3,9 +3,11 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  EventEmitter,
   Input,
   NgZone,
   OnInit,
+  Output,
   ViewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -83,10 +85,12 @@ interface ProductAir {
 })
 export class ResultItemsComponent {
 [x: string]: any;
+  @Input() sequence: number | undefined;
   @Input() flight: any;
   @Input() filteredData: any[] = [];
   @Input() Identity: any;
   @ViewChild('tariffPanel') tariffPanel!: MatExpansionPanel;
+  @Output() flightSelected = new EventEmitter<{ id: any, productId: any }>();
   allPanelsExpanded = false;
   panelState: boolean[][] = []; // Nested array for panel state
   farebreakdownState: boolean[][] = []; // Nested array for fare breakdown state
@@ -106,7 +110,7 @@ export class ResultItemsComponent {
 constructor(public dialog: MatDialog, private cdr: ChangeDetectorRef, private airprice: PriceService, private router: Router, private ngZone: NgZone) {}
 
   ngOnInit(): void {
-   this.flightOptions = this.flight.CatalogProductOfferingsResponse;
+   this.flightOptions = this.flight;
    this.panelState = new Array(this.flightOptions.length).fill(false);
    this.farebreakdownState = new Array(this.flightOptions.length).fill(false);
    this.tariffPanelState = new Array(this.flightOptions.length).fill(false);
@@ -159,35 +163,16 @@ constructor(public dialog: MatDialog, private cdr: ChangeDetectorRef, private ai
   }
 
   chooseflight(id: any, productId: any) {
-    this.loading = true;
+    this.flightSelected.emit({ id, productId });
+}
 
-    const AirpriceData = {
-        identifier: this.Identity,
-        id: id,
-        pid: productId
-    };
+getAirlineLogoUrl(iataCode: string): string {
+  const baseUrl = 'https://images.daisycon.io/airline/';
+  const width = 400;
+  const height = 250;
+  const color = 'ffffff';
 
-    this.airprice.AirPrice(AirpriceData).subscribe(
-        (results) => {
-            this.loading = false;
-            this.cdr.detectChanges(); // Force the UI to update
-            if (results) {
-                const error = results?.OfferListResponse?.Result?.Error;
-                if (error && error.length > 0) {
-                    const errorMessage = error[0]?.Message || 'An unknown error occurred.';
-                    alert(`Error: ${errorMessage}`);
-                    return;
-                }
-            }
-            this.router.navigate(['/prebooking'], { state: { data: results } });
-        },
-        (error) => {
-            this.loading = false;
-            this.cdr.detectChanges(); // Force the UI to update
-            console.error('Error airprice:', error);
-            alert('Failed to airprice. Please try again.');
-        }
-    );
+  return `${baseUrl}?width=${width}&height=${height}&color=${color}&iata=${iataCode}`;
 }
 
   extractData(productAir: ProductAir) {

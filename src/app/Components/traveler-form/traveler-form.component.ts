@@ -34,6 +34,7 @@ import {MatButtonModule} from '@angular/material/button';
 export class TravelerFormComponent implements OnInit {
   travelerFormGroup!: FormGroup;
   passengerData: any;
+  disableSelect  = true;
 
   constructor(
     private fb: FormBuilder,
