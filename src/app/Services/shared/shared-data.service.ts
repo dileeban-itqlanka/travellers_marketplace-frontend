@@ -19,9 +19,9 @@ export class SharedDataService {
   getPassengerData() {
     // Return existing passenger data or default data if not set
     return this.passengerData || {
-      adult: 2,
-      child: 1,
-      infant: 0,
+      adult: 1,
+      child: 0,
+      infant: 1,
       student: 0
     };
   }

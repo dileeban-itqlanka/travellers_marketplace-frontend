@@ -9,7 +9,7 @@
         <!-- Passenger Type -->
         <mat-form-field appearance="outline">
           <mat-label>Passenger Type</mat-label>
-          <mat-select formControlName="passengerTypeCode" [disabled]="disableSelect">
+          <mat-select formControlName="passengerTypeCode">
             <mat-option value="ADT">Adult</mat-option>
             <mat-option value="CNN">Child</mat-option>
             <mat-option value="INF">Infant</mat-option>
@@ -22,10 +22,16 @@
         <mat-form-field appearance="outline">
           <mat-label>First Name</mat-label>
           <input matInput formControlName="given" placeholder="Enter first name" required />
+          <mat-error *ngIf="traveler.get('given')?.hasError('maxlength')">
+            Maximum length of 20 characters exceeded.
+          </mat-error>
         </mat-form-field>
         <mat-form-field appearance="outline">
           <mat-label>Last Name</mat-label>
           <input matInput formControlName="surname" placeholder="Enter last name" required />
+          <mat-error *ngIf="traveler.get('surname')?.hasError('maxlength')">
+            Maximum length of 20 characters exceeded.
+          </mat-error>
         </mat-form-field>
 
         <!-- Additional Fields -->
@@ -37,22 +43,59 @@
             <mat-option value="Other">Other</mat-option>
           </mat-select>
         </mat-form-field>
-        <mat-form-field appearance="outline">
+
+        <!-- <mat-form-field appearance="outline">
           <mat-label>Birth Date</mat-label>
           <input matInput [matDatepicker]="birthDatePicker" formControlName="birthDate" />
           <mat-datepicker-toggle matSuffix [for]="birthDatePicker"></mat-datepicker-toggle>
           <mat-datepicker #birthDatePicker></mat-datepicker>
+        </mat-form-field> -->
+
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Birth Date</mat-label>
+          <input
+            matInput
+            [matDatepicker]="birthDatePicker"
+            placeholder="Choose a date"
+            formControlName="birthDate"
+            [min]="traveler.get('minDate')?.value"
+            [max]="traveler.get('maxDate')?.value"
+          />
+          <mat-datepicker-toggle matSuffix [for]="birthDatePicker"></mat-datepicker-toggle>
+          <mat-datepicker #birthDatePicker></mat-datepicker>
         </mat-form-field>
+
+
+
+
+
 
         <!-- Contact Info -->
         <mat-form-field appearance="outline">
           <mat-label>Phone Number</mat-label>
-          <input matInput formControlName="phoneNumber" placeholder="Enter phone number" required />
+          <input
+            matInput
+            formControlName="phoneNumber"
+            placeholder="Enter phone number"
+            required
+            [pattern]="'[0-9]{10}'" 
+          />
+          <mat-error *ngIf="traveler.get('phoneNumber')?.hasError('required')">
+            Phone number is required.
+          </mat-error>
+          <mat-error *ngIf="traveler.get('phoneNumber')?.hasError('pattern')">
+            Please enter a valid 10-digit phone number.
+          </mat-error>
         </mat-form-field>
+
         <mat-form-field appearance="outline">
           <mat-label>Email</mat-label>
           <input matInput formControlName="email" placeholder="Enter email address" />
+          <mat-error *ngIf="traveler.get('email')?.hasError('email')">
+            Please enter a valid email address.
+          </mat-error>
         </mat-form-field>
+
 
         <!-- Document Info -->
         <mat-form-field appearance="outline">
@@ -63,12 +106,11 @@
           <mat-label>Document Type</mat-label>
           <mat-select formControlName="docType" required>
             <mat-option value="Passport">Passport</mat-option>
-            <mat-option value="Visa">Visa</mat-option>
           </mat-select>
         </mat-form-field>
         <mat-form-field appearance="outline">
           <mat-label>Expiration Date</mat-label>
-          <input matInput [matDatepicker]="expDatePicker" formControlName="expireDate" />
+          <input matInput [matDatepicker]="expDatePicker" formControlName="expireDate"  [min]="expiryDate" />
           <mat-datepicker-toggle matSuffix [for]="expDatePicker"></mat-datepicker-toggle>
           <mat-datepicker #expDatePicker></mat-datepicker>
         </mat-form-field>

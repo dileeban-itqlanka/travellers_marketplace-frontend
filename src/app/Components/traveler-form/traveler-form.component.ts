@@ -35,6 +35,9 @@ export class TravelerFormComponent implements OnInit {
   travelerFormGroup!: FormGroup;
   passengerData: any;
   disableSelect  = true;
+  minDate: Date | null = null;
+  maxDate: Date | null = null;
+  expiryDate: Date | undefined;
 
   constructor(
     private fb: FormBuilder,
@@ -55,12 +58,47 @@ export class TravelerFormComponent implements OnInit {
     if (this.passengerData) {
       this.createFormsFromPassengerData(this.passengerData);
     }
+
+    const today = new Date();
+    const maxExpireDate = new Date(today);
+    maxExpireDate.setMonth(today.getMonth() + 3);
+    this.expiryDate = maxExpireDate;
   }
 
   // Getter for the travelers FormArray
   get travelers(): FormArray {
     return this.travelerFormGroup.get('travelers') as FormArray;
   }
+
+  getDateRangeForPassengerType(passengerType: string): { min: Date; max: Date } {
+    const today = new Date();
+    switch (passengerType) {
+      case 'ADT': // Adults (12 years and older)
+        return {
+          min: new Date(today.getFullYear() - 120, today.getMonth(), today.getDate()), // Max age 120
+          max: new Date(today.getFullYear() - 12, today.getMonth(), today.getDate()),  // Min age 12
+        };
+      case 'CNN': // Children (2–11 years)
+        return {
+          min: new Date(today.getFullYear() - 11, today.getMonth(), today.getDate()),  // Max age 11
+          max: new Date(today.getFullYear() - 2, today.getMonth(), today.getDate()),   // Min age 2
+        };
+      case 'INF': // Infants (under 2 years)
+        return {
+          min: new Date(today.getFullYear() - 2, today.getMonth(), today.getDate()),   // Max age 2
+          max: today,                                                                 // Current date
+        };
+      default:
+        return { min: new Date(1900, 0, 1), max: today }; // Default: Allow all dates
+    }
+  }
+
+  setDateRange(passengerType: string): void {
+    const range = this.getDateRangeForPassengerType(passengerType);
+    this.minDate = range.min;
+    this.maxDate = range.max;
+  }
+
 
   // Create forms based on passenger data
   createFormsFromPassengerData(data: { adult: number; child: number; infant: number; student: number }): void {
@@ -80,17 +118,25 @@ export class TravelerFormComponent implements OnInit {
   // Method to add a single traveler to the FormArray
   addTraveler(passengerTypeCode: string): void {
     const travelerForm = this.fb.group({
-      passengerTypeCode: [passengerTypeCode, Validators.required],
-      given: ['', Validators.required],
-      surname: ['', Validators.required],
+      passengerTypeCode: [{ value: passengerTypeCode, disabled: true }, Validators.required],
+      given: ['', [Validators.required, Validators.maxLength(20)]],
+      surname: ['', [Validators.required, Validators.maxLength(20)]],
       gender: ['', Validators.required],
       birthDate: [null, Validators.required],
-      phoneNumber: ['', Validators.required],
+      phoneNumber: [
+        '',
+        [Validators.required, Validators.pattern('^[0-9]{10}$')] // Validates 10-digit phone number
+      ],
       email: ['', [Validators.email]],
       docNumber: ['', Validators.required],
       docType: ['', Validators.required],
       expireDate: [null, Validators.required],
+      minDate: [null as Date | null],  // Define minDate as Date | null
+      maxDate: [null as Date | null],
     });
+    const range = this.getDateRangeForPassengerType(passengerTypeCode);
+    travelerForm.get('minDate')?.setValue(range.min);
+    travelerForm.get('maxDate')?.setValue(range.max);
 
     this.travelers.push(travelerForm);
   }
