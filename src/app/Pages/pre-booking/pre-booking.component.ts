@@ -14,6 +14,8 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatSelectModule } from '@angular/material/select';
 import { TravelerFormComponent } from '../../Components/traveler-form/traveler-form.component';
+import { TravelerService } from '../../Services/Traveler/traveler.service';
+import { BookingService } from '../../Services/Booking/booking.service';
 
 @Component({
   selector: 'app-prbooking',
@@ -36,6 +38,7 @@ import { TravelerFormComponent } from '../../Components/traveler-form/traveler-f
 export class PreBookingComponent implements OnInit {
   priceResponse: any;
   identifierValue: string | undefined;
+  workbenchId: any;
   restrictions: string = '';
   private _formBuilder = inject(FormBuilder);
   travelerFormGroup: FormGroup;
@@ -54,7 +57,7 @@ export class PreBookingComponent implements OnInit {
   stepperOrientation: Observable<StepperOrientation>;
   stepperDisabled = true; // Initially disabled
 
-  constructor(private workbenchService: WorkbenchService, private fb: FormBuilder) {
+  constructor(private workbenchService: WorkbenchService, private fb: FormBuilder, private travelService: TravelerService, private bookingService: BookingService) {
     const breakpointObserver = inject(BreakpointObserver);
 
     this.stepperOrientation = breakpointObserver
@@ -89,20 +92,6 @@ export class PreBookingComponent implements OnInit {
           }),
         ]),
       });
-
-      // this.travelerFormGroup = this.fb.group({
-      //   given: ['', Validators.required],
-      //   surname: ['', Validators.required],
-      //   birthDate: ['', Validators.required],
-      //   gender: ['', Validators.required],
-      //   phoneNumber: ['', Validators.required],
-      //   countryCode: [''],
-      //   email: ['', [Validators.required, Validators.email]],
-      //   docNumber: ['', Validators.required],
-      //   docType: ['', Validators.required],
-      //   issueCountry: ['', Validators.required],
-      //   expireDate: ['', Validators.required]
-      // });
   }
 
   ngOnInit(): void {
@@ -124,6 +113,8 @@ export class PreBookingComponent implements OnInit {
     this.workbenchService.StartSession().subscribe(
       (results) => {
         console.log('Session started:', results);
+        this.workbenchId = results.ReservationResponse?.Reservation?.Identifier?.value;
+        console.log("workbenchid", this.workbenchId);
         this.addOffer(results.id);
       },
       (error) => {
@@ -151,5 +142,27 @@ export class PreBookingComponent implements OnInit {
     return this.travelerFormGroup.get('travelers') as FormArray;
   }
 
+  onTravelersSubmitted(travelersData: any): void {
+    console.log('Received Travelers Data:', travelersData);
+
+    // Call the service function to submit the data to the backend
+    this.travelService.AddTraveler(travelersData, this.workbenchId).subscribe(
+      (results) => {
+        console.log('Travelers submitted successfully:', results);
+        this.bookingService.Commit().subscribe((results) =>{
+          console.log("commit response", results);
+          this.stepper.next();
+        },
+      (error) => {
+        console.error('Error submitting travelers:', error);
+        alert('Failed to submit travelers. Please try again.');
+      });
+      },
+      (error) => {
+        console.error('Error submitting travelers:', error);
+        alert('Failed to submit travelers. Please try again.');
+      }
+    );
+  }
 
 }

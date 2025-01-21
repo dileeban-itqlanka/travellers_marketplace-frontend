@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Output, EventEmitter, OnInit } from '@angular/core';
 import {
   FormArray,
   FormBuilder,
@@ -14,6 +14,8 @@ import { MatSelectModule } from '@angular/material/select';
 import { CommonModule } from '@angular/common';
 import { SharedDataService } from '../../Services/shared/shared-data.service';
 import {MatButtonModule} from '@angular/material/button';
+import { DatePipe } from '@angular/common';
+import { TravelerService } from '../../Services/Traveler/traveler.service';
 
 @Component({
   selector: 'app-traveler-form',
@@ -28,10 +30,12 @@ import {MatButtonModule} from '@angular/material/button';
     CommonModule,
     MatButtonModule
   ],
+  providers: [DatePipe],
   templateUrl: './traveler-form.component.html',
   styleUrls: ['./traveler-form.component.scss'],
 })
 export class TravelerFormComponent implements OnInit {
+  @Output() travelersSubmitted = new EventEmitter<any>();  // EventEmitter to notify the parent
   travelerFormGroup!: FormGroup;
   passengerData: any;
   disableSelect  = true;
@@ -41,7 +45,9 @@ export class TravelerFormComponent implements OnInit {
 
   constructor(
     private fb: FormBuilder,
-    private sharedDataService: SharedDataService
+    private sharedDataService: SharedDataService,
+    private datePipe: DatePipe,
+    private travelService: TravelerService
   ) {}
 
   ngOnInit(): void {
@@ -89,7 +95,10 @@ export class TravelerFormComponent implements OnInit {
           max: today,                                                                 // Current date
         };
       default:
-        return { min: new Date(1900, 0, 1), max: today }; // Default: Allow all dates
+        return {
+          min: new Date(today.getFullYear() - 120, today.getMonth(), today.getDate()), // Max age 120
+          max: new Date(today.getFullYear() - 12, today.getMonth(), today.getDate()),  // Min age 12
+        };
     }
   }
 
@@ -114,6 +123,7 @@ export class TravelerFormComponent implements OnInit {
       this.addTraveler(passengerTypeCode);
     }
   }
+
 
   // Method to add a single traveler to the FormArray
   addTraveler(passengerTypeCode: string): void {
@@ -141,12 +151,34 @@ export class TravelerFormComponent implements OnInit {
     this.travelers.push(travelerForm);
   }
 
-  // Method to submit the form
   submitTravelers(): void {
     if (this.travelerFormGroup.valid) {
-      console.log('Submitted Travelers:', this.travelerFormGroup.value);
+      console.log('Submitted Travelers:', this.travelerFormGroup.value.travelers);
+
+      // Emit the form data to the parent component
+      this.travelersSubmitted.emit(this.travelerFormGroup.value);
     } else {
       console.error('Form is invalid.');
     }
   }
+
+  // Method to submit the form
+  // submitTravelers(): void {
+  //   if (this.travelerFormGroup.valid) {
+  //     console.log('Submitted Travelers:', this.travelerFormGroup.value);
+  //     this.travelService.AddTraveler(this.travelerFormGroup.value).subscribe(
+  //       (results) => {
+  //         console.log('Submitted Travelers:', results);
+  //       },
+  //       (error) => {
+  //         console.error('Error Submitted:', error);
+  //         alert('Failed to Submit. Please try again.');
+  //       }
+  //     );
+  //   } else {
+  //     console.error('Form is invalid.');
+  //   }
+  // }
+
+
 }

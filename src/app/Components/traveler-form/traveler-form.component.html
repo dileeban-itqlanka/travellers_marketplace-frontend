@@ -78,7 +78,7 @@
             formControlName="phoneNumber"
             placeholder="Enter phone number"
             required
-            [pattern]="'[0-9]{10}'" 
+            [pattern]="'[0-9]{10}'"
           />
           <mat-error *ngIf="traveler.get('phoneNumber')?.hasError('required')">
             Phone number is required.

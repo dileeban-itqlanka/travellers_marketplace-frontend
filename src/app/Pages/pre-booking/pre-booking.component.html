@@ -134,7 +134,7 @@
 
 
         <mat-step [stepControl]="secondFormGroup" label="Add Travelers">
-          <app-traveler-form></app-traveler-form>
+          <app-traveler-form (travelersSubmitted)="onTravelersSubmitted($event)"></app-traveler-form>
         </mat-step>
 
         <mat-step [stepControl]="thirdFormGroup" label="Retrieve Ticket">

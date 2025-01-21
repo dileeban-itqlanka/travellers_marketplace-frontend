@@ -21,7 +21,7 @@ export class SharedDataService {
     return this.passengerData || {
       adult: 1,
       child: 0,
-      infant: 1,
+      infant: 0,
       student: 0
     };
   }
