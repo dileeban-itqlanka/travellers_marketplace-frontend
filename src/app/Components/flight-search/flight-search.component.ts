@@ -38,6 +38,7 @@ import { SharedDataService } from '../../Services/shared/shared-data.service';
     LoaderComponent,
     ResultPageComponent,
     MatCheckboxModule,
+    FormsModule
   ],
   templateUrl: './flight-search.component.html',
   styleUrl: './flight-search.component.scss',
@@ -80,6 +81,9 @@ export class FlightSearchComponent implements OnInit {
     { iata: 'SYD', country: 'Australia' },
     { iata: 'DXB', country: 'UAE' },
   ];
+  searchText = '';
+  filteredAirports = this.allAirports;
+  selectedAirport: string | null = null;
 
   constructor(
     private flightService: FlightService,

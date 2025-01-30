@@ -51,20 +51,25 @@ export class HomeComponent implements OnInit {
     if (isPlatformBrowser(this.platformId)) {
       // Array of background images to match with typed words
       const backgroundImages = [
-        'url(../../../assets/article1.png)',
-        'url(../../../assets/article2.png)',
-        'url(../../../assets/article3.png)',
-        'url(../../../assets/article4.png)'
+        'url(../../../assets/hero/dubai.jpg)',
+        'url(../../../assets/hero/slider-5.jpg)',
+        'url(../../../assets/hero/hero-slider-1.jpg)',
+        'url(../../../assets/hero/maldives.jpg)',
+        'url(../../../assets/hero/Sigiriya.jpg)',
+        'url(../../../assets/hero/slider_2.jpg)',
+        'url(../../../assets/hero/turkey.jpg)'
       ];
 
   // Set up Typed.js options
   const options = {
     strings: [
+      'Dubai.',
+      'Greece.',
       'San Francisco.',
-      'Paris.',
-      'New Zealand.',
-      'Maui.',
-      'London.',
+      'Maldives.',
+      'Sigiriya.',
+      'Spain.',
+      'Turkey.'
     ],
     typeSpeed: 80,
     backSpeed: 80,

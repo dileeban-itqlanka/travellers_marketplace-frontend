@@ -20,6 +20,7 @@
 .traveller-container {
   position: relative;
   display: inline-block;
+  max-width: 250px;
 }
 
 .traveller-header {
@@ -28,13 +29,17 @@
 
 .traveller-button {
   border: 1px solid #ccc;
+  background-color: transparent;
   padding: 10px;
   border-radius: 4px;
   cursor: pointer;
+  font-size: 14px;
+  height: 55px;
 }
 
 .traveller-dropdown {
-  display: block;
+  display: flex;
+  flex-direction: row;
   position: absolute;
   background-color: $text;
   min-width: 250px;
@@ -46,9 +51,9 @@
 
 .traveller-options .traveller-row {
   display: flex;
+  flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 10px;
 }
 
 .traveller-count {
@@ -75,8 +80,9 @@
 
 .class-options {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   margin-top: 10px;
+  gap: 12px;
 }
 
 .class-button {
@@ -86,6 +92,7 @@
   border-radius: 4px;
   color: $button-light;
   cursor: pointer;
+  width: 120px;
 }
 
 .class-button.active {
@@ -100,11 +107,15 @@
 
 .done-button-container {
   display: flex;
+  align-items: center;
   justify-content: center;
-  margin-top: 10px;
+  height: 80px;
+  margin-left: 20px;
 }
 
 .done-button {
+  height: 50px;
+  width: 80px;
   background-color: $button-light;
   color: $text;
   border: none;

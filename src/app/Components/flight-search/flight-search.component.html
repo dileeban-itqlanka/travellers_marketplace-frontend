@@ -1,5 +1,6 @@
 <div *ngIf="loading" class="loading-overlay">
-  <app-loader></app-loader> <!-- Show a loader component -->
+  <app-loader></app-loader>
+  <!-- Show a loader component -->
   <p>Processing your request, please wait...</p>
 </div>
 <div class="container">
@@ -15,7 +16,7 @@
         aria-controls="one-way"
         aria-selected="true"
       >
-       <img src="../../../assets/ico-plane-oneway.svg"/>
+        <img src="../../../assets/ico-plane-oneway.svg" />
         One Way
       </button>
     </li>
@@ -30,7 +31,7 @@
         aria-controls="return"
         aria-selected="false"
       >
-       <img src="../../../assets/ico-plane-back.svg"/>
+        <img src="../../../assets/ico-plane-back.svg" />
         Return
       </button>
     </li>
@@ -58,8 +59,18 @@
               </mat-option>
             </mat-select>
           </mat-form-field> -->
-            <mat-form-field appearance="outline" class="w-100">
-              <mat-label>Departure</mat-label>
+            <mat-form-field
+              appearance="outline"
+              class="w-100"
+              hideRequiredMarker="true"
+            >
+              <mat-label
+                style="display: flex; flex-direction: row; align-items: center"
+              >
+                <span class="material-symbols-outlined mr-2">
+                  flight_takeoff </span
+                >Departure</mat-label
+              >
               <mat-select formControlName="onewaydeparture">
                 <mat-option
                   *ngFor="let airport of allAirports"
@@ -83,8 +94,17 @@
               </mat-option>
             </mat-select>
           </mat-form-field> -->
-            <mat-form-field appearance="outline" class="w-100">
-              <mat-label>Destination</mat-label>
+            <mat-form-field
+              appearance="outline"
+              class="w-100"
+              hideRequiredMarker="true"
+            >
+              <mat-label
+                style="display: flex; flex-direction: row; align-items: center"
+              >
+                <span class="material-symbols-outlined mr-2"> flight_land </span
+                >Destination</mat-label
+              >
               <mat-select formControlName="onewaydestination">
                 <mat-option
                   *ngFor="let airport of allAirports"
@@ -114,13 +134,13 @@
             </mat-form-field>
           </div>
           <div class="warning" *ngIf="departureMatchesDestination">
-            <mat-error>Departure and Destination cannot be the same!</mat-error>
+            <mat-error style="font-size: 12px; margin-bottom: 12px"
+              >Departure and Destination cannot be the same!</mat-error
+            >
           </div>
-        </div>
 
-        <!-- Traveller Container -->
-        <div class="row">
-          <div class="col-12">
+          <!-- Traveller Container -->
+          <div class="row">
             <div class="traveller-container">
               <div class="traveller-header">
                 <button
@@ -132,7 +152,10 @@
                 </button>
               </div>
               <div class="traveller-dropdown" *ngIf="isDropdownOpen">
-                <div class="traveller-options">
+                <div
+                  class="traveller-options"
+                  style="display: flex; flex-direction: row"
+                >
                   <div class="traveller-row d-flex justify-content-between">
                     <span>Adults</span>
                     <div class="traveller-count">
@@ -156,7 +179,10 @@
                     </div>
                   </div>
                   <div class="traveller-row d-flex justify-content-between">
-                    <span>Child</span>
+                    <div style="display: flex; flex-direction: column">
+                      <span>Child</span>
+                      <span style="font-size: 10px"> (2 > and <12)</span>
+                    </div>
                     <div class="traveller-count">
                       <button
                         class="btn btn-outline-secondary btn-sm"
@@ -178,7 +204,10 @@
                     </div>
                   </div>
                   <div class="traveller-row d-flex justify-content-between">
-                    <span>Infant (Below 2 YRS)</span>
+                    <div style="display: flex; flex-direction: column">
+                      <span>Infant</span>
+                      <span style="font-size: 10px"> (Below 2 YRS)</span>
+                    </div>
                     <div class="traveller-count">
                       <button
                         class="btn btn-outline-secondary btn-sm"
@@ -249,26 +278,28 @@
                 </div>
               </div>
             </div>
+            <div class="col-12 col-lg-4 mt-2 mt-lg-0">
+              <mat-checkbox formControlName="onewaydirectFlights">
+                Only Direct Flights
+              </mat-checkbox>
+            </div>
           </div>
         </div>
 
         <!-- Actions -->
-        <div class="row align-items-center mt-3">
-          <div class="col-12 col-md-6 col-lg-4">
-            <button
-              color="primary"
-              type="submit"
-              class="btn btn-primary btn-block w-100"
-            >
-              Search
-            </button>
-          </div>
-          <div class="col-12 col-lg-4 mt-2 mt-lg-0">
-            <mat-checkbox formControlName="onewaydirectFlights">
-              Only Direct Flights
-            </mat-checkbox>
-          </div>
-          <div class="col-12 col-lg-4 mt-2 mt-lg-0" style="display: none;">
+        <div
+          class="row align-items-center mt-3 w-100"
+          style="justify-content: center"
+        >
+          <button
+            color="primary"
+            type="submit"
+            class="btn btn-primary btn-block"
+            style="width: 200px !important"
+          >
+            Search
+          </button>
+          <div class="col-12 col-lg-4 mt-2 mt-lg-0" style="display: none">
             <input
               type="number"
               class="form-control"
@@ -304,8 +335,18 @@
             </mat-option>
           </mat-select>
         </mat-form-field> -->
-            <mat-form-field appearance="outline" class="w-100">
-              <mat-label>Departure</mat-label>
+            <mat-form-field
+              appearance="outline"
+              class="w-100"
+              hideRequiredMarker="true"
+            >
+              <mat-label
+                style="display: flex; flex-direction: row; align-items: center"
+              >
+                <span class="material-symbols-outlined mr-2">
+                  flight_takeoff </span
+                >Departure</mat-label
+              >
               <mat-select formControlName="returndeparture">
                 <mat-option
                   *ngFor="let airport of allAirports"
@@ -329,8 +370,17 @@
             </mat-option>
           </mat-select>
         </mat-form-field> -->
-            <mat-form-field appearance="outline" class="w-100">
-              <mat-label>Destination</mat-label>
+            <mat-form-field
+              appearance="outline"
+              class="w-100"
+              hideRequiredMarker="true"
+            >
+              <mat-label
+                style="display: flex; flex-direction: row; align-items: center"
+              >
+                <span class="material-symbols-outlined mr-2"> flight_land </span
+                >Destination</mat-label
+              >
               <mat-select formControlName="returndestination">
                 <mat-option
                   *ngFor="let airport of allAirports"
@@ -341,7 +391,9 @@
               </mat-select>
             </mat-form-field>
             <div class="warning" *ngIf="departureMatchesReturnDestination">
-              <mat-error>Departure and Destination cannot be the same!</mat-error>
+              <mat-error style="font-size: 12px"
+                >Departure and Destination cannot be the same!</mat-error
+              >
             </div>
           </div>
 
@@ -379,7 +431,7 @@
               <mat-datepicker #pickerReturn></mat-datepicker>
             </mat-form-field>
           </div>
-          <div class="col-12 col-md-6">
+          <div class="row">
             <div class="traveller-container">
               <div class="traveller-header">
                 <button
@@ -391,7 +443,10 @@
                 </button>
               </div>
               <div class="traveller-dropdown" *ngIf="isDropdownOpen">
-                <div class="traveller-options">
+                <div
+                  class="traveller-options"
+                  style="display: flex; flex-direction: row"
+                >
                   <div class="traveller-row d-flex justify-content-between">
                     <span>Adults</span>
                     <div class="traveller-count">
@@ -415,7 +470,10 @@
                     </div>
                   </div>
                   <div class="traveller-row d-flex justify-content-between">
-                    <span>Child</span>
+                    <div style="display: flex; flex-direction: column">
+                      <span>Child</span>
+                      <span style="font-size: 10px"> (2 > and <12)</span>
+                    </div>
                     <div class="traveller-count">
                       <button
                         class="btn btn-outline-secondary btn-sm"
@@ -437,7 +495,10 @@
                     </div>
                   </div>
                   <div class="traveller-row d-flex justify-content-between">
-                    <span>Infant (Below 2 YRS)</span>
+                    <div style="display: flex; flex-direction: column">
+                      <span>Infant</span>
+                      <span style="font-size: 10px"> (Below 2 YRS)</span>
+                    </div>
                     <div class="traveller-count">
                       <button
                         class="btn btn-outline-secondary btn-sm"
@@ -509,26 +570,29 @@
                 </div>
               </div>
             </div>
+            <div class="col-12 col-lg-4 mt-2 mt-lg-0">
+              <mat-checkbox formControlName="returndirectFlights">
+                Only Direct Flights
+              </mat-checkbox>
+            </div>
           </div>
         </div>
 
         <!-- Actions -->
-        <div class="row align-items-center mt-3">
-          <div class="col-12 col-md-6 col-lg-4">
-            <button
-              color="primary"
-              type="submit"
-              class="btn btn-primary btn-block w-100"
-            >
-              Search
-            </button>
-          </div>
-          <div class="col-12 col-lg-4 mt-2 mt-lg-0">
-            <mat-checkbox formControlName="returndirectFlights">
-              Only Direct Flights
-            </mat-checkbox>
-          </div>
-          <div class="col-12 col-lg-4 mt-2 mt-lg-0" style="display: none;">
+        <div
+          class="row align-items-center mt-3 w-100"
+          style="justify-content: center"
+        >
+          <button
+            color="primary"
+            type="submit"
+            class="btn btn-primary btn-block w-100"
+            style="width: 200px !important"
+          >
+            Search
+          </button>
+
+          <div class="col-12 col-lg-4 mt-2 mt-lg-0" style="display: none">
             <input
               type="number"
               class="form-control"
