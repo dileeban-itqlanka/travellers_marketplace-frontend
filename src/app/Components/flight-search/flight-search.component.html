@@ -117,7 +117,7 @@
           </div>
 
           <div class="col-12 col-md-6 col-lg-3">
-            <mat-form-field appearance="outline" class="w-100">
+            <mat-form-field appearance="outline" class="w-100" hideRequiredMarker="true">
               <mat-label>Departure</mat-label>
               <input
                 matInput
@@ -139,8 +139,8 @@
             >
           </div>
 
-          <!-- Traveller Container -->
-          <div class="row">
+          <div class="col-12 col-md-6 col-lg-3">
+            <!-- Traveller Container -->
             <div class="traveller-container">
               <div class="traveller-header">
                 <button
@@ -278,11 +278,11 @@
                 </div>
               </div>
             </div>
-            <div class="col-12 col-lg-4 mt-2 mt-lg-0">
-              <mat-checkbox formControlName="onewaydirectFlights">
-                Only Direct Flights
-              </mat-checkbox>
-            </div>
+          </div>
+          <div class="col-12 col-lg-4 mt-2 mt-lg-0">
+            <mat-checkbox formControlName="onewaydirectFlights">
+              Only Direct Flights
+            </mat-checkbox>
           </div>
         </div>
 
