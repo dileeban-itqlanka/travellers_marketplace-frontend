@@ -1,4 +1,4 @@
-import { Component, Inject, PLATFORM_ID, OnInit } from '@angular/core';
+import { Component, Inject, PLATFORM_ID, OnInit, ElementRef, HostListener  } from '@angular/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -23,6 +23,7 @@ import { LoaderComponent } from '../loader/loader.component';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { SharedDataService } from '../../Services/shared/shared-data.service';
 
+
 @Component({
   selector: 'app-flight-search',
   standalone: true,
@@ -44,6 +45,7 @@ import { SharedDataService } from '../../Services/shared/shared-data.service';
   styleUrl: './flight-search.component.scss',
 })
 export class FlightSearchComponent implements OnInit {
+  @HostListener('document:click', ['$event'])
   oneWayForm!: FormGroup;
   returnForm!: FormGroup;
   passengers = {
@@ -92,7 +94,8 @@ export class FlightSearchComponent implements OnInit {
     @Inject(PLATFORM_ID) private platformId: Object,
     private router: Router,
     private fb: FormBuilder,
-    private shared: SharedDataService
+    private shared: SharedDataService,
+    private elementRef: ElementRef
   ) {}
 
   ngOnInit(): void {
@@ -110,6 +113,18 @@ export class FlightSearchComponent implements OnInit {
         returndeparture === returndestination;
     });
   }
+
+  @HostListener('document:click', ['$event'])
+  handleClickOutside(event: Event): void {
+    // Check if the click happened outside the dropdown container
+    if (
+      this.isDropdownOpen &&
+      !this.elementRef.nativeElement.contains(event.target)
+    ) {
+      this.isDropdownOpen = false;
+    }
+  }
+
 
   fetch() {
     this.utilityService.fetchAirports().subscribe(
@@ -274,22 +289,6 @@ export class FlightSearchComponent implements OnInit {
       alert('Please fill out all required fields.');
     }
   }
-
-  // increment(type: string, form: FormGroup): void {
-  //   const control = form.get(['passengers', type]);
-  //   if (control) {
-  //     control.setValue(control.value + 1);
-  //     this.updateTotalTravellers(form);
-  //   }
-  // }
-
-  // decrement(type: string, form: FormGroup): void {
-  //   const control = form.get(['passengers', type]);
-  //   if (control && control.value > 0) {
-  //     control.setValue(control.value - 1);
-  //     this.updateTotalTravellers(form);
-  //   }
-  // }
 
 increment(type: string, form: FormGroup): void {
   const control = form.get(['passengers', type]);

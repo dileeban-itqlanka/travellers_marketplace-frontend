@@ -25,6 +25,7 @@
   position: relative;
   display: inline-block;
   // max-width: 250px;
+  width: 100%;
 }
 
 .traveller-header {
@@ -32,7 +33,7 @@
 }
 
 .traveller-button {
-  border: 1px solid #ccc;
+  border: 1px solid rgb(41, 41, 41);
   background-color: transparent;
   padding: 10px;
   border-radius: 4px;
