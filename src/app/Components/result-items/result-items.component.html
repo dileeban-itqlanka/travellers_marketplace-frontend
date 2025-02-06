@@ -118,12 +118,12 @@
                       </div>
                     </div>
 
-                    <div class="right-panel" (click)="togglePanel(i, j)">
+                    <!-- <div class="right-panel" (click)="togglePanel(i, j)">
                       Flight Details
                       <span class="material-symbols-outlined"
                         >arrow_drop_down</span
                       >
-                    </div>
+                    </div> -->
                   </div>
                 </div>
                 <div class="col-lg-3 right-panel">
@@ -135,12 +135,27 @@
                     }}
                   </span>
                   <span class="price mb-2">
-                    {{
-                      Productoffering.ProductBrandOptions[j].ProductBrandOffering[
-                        activeTabs[i]?.[j] ?? 0
-                      ]?.Price.TotalPrice | number: '1.2-2'
-                    }}
+                    <ng-container *ngIf="profitType === 'Percentage'; else fixedRate">
+                      {{
+                        (Productoffering.ProductBrandOptions[j].ProductBrandOffering[
+                          activeTabs[i]?.[j] ?? 0
+                        ]?.Price.Base * 1.1 +
+                          Productoffering.ProductBrandOptions[j].ProductBrandOffering[
+                          activeTabs[i]?.[j] ?? 0
+                        ]?.Price.TotalTaxes) | number: '1.2-2'
+                      }}
+                    </ng-container>
+
+                    <ng-template #fixedRate>
+                      {{ (Productoffering.ProductBrandOptions[j].ProductBrandOffering[
+                          activeTabs[i]?.[j] ?? 0
+                        ]?.Price.Base +
+                          Productoffering.ProductBrandOptions[j].ProductBrandOffering[
+                          activeTabs[i]?.[j] ?? 0
+                        ]?.Price.TotalTaxes + Rate) | number: '1.2-2' }}
+                    </ng-template>
                   </span>
+
                   <!-- <button
                     mat-raised-button
                     color="primary"
@@ -188,7 +203,7 @@
                 </div>
               </div>
               <div class="right-footer">
-                <div
+                <!-- <div
                   class="utility-link"
                   [ngClass]="{ 'toggled': farebreakdownState[i]?.[j] }"
                   (click)="toggleBreakdownPanel(i, j)"
@@ -209,11 +224,11 @@
                 ]?.TermsAndConditions?.termsAndConditionsRef?.BaggageAllowance)"
                 >
                   Baggage Conditions
-                </div>
+                </div> -->
               </div>
             </div>
 
-            <mat-accordion
+            <!-- <mat-accordion
             class="result-container"
             #accordion="matAccordion"
             multi
@@ -492,7 +507,7 @@
                   </div>
                 </div>
               </mat-expansion-panel>
-            </mat-accordion>
+            </mat-accordion> -->
           </div>
         </div>
       </div>

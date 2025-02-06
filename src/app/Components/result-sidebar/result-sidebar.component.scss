@@ -112,3 +112,18 @@ button span{
   justify-content: center;
   font-size: 20px;
 }
+
+.section{
+display: flex;
+flex-direction: column;
+  .transfers{
+    color: #1f425c;
+    font-weight: 500;
+  }
+
+  .sub-title{
+    color: #1f425c;
+    font-size: 12px;
+  }
+}
+

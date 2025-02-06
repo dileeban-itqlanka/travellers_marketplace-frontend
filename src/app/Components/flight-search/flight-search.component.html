@@ -1,6 +1,5 @@
 <div *ngIf="loading" class="loading-overlay">
   <app-loader></app-loader>
-  <!-- Show a loader component -->
   <p>Processing your request, please wait...</p>
 </div>
 <div class="container">
@@ -48,76 +47,69 @@
       <form class="form" [formGroup]="oneWayForm" (ngSubmit)="onSubmitOneWay()">
         <div class="row mb-2">
           <div class="col-12 col-md-6 col-lg-4">
-            <!-- <mat-form-field appearance="outline">
-            <mat-label>Departure</mat-label>
-            <mat-select formControlName="onewaydeparture">
-              <mat-option
-                *ngFor="let airport of airports"
-                [value]="airport.iata.trim()"
-              >
-                {{ airport.iata.trim() }} ({{ airport.country }})
-              </mat-option>
-            </mat-select>
-          </mat-form-field> -->
+
+            <mat-form-field appearance="outline" floatLabel="always" style="width: 100%" hideRequiredMarker="true">
+              <mat-label style="display: flex; flex-direction: row; align-items: center">
+                <span class="material-symbols-outlined mr-2">flight_takeoff</span>
+                Departure
+              </mat-label>
+              <input
+                type="text"
+                matInput
+                [matAutocomplete]="departureAuto"
+                [(ngModel)]="selectedDeparture"
+                (input)="filterOptions($event)"
+                style="font-size: 14px"
+                [formControlName]="'onewaydeparture'"
+              />
+              <mat-autocomplete #departureAuto="matAutocomplete">
+                <mat-option
+                  *ngFor="let option of filteredOptions"
+                  [value]="option.code"
+                  (onSelectionChange)="selectOption(option, 'departure')"
+                  style="font-size: 14px"
+                >
+                  {{ option.name }} - {{ option.code }}
+                </mat-option>
+              </mat-autocomplete>
+            </mat-form-field>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <mat-form-field appearance="outline" floatLabel="always" style="width: 100%" hideRequiredMarker="true">
+              <mat-label style="display: flex; flex-direction: row; align-items: center">
+                <span class="material-symbols-outlined mr-2">flight_land</span>
+                Destination
+              </mat-label>
+              <input
+                type="text"
+                matInput
+                [matAutocomplete]="destinationAuto"
+                [(ngModel)]="selectedDestination"
+                (input)="filterOptions($event)"
+                style="font-size: 14px"
+                [formControlName]="'onewaydestination'"
+              />
+              <mat-autocomplete #destinationAuto="matAutocomplete">
+                <mat-option
+                  *ngFor="let option of filteredOptions"
+                  [value]="option.code"
+                  (onSelectionChange)="selectOption(option, 'destination')"
+                  style="font-size: 14px"
+                >
+                  {{ option.name }} - {{ option.code }}
+                </mat-option>
+              </mat-autocomplete>
+            </mat-form-field>
+            <!---->
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4">
             <mat-form-field
               appearance="outline"
               class="w-100"
               hideRequiredMarker="true"
             >
-              <mat-label
-                style="display: flex; flex-direction: row; align-items: center"
-              >
-                <span class="material-symbols-outlined mr-2">
-                  flight_takeoff </span
-                >Departure</mat-label
-              >
-              <mat-select formControlName="onewaydeparture">
-                <mat-option
-                  *ngFor="let airport of allAirports"
-                  [value]="airport.iata.trim()"
-                >
-                  {{ airport.iata.trim() }} ({{ airport.country }})
-                </mat-option>
-              </mat-select>
-            </mat-form-field>
-          </div>
-
-          <div class="col-12 col-md-6 col-lg-4">
-            <!-- <mat-form-field appearance="outline">
-            <mat-label>Destination</mat-label>
-            <mat-select formControlName="onewaydestination">
-              <mat-option
-                *ngFor="let airport of airports"
-                [value]="airport.iata.trim()"
-              >
-                {{ airport.iata.trim() }} ({{ airport.country }})
-              </mat-option>
-            </mat-select>
-          </mat-form-field> -->
-            <mat-form-field
-              appearance="outline"
-              class="w-100"
-              hideRequiredMarker="true"
-            >
-              <mat-label
-                style="display: flex; flex-direction: row; align-items: center"
-              >
-                <span class="material-symbols-outlined mr-2"> flight_land </span
-                >Destination</mat-label
-              >
-              <mat-select formControlName="onewaydestination">
-                <mat-option
-                  *ngFor="let airport of allAirports"
-                  [value]="airport.iata.trim()"
-                >
-                  {{ airport.iata.trim() }} ({{ airport.country }})
-                </mat-option>
-              </mat-select>
-            </mat-form-field>
-          </div>
-
-          <div class="col-12 col-md-6 col-lg-4">
-            <mat-form-field appearance="outline" class="w-100" hideRequiredMarker="true">
               <mat-label>Departure</mat-label>
               <input
                 matInput
@@ -133,15 +125,17 @@
               <mat-datepicker #pickerOneWay></mat-datepicker>
             </mat-form-field>
           </div>
-          <div class="warning" *ngIf="departureMatchesDestination">
-            <mat-error style="font-size: 12px; margin-bottom: 12px"
-              >Departure and Destination cannot be the same!</mat-error
-            >
-          </div>
-          <div *ngIf="warningMessage" class="warning">
-            <mat-error style="font-size: 12px; margin-bottom: 12px"
-              >{{ warningMessage }}</mat-error
-            >
+          <div style="display: flex; flex-direction: row; gap: 50px;">
+            <div class="warning" *ngIf="departureMatchesDestination">
+              <mat-error style="font-size: 12px; margin-bottom: 12px"
+                >Departure and Destination cannot be the same!</mat-error
+              >
+            </div>
+            <div *ngIf="warningMessage" class="warning">
+              <mat-error style="font-size: 12px; margin-bottom: 12px">{{
+                warningMessage
+              }}</mat-error>
+            </div>
           </div>
 
           <div class="col-12 col-md-6 col-lg-3">
@@ -326,81 +320,65 @@
       <form class="form" [formGroup]="returnForm" (ngSubmit)="onSubmitReturn()">
         <div class="row mb-2">
           <div class="col-12 col-md-6 col-lg-4">
-            <!-- <mat-form-field appearance="outline">
-          <mat-label>Departure</mat-label>
-          <mat-select formControlName="onewaydeparture">
-            <mat-option
-              *ngFor="let airport of airports"
-              [value]="airport.iata.trim()"
-            >
-              {{ airport.iata.trim() }} ({{ airport.country }})
-            </mat-option>
-          </mat-select>
-        </mat-form-field> -->
-            <mat-form-field
-              appearance="outline"
-              class="w-100"
-              hideRequiredMarker="true"
-            >
-              <mat-label
-                style="display: flex; flex-direction: row; align-items: center"
-              >
-                <span class="material-symbols-outlined mr-2">
-                  flight_takeoff </span
-                >Departure</mat-label
-              >
-              <mat-select formControlName="returndeparture">
+            <mat-form-field appearance="outline" floatLabel="always" style="width: 100%" hideRequiredMarker="true">
+              <mat-label style="display: flex; flex-direction: row; align-items: center">
+                <span class="material-symbols-outlined mr-2">flight_takeoff</span>
+                Departure
+              </mat-label>
+              <input
+                type="text"
+                matInput
+                [matAutocomplete]="departureAuto"
+                [(ngModel)]="selectedDeparture"
+                (input)="filterOptions($event)"
+                style="font-size: 14px"
+                [formControlName]="'returndeparture'"
+              />
+              <mat-autocomplete #departureAuto="matAutocomplete">
                 <mat-option
-                  *ngFor="let airport of allAirports"
-                  [value]="airport.iata.trim()"
+                  *ngFor="let option of filteredOptions"
+                  [value]="option.code"
+                  (onSelectionChange)="selectOption(option, 'departure')"
+                  style="font-size: 14px"
                 >
-                  {{ airport.iata.trim() }} ({{ airport.country }})
+                  {{ option.name }} - {{ option.code }}
                 </mat-option>
-              </mat-select>
+              </mat-autocomplete>
             </mat-form-field>
           </div>
 
           <div class="col-12 col-md-6 col-lg-4">
-            <!-- <mat-form-field appearance="outline">
-          <mat-label>Destination</mat-label>
-          <mat-select formControlName="onewaydestination">
-            <mat-option
-              *ngFor="let airport of airports"
-              [value]="airport.iata.trim()"
-            >
-              {{ airport.iata.trim() }} ({{ airport.country }})
-            </mat-option>
-          </mat-select>
-        </mat-form-field> -->
-            <mat-form-field
-              appearance="outline"
-              class="w-100"
-              hideRequiredMarker="true"
-            >
-              <mat-label
-                style="display: flex; flex-direction: row; align-items: center"
-              >
-                <span class="material-symbols-outlined mr-2"> flight_land </span
-                >Destination</mat-label
-              >
-              <mat-select formControlName="returndestination">
+
+            <mat-form-field appearance="outline" floatLabel="always" style="width: 100%" hideRequiredMarker="true">
+              <mat-label style="display: flex; flex-direction: row; align-items: center">
+                <span class="material-symbols-outlined mr-2">flight_land</span>
+                Destination
+              </mat-label>
+              <input
+                type="text"
+                matInput
+                [matAutocomplete]="destinationAuto"
+                [(ngModel)]="selectedDestination"
+                (input)="filterOptions($event)"
+                style="font-size: 14px"
+                [formControlName]="'returndestination'"
+              />
+              <mat-autocomplete #destinationAuto="matAutocomplete">
                 <mat-option
-                  *ngFor="let airport of allAirports"
-                  [value]="airport.iata.trim()"
+                  *ngFor="let option of filteredOptions"
+                  [value]="option.code"
+                  (onSelectionChange)="selectOption(option, 'destination')"
+                  style="font-size: 14px"
                 >
-                  {{ airport.iata.trim() }} ({{ airport.country }})
+                  {{ option.name }} - {{ option.code }}
                 </mat-option>
-              </mat-select>
+              </mat-autocomplete>
             </mat-form-field>
-            <div class="warning" *ngIf="departureMatchesReturnDestination">
-              <mat-error style="font-size: 12px"
-                >Departure and Destination cannot be the same!</mat-error
-              >
-            </div>
           </div>
 
-          <div class="col-12 col-md-6 col-lg-3">
-            <mat-form-field appearance="outline" class="w-100">
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <mat-form-field appearance="outline" class="w-100" hideRequiredMarker="true">
               <mat-label>Departure</mat-label>
               <input
                 matInput
@@ -416,24 +394,19 @@
               <mat-datepicker #pickerReturnDep></mat-datepicker>
             </mat-form-field>
           </div>
-          <div class="col-12 col-md-6 col-lg-3">
-            <mat-form-field appearance="outline" class="w-100">
-              <mat-label>Return</mat-label>
-              <input
-                matInput
-                [matDatepicker]="pickerReturn"
-                placeholder="Choose a date"
-                formControlName="returnreturnDate"
-                [min]="minDate"
-              />
-              <mat-datepicker-toggle
-                matSuffix
-                [for]="pickerReturn"
-              ></mat-datepicker-toggle>
-              <mat-datepicker #pickerReturn></mat-datepicker>
-            </mat-form-field>
+          <div style="display: flex; flex-direction: row; gap: 50px;">
+            <div class="warning" *ngIf="departureMatchesReturnDestination">
+              <mat-error style="font-size: 12px; margin-bottom: 12px"
+                >Departure and Destination cannot be the same!</mat-error
+              >
+            </div>
+            <div *ngIf="warningMessage" class="warning">
+              <mat-error style="font-size: 12px; margin-bottom: 12px">{{
+                warningMessage
+              }}</mat-error>
+            </div>
           </div>
-          <div class="row">
+          <div class="col-12 col-md-6 col-lg-3">
             <div class="traveller-container">
               <div class="traveller-header">
                 <button
@@ -543,10 +516,6 @@
                       </button>
                     </div>
                   </div>
-                  <!-- Repeat for child, infant, and student -->
-                </div>
-                <div *ngIf="warningMessage" class="alert alert-warning">
-                  {{ warningMessage }}
                 </div>
                 <div class="class-options">
                   <button
@@ -572,15 +541,32 @@
                 </div>
               </div>
             </div>
-            <div class="col-12 col-lg-4 mt-2 mt-lg-0">
-              <mat-checkbox formControlName="returndirectFlights">
-                Only Direct Flights
-              </mat-checkbox>
-            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Return</mat-label>
+              <input
+                matInput
+                [matDatepicker]="pickerReturn"
+                placeholder="Choose a date"
+                formControlName="returnreturnDate"
+                [min]="minDate"
+              />
+              <mat-datepicker-toggle
+                matSuffix
+                [for]="pickerReturn"
+              ></mat-datepicker-toggle>
+              <mat-datepicker #pickerReturn></mat-datepicker>
+            </mat-form-field>
+          </div>
+
+          <div class="col-12 col-lg-4 mt-2 mt-lg-0">
+            <mat-checkbox formControlName="returndirectFlights">
+              Only Direct Flights
+            </mat-checkbox>
           </div>
         </div>
 
-        <!-- Actions -->
         <div
           class="row align-items-center mt-3 w-100"
           style="justify-content: center"

@@ -1,16 +1,16 @@
-.card{
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
-    border-radius: 4px;
-    margin: 20px 0px 0px 0px;
-    padding: 15px 15px 0px 15px;
-    background-color: white;
+.card {
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+  border-radius: 4px;
+  margin: 20px 0px 0px 0px;
+  padding: 4px 15px 0px 15px;
+  background-color: white;
 }
 
 .flight-card {
   // box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
   border-radius: 4px;
   margin: 0px;
-  padding: 8px 20px 0 20px;
+  padding: 0px 20px 0 20px;
   background-color: white;
 
   .options-header {
@@ -53,36 +53,39 @@
           font-size: 15px;
           align-items: center;
 
-          .airline-logo{
+          .airline-logo {
             width: 80px;
             height: auto;
           }
 
-          .origin-container, .destination-container{
+          .origin-container,
+          .destination-container {
             display: flex;
             flex-direction: column;
 
-            .destination-bottom, .origin-bottom{
+            .destination-bottom,
+            .origin-bottom {
               font-size: 12px;
               display: flex;
               flex-direction: column;
             }
           }
 
-          .origin-container{
+          .origin-container {
             text-align: right;
 
-            .origin-top, .origin-bottom{
+            .origin-top,
+            .origin-bottom {
               text-align: right;
             }
           }
 
-          .journey-container{
+          .journey-container {
             display: flex;
             flex-direction: column;
             position: relative;
 
-            .journey-duration{
+            .journey-duration {
               position: absolute;
               font-size: 10px;
               text-align: center;
@@ -106,7 +109,7 @@
           cursor: pointer;
         }
       }
-      .FareBreakdown{
+      .FareBreakdown {
         display: flex;
         flex-direction: row;
         font-size: 12px;
@@ -148,7 +151,7 @@
   .footer-container {
     display: flex;
     flex-direction: row;
-    padding: 12px 12px 0px 12px;
+    padding: 12px 12px 12px 12px;
     justify-content: space-between;
 
     .left-footer {
@@ -159,7 +162,8 @@
       gap: 5px;
       cursor: pointer;
 
-      .passenger, .baggage{
+      .passenger,
+      .baggage {
         display: flex;
         justify-content: center;
         font-size: 12px;
@@ -183,9 +187,9 @@
         text-decoration: underline;
         color: red;
 
-          &.toggled {
-    color: #1a374d; // Toggled color
-  }
+        &.toggled {
+          color: #1a374d; // Toggled color
+        }
       }
     }
   }
@@ -199,7 +203,7 @@
     background-color: #fff;
     border-radius: 8px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-    font-family: 'Arial', sans-serif;
+    font-family: "Arial", sans-serif;
 
     .time-info {
       margin-top: 15px;
@@ -233,7 +237,6 @@
         color: #d86c3d;
       }
     }
-
 
     .flight-segment {
       padding: 20px;
@@ -269,13 +272,12 @@
           font-size: 14px;
         }
       }
-      .stops span{
-          font-size: 12px;
+      .stops span {
+        font-size: 12px;
       }
     }
   }
 }
-
 
 .tariff-conditions-container {
   margin: 50px 0;
@@ -318,7 +320,7 @@
     .tariff-details {
       padding: 20px;
 
-      .tariff-header{
+      .tariff-header {
         display: flex;
         flex-direction: row;
         justify-content: space-between;
@@ -328,12 +330,10 @@
           color: #1a374d;
           margin-bottom: 15px;
         }
-        span{
+        span {
           cursor: pointer;
         }
       }
-
-
 
       h3 {
         font-size: 18px;
@@ -388,7 +388,6 @@
   }
 }
 
-
 /**/
 /* Styling for the tab container */
 .nav-tabs {
@@ -397,7 +396,7 @@
   border-bottom: 2px solid #ddd;
   overflow-x: auto;
   padding: 10px 0;
-  margin-bottom: 15px;
+  margin-bottom: 0px;
 }
 
 /* Styling for each tab item */

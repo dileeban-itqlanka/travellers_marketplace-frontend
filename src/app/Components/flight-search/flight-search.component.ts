@@ -1,8 +1,16 @@
-import { Component, Inject, PLATFORM_ID, OnInit, ElementRef, HostListener  } from '@angular/core';
+import {
+  Component,
+  Inject,
+  PLATFORM_ID,
+  OnInit,
+  ElementRef,
+  HostListener,
+} from '@angular/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import {
   AbstractControl,
   FormBuilder,
@@ -16,13 +24,11 @@ import { CommonModule } from '@angular/common';
 import { MatSelectModule } from '@angular/material/select';
 import { UtilityService } from '../../Services/Utility/utility.service';
 import { Router, RouterModule } from '@angular/router';
-import { ResultPageComponent } from '../../Pages/result-page/result-page.component';
 import { FlightService } from '../../Services/Flight/flight.service';
 import { HttpClient } from '@angular/common/http';
 import { LoaderComponent } from '../loader/loader.component';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { SharedDataService } from '../../Services/shared/shared-data.service';
-
 
 @Component({
   selector: 'app-flight-search',
@@ -37,9 +43,9 @@ import { SharedDataService } from '../../Services/shared/shared-data.service';
     MatSelectModule,
     CommonModule,
     LoaderComponent,
-    ResultPageComponent,
     MatCheckboxModule,
-    FormsModule
+    MatAutocompleteModule,
+    FormsModule,
   ],
   templateUrl: './flight-search.component.html',
   styleUrl: './flight-search.component.scss',
@@ -57,7 +63,7 @@ export class FlightSearchComponent implements OnInit {
   selectedClass = 'Economy';
   isDropdownOpen = false;
   isReturnDropdownOpen = false;
-  loading: boolean = false; // New property for loading state
+  loading: boolean = false;
   readonly maxAdults = 5;
   readonly maxChildren = 3;
   readonly maxInfants = 2;
@@ -68,24 +74,27 @@ export class FlightSearchComponent implements OnInit {
   departureMatchesDestination: boolean = false;
   departureMatchesReturnDestination: boolean = false;
   warningMessage: string | null = null;
-  defaultAirports = [
-    { iata: 'DXB', country: 'UAE' },
-    { iata: 'LHR', country: 'LON' },
-    { iata: 'CMB', country: 'LK' },
-    { iata: 'CCU', country: 'Kolkata' },
-    { iata: 'PBH', country: 'Nepal' },
-  ];
-
-  airportss = [
-    { iata: 'ORD', country: 'USA' },
-    { iata: 'LHR', country: 'LON' },
-    { iata: 'DEN', country: 'USA' },
-    { iata: 'SYD', country: 'Australia' },
-    { iata: 'DXB', country: 'UAE' },
-  ];
   searchText = '';
-  filteredAirports = this.allAirports;
-  selectedAirport: string | null = null;
+  selectedDeparture: string | null = null; // Stores the name for display
+  selectedDepartureCode: string | null = null; // Stores the code for actual usage
+  selectedDestination: string | null = null; // Stores the name for display
+  selectedDestinationCode: string | null = null; // Stores the code for actual usage
+
+  options = [
+    { name: 'Bandaranaike Intl Arpt, Colombo, Sri Lanka', code: 'CMB' },
+    { name: 'Colombo, Sri Lanka - All Airports', code: 'CMB' },
+    { name: 'Sri Lanka, Sri Lanka - All Airports', code: 'CMB' },
+    { name: 'Dubai Intl Arpt, Dubai, UAE', code: 'DXB' },
+    { name: 'Heathrow Intl Arpt, London, UK', code: 'LHR' },
+    { name: 'John F. Kennedy Intl Arpt, New York, USA', code: 'JFK' },
+    { name: 'Chhatrapati Shivaji Intl Arpt, Mumbai, India', code: 'BOM' },
+    { name: 'Haneda Intl Arpt, Tokyo, Japan', code: 'HND' },
+    { name: 'Sydney Kingsford Smith Arpt, Sydney, Australia', code: 'SYD' },
+    { name: 'Frankfurt Intl Arpt, Frankfurt, Germany', code: 'FRA' },
+  ];
+  filteredOptions: { name: string; code: string }[] = [...this.options];
+  selectedOption: string | null = null;
+  showDropdown: boolean = false;
 
   constructor(
     private flightService: FlightService,
@@ -104,19 +113,28 @@ export class FlightSearchComponent implements OnInit {
     this.minDate = new Date();
 
     this.oneWayForm.valueChanges.subscribe((values) => {
-      const { onewaydeparture, onewaydestination } = values;
-      this.departureMatchesDestination = onewaydeparture === onewaydestination;
+      if (values) {
+        const { onewaydeparture, onewaydestination } = values || {};
+        this.departureMatchesDestination =
+          onewaydeparture && onewaydestination
+            ? onewaydeparture === onewaydestination
+            : false;
+      }
     });
+
     this.returnForm.valueChanges.subscribe((values) => {
-      const { returndeparture, returndestination } = values;
-      this.departureMatchesReturnDestination =
-        returndeparture === returndestination;
+      if (values) {
+        const { returndeparture, returndestination } = values || {};
+        this.departureMatchesReturnDestination =
+          returndeparture && returndestination
+            ? returndeparture === returndestination
+            : false;
+      }
     });
   }
 
   @HostListener('document:click', ['$event'])
   handleClickOutside(event: Event): void {
-    // Check if the click happened outside the dropdown container
     if (
       this.isDropdownOpen &&
       !this.elementRef.nativeElement.contains(event.target)
@@ -124,7 +142,6 @@ export class FlightSearchComponent implements OnInit {
       this.isDropdownOpen = false;
     }
   }
-
 
   fetch() {
     this.utilityService.fetchAirports().subscribe(
@@ -135,10 +152,6 @@ export class FlightSearchComponent implements OnInit {
         console.error('Error fetching airport data', error);
       }
     );
-  }
-
-  get allAirports() {
-    return [...this.defaultAirports, ...this.airportss];
   }
 
   initializeForms() {
@@ -194,13 +207,19 @@ export class FlightSearchComponent implements OnInit {
   }
 
   onSubmitOneWay(): void {
+    console.log(this.oneWayForm.value);
+
+    const departure = this.selectedDeparture;
+    const destination = this.selectedDestination;
+
     if (this.oneWayForm.valid) {
+      console.log(this.oneWayForm.value);
       this.loading = true; // Start loading
+
+      // Format data
       const formattedData = {
         ...this.oneWayForm.value,
-        departureDate: this.formatDate(
-          this.oneWayForm.value.onewaydepartureDate
-        ),
+        departureDate: this.formatDate(this.oneWayForm.value.onewaydepartureDate),
         passengers: {
           adult: this.oneWayForm.get(['passengers', 'adult'])?.value || 0,
           child: this.oneWayForm.get(['passengers', 'child'])?.value || 0,
@@ -208,6 +227,7 @@ export class FlightSearchComponent implements OnInit {
           student: this.oneWayForm.get(['passengers', 'student'])?.value || 0,
         },
       };
+
       const departure = this.oneWayForm.get('onewaydeparture')?.value;
       const destination = this.oneWayForm.get('onewaydestination')?.value;
 
@@ -217,13 +237,30 @@ export class FlightSearchComponent implements OnInit {
         return; // Prevent submission
       }
 
-      this.shared.setPassengerData(formattedData.passengers);
-      console.log('passed Passenger Data:', formattedData.passengers);
+      // Set the passenger data in the shared service
+      // this.flightService.setFlightData({
+      //   results: null,  // Empty results initially
+      //   formattedData: formattedData
+      // });
+      console.log('Passed Passenger Data:', formattedData.passengers);
 
+      // Call flight service to book flight
       this.flightService.bookOneWayFlight(formattedData).subscribe(
         (results) => {
           this.loading = false;
-          this.router.navigate(['/result'], { state: { data: results } });
+
+        this.flightService.setFlightData({
+          results: results,
+          formattedData: formattedData
+        });
+
+        // Navigate only if the user is NOT already on the results page
+        if (this.router.url !== '/result') {
+          this.router.navigate(['/result'], {
+            state: { data: results, formattedData: formattedData },
+            replaceUrl: true,
+          });
+        }
         },
         (error) => {
           this.loading = false;
@@ -269,7 +306,9 @@ export class FlightSearchComponent implements OnInit {
 
       if (departure && destination && departure === destination) {
         console.warn('Departure and Destination are the same.');
-        this.returnForm.get('returndestination')?.setErrors({ sameAsDeparture: true });
+        this.returnForm
+          .get('returndestination')
+          ?.setErrors({ sameAsDeparture: true });
         return; // Prevent submission
       }
 
@@ -277,7 +316,9 @@ export class FlightSearchComponent implements OnInit {
       this.flightService.bookReturnFlight(formattedData).subscribe(
         (results) => {
           this.loading = false; // Stop loading
-          this.router.navigate(['/result'], { state: { data: results } });
+          this.router.navigate(['/result'], {
+            state: { data: results, formattedData: formattedData },
+          });
         },
         (error) => {
           console.error('Error searching return flights:', error);
@@ -290,39 +331,44 @@ export class FlightSearchComponent implements OnInit {
     }
   }
 
-increment(type: string, form: FormGroup): void {
-  const control = form.get(['passengers', type]);
-  const adultControl = form.get(['passengers', 'adult']);
+  increment(type: string, form: FormGroup): void {
+    const control = form.get(['passengers', type]);
+    const adultControl = form.get(['passengers', 'adult']);
 
-  if (control) {
-    if (type === 'infant' && (adultControl?.value || 0) === 0) {
-      this.warningMessage = 'An infant must be accompanied by at least one adult.';
-      setTimeout(() => (this.warningMessage = null), 3000); // Clear message after 3 seconds
-      return;
+    if (control) {
+      if (type === 'infant' && (adultControl?.value || 0) === 0) {
+        this.warningMessage =
+          'An infant must be accompanied by at least one adult.';
+        setTimeout(() => (this.warningMessage = null), 3000); // Clear message after 3 seconds
+        return;
+      }
+
+      control.setValue(control.value + 1);
+      this.updateTotalTravellers(form);
     }
-
-    control.setValue(control.value + 1);
-    this.updateTotalTravellers(form);
   }
-}
 
-decrement(type: string, form: FormGroup): void {
-  const control = form.get(['passengers', type]);
-  const infantControl = form.get(['passengers', 'infant']);
-  const adultControl = form.get(['passengers', 'adult']);
+  decrement(type: string, form: FormGroup): void {
+    const control = form.get(['passengers', type]);
+    const infantControl = form.get(['passengers', 'infant']);
+    const adultControl = form.get(['passengers', 'adult']);
 
-  if (control && control.value > 0) {
-    if (type === 'adult' && control.value === 1 && (infantControl?.value || 0) > 0) {
-      this.warningMessage = 'You cannot remove the last adult when there are infants.';
-      setTimeout(() => (this.warningMessage = null), 3000); // Clear message after 3 seconds
-      return;
+    if (control && control.value > 0) {
+      if (
+        type === 'adult' &&
+        control.value === 1 &&
+        (infantControl?.value || 0) > 0
+      ) {
+        this.warningMessage =
+          'You cannot remove the last adult when there are infants.';
+        setTimeout(() => (this.warningMessage = null), 3000); // Clear message after 3 seconds
+        return;
+      }
+
+      control.setValue(control.value - 1);
+      this.updateTotalTravellers(form);
     }
-
-    control.setValue(control.value - 1);
-    this.updateTotalTravellers(form);
   }
-}
-
 
   updateTotalTravellers(form: FormGroup): void {
     const passengers = form.get('passengers')?.value;
@@ -344,5 +390,31 @@ decrement(type: string, form: FormGroup): void {
 
   toggleReturnDropdown(): void {
     this.isReturnDropdownOpen = !this.isReturnDropdownOpen;
+  }
+
+  toggleDropdownn(show: boolean) {
+    this.showDropdown = show;
+  }
+
+  filterOptions(event: Event): void {
+    const input = event.target as HTMLInputElement; // Cast to HTMLInputElement
+    if (input && input.value) {
+      // Perform the filtering logic here
+      this.filteredOptions = this.options.filter(
+        (option) =>
+          option.name.toLowerCase().includes(input.value.toLowerCase()) ||
+          option.code.toLowerCase().includes(input.value.toLowerCase())
+      );
+    }
+  }
+
+  selectOption(option: any, type: string): void {
+    if (type === 'departure') {
+      this.selectedDeparture = option.name; // Set the name to display
+      this.selectedDepartureCode = option.code; // Set the code for backend usage
+    } else if (type === 'destination') {
+      this.selectedDestination = option.name; // Set the name to display
+      this.selectedDestinationCode = option.code; // Set the code for backend usage
+    }
   }
 }

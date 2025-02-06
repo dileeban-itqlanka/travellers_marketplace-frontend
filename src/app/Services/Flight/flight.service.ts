@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { BehaviorSubject } from 'rxjs';
 
 interface OneWayFlightRequest {
   onewaydeparture: string;
@@ -37,6 +38,8 @@ interface ReturnFlightRequest {
 })
 export class FlightService {
   private apiUrl = environment.apiUrl; // Assuming the base URL is stored in the environment file
+  private flightDataSubject = new BehaviorSubject<{ results: any; formattedData: any } | null>(null);
+  flightData$ = this.flightDataSubject.asObservable(); // Expose as observable for components
 
   constructor(private http: HttpClient) {}
 
@@ -68,4 +71,14 @@ export class FlightService {
     const url = `${this.apiUrl}FlightSearch/return`; // API endpoint for return flight booking
     return this.http.post(url, request, { headers });
   }
+
+  setFlightData(data: { results: any; formattedData: any }) {
+    console.log('data observer', data);
+    this.flightDataSubject.next(data); // Update the BehaviorSubject
+  }
+
+  getFlightData() {
+    return this.flightDataSubject.value; // Get the current value if needed
+  }
+
 }

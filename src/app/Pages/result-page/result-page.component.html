@@ -2,7 +2,55 @@
   <div class="herofares"></div>
 
   <div class="container">
+    <!-- <mat-accordion style="margin-bottom: 50px;">
+      <mat-expansion-panel style="margin-bottom: 50px; width: 100%;">
+        <mat-expansion-panel-header>
+          <div class="result-edit-container">
+            <div class="airport single-row">
+                <div class="departure"> {{ payload.onewaydeparture || payload.returndeparture }}</div>
+                <span class="material-symbols-outlined">
+                  arrow_right_alt
+                  </span>
+                <div class="destination">{{payload.onewaydestination || payload.returndestination}}</div>
+            </div>
+            <div class="date-container single-row">
+              <span class="material-symbols-outlined">
+                flight_takeoff
+                </span>
+              <span>{{payload.departureDate}}</span>
+            </div>
+            <div class="date-container single-row" *ngIf="payload.returnreturnDate">
+              <span class="material-symbols-outlined">
+                flight_land
+                </span>
+              <span>{{payload.returnDate}}</span>
+            </div>
+            <div class="passenger-container single-row">
+              <div class="adult"><i class="fas fa-male"></i> {{payload.passengers.adult}}</div>
+              <div class="child"><i class="fas fa-child" style="padding-left: 8px;"></i> {{payload.passengers.child}}</div>
+              <div class="infant"><i class="fas fa-baby" style="padding-left: 8px;"></i> {{payload.passengers.infant}}</div>
+              <div class="student"> <i class="fas fa-user-graduate" style="padding-left: 8px;"></i> {{payload.passengers.student}}</div>
+            </div>
+            <div class="cabin-container single-row">
+              <span>{{payload.selectedClass}}</span>
+            </div>
+            <div class="edit-container single-row">
+              <span class="material-symbols-outlined" (click)="togglePanel()">
+                edit_note
+                </span>
+            </div>
+          </div>
+        </mat-expansion-panel-header>
+
+        <app-flight-search></app-flight-search>
+      </mat-expansion-panel>
+    </mat-accordion>
+ -->
+
+
+
+
     <!-- <app-option-panel></app-option-panel> -->
-    <app-result-content [searchResults]="searchResults"></app-result-content>
+    <app-result-content [searchResults]="searchResults" *ngIf="showResultPage"></app-result-content>
   </div>
 </div>
