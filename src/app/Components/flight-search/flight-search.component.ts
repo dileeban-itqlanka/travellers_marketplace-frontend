@@ -91,7 +91,97 @@ export class FlightSearchComponent implements OnInit {
     { name: 'Haneda Intl Arpt, Tokyo, Japan', code: 'HND' },
     { name: 'Sydney Kingsford Smith Arpt, Sydney, Australia', code: 'SYD' },
     { name: 'Frankfurt Intl Arpt, Frankfurt, Germany', code: 'FRA' },
-  ];
+    { name: 'Melbourne Intl Arpt, Melbourne, Australia', code: 'MEL' },
+    { name: 'Los Angeles Intl Arpt, Los Angeles, USA', code: 'LAX' },
+    { name: 'O\'Hare Intl Arpt, Chicago, USA', code: 'ORD' },
+    { name: 'Malé Intl Arpt, Malé, Maldives', code: 'MLE' },
+    { name: 'Hong Kong Intl Arpt, Hong Kong', code: 'HKG' },
+    { name: 'Singapore Changi Arpt, Singapore', code: 'SIN' },
+    { name: 'Beijing Capital Intl Arpt, Beijing, China', code: 'PEK' },
+    { name: 'Incheon Intl Arpt, Seoul, South Korea', code: 'ICN' },
+    { name: 'Toronto Pearson Intl Arpt, Toronto, Canada', code: 'YYZ' },
+    { name: 'Amsterdam Schiphol Arpt, Amsterdam, Netherlands', code: 'AMS' },
+    { name: 'Paris Charles de Gaulle Arpt, Paris, France', code: 'CDG' },
+    { name: 'Madrid Barajas Intl Arpt, Madrid, Spain', code: 'MAD' },
+    { name: 'Soekarno-Hatta Intl Arpt, Jakarta, Indonesia', code: 'CGK' },
+    { name: 'Doha Hamad Intl Arpt, Doha, Qatar', code: 'DOH' },
+    { name: 'Zurich Intl Arpt, Zurich, Switzerland', code: 'ZRH' },
+    { name: 'Kuala Lumpur Intl Arpt, Kuala Lumpur, Malaysia', code: 'KUL' },
+    { name: 'Rome Fiumicino Intl Arpt, Rome, Italy', code: 'FCO' },
+    { name: 'Cairo Intl Arpt, Cairo, Egypt', code: 'CAI' },
+    { name: 'São Paulo-Guarulhos Intl Arpt, São Paulo, Brazil', code: 'GRU' },
+    { name: 'Mexico City Intl Arpt, Mexico City, Mexico', code: 'MEX' },
+    { name: 'Mumbai Chhatrapati Shivaji Intl Arpt, Mumbai, India', code: 'BOM' },
+    { name: 'Bangkok Suvarnabhumi Arpt, Bangkok, Thailand', code: 'BKK' },
+    { name: 'Istanbul Airport, Istanbul, Turkey', code: 'IST' },
+    { name: 'Moscow Sheremetyevo Intl Arpt, Moscow, Russia', code: 'SVO' },
+    { name: 'Dubai World Central, Dubai, UAE', code: 'DWC' },
+    { name: 'San Francisco Intl Arpt, San Francisco, USA', code: 'SFO' },
+    { name: 'Seoul Gimpo Intl Arpt, Seoul, South Korea', code: 'GMP' },
+    { name: 'Jeddah King Abdulaziz Intl Arpt, Jeddah, Saudi Arabia', code: 'JED' },
+    { name: 'Dubai Al Maktoum Intl Arpt, Dubai, UAE', code: 'DWC' },
+    { name: 'Jakarta Halim Perdanakusuma Intl Arpt, Jakarta, Indonesia', code: 'HLP' },
+    { name: 'Nairobi Jomo Kenyatta Intl Arpt, Nairobi, Kenya', code: 'NBO' },
+    { name: 'Cape Town Intl Arpt, Cape Town, South Africa', code: 'CPT' },
+    { name: 'Lagos Murtala Muhammed Intl Arpt, Lagos, Nigeria', code: 'LOS' },
+    { name: 'Buenos Aires Ministro Pistarini Intl Arpt, Buenos Aires, Argentina', code: 'EZE' },
+    { name: 'São Paulo Congonhas Arpt, São Paulo, Brazil', code: 'CGH' },
+    { name: 'Kigali Intl Arpt, Kigali, Rwanda', code: 'KGL' },
+    { name: 'Lima Jorge Chávez Intl Arpt, Lima, Peru', code: 'LIM' },
+    { name: 'Cairo Intl Arpt, Cairo, Egypt', code: 'CAI' },
+    { name: 'King Khalid Intl Arpt, Riyadh, Saudi Arabia', code: 'RUH' },
+    { name: 'Sharjah Intl Arpt, Sharjah, UAE', code: 'SHJ' },
+    { name: 'Munich Intl Arpt, Munich, Germany', code: 'MUC' },
+    { name: 'Tegel Intl Arpt, Berlin, Germany', code: 'TXL' },
+    { name: 'Los Angeles Long Beach Arpt, Los Angeles, USA', code: 'LGB' },
+    { name: 'Chengdu Shuangliu Intl Arpt, Chengdu, China', code: 'CTU' },
+    { name: 'Wuhan Tianhe Intl Arpt, Wuhan, China', code: 'WUH' },
+    { name: 'Delhi Indira Gandhi Intl Arpt, Delhi, India', code: 'DEL' },
+    { name: 'Dusseldorf Intl Arpt, Dusseldorf, Germany', code: 'DUS' },
+    { name: 'Vienna Intl Arpt, Vienna, Austria', code: 'VIE' },
+    { name: 'Copenhagen Kastrup Intl Arpt, Copenhagen, Denmark', code: 'CPH' },
+    { name: 'Bangladesh Shahjalal Intl Arpt, Dhaka, Bangladesh', code: 'DAC' },
+    { name: 'Porto Alegre Salgado Filho Intl Arpt, Porto Alegre, Brazil', code: 'POA' },
+    { name: 'São Paulo Viracopos Intl Arpt, São Paulo, Brazil', code: 'VCP' },
+    { name: 'Geneva Intl Arpt, Geneva, Switzerland', code: 'GVA' },
+    { name: 'Lagos Murtala Muhammed Intl Arpt, Lagos, Nigeria', code: 'LOS' },
+    { name: 'Athens Eleftherios Venizelos Intl Arpt, Athens, Greece', code: 'ATH' },
+    { name: 'Bangkok Don Mueang Intl Arpt, Bangkok, Thailand', code: 'DMK' },
+    { name: 'Gatwick Intl Arpt, London, UK', code: 'LGW' },
+    { name: 'Bucharest Henri Coandă Intl Arpt, Bucharest, Romania', code: 'OTP' },
+    { name: 'Warsaw Chopin Intl Arpt, Warsaw, Poland', code: 'WAW' },
+    { name: 'Helsinki-Vantaa Intl Arpt, Helsinki, Finland', code: 'HEL' },
+    { name: 'Lisbon Humberto Delgado Intl Arpt, Lisbon, Portugal', code: 'LIS' },
+    { name: 'Abu Dhabi Intl Arpt, Abu Dhabi, UAE', code: 'AUH' },
+    { name: 'Seoul Incheon Intl Arpt, Seoul, South Korea', code: 'ICN' },
+    { name: 'Manila Ninoy Aquino Intl Arpt, Manila, Philippines', code: 'MNL' },
+    { name: 'Santiago Arturo Merino Benitez Intl Arpt, Santiago, Chile', code: 'SCL' },
+    { name: 'JFK International Arpt, New York, USA', code: 'JFK' },
+    { name: 'Chicago Midway Intl Arpt, Chicago, USA', code: 'MDW' },
+    { name: 'Newark Liberty Intl Arpt, Newark, USA', code: 'EWR' },
+    { name: 'Madrid Adolfo Suárez Barajas Intl Arpt, Madrid, Spain', code: 'MAD' },
+    { name: 'Vienna Schwechat Intl Arpt, Vienna, Austria', code: 'VIE' },
+    { name: 'Kigali International Arpt, Kigali, Rwanda', code: 'KGL' },
+    { name: 'Los Angeles Ontario Intl Arpt, Ontario, USA', code: 'ONT' },
+    { name: 'Stockholm Arlanda Intl Arpt, Stockholm, Sweden', code: 'ARN' },
+    { name: 'Tokyo Narita Intl Arpt, Tokyo, Japan', code: 'NRT' },
+    { name: 'Singapore Changi Arpt, Singapore', code: 'SIN' },
+    { name: 'San Salvador Intl Arpt, San Salvador, El Salvador', code: 'SAL' },
+    { name: 'Medellín José María Córdova Intl Arpt, Medellín, Colombia', code: 'MDE' },
+    { name: 'Johannesburg OR Tambo Intl Arpt, Johannesburg, South Africa', code: 'JNB' },
+    { name: 'Kingston Norman Manley Intl Arpt, Kingston, Jamaica', code: 'KIN' },
+    { name: 'Accra Kotoka Intl Arpt, Accra, Ghana', code: 'ACC' },
+    { name: 'Caracas Simón Bolívar Intl Arpt, Caracas, Venezuela', code: 'CCS' },
+    { name: 'Lagos Murtala Muhammed Intl Arpt, Lagos, Nigeria', code: 'LOS' },
+    { name: 'New Delhi Indira Gandhi Intl Arpt, New Delhi, India', code: 'DEL' },
+    { name: 'Athens Eleftherios Venizelos Intl Arpt, Athens, Greece', code: 'ATH' },
+    { name: 'Berlin Brandenburg Arpt, Berlin, Germany', code: 'BER' },
+    { name: 'Nairobi Jomo Kenyatta Intl Arpt, Nairobi, Kenya', code: 'NBO' },
+    { name: 'Amman Queen Alia Intl Arpt, Amman, Jordan', code: 'AMM' },
+    { name: 'Antalya Intl Arpt, Antalya, Turkey', code: 'AYT' },
+    { name: 'Cape Town Intl Arpt, Cape Town, South Africa', code: 'CPT' }
+];
+
   filteredOptions: { name: string; code: string }[] = [...this.options];
   selectedOption: string | null = null;
   showDropdown: boolean = false;
@@ -237,12 +327,7 @@ export class FlightSearchComponent implements OnInit {
         return; // Prevent submission
       }
 
-      // Set the passenger data in the shared service
-      // this.flightService.setFlightData({
-      //   results: null,  // Empty results initially
-      //   formattedData: formattedData
-      // });
-      console.log('Passed Passenger Data:', formattedData.passengers);
+      this.shared.setPassengerData(formattedData.passengers);
 
       // Call flight service to book flight
       this.flightService.bookOneWayFlight(formattedData).subscribe(
@@ -316,9 +401,19 @@ export class FlightSearchComponent implements OnInit {
       this.flightService.bookReturnFlight(formattedData).subscribe(
         (results) => {
           this.loading = false; // Stop loading
-          this.router.navigate(['/result'], {
-            state: { data: results, formattedData: formattedData },
+
+          this.flightService.setFlightData({
+            results: results,
+            formattedData: formattedData
           });
+
+          // Navigate only if the user is NOT already on the results page
+          if (this.router.url !== '/result') {
+            this.router.navigate(['/result'], {
+              state: { data: results, formattedData: formattedData },
+              replaceUrl: true,
+            });
+          }
         },
         (error) => {
           console.error('Error searching return flights:', error);

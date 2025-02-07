@@ -1,0 +1,131 @@
+<div class="main-container">
+  <h1 class="mt-5">Profile - Configuration</h1>
+  <div class="profit-container">
+    <div class="profit-form">
+      <form [formGroup]="configForm" (ngSubmit)="submitConfigProfit()">
+        <h4 class="mb-3">Profit Configuration</h4>
+        <mat-form-field appearance="outline">
+          <mat-label>Profit Type</mat-label>
+          <mat-select formControlName="profitType">
+            <mat-option value="percentage">Percentage</mat-option>
+            <mat-option value="rate">Rate</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Profit Value</mat-label>
+          <input matInput type="number" formControlName="profitValue" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Apply Profit To</mat-label>
+          <mat-select formControlName="profitAppliedTo">
+            <mat-option value="base_price">Base Price</mat-option>
+            <mat-option value="total_tax">Total Tax</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Status</mat-label>
+          <mat-select formControlName="status">
+            <mat-option value="0">Active</mat-option>
+            <mat-option value="1">InActive</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <button mat-raised-button color="primary" type="submit">
+          Save Configuration
+        </button>
+      </form>
+    </div>
+    <div class="profit-table-container">
+      <h4 class="mt-4">Saved Configurations</h4>
+      <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+        <!-- Profit Type Column -->
+        <ng-container matColumnDef="profitType">
+          <th mat-header-cell *matHeaderCellDef>Profit Type</th>
+          <td mat-cell *matCellDef="let element">{{ element.profitType }}</td>
+        </ng-container>
+
+        <!-- Profit Value Column -->
+        <ng-container matColumnDef="profitValue">
+          <th mat-header-cell *matHeaderCellDef>Profit Value</th>
+          <td mat-cell *matCellDef="let element">{{ element.profitValue }}</td>
+        </ng-container>
+
+        <!-- Applied To Column -->
+        <ng-container matColumnDef="profitAppliedTo">
+          <th mat-header-cell *matHeaderCellDef>Applied To</th>
+          <td mat-cell *matCellDef="let element">
+            {{ element.profitAppliedTo }}
+          </td>
+        </ng-container>
+
+        <!-- Status Column -->
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let element">
+            <span
+              [ngClass]="{
+                'text-success': element.status === '0',
+                'text-danger': element.status === '1'
+              }"
+            >
+              {{ element.status === "0" ? "Active" : "Inactive" }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- Actions Column -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let element; let i = index">
+            <button mat-icon-button color="warn" (click)="deleteRow(i)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+    </div>
+  </div>
+  <div class="discount-container">
+    <div class="discount-form">
+      <form [formGroup]="configFormdiscount" (ngSubmit)="submitConfigDiscount()">
+        <h4 class="mb-3">Discount Configuration</h4>
+        <mat-form-field appearance="outline">
+          <mat-label>Discount Type</mat-label>
+          <mat-select formControlName="discountType">
+            <mat-option value="percentage">Percentage</mat-option>
+            <mat-option value="rate">Rate</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Discount Value</mat-label>
+          <input matInput type="number" formControlName="discountValue" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Apply Discount To</mat-label>
+          <mat-select formControlName="discountAppliedTo">
+            <mat-option value="base_price">Base Price</mat-option>
+            <mat-option value="total_tax">Total Tax</mat-option>
+          </mat-select>
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline">
+          <mat-label>Status</mat-label>
+          <mat-select formControlName="status">
+            <mat-option value="0">Active</mat-option>
+            <mat-option value="1">InActive</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <button mat-raised-button color="primary" type="submit">
+          Save Configuration
+        </button>
+      </form>
+    </div>
+    <div class="discount-table-container"></div>
+  </div>
+</div>

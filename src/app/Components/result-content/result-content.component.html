@@ -16,7 +16,6 @@
         <mat-step *ngIf="sequenceOneOfferings && sequenceOneOfferings.length > 0"
           [completed]="!!selectedDeparture"
           label="Departure Fares" state="phone">
-          <h2 class="mb-5 mt-4">Departure Flights</h2>
           <app-result-items
             [flight]="sequenceOneOfferings"
             [Identity]="identifier"

@@ -35,32 +35,26 @@
     //   height: overflow;
     // }
     .summary-fare-container {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0px;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
       padding: 20px;
       font-family: Arial, sans-serif;
 
-      .example-button-row {
-        justify-content: center;
+      .header{
         display: flex;
-        justify-content: center;
-        background-color: transparent;
-        border: none;
-        box-shadow: none;
-        grid-column: span 2; /* This makes the button span across both columns */
-        width: 100%;         /* Ensures the button fills the full width of the grid column */
-        margin-top: 20px;    /* Adds some spacing above the button */
+        background-color: #670b10;
+        padding: 12px 20px;
+        color: white;
+        justify-content: space-between;
+        border-radius: 12px 12px 0px 0px;
+
+        div{
+          font-size: 12px
+        }
       }
     }
 
-    .summary-fare-container > div {
-      background: #ffffff;
-      border: 1px solid #ccc;
-      padding: 15px;
-      box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
-      text-align: left;
-    }
 
     h2 {
       font-size: 18px;

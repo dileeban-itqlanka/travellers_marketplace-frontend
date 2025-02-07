@@ -11,7 +11,31 @@
       >
       <mat-step [stepControl]="travelerFormGroup" label="Fare Summary">
         <div class="summary-fare-container mb-5">
-          <div class="flight-details">
+          <div class="header">
+            <div class="location">{{
+              priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight
+                .Departure.location
+            }} > {{
+                priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight.Arrival
+                  .location
+              }}</div>
+            <div class="date">
+              {{
+                priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight
+                  .Departure.date
+              }}
+            </div>
+            <div class="duration">
+              Total Duration: {{ getFormattedDuration(priceResponse?.OfferID?.[0]?.Product?.[0]?.FlightSegment?.[0]?.Flight?.duration) }}
+            </div>
+            <div class="brand">
+              {{
+                priceResponse.OfferID[0].Product[0].PassengerFlight[0]
+                  .FlightProduct[0].cabin
+              }}
+            </div>
+          </div>
+          <!-- <div class="flight-details">
             <h2>Flight Details</h2>
             <p>
               <strong>Carrier:</strong>
@@ -27,10 +51,7 @@
             </p>
             <p>
               <strong>From:</strong>
-              {{
-                priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight
-                  .Departure.location
-              }},
+
               {{
                 priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight
                   .Departure.date
@@ -42,10 +63,6 @@
             </p>
             <p>
               <strong>To:</strong>
-              {{
-                priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight.Arrival
-                  .location
-              }},
               {{
                 priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight.Arrival
                   .date
@@ -125,8 +142,8 @@
                 </p>
               </div>
             </div>
-          </div>
-          <div class="example-button-row">
+          </div> -->
+          <div class="example-button-row mt-4">
             <button mat-flat-button (click)="onConfirmClick()">Confirm</button>
           </div>
         </div>

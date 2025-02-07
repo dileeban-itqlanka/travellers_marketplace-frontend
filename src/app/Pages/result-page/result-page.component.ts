@@ -10,6 +10,7 @@ import { MatAccordion } from '@angular/material/expansion';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { FlightService } from '../../Services/Flight/flight.service';
 import { ChangeDetectorRef } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-result-page',
@@ -34,21 +35,29 @@ export class ResultPageComponent implements OnInit {
   payload: any;
   isPanelOpen = false;
 
-  constructor(private route: ActivatedRoute, private flightService: FlightService, private cdr: ChangeDetectorRef) {}
+  constructor(
+    private route: ActivatedRoute,
+    private flightService: FlightService,
+    private cdr: ChangeDetectorRef,
+    private router: Router
+  ) {}
 
   ngOnInit() {
     this.flightService.flightData$.subscribe((data) => {
       if (data) {
         this.payload = data.formattedData;
         this.searchResults = data.results;
-        console.log("payload", this.payload);
-        console.log("search", this.searchResults);
-        // this.refreshResultPage();
+        console.log('payload', this.payload);
+        console.log('search', this.searchResults);
+        this.refreshResultPage();
         this.cdr.detectChanges(); // Refresh UI
+      } else {
+        // If no data, redirect to the home page
+        console.log('No data available, redirecting to home...');
+        this.router.navigate(['/']); // Replace '/home' with your desired route
       }
     });
   }
-
 
   refreshResultPage() {
     this.showResultPage = false; // Remove from DOM

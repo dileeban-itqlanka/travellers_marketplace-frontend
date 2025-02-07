@@ -54,13 +54,13 @@
         >
           <div class="flight-card">
             <div class="body-container">
-              <div class="row mb-3">
+              <div class="row">
                 <div class="col-lg-9 left-panel">
                   <div class="dept-info">
                     <div class="left-panel">
-                      <div class="airline-logo-container">
+                      <div class="airline-logo-container" style="margin-right: 20px;">
                         <img
-                          [src]="getAirlineLogoUrl(offering.flightRefs[0].carrier)"
+                          [src]="getAirlineLogoUrl(offering.flightRefs[0].carrier, offering.flightRefs[0].operatingCarrierName)"
                           alt="Airline Logo"
                           class="airline-logo"
                         />
@@ -116,6 +116,37 @@
                           }}</span>
                         </div>
                       </div>
+                    <div class="right-panel">
+                      <div class="info-container">
+                        <div class="passenger">
+                          {{ extractPassengerCount(Productoffering?.ProductBrandOptions?.[j]?.ProductBrandOffering?.[
+                            activeTabs?.[i]?.[j] ?? 0
+                          ]?.Product?.[0]?.productRef?.PassengerFlight) }}
+                          <span class="material-symbols-outlined"> person </span>
+                        </div>
+                        <div class="baggage">
+                          <div style="display: flex; align-items: center;"
+                            *ngIf="
+                              Productoffering?.ProductBrandOptions?.[j]?.ProductBrandOffering?.[
+                                activeTabs?.[i]?.[j] ?? 0
+                              ]?.TermsAndConditions?.termsAndConditionsRef?.BaggageAllowance?.[0]?.BaggageItem?.[0]?.Measurement?.[0]?.value as baggageValue;
+                              else noValue
+                            "
+                          >
+                          <span class="material-symbols-outlined">work</span>
+
+                            {{ baggageValue }}kg
+                          </div>
+
+                          <ng-template #noValue></ng-template>
+                        </div>
+                        <div class="arrow-panel" (click)="togglePanel(i, j)">
+                          <span class="material-symbols-outlined"
+                            >arrow_drop_down</span
+                          >
+                        </div>
+                      </div>
+                    </div>
                     </div>
 
                     <!-- <div class="right-panel" (click)="togglePanel(i, j)">
@@ -174,36 +205,15 @@
                   </button>
                 </div>
               </div>
-              <mat-divider></mat-divider>
+              <!-- <mat-divider></mat-divider> -->
             </div>
 
-            <div class="footer-container">
+            <!-- <div class="footer-container">
               <div class="left-footer">
-                <div class="passenger">
-                  {{ extractPassengerCount(Productoffering?.ProductBrandOptions?.[j]?.ProductBrandOffering?.[
-                    activeTabs?.[i]?.[j] ?? 0
-                  ]?.Product?.[0]?.productRef?.PassengerFlight) }}
-                  <span class="material-symbols-outlined"> person </span>
-                </div>
-                <div class="baggage">
-                  <div style="display: flex; align-items: center;"
-                    *ngIf="
-                      Productoffering?.ProductBrandOptions?.[j]?.ProductBrandOffering?.[
-                        activeTabs?.[i]?.[j] ?? 0
-                      ]?.TermsAndConditions?.termsAndConditionsRef?.BaggageAllowance?.[0]?.BaggageItem?.[0]?.Measurement?.[0]?.value as baggageValue;
-                      else noValue
-                    "
-                  >
-                  <span class="material-symbols-outlined">work</span>
 
-                    {{ baggageValue }}kg
-                  </div>
-
-                  <ng-template #noValue></ng-template>
-                </div>
               </div>
               <div class="right-footer">
-                <!-- <div
+                <div
                   class="utility-link"
                   [ngClass]="{ 'toggled': farebreakdownState[i]?.[j] }"
                   (click)="toggleBreakdownPanel(i, j)"
@@ -224,9 +234,9 @@
                 ]?.TermsAndConditions?.termsAndConditionsRef?.BaggageAllowance)"
                 >
                   Baggage Conditions
-                </div> -->
+                </div>
               </div>
-            </div>
+            </div> -->
 
             <!-- <mat-accordion
             class="result-container"
@@ -451,8 +461,8 @@
                 </div>
               </mat-expansion-panel>
             </mat-accordion>
-
-            <mat-accordion class="tariff-conditions-container">
+-->
+            <!-- <mat-accordion class="tariff-conditions-container">
               <mat-expansion-panel [expanded]="tariffPanelState[i]?.[j]">
                 <div class="tariff-details">
                   <div class="tariff-header">
@@ -508,6 +518,14 @@
                 </div>
               </mat-expansion-panel>
             </mat-accordion> -->
+
+            <mat-accordion class="tariff-conditions-container">
+              <mat-expansion-panel [expanded]="panelState[i]?.[j]">
+    
+              </mat-expansion-panel>
+            </mat-accordion>
+
+
           </div>
         </div>
       </div>

@@ -168,13 +168,17 @@ constructor(public dialog: MatDialog, private cdr: ChangeDetectorRef, private ai
     this.flightSelected.emit({ id, productId });
 }
 
-getAirlineLogoUrl(iataCode: string): string {
-  const baseUrl = 'https://images.daisycon.io/airline/';
-  const width = 400;
-  const height = 250;
-  const color = 'ffffff';
+getAirlineLogoUrl(iataCode: string, operatingCarrier: string): string {
+  if (operatingCarrier === 'FITS AVIATION  PVT  LTD' || iataCode === '8D') {
+    return '../../../assets/Fitsair_logo.png';
+  } else {
+    const baseUrl = 'https://images.daisycon.io/airline/';
+    const width = 400;
+    const height = 250;
+    const color = 'ffffff';
 
-  return `${baseUrl}?width=${width}&height=${height}&color=${color}&iata=${iataCode}`;
+    return `${baseUrl}?width=${width}&height=${height}&color=${color}&iata=${iataCode}`;
+  }
 }
 
   extractData(productAir: ProductAir) {
