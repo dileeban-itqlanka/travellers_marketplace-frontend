@@ -12,6 +12,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import {MatIconModule} from '@angular/material/icon';
 import { CommonModule } from '@angular/common'; // ✅ Import this
 import { MatTableModule } from '@angular/material/table';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 
 
 interface ProfitConfig {
@@ -24,6 +25,7 @@ interface ProfitConfig {
 @Component({
   selector: 'app-admin-config',
   standalone: true,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   imports: [MatDatepickerModule,
     MatNativeDateModule,
     MatFormFieldModule,
@@ -33,7 +35,7 @@ interface ProfitConfig {
     MatButtonModule,
     MatIconModule,
     CommonModule,
-    MatTableModule
+    MatTableModule,
   ],
   templateUrl: './admin-config.component.html',
   styleUrl: './admin-config.component.scss'
@@ -80,4 +82,5 @@ export class AdminConfigComponent {
     data.splice(index, 1);
     this.dataSource.data = [...data];
   }
+
 }

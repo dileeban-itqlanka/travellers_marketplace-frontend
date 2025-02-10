@@ -9,10 +9,27 @@
   <div class="col-9">
     <div class="flight-results">
       <!-- Stepper -->
-      <mat-horizontal-stepper linear
+      <mat-tab-group animationDuration="0ms">
+        <mat-tab label="Departure" *ngIf="sequenceOneOfferings && sequenceOneOfferings.length > 0"><app-result-items
+          [flight]="sequenceOneOfferings"
+          [Identity]="identifier"
+          [sequence]="1"
+          (flightSelected)="onFlightSelected($event, 1)"
+        >
+        </app-result-items></mat-tab>
+        <mat-tab label="Return" *ngIf="sequenceTwoOfferings && sequenceTwoOfferings.length > 0">
+          <app-result-items
+          [flight]="sequenceTwoOfferings"
+          [Identity]="identifier"
+          [sequence]="2"
+          (flightSelected)="onFlightSelected($event, 2)"
+        >
+        </app-result-items>
+        </mat-tab>
+      </mat-tab-group>
+      <!-- <mat-horizontal-stepper linear
       #stepper
       class="flight-result-stepper">
-        <!-- Step 1: Departure Flights -->
         <mat-step *ngIf="sequenceOneOfferings && sequenceOneOfferings.length > 0"
           [completed]="!!selectedDeparture"
           label="Departure Fares" state="phone">
@@ -23,10 +40,8 @@
             (flightSelected)="onFlightSelected($event, 1)"
           >
           </app-result-items>
-          <!-- <button mat-button matStepperNext>Next</button> -->
         </mat-step>
 
-        <!-- Step 2: Return Flights -->
         <mat-step *ngIf="sequenceTwoOfferings && sequenceTwoOfferings.length > 0" [completed]="!!selectedReturn" label="Return Fares" state="chat">
           <h2 class="mb-5 mt-4">Return Flights</h2>
           <app-result-items
@@ -36,7 +51,6 @@
             (flightSelected)="onFlightSelected($event, 2)"
           >
           </app-result-items>
-          <!-- <button mat-button matStepperNext>Next</button> -->
         </mat-step>
         <ng-template matStepperIcon="phone">
           <span class="material-symbols-outlined">
@@ -48,7 +62,7 @@
             arrow_back
             </span>
         </ng-template>
-      </mat-horizontal-stepper>
+      </mat-horizontal-stepper> -->
       <!-- No Results -->
       <div *ngIf="!hasResults()" class="more-results my-5">
         No Results Available

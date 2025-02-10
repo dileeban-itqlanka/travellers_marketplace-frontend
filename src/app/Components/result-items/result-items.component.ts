@@ -107,7 +107,7 @@ export class ResultItemsComponent {
   loading: boolean = false; // New property for loading state
   profitType: string = "Rate";
   Percentage: number = 1.1;
-  Rate: number = 1000;
+  Rate: number = 60000;
 
 constructor(public dialog: MatDialog, private cdr: ChangeDetectorRef, private airprice: PriceService, private router: Router, private ngZone: NgZone) {}
 
@@ -212,9 +212,9 @@ getAirlineLogoUrl(iataCode: string, operatingCarrier: string): string {
     return duration.replace('PT', '').replace('H', ' Hours ').replace('M', ' Minutes');
   }
 
-  print(data: any){
-    console.log("data", data);
+  activeTab = 'London';
+
+  openCity(cityName: string) {
+    this.activeTab = cityName;
   }
-
-
 }

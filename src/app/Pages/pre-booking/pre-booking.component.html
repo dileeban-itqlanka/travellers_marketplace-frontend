@@ -2,14 +2,12 @@
   <div class="prebooking-header"></div>
 
   <div class="summary-container">
+    <mat-accordion class="example-headers-align" multi style="width: 80%;">
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title> Fare Summary </mat-panel-title>
+        </mat-expansion-panel-header>
 
-    <div class="stepper-container">
-      <mat-stepper
-        class="example-stepper"
-        [orientation]="(stepperOrientation | async)!"
-        #stepper
-      >
-      <mat-step [stepControl]="travelerFormGroup" label="Fare Summary">
         <div class="summary-fare-container mb-5">
           <div class="header">
             <div class="location">{{
@@ -147,38 +145,34 @@
             <button mat-flat-button (click)="onConfirmClick()">Confirm</button>
           </div>
         </div>
-      </mat-step>
+
+      </mat-expansion-panel>
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title> Passenger Details </mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <app-traveler-form (travelersSubmitted)="onTravelersSubmitted($event)"></app-traveler-form>
+      </mat-expansion-panel>
+
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title> Contact </mat-panel-title>
+        </mat-expansion-panel-header>
+        <form [formGroup]="thirdFormGroup">
+          <mat-form-field>
+            <mat-label>Phone number</mat-label>
+            <input
+              matInput
+              formControlName="thirdCtrl"
+              placeholder="Ex. 12345678"
+              required
+            />
+          </mat-form-field>
+        </form>
+      </mat-expansion-panel>
+    </mat-accordion>
 
 
-        <mat-step [stepControl]="secondFormGroup" label="Add Travelers">
-          <app-traveler-form (travelersSubmitted)="onTravelersSubmitted($event)"></app-traveler-form>
-        </mat-step>
-
-        <mat-step [stepControl]="thirdFormGroup" label="Retrieve Ticket">
-          <form [formGroup]="thirdFormGroup">
-            <mat-form-field>
-              <mat-label>Phone number</mat-label>
-              <input
-                matInput
-                formControlName="thirdCtrl"
-                placeholder="Ex. 12345678"
-                required
-              />
-            </mat-form-field>
-            <div>
-              <button mat-button matStepperPrevious>Back</button>
-              <button mat-button matStepperNext>Next</button>
-            </div>
-          </form>
-        </mat-step>
-        <mat-step>
-          <ng-template matStepLabel>Done</ng-template>
-          <p>You are now done.</p>
-          <div>
-            <button mat-button matStepperPrevious>Back</button>
-          </div>
-        </mat-step>
-      </mat-stepper>
-    </div>
   </div>
 </div>

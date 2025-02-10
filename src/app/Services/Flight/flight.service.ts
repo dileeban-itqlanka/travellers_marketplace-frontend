@@ -73,7 +73,6 @@ export class FlightService {
   }
 
   setFlightData(data: { results: any; formattedData: any }) {
-    console.log('data observer', data);
     this.flightDataSubject.next(data); // Update the BehaviorSubject
   }
 

@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, ViewChild } from '@angular/core';
+import { Component, inject, OnInit, viewChild, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import {FormBuilder, Validators, FormsModule, ReactiveFormsModule, FormControl, FormGroup, FormArray} from '@angular/forms';
@@ -16,6 +16,9 @@ import { MatSelectModule } from '@angular/material/select';
 import { TravelerFormComponent } from '../../Components/traveler-form/traveler-form.component';
 import { TravelerService } from '../../Services/Traveler/traveler.service';
 import { BookingService } from '../../Services/Booking/booking.service';
+import { Router } from '@angular/router';
+import {MatAccordion, MatExpansionModule} from '@angular/material/expansion';
+import {MatIconModule} from '@angular/material/icon';
 
 @Component({
   selector: 'app-prbooking',
@@ -31,11 +34,15 @@ import { BookingService } from '../../Services/Booking/booking.service';
     MatNativeDateModule,
     MatSelectModule,
     TravelerFormComponent,
+    MatExpansionModule,
+    MatAccordion,
+    MatIconModule,
     AsyncPipe,],
   templateUrl: './pre-booking.component.html',
   styleUrl: './pre-booking.component.scss'
 })
 export class PreBookingComponent implements OnInit {
+  accordion = viewChild.required(MatAccordion);
   priceResponse: any;
   identifierValue: string | undefined;
   workbenchId: any;
@@ -57,7 +64,7 @@ export class PreBookingComponent implements OnInit {
   stepperOrientation: Observable<StepperOrientation>;
   stepperDisabled = true; // Initially disabled
 
-  constructor(private workbenchService: WorkbenchService, private fb: FormBuilder, private travelService: TravelerService, private bookingService: BookingService) {
+  constructor(private workbenchService: WorkbenchService, private fb: FormBuilder, private travelService: TravelerService, private bookingService: BookingService, private router:Router) {
     const breakpointObserver = inject(BreakpointObserver);
 
     this.stepperOrientation = breakpointObserver

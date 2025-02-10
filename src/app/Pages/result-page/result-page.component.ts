@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, HostListener  } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FlightSearchComponent } from '../../Components/flight-search/flight-search.component';
@@ -47,8 +47,6 @@ export class ResultPageComponent implements OnInit {
       if (data) {
         this.payload = data.formattedData;
         this.searchResults = data.results;
-        console.log('payload', this.payload);
-        console.log('search', this.searchResults);
         this.refreshResultPage();
         this.cdr.detectChanges(); // Refresh UI
       } else {
@@ -58,6 +56,13 @@ export class ResultPageComponent implements OnInit {
       }
     });
   }
+
+  @HostListener('window:beforeunload', ['$event'])
+  unloadNotification(event: BeforeUnloadEvent): void {
+      event.preventDefault(); // Prevent default behavior
+      event.returnValue = ''; // Required for older browsers
+  }
+
 
   refreshResultPage() {
     this.showResultPage = false; // Remove from DOM

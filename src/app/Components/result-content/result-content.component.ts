@@ -19,12 +19,16 @@ import { ResultItemsComponent } from '../result-items/result-items.component';
 import { Observable } from 'rxjs/internal/Observable';
 import { HttpClient } from '@angular/common/http';
 import { ResultSidebarComponent } from '../result-sidebar/result-sidebar.component';
-import {StepperOrientation, MatStepperModule, MatStepper} from '@angular/material/stepper';
+import {
+  StepperOrientation,
+  MatStepperModule,
+  MatStepper,
+} from '@angular/material/stepper';
+import {MatTabsModule} from '@angular/material/tabs';
 import { MatButtonModule } from '@angular/material/button';
 import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
 import { PriceService } from '../../Services/Price/price.service';
 import { LoaderComponent } from '../loader/loader.component';
-
 
 @Component({
   selector: 'app-result-content',
@@ -43,7 +47,8 @@ import { LoaderComponent } from '../loader/loader.component';
     ResultSidebarComponent,
     MatStepperModule,
     MatButtonModule,
-    LoaderComponent
+    LoaderComponent,
+    MatTabsModule
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './result-content.component.html',
@@ -68,13 +73,20 @@ export class ResultContentComponent implements OnInit {
   selectedReturn: { id: any; productId: any } | null = null;
   loading: boolean = false; // New property for loading state
 
-  constructor(public dialog: MatDialog, private cdr: ChangeDetectorRef,private router: Router, private http: HttpClient, private airprice: PriceService) {}
+  constructor(
+    public dialog: MatDialog,
+    private cdr: ChangeDetectorRef,
+    private router: Router,
+    private http: HttpClient,
+    private airprice: PriceService
+  ) {}
 
   ngOnInit(): void {
     if (
       this.searchResults.CatalogProductOfferingsResponse.Result['@type'] ===
       'Result'
     ) {
+      console.log('raw data', this.searchResults);
       const catalogProductOfferings =
         this.searchResults.CatalogProductOfferingsResponse
           .CatalogProductOfferings?.CatalogProductOffering || [];
@@ -216,17 +228,19 @@ export class ResultContentComponent implements OnInit {
       this.selectedDeparture = selection;
       console.log(this.selectedDeparture);
 
-      if (!this.sequenceTwoOfferings || this.sequenceTwoOfferings.length === 0) {
-        console.log("No return flights available, proceed with API call");
+      if (
+        !this.sequenceTwoOfferings ||
+        this.sequenceTwoOfferings.length === 0
+      ) {
+        console.log('No return flights available, proceed with API call');
         // No return flights available, proceed with API call
         this.makeApiCall(selection.id, selection.productId);
-      }
-      else{
+      } else {
         this.stepper.next();
       }
     } else if (sequence === 2) {
       if (!this.selectedDeparture) {
-        console.error("Departure flight must be selected first.");
+        console.error('Departure flight must be selected first.');
         return;
       }
 
@@ -248,7 +262,6 @@ export class ResultContentComponent implements OnInit {
     returnId?: any,
     returnPid?: any
   ) {
-
     const airpriceData = {
       identifier: this.identifier,
       departureId,
@@ -256,28 +269,29 @@ export class ResultContentComponent implements OnInit {
       returnId,
       returnPid,
     };
-console.log("data", airpriceData);
+    console.log('data', airpriceData);
     this.loading = true;
-      this.airprice.AirPrice(airpriceData).subscribe(
-              (results) => {
-                  this.loading = false;
-                  this.cdr.detectChanges(); // Force the UI to update
-                  if (results) {
-                      const error = results?.OfferListResponse?.Result?.Error;
-                      if (error && error.length > 0) {
-                          const errorMessage = error[0]?.Message || 'An unknown error occurred.';
-                          alert(`Error: ${errorMessage}`);
-                          return;
-                      }
-                  }
-                  this.router.navigate(['/prebooking'], { state: { data: results } });
-              },
-              (error) => {
-                  this.loading = false;
-                  this.cdr.detectChanges();
-                  console.error('Error airprice:', error);
-                  alert('Failed to airprice. Please try again.');
-              }
-          );
+    this.airprice.AirPrice(airpriceData).subscribe(
+      (results) => {
+        this.loading = false;
+        this.cdr.detectChanges(); // Force the UI to update
+        if (results) {
+          const error = results?.OfferListResponse?.Result?.Error;
+          if (error && error.length > 0) {
+            const errorMessage =
+              error[0]?.Message || 'An unknown error occurred.';
+            alert(`Error: ${errorMessage}`);
+            return;
+          }
+        }
+        this.router.navigate(['/prebooking'], { state: { data: results } });
+      },
+      (error) => {
+        this.loading = false;
+        this.cdr.detectChanges();
+        console.error('Error airprice:', error);
+        alert('Failed to airprice. Please try again.');
+      }
+    );
   }
 }

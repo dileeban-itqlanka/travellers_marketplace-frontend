@@ -39,12 +39,6 @@ export class HomeComponent implements OnInit {
 
   ngOnInit(): void {
     this.authService.requestAccessToken().subscribe(
-      (success) => {
-        console.log('success', success);
-      },
-      (error) => {
-        console.log('Authentication failed');
-      }
     );
 
 
