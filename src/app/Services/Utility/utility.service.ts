@@ -4,10 +4,9 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class UtilityService {
-
   private airportEndpoint = `${environment.apiUrl}Airport`;
 
   constructor(private http: HttpClient) {}

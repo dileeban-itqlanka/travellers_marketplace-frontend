@@ -4,7 +4,9 @@
 <div class="row">
   <div class="col-3">
     <!-- Sidebar -->
-    <app-result-sidebar (filtersChanged)="updateFilters($event)"></app-result-sidebar>
+    <app-result-sidebar [airlines]="availableAirlines"
+    [stops]="availableStops"
+    [departureTimes]="availableDepartureTimes" (filtersChanged)="updateFilters($event)"></app-result-sidebar>
   </div>
   <div class="col-9">
     <div class="flight-results">

@@ -56,7 +56,7 @@ export class AuthService {
         });
       }),
       catchError((error) => {
-        console.error('Error requesting access token', error);
+        // console.error('Error requesting access token', error);
         return throwError(error);
       })
     );

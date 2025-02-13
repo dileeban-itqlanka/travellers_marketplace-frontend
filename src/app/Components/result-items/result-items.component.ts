@@ -104,7 +104,7 @@ export class ResultItemsComponent {
   loading: boolean = false; // New property for loading state
   profitType: string = 'Rate';
   Percentage: number = 1.1;
-  Rate: number = 60000;
+  Rate: number = 1000;
 
   constructor(
     public dialog: MatDialog,

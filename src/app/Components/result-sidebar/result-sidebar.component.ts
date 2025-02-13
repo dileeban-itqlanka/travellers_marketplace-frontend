@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, inject, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTabsModule } from '@angular/material/tabs';
@@ -36,6 +36,9 @@ import { CommonModule } from '@angular/common';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ResultSidebarComponent {
+  @Input() airlines: string[] = [];
+  @Input() stops: number[] = [];
+  @Input() departureTimes: string[] = [];
   readonly airlinesForm: FormGroup;
   @Output() filtersChanged = new EventEmitter<any>();
   private readonly _formBuilder = inject(FormBuilder);

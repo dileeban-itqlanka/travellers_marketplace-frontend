@@ -193,7 +193,7 @@
             </div>
 
             <mat-accordion class="tariff-conditions-container">
-              <mat-expansion-panel [expanded]="panelState[i]?.[j]" style="margin-bottom: 12px; padding: 20px; background-color: transparent;">
+              <mat-expansion-panel *ngIf="panelState[i]?.[j]" style="display: block;" [expanded]="panelState[i]?.[j]" style="margin-bottom: 12px; padding: 20px; background-color: transparent;">
                 <div class="tab">
                   <button class="tablinks" (click)="openCity('London')" [class.active]="activeTab === 'London'">Flight Info</button>
                   <button class="tablinks" (click)="openCity('Paris')" [class.active]="activeTab === 'Paris'">Itineary</button>
