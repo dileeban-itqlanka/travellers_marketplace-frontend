@@ -7,7 +7,7 @@
       <h2>Passenger {{ i + 1 }}</h2>
       <div [formGroupName]="i" class="traveler-form">
         <!-- Passenger Type -->
-        <mat-form-field appearance="outline">
+        <mat-form-field appearance="outline" hideRequiredMarker="true">
           <mat-label>Passenger Type</mat-label>
           <mat-select formControlName="passengerTypeCode">
             <mat-option value="ADT">Adult</mat-option>
@@ -17,25 +17,46 @@
           </mat-select>
         </mat-form-field>
 
+        <mat-form-field appearance="outline" hideRequiredMarker="true">
+          <mat-label>Prefix</mat-label>
+          <mat-select formControlName="prefix" required>
+            <mat-option value="Mr">Mr</mat-option>
+            <mat-option value="Mrs">Mrs</mat-option>
+            <mat-option value="Ms">Ms</mat-option>
+            <mat-option value="Miss">Miss</mat-option>
+            <mat-option value="Dr">Dr</mat-option>
+            <mat-option value="Rev">Rev</mat-option>
+          </mat-select>
+        </mat-form-field>
 
         <!-- Names -->
-        <mat-form-field appearance="outline">
-          <mat-label>First Name</mat-label>
-          <input matInput formControlName="given" placeholder="Enter first name" required />
+        <mat-form-field appearance="outline" hideRequiredMarker="true">
+          <mat-label>Given Name</mat-label>
+          <input
+            matInput
+            formControlName="given"
+            placeholder="Enter first name"
+            required
+          />
           <mat-error *ngIf="traveler.get('given')?.hasError('maxlength')">
             Maximum length of 20 characters exceeded.
           </mat-error>
         </mat-form-field>
-        <mat-form-field appearance="outline">
-          <mat-label>Last Name</mat-label>
-          <input matInput formControlName="surname" placeholder="Enter last name" required />
+        <mat-form-field appearance="outline" hideRequiredMarker="true">
+          <mat-label>Surname</mat-label>
+          <input
+            matInput
+            formControlName="surname"
+            placeholder="Enter last name"
+            required
+          />
           <mat-error *ngIf="traveler.get('surname')?.hasError('maxlength')">
             Maximum length of 20 characters exceeded.
           </mat-error>
         </mat-form-field>
 
         <!-- Additional Fields -->
-        <mat-form-field appearance="outline">
+        <mat-form-field appearance="outline" hideRequiredMarker="true">
           <mat-label>Gender</mat-label>
           <mat-select formControlName="gender" required>
             <mat-option value="Male">Male</mat-option>
@@ -51,7 +72,11 @@
           <mat-datepicker #birthDatePicker></mat-datepicker>
         </mat-form-field> -->
 
-        <mat-form-field appearance="outline" class="w-100">
+        <mat-form-field
+          appearance="outline"
+          class="w-100"
+          hideRequiredMarker="true"
+        >
           <mat-label>Birth Date</mat-label>
           <input
             matInput
@@ -61,17 +86,26 @@
             [min]="traveler.get('minDate')?.value"
             [max]="traveler.get('maxDate')?.value"
           />
-          <mat-datepicker-toggle matSuffix [for]="birthDatePicker"></mat-datepicker-toggle>
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="birthDatePicker"
+          ></mat-datepicker-toggle>
           <mat-datepicker #birthDatePicker></mat-datepicker>
         </mat-form-field>
 
+        <h2>Contact</h2>
+        <mat-divider></mat-divider>
 
-
-
-
-
-        <!-- Contact Info -->
-        <mat-form-field appearance="outline">
+       <div style="display: flex; flex-direction: row; gap: 30px">
+        <mat-form-field appearance="outline" hideRequiredMarker="true" style="width: 30%;">
+          <mat-label>Telephone Code</mat-label>
+          <mat-select formControlName="code" required>
+            <mat-option *ngFor="let option of options" [value]="option.code">
+              {{ option.code }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline" hideRequiredMarker="true" style="width: 100%;">
           <mat-label>Phone Number</mat-label>
           <input
             matInput
@@ -87,39 +121,100 @@
             Please enter a valid 10-digit phone number.
           </mat-error>
         </mat-form-field>
+       </div>
 
-        <mat-form-field appearance="outline">
+        <!-- Contact Info -->
+
+
+        <mat-form-field appearance="outline" hideRequiredMarker="true">
           <mat-label>Email</mat-label>
-          <input matInput formControlName="email" placeholder="Enter email address" />
+          <input
+            matInput
+            formControlName="email"
+            placeholder="Enter email address"
+          />
           <mat-error *ngIf="traveler.get('email')?.hasError('email')">
             Please enter a valid email address.
           </mat-error>
         </mat-form-field>
 
 
-        <!-- Document Info -->
-        <mat-form-field appearance="outline">
-          <mat-label>Document Number</mat-label>
-          <input matInput formControlName="docNumber" placeholder="Enter document number" required />
-        </mat-form-field>
-        <mat-form-field appearance="outline">
+        <h2>Travel Document</h2>
+        <mat-divider></mat-divider>
+        <mat-form-field appearance="outline" hideRequiredMarker="true">
           <mat-label>Document Type</mat-label>
           <mat-select formControlName="docType" required>
             <mat-option value="Passport">Passport</mat-option>
           </mat-select>
         </mat-form-field>
-        <mat-form-field appearance="outline">
+
+        <!-- Document Info -->
+        <mat-form-field appearance="outline" hideRequiredMarker="true">
+          <mat-label>Document Number</mat-label>
+          <input
+            matInput
+            formControlName="docNumber"
+            placeholder="Enter document number"
+            required
+          />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" hideRequiredMarker="true">
+          <mat-label>Given Name</mat-label>
+          <input
+            matInput
+            formControlName="given"
+            placeholder="Enter first name"
+            required
+          />
+          <mat-error *ngIf="traveler.get('given')?.hasError('maxlength')">
+            Maximum length of 20 characters exceeded.
+          </mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline" hideRequiredMarker="true">
+          <mat-label>Surname</mat-label>
+          <input
+            matInput
+            formControlName="surname"
+            placeholder="Enter last name"
+            required
+          />
+          <mat-error *ngIf="traveler.get('surname')?.hasError('maxlength')">
+            Maximum length of 20 characters exceeded.
+          </mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline" hideRequiredMarker="true">
           <mat-label>Expiration Date</mat-label>
-          <input matInput [matDatepicker]="expDatePicker" formControlName="expireDate"  [min]="expiryDate" />
-          <mat-datepicker-toggle matSuffix [for]="expDatePicker"></mat-datepicker-toggle>
+          <input
+            matInput
+            [matDatepicker]="expDatePicker"
+            formControlName="expireDate"
+            [min]="expiryDate"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="expDatePicker"
+          ></mat-datepicker-toggle>
           <mat-datepicker #expDatePicker></mat-datepicker>
         </mat-form-field>
+
+        <mat-form-field appearance="outline" hideRequiredMarker="true">
+          <mat-label>Passport Issued Country</mat-label>
+          <mat-select formControlName="country" required>
+            <mat-option *ngFor="let option of options" [value]="option.country">
+              {{ option.country }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
       </div>
     </div>
 
     <!-- Submit Button -->
     <div class="button-group">
-      <button mat-stroked-button (click)="submitTravelers()">Submit Travelers</button>
+      <button mat-stroked-button (click)="submitTravelers()">
+        Submit Travelers
+      </button>
     </div>
   </form>
 </div>
