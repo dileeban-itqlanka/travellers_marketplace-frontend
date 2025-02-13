@@ -1,0 +1,400 @@
+{
+  "OfferListResponse": {
+      "@type": "OfferListResponse",
+      "transactionId": "4a6beb6b-64ac-4236-a2b2-0a454afd8041:p",
+      "OfferID": [
+          {
+              "@type": "Offer",
+              "id": "o0",
+              "Product": [
+                  {
+                      "@type": "ProductAir",
+                      "totalDuration": "PT23H50M",
+                      "id": "p0",
+                      "FlightSegment": [
+                          {
+                              "@type": "FlightSegment",
+                              "id": "s1",
+                              "sequence": 1,
+                              "connectionDuration": "PT18H",
+                              "boundFlightsInd": true,
+                              "Flight": {
+                                  "@type": "FlightDetail",
+                                  "distance": 1486,
+                                  "duration": "PT3H25M",
+                                  "carrier": "UL",
+                                  "number": "151",
+                                  "operatingCarrier": "UL",
+                                  "operatingCarrierName": "SriLankan Airlines",
+                                  "equipment": "320",
+                                  "id": "f1",
+                                  "Departure": {
+                                      "@type": "DepartureDetail",
+                                      "location": "CMB",
+                                      "date": "2025-03-10",
+                                      "time": "02:50:00"
+                                  },
+                                  "Arrival": {
+                                      "@type": "ArrivalDetail",
+                                      "terminal": "M",
+                                      "location": "KHI",
+                                      "date": "2025-03-10",
+                                      "time": "05:45:00"
+                                  },
+                                  "AvailabilitySourceCode": "A"
+                              }
+                          },
+                          {
+                              "@type": "FlightSegment",
+                              "id": "s2",
+                              "sequence": 2,
+                              "Flight": {
+                                  "@type": "FlightDetail",
+                                  "distance": 746,
+                                  "duration": "PT2H25M",
+                                  "carrier": "FZ",
+                                  "number": "330",
+                                  "operatingCarrier": "FZ",
+                                  "operatingCarrierName": "flydubai",
+                                  "equipment": "7M8",
+                                  "id": "f2",
+                                  "Departure": {
+                                      "@type": "DepartureDetail",
+                                      "terminal": "M",
+                                      "location": "KHI",
+                                      "date": "2025-03-10",
+                                      "time": "23:45:00"
+                                  },
+                                  "Arrival": {
+                                      "@type": "ArrivalDetail",
+                                      "terminal": "2",
+                                      "location": "DXB",
+                                      "date": "2025-03-11",
+                                      "time": "01:10:00"
+                                  },
+                                  "AvailabilitySourceCode": "A"
+                              }
+                          }
+                      ],
+                      "PassengerFlight": [
+                          {
+                              "@type": "PassengerFlight",
+                              "passengerQuantity": 1,
+                              "passengerTypeCode": "ADT",
+                              "FlightProduct": [
+                                  {
+                                      "@type": "FlightProduct",
+                                      "segmentSequence": [
+                                          1
+                                      ],
+                                      "classOfService": "E",
+                                      "cabin": "Economy",
+                                      "fareBasisCode": "EOWLK",
+                                      "fareType": "PublicFare",
+                                      "fareTypeCode": "ER",
+                                      "Brand": {
+                                          "@type": "Brand",
+                                          "BrandRef": "b1"
+                                      }
+                                  },
+                                  {
+                                      "@type": "FlightProduct",
+                                      "segmentSequence": [
+                                          2
+                                      ],
+                                      "classOfService": "I",
+                                      "cabin": "Economy",
+                                      "fareBasisCode": "IOL7PK1",
+                                      "fareType": "PublicFare",
+                                      "fareTypeCode": "XOX"
+                                  }
+                              ]
+                          }
+                      ]
+                  }
+              ],
+              "Price": {
+                  "@type": "PriceDetail",
+                  "id": "price0",
+                  "CurrencyCode": {
+                      "decimalPlace": 0,
+                      "value": "LKR"
+                  },
+                  "Base": 590800,
+                  "TotalTaxes": 33771,
+                  "TotalFees": 0,
+                  "TotalPrice": 624571,
+                  "PriceBreakdown": [
+                      {
+                          "@type": "PriceBreakdownAir",
+                          "quantity": 1,
+                          "requestedPassengerType": "ADT",
+                          "Amount": {
+                              "@type": "Amount",
+                              "CurrencyCode": {
+                                  "decimalPlace": 0,
+                                  "value": "LKR"
+                              },
+                              "Base": 590800,
+                              "Taxes": {
+                                  "@type": "TaxesDetail",
+                                  "TotalTaxes": 33771,
+                                  "Tax": [
+                                      {
+                                          "taxCode": "LK",
+                                          "value": 18195
+                                      },
+                                      {
+                                          "taxCode": "ZR",
+                                          "value": 413
+                                      },
+                                      {
+                                          "taxCode": "YQ",
+                                          "value": 15163
+                                      }
+                                  ]
+                              },
+                              "Fees": {
+                                  "@type": "FeesDetail",
+                                  "TotalFees": 0
+                              },
+                              "Total": 624571
+                          },
+                          "FiledAmount": {
+                              "currencyCode": "USD",
+                              "decimalPlace": 2,
+                              "value": 1948
+                          },
+                          "FareCalculation": "CMB UL KHI 505.00EOWLK FZ DXB Q600.00 843.00IOL7PK1 NUC1948.00END ROE1.0"
+                      }
+                  ]
+              },
+              "TermsAndConditionsFull": [
+                  {
+                      "@type": "TermsAndConditionsFullAir",
+                      "secureFlightPassengerDataRequiredInd": true,
+                      "ExpiryDate": "2025-03-10T00:00:00Z",
+                      "BaggageAllowance": [
+                          {
+                              "@type": "BaggageAllowanceDetail",
+                              "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/FZ",
+                              "passengerTypeCodes": [
+                                  "ADT"
+                              ],
+                              "baggageType": "FirstCheckedBag",
+                              "ProductRef": [
+                                  "p0"
+                              ],
+                              "BaggageItem": [
+                                  {
+                                      "@type": "BaggageItem",
+                                      "quantity": 2,
+                                      "Measurement": [
+                                          {
+                                              "measurementType": "Weight",
+                                              "unit": "Kilograms",
+                                              "value": 30
+                                          }
+                                      ],
+                                      "Text": "CHGS MAY APPLY IF BAGS EXCEED TTL WT ALLOWANCE"
+                                  }
+                              ],
+                              "SegmentSequenceList": [
+                                  1,
+                                  2
+                              ],
+                              "Text": [
+                                  "30K"
+                              ]
+                          },
+                          {
+                              "@type": "BaggageAllowanceDetail",
+                              "passengerTypeCodes": [
+                                  "ADT"
+                              ],
+                              "baggageType": "CarryOn",
+                              "ProductRef": [
+                                  "p0"
+                              ],
+                              "BaggageItem": [
+                                  {
+                                      "@type": "BaggageItem",
+                                      "quantity": 1,
+                                      "BaggageFee": {
+                                          "code": "LKR",
+                                          "approximateInd": true,
+                                          "value": 0
+                                      },
+                                      "Text": "CARRYON HAND BAGGAGE ALLOWANCE"
+                                  }
+                              ],
+                              "SegmentSequenceList": [
+                                  1
+                              ],
+                              "Text": [
+                                  "1P"
+                              ]
+                          },
+                          {
+                              "@type": "BaggageAllowanceDetail",
+                              "passengerTypeCodes": [
+                                  "ADT"
+                              ],
+                              "baggageType": "CarryOn",
+                              "ProductRef": [
+                                  "p0"
+                              ],
+                              "BaggageItem": [
+                                  {
+                                      "@type": "BaggageItem",
+                                      "quantity": 1,
+                                      "BaggageFee": {
+                                          "code": "LKR",
+                                          "approximateInd": true,
+                                          "value": 0
+                                      },
+                                      "Text": "UPTO15LB/7KG AND UPTO45LI/115LCM"
+                                  }
+                              ],
+                              "SegmentSequenceList": [
+                                  2
+                              ],
+                              "Text": [
+                                  "1P"
+                              ]
+                          }
+                      ],
+                      "Restriction": [
+                          {
+                              "value": "VALID ON UL ONLY"
+                          },
+                          {
+                              "value": "CHANGE FEE MAY APPLY"
+                          },
+                          {
+                              "value": "NON-END"
+                          },
+                          {
+                              "value": "NO CHNGS/RFND WITHIN 24HRS"
+                          },
+                          {
+                              "value": "CTC TA FOR CHNGS"
+                          }
+                      ],
+                      "ValidatingAirline": [
+                          {
+                              "@type": "ValidatingAirline",
+                              "ValidatingAirline": "UL"
+                          }
+                      ],
+                      "TicketingAgency": [
+                          {
+                              "@type": "TicketingAgency",
+                              "Code": "790T"
+                          }
+                      ],
+                      "PaymentTimeLimit": "2025-03-10T00:50:00Z",
+                      "FareGuaranteePolicy": [
+                          {
+                              "@type": "FareGuaranteePolicy",
+                              "Code": {
+                                  "value": "G"
+                              }
+                          }
+                      ]
+                  }
+              ]
+          }
+      ],
+      "Identifier": {
+          "value": "656aabfe-6679-425a-afe4-e8a53303c56d_PC"
+      },
+      "ReferenceList": [
+          {
+              "@type": "ReferenceListBrand",
+              "Brand": [
+                  {
+                      "@type": "Brand",
+                      "name": "Econ Semi Flex",
+                      "tier": 5,
+                      "shelfNumbers": [
+                          4
+                      ],
+                      "code": "Econ Semi",
+                      "id": "b1",
+                      "Identifier": {
+                          "authority": "Travelport",
+                          "value": "1308418"
+                      },
+                      "BrandAttribute": [
+                          {
+                              "@type": "BrandAttribute",
+                              "classification": "CarryOn",
+                              "inclusion": "Included",
+                              "groupCode": "BG",
+                              "subGroupCode": "CY"
+                          },
+                          {
+                              "@type": "BrandAttribute",
+                              "classification": "Refund",
+                              "inclusion": "Included",
+                              "groupCode": "BF",
+                              "subGroupCode": "RF"
+                          },
+                          {
+                              "@type": "BrandAttribute",
+                              "classification": "Rebooking",
+                              "inclusion": "Included",
+                              "groupCode": "BF",
+                              "subGroupCode": "VC"
+                          },
+                          {
+                              "@type": "BrandAttribute",
+                              "classification": "CheckedBag",
+                              "inclusion": "Included",
+                              "groupCode": "BG"
+                          },
+                          {
+                              "@type": "BrandAttribute",
+                              "classification": "SeatAssignment",
+                              "inclusion": "Included",
+                              "groupCode": "SA"
+                          },
+                          {
+                              "@type": "BrandAttribute",
+                              "classification": "WiFi",
+                              "inclusion": "Chargeable",
+                              "groupCode": "IE",
+                              "subGroupCode": "IT"
+                          },
+                          {
+                              "@type": "BrandAttribute",
+                              "classification": "Meals",
+                              "inclusion": "Included",
+                              "groupCode": "ML"
+                          }
+                      ],
+                      "AdditionalBrandAttribute": [
+                          {
+                              "@type": "AdditionalBrandAttribute",
+                              "groupCode": "TS",
+                              "subGroupCode": "CI",
+                              "Classification": "Priority CheckIn",
+                              "Inclusion": "Not Offered"
+                          },
+                          {
+                              "@type": "AdditionalBrandAttribute",
+                              "groupCode": "LG",
+                              "Classification": "Lounge Access",
+                              "Inclusion": "Not Offered"
+                          }
+                      ],
+                      "ImageURL": [
+                          "https://cdn.travelport.com/srilankanairlines/UL_general_small_537462.jpg"
+                      ]
+                  }
+              ]
+          }
+      ]
+  }
+}

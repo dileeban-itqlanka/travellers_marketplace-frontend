@@ -19,7 +19,7 @@ import {
 } from '@angular/material/expansion';
 import { MatDialog } from '@angular/material/dialog';
 import { BaggageConditionsDialogComponent } from '../baggage-conditions-dialog/baggage-conditions-dialog.component';
-import {MatTabsModule} from '@angular/material/tabs';
+import { MatTabsModule } from '@angular/material/tabs';
 import { PriceService } from '../../Services/Price/price.service';
 import { Route, Router } from '@angular/router';
 import { LoaderComponent } from '../loader/loader.component';
@@ -40,8 +40,6 @@ interface FlightDetail {
   };
   AvailabilitySourceCode: string;
 }
-
-
 
 interface FlightProduct {
   classOfService: string;
@@ -68,7 +66,6 @@ interface ProductAir {
   PassengerFlight: PassengerFlight[];
 }
 
-
 @Component({
   selector: 'app-result-items',
   standalone: true,
@@ -78,49 +75,55 @@ interface ProductAir {
     CommonModule,
     MatExpansionModule,
     MatTabsModule,
-    LoaderComponent
+    LoaderComponent,
   ],
   templateUrl: './result-items.component.html',
   styleUrl: './result-items.component.scss',
 })
 export class ResultItemsComponent {
-[x: string]: any;
+  [x: string]: any;
   @Input() sequence: number | undefined;
   @Input() flight: any;
   @Input() filteredData: any[] = [];
   @Input() Identity: any;
   @ViewChild('tariffPanel') tariffPanel!: MatExpansionPanel;
-  @Output() flightSelected = new EventEmitter<{ id: any, productId: any }>();
+  @Output() flightSelected = new EventEmitter<{ id: any; productId: any }>();
   allPanelsExpanded = false;
   panelState: boolean[][] = []; // Nested array for panel state
   farebreakdownState: boolean[][] = []; // Nested array for fare breakdown state
   tariffPanelState: boolean[][] = [];
-  activeTabs: number[][] = [];  // For tracking active tabs
+  activeTabs: number[][] = []; // For tracking active tabs
   flightOptions: any;
   i: number | undefined;
-  id: string = "";
+  id: string = '';
   Departure: undefined;
   Arrival: undefined;
   Brand: any;
   activeProductDetail: any;
   passengerCount: number = 0;
   loading: boolean = false; // New property for loading state
-  profitType: string = "Rate";
+  profitType: string = 'Rate';
   Percentage: number = 1.1;
   Rate: number = 60000;
 
-constructor(public dialog: MatDialog, private cdr: ChangeDetectorRef, private airprice: PriceService, private router: Router, private ngZone: NgZone) {}
+  constructor(
+    public dialog: MatDialog,
+    private cdr: ChangeDetectorRef,
+    private airprice: PriceService,
+    private router: Router,
+    private ngZone: NgZone
+  ) {}
 
   ngOnInit(): void {
-   this.flightOptions = this.flight;
-   this.panelState = new Array(this.flightOptions.length).fill(false);
-   this.farebreakdownState = new Array(this.flightOptions.length).fill(false);
-   this.tariffPanelState = new Array(this.flightOptions.length).fill(false);
+    this.flightOptions = this.flight;
+    this.panelState = new Array(this.flightOptions.length).fill(false);
+    this.farebreakdownState = new Array(this.flightOptions.length).fill(false);
+    this.tariffPanelState = new Array(this.flightOptions.length).fill(false);
 
-   this.activeTabs = this.flightOptions.CatalogProductOfferings.CatalogProductOffering.map(
-    (offering: any) =>
-      offering.ProductBrandOptions.map(() => 0)
-  );
+    this.activeTabs =
+      this.flightOptions.CatalogProductOfferings.CatalogProductOffering.map(
+        (offering: any) => offering.ProductBrandOptions.map(() => 0)
+      );
   }
 
   closePanel(panel: MatExpansionPanel, event: MouseEvent): void {
@@ -130,17 +133,21 @@ constructor(public dialog: MatDialog, private cdr: ChangeDetectorRef, private ai
 
   togglePanel(cardIndex: number, panelIndex: number): void {
     this.panelState[cardIndex] = this.panelState[cardIndex] || [];
-    this.panelState[cardIndex][panelIndex] = !this.panelState[cardIndex][panelIndex];
+    this.panelState[cardIndex][panelIndex] =
+      !this.panelState[cardIndex][panelIndex];
   }
 
   toggleBreakdownPanel(cardIndex: number, panelIndex: number): void {
-    this.farebreakdownState[cardIndex] = this.farebreakdownState[cardIndex] || [];
-    this.farebreakdownState[cardIndex][panelIndex] = !this.farebreakdownState[cardIndex][panelIndex];
+    this.farebreakdownState[cardIndex] =
+      this.farebreakdownState[cardIndex] || [];
+    this.farebreakdownState[cardIndex][panelIndex] =
+      !this.farebreakdownState[cardIndex][panelIndex];
   }
 
   toggleTariffPanel(cardIndex: number, panelIndex: number): void {
     this.tariffPanelState[cardIndex] = this.tariffPanelState[cardIndex] || [];
-    this.tariffPanelState[cardIndex][panelIndex] = !this.tariffPanelState[cardIndex][panelIndex];
+    this.tariffPanelState[cardIndex][panelIndex] =
+      !this.tariffPanelState[cardIndex][panelIndex];
   }
 
   openBaggageConditionsDialog(baggageDetails: any): void {
@@ -158,7 +165,6 @@ constructor(public dialog: MatDialog, private cdr: ChangeDetectorRef, private ai
     });
   }
 
-
   setActiveTab(cardIndex: number, groupIndex: number, tabIndex: number): void {
     this.activeTabs[cardIndex] = this.activeTabs[cardIndex] || [];
     this.activeTabs[cardIndex][groupIndex] = tabIndex;
@@ -166,30 +172,33 @@ constructor(public dialog: MatDialog, private cdr: ChangeDetectorRef, private ai
 
   chooseflight(id: any, productId: any) {
     this.flightSelected.emit({ id, productId });
-}
-
-getAirlineLogoUrl(iataCode: string, operatingCarrier: string): string {
-  if (operatingCarrier === 'FITS AVIATION  PVT  LTD' || iataCode === '8D') {
-    return '../../../assets/Fitsair_logo.png';
-  } else {
-    const baseUrl = 'https://images.daisycon.io/airline/';
-    const width = 400;
-    const height = 250;
-    const color = 'ffffff';
-
-    return `${baseUrl}?width=${width}&height=${height}&color=${color}&iata=${iataCode}`;
   }
-}
+
+  getAirlineLogoUrl(iataCode: string, operatingCarrier: string): string {
+    if (operatingCarrier === 'FITS AVIATION  PVT  LTD' || iataCode === '8D') {
+      return '../../../assets/Fitsair_logo.png';
+    } else if (iataCode === 'XY') {
+      return '../../../assets/flynaas.png';
+    } else {
+      const baseUrl = 'https://images.daisycon.io/airline/';
+      const width = 400;
+      const height = 250;
+      const color = 'ffffff';
+
+      return `${baseUrl}?width=${width}&height=${height}&color=${color}&iata=${iataCode}`;
+    }
+  }
 
   extractData(productAir: ProductAir) {
     const flightProduct = {
-      classOfService: productAir.PassengerFlight[0].FlightProduct[0].classOfService,
+      classOfService:
+        productAir.PassengerFlight[0].FlightProduct[0].classOfService,
       cabin: productAir.PassengerFlight[0].FlightProduct[0].cabin,
       segmentSequence: productAir.FlightSegment[0].sequence,
     };
 
     const passengerCriteria = productAir.PassengerFlight.map((passenger) => ({
-      "@type": "PassengerCriteria",
+      '@type': 'PassengerCriteria',
       number: passenger.passengerQuantity,
       passengerTypeCode: passenger.passengerTypeCode,
     }));
@@ -209,7 +218,10 @@ getAirlineLogoUrl(iataCode: string, operatingCarrier: string): string {
 
   getFormattedDuration(duration: string): string {
     if (!duration) return '';
-    return duration.replace('PT', '').replace('H', ' Hours ').replace('M', ' Minutes');
+    return duration
+      .replace('PT', '')
+      .replace('H', ' Hours ')
+      .replace('M', ' Minutes');
   }
 
   activeTab = 'London';
