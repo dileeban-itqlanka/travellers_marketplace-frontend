@@ -1,39 +1,64 @@
 <div class="sidebar">
   <!-- Number of Transfers -->
   <h6>Filters</h6>
-  <div class="section">
+  <div class="section mb-3">
     <span class="transfers">Airlines</span>
   </div>
+  <div *ngFor="let carrier of carriers">
+    <div class="form-check" style="display: flex; align-items: center; gap: 15px;">
+      <input
+        class="form-check-input"
+        type="checkbox"
+        [value]="carrier"
+        id="{{ carrier }}"
+        (change)="onCarrierChange(carrier, $event)"
+      />
+      <img
+        [src]="getAirlineLogoUrl(carrier)"
+        alt="Airline Logo"
+        class="airline-logo"
+      />
+    </div>
+  </div>
 
-  <div class="section">
+
+  <!-- <div class="section">
     <span class="transfers">Stops</span>
     <span class="sub-title">Outbound</span>
     <div class="form-check">
-      <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault1">
-      <label class="form-check-label" for="flexCheckDefault">
-        0 Direct
-      </label>
+      <input
+        class="form-check-input"
+        type="checkbox"
+        value=""
+        id="flexCheckDefault1"
+      />
+      <label class="form-check-label" for="flexCheckDefault"> 0 Direct </label>
     </div>
     <div class="form-check">
-      <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault2">
-      <label class="form-check-label" for="flexCheckDefault">
-        1 Stop
-      </label>
+      <input
+        class="form-check-input"
+        type="checkbox"
+        value=""
+        id="flexCheckDefault2"
+      />
+      <label class="form-check-label" for="flexCheckDefault"> 1 Stop </label>
     </div>
     <div class="form-check">
-      <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault3">
-      <label class="form-check-label" for="flexCheckDefault">
-        2+ Stops
-      </label>
+      <input
+        class="form-check-input"
+        type="checkbox"
+        value=""
+        id="flexCheckDefault3"
+      />
+      <label class="form-check-label" for="flexCheckDefault"> 2+ Stops </label>
     </div>
-  </div>
+  </div> -->
 
-  <div class="section">
+  <!-- <div class="section">
     <span class="transfers">Departure Time</span>
-  </div>
-
+  </div> -->
+  <!--
   <div class="section">
     <span class="transfers">Layovers</span>
-  </div>
-
+  </div> -->
 </div>

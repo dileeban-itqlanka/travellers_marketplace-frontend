@@ -195,12 +195,12 @@
             <mat-accordion class="tariff-conditions-container">
               <mat-expansion-panel *ngIf="panelState[i]?.[j]" style="display: block;" [expanded]="panelState[i]?.[j]" style="margin-bottom: 12px; padding: 20px; background-color: transparent;">
                 <div class="tab">
-                  <button class="tablinks" (click)="openCity('London')" [class.active]="activeTab === 'London'">Flight Info</button>
-                  <button class="tablinks" (click)="openCity('Paris')" [class.active]="activeTab === 'Paris'">Itineary</button>
-                  <button class="tablinks" (click)="openCity('Tokyo')" [class.active]="activeTab === 'Tokyo'">Rules</button>
+                  <button class="tablinks" (click)="openCity('Flight-Info')" [class.active]="activeTab === 'Flight-Info'">Flight Info</button>
+                  <button class="tablinks" (click)="openCity('Itineary')" [class.active]="activeTab === 'Itineary'">Itineary</button>
+                  <button class="tablinks" (click)="openCity('Rules')" [class.active]="activeTab === 'Rules'">Rules</button>
                 </div>
 
-                <div id="London" class="tabcontent" *ngIf="activeTab === 'London'">
+                <div id="Flight-Info" class="tabcontent" *ngIf="activeTab === 'Flight-Info'">
                   <div
                   class="flight-segment"
                   *ngFor="
@@ -323,7 +323,7 @@
                 </div>
                 </div>
 
-                <div id="Paris" class="tabcontent" *ngIf="activeTab === 'Paris'">
+                <div id="Itineary" class="tabcontent" *ngIf="activeTab === 'Itineary'">
                   <div class="tariff-details">
 
                     <div
@@ -414,7 +414,7 @@
                   </div>
                 </div>
 
-                <div id="Tokyo" class="tabcontent" *ngIf="activeTab === 'Tokyo'">
+                <div id="Rules" class="tabcontent" *ngIf="activeTab === 'Rules'">
                   <div class="tariff-details">
                     <div class="tariff-header">
                       <h2>Tariff Conditions</h2>

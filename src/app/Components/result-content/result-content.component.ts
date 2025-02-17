@@ -24,7 +24,7 @@ import {
   MatStepperModule,
   MatStepper,
 } from '@angular/material/stepper';
-import {MatTabsModule} from '@angular/material/tabs';
+import { MatTabsModule } from '@angular/material/tabs';
 import { MatButtonModule } from '@angular/material/button';
 import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
 import { PriceService } from '../../Services/Price/price.service';
@@ -39,6 +39,7 @@ import { LoaderComponent } from '../loader/loader.component';
       useValue: { displayDefaultIndicatorType: false },
     },
   ],
+  changeDetection: ChangeDetectionStrategy.Default,
   imports: [
     ResultItemsComponent,
     CommonModule,
@@ -48,9 +49,8 @@ import { LoaderComponent } from '../loader/loader.component';
     MatStepperModule,
     MatButtonModule,
     LoaderComponent,
-    MatTabsModule
+    MatTabsModule,
   ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './result-content.component.html',
   styleUrls: ['./result-content.component.scss'],
 })
@@ -72,6 +72,8 @@ export class ResultContentComponent implements OnInit {
   selectedDeparture: { id: any; productId: any } | null = null;
   selectedReturn: { id: any; productId: any } | null = null;
   loading: boolean = false; // New property for loading state
+  carriers: any = [];
+  filteredData: any[] = []; // Data to be filtered based on selected carriers
 
   constructor(
     public dialog: MatDialog,
@@ -121,6 +123,19 @@ export class ResultContentComponent implements OnInit {
                   )
                 : [];
               option.flightRefs = matchedFlights;
+              matchedFlights.forEach((flight: any) => {
+                if (flight?.operatingCarrierName) {
+                  if (!this.carriers.includes(flight.operatingCarrierName)) {
+                    this.carriers.push(flight.operatingCarrierName);
+                  }
+                } else {
+                  const carrierName = flight?.carrier || 'Unknown Carrier';
+                  if (!this.carriers.includes(carrierName)) {
+                    this.carriers.push(carrierName);
+                  }
+                }
+              });
+              console.log('Carriers:', this.carriers);
             }
           });
 
@@ -194,6 +209,10 @@ export class ResultContentComponent implements OnInit {
           ];
         }
       });
+      this.allFlights = [
+        ...(this.sequenceOneOfferings || []),
+        ...(this.sequenceTwoOfferings || []),
+      ];
 
       this.flightOptions = this.searchResults;
       console.log('Final data after processing:', this.flightOptions);
@@ -203,24 +222,107 @@ export class ResultContentComponent implements OnInit {
       console.log('No Flight Results for your Requirements');
     }
   }
-  updateFilters(filters: any) {
-    this.searchResults = this.allFlights.filter((flight) => {
-      const matchesAirline = filters.airlines.length
-        ? filters.airlines.includes(flight.airline)
-        : true;
-      const matchesAirport = filters.airports.length
-        ? filters.airports.includes(flight.departureAirport)
-        : true;
-      const matchesTransfers = flight.transfers <= filters.maxTransfers;
-      return matchesAirline && matchesAirport && matchesTransfers;
-    });
-  }
 
   hasResults(): boolean {
     return (
       (this.sequenceOneOfferings && this.sequenceOneOfferings.length > 0) ||
       (this.sequenceTwoOfferings && this.sequenceTwoOfferings.length > 0)
     );
+  }
+
+  // updateFilters(selectedCarriers: string[]) {
+  //   console.log('Selected carriers:', selectedCarriers);
+
+  //   if (!this.allFlights.length) {
+  //     console.warn('No flights available for filtering.');
+  //     return;
+  //   }
+
+  //   if (selectedCarriers.length === 0) {
+  //     this.sequenceOneOfferings = this.allFlights.filter(
+  //       (flight) => flight.sequence === 1
+  //     );
+  //     this.sequenceTwoOfferings = this.allFlights.filter(
+  //       (flight) => flight.sequence === 2
+  //     );
+  //     this.cdr.detectChanges();
+  //     return;
+  //   }
+
+  //   const filteredFlights = this.allFlights.filter((offering: any) => {
+  //     return offering?.ProductBrandOptions?.some((option: any) => {
+  //       return (option?.flightRefs || []).some((flight: any) =>
+  //         selectedCarriers.includes(
+  //           flight?.operatingCarrierName || flight?.carrier
+  //         )
+  //       );
+  //     });
+  //   });
+
+  //   this.sequenceOneOfferings = filteredFlights.filter(
+  //     (flight) => flight.sequence === 1
+  //   );
+  //   this.sequenceTwoOfferings = filteredFlights.filter(
+  //     (flight) => flight.sequence === 2
+  //   );
+
+  //   console.log('Filtered Departure Flights:', this.sequenceOneOfferings);
+  //   console.log('Filtered Return Flights:', this.sequenceTwoOfferings);
+
+  //   this.cdr.detectChanges();
+  // }
+
+  updateFilters(selectedCarriers: string[]) {
+    console.log('Selected carriers:', selectedCarriers);
+
+    if (!this.allFlights.length) {
+      console.warn('No flights available for filtering.');
+      return;
+    }
+
+    // 🛠 Reset offerings before filtering to prevent unwanted mutations
+    this.sequenceOneOfferings = [];
+    this.sequenceTwoOfferings = [];
+
+    // 🟢 If no filters are selected, reset to the original dataset
+    if (selectedCarriers.length === 0) {
+      this.sequenceOneOfferings = this.allFlights.filter(
+        (flight) => flight.sequence === 1
+      );
+      this.sequenceTwoOfferings = this.allFlights.filter(
+        (flight) => flight.sequence === 2
+      );
+      this.cdr.detectChanges(); // Force UI update
+      return;
+    }
+
+    // 🟢 Apply filtering on the full dataset (allFlights)
+    const filteredFlights = this.allFlights.filter((offering: any) =>
+      offering?.ProductBrandOptions?.some((option: any) =>
+        (option?.flightRefs || []).some((flight: any) =>
+          selectedCarriers.includes(
+            flight?.operatingCarrierName || flight?.carrier
+          )
+        )
+      )
+    );
+
+    this.sequenceOneOfferings = filteredFlights.filter(
+      (flight) => flight.sequence === 1
+    );
+    this.sequenceTwoOfferings = filteredFlights.filter(
+      (flight) => flight.sequence === 2
+    );
+
+    console.log('Filtered Departure Flights:', this.sequenceOneOfferings);
+    console.log('Filtered Return Flights:', this.sequenceTwoOfferings);
+
+    this.cdr.markForCheck();
+    this.cdr.detectChanges();
+  }
+
+  trackByFlight(index: number, flight: any): string {
+    return flight.id;
   }
 
   onFlightSelected(selection: { id: any; productId: any }, sequence: number) {

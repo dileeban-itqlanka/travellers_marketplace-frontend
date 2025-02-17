@@ -224,7 +224,7 @@ export class ResultItemsComponent {
       .replace('M', ' Minutes');
   }
 
-  activeTab = 'London';
+  activeTab = 'Flight-Info';
 
   openCity(cityName: string) {
     this.activeTab = cityName;
