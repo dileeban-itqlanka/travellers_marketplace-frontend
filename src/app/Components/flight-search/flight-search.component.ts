@@ -84,7 +84,6 @@ export class FlightSearchComponent implements OnInit {
   filteredDestinationOptions: any[] = [];
   options: { name: string; code: string }[] = [];
   @Input() customClass: string = '';
-
   filteredOptions: { name: string; code: string }[] = [...this.options];
   selectedOption: string | null = null;
   showDropdown: boolean = false;
@@ -285,7 +284,8 @@ export class FlightSearchComponent implements OnInit {
       if (returnDate <= departureDate) {
         console.error('Return date must be greater than departure date.');
         alert('Return date must be after the departure date.');
-        return;
+        this.loading = false; // Stop loading to prevent infinite loading state
+        return; // Prevent form submission
       }
 
       const formattedData = {

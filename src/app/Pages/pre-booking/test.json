@@ -1,7 +1,7 @@
 {
   "OfferListResponse": {
       "@type": "OfferListResponse",
-      "transactionId": "3f0bd468-aa8c-4df2-a48c-b0745e484193:p",
+      "transactionId": "0923fd2f-aae3-4c99-a3b6-7d49dbd8f3b1:p",
       "OfferID": [
           {
               "@type": "Offer",
@@ -9,35 +9,67 @@
               "Product": [
                   {
                       "@type": "ProductAir",
-                      "totalDuration": "PT4H40M",
+                      "totalDuration": "PT39H10M",
                       "id": "p0",
                       "FlightSegment": [
                           {
                               "@type": "FlightSegment",
                               "id": "s1",
                               "sequence": 1,
+                              "connectionDuration": "PT17H25M",
+                              "boundFlightsInd": true,
                               "Flight": {
                                   "@type": "FlightDetail",
-                                  "distance": 2043,
-                                  "duration": "PT4H40M",
+                                  "distance": 5403,
+                                  "duration": "PT11H50M",
                                   "carrier": "UL",
-                                  "number": "225",
+                                  "number": "503",
                                   "operatingCarrier": "UL",
                                   "operatingCarrierName": "SriLankan Airlines",
-                                  "equipment": "32B",
+                                  "equipment": "333",
                                   "id": "f1",
                                   "Departure": {
                                       "@type": "DepartureDetail",
                                       "location": "CMB",
-                                      "date": "2025-02-21",
-                                      "time": "18:40:00"
+                                      "date": "2025-02-28",
+                                      "time": "12:50:00"
                                   },
                                   "Arrival": {
                                       "@type": "ArrivalDetail",
-                                      "terminal": "1",
-                                      "location": "DXB",
-                                      "date": "2025-02-21",
-                                      "time": "21:50:00"
+                                      "terminal": "3",
+                                      "location": "LHR",
+                                      "date": "2025-02-28",
+                                      "time": "19:10:00"
+                                  },
+                                  "AvailabilitySourceCode": "S"
+                              }
+                          },
+                          {
+                              "@type": "FlightSegment",
+                              "id": "s2",
+                              "sequence": 2,
+                              "Flight": {
+                                  "@type": "FlightDetail",
+                                  "distance": 4431,
+                                  "duration": "PT9H55M",
+                                  "carrier": "UL",
+                                  "number": "2013",
+                                  "operatingCarrier": "AA",
+                                  "operatingCarrierName": "AMERICAN AIRLINES",
+                                  "equipment": "77W",
+                                  "id": "f2",
+                                  "Departure": {
+                                      "@type": "DepartureDetail",
+                                      "terminal": "3",
+                                      "location": "LHR",
+                                      "date": "2025-03-01",
+                                      "time": "12:35:00"
+                                  },
+                                  "Arrival": {
+                                      "@type": "ArrivalDetail",
+                                      "location": "MIA",
+                                      "date": "2025-03-01",
+                                      "time": "17:30:00"
                                   },
                                   "AvailabilitySourceCode": "S"
                               }
@@ -52,11 +84,12 @@
                                   {
                                       "@type": "FlightProduct",
                                       "segmentSequence": [
-                                          1
+                                          1,
+                                          2
                                       ],
-                                      "classOfService": "L",
+                                      "classOfService": "S",
                                       "cabin": "Economy",
-                                      "fareBasisCode": "LOWLK",
+                                      "fareBasisCode": "SLOWAALK",
                                       "fareType": "PublicFare",
                                       "fareTypeCode": "ER",
                                       "Brand": {
@@ -76,10 +109,10 @@
                       "decimalPlace": 0,
                       "value": "LKR"
                   },
-                  "Base": 62200,
-                  "TotalTaxes": 33771,
+                  "Base": 227500,
+                  "TotalTaxes": 133525,
                   "TotalFees": 0,
-                  "TotalPrice": 95971,
+                  "TotalPrice": 361025,
                   "PriceBreakdown": [
                       {
                           "@type": "PriceBreakdownAir",
@@ -91,22 +124,38 @@
                                   "decimalPlace": 0,
                                   "value": "LKR"
                               },
-                              "Base": 62200,
+                              "Base": 227500,
                               "Taxes": {
                                   "@type": "TaxesDetail",
-                                  "TotalTaxes": 33771,
+                                  "TotalTaxes": 133525,
                                   "Tax": [
                                       {
                                           "taxCode": "LK",
                                           "value": 18195
                                       },
                                       {
-                                          "taxCode": "ZR",
-                                          "value": 413
+                                          "taxCode": "UB",
+                                          "value": 11979
+                                      },
+                                      {
+                                          "taxCode": "US",
+                                          "value": 6945
+                                      },
+                                      {
+                                          "taxCode": "XA",
+                                          "value": 1125
+                                      },
+                                      {
+                                          "taxCode": "XY",
+                                          "value": 2123
+                                      },
+                                      {
+                                          "taxCode": "YC",
+                                          "value": 2184
                                       },
                                       {
                                           "taxCode": "YQ",
-                                          "value": 15163
+                                          "value": 90974
                                       }
                                   ]
                               },
@@ -114,14 +163,14 @@
                                   "@type": "FeesDetail",
                                   "TotalFees": 0
                               },
-                              "Total": 95971
+                              "Total": 361025
                           },
                           "FiledAmount": {
                               "currencyCode": "USD",
                               "decimalPlace": 2,
-                              "value": 205
+                              "value": 750
                           },
-                          "FareCalculation": "CMB UL DXB 205.00LOWLK NUC205.00END ROE1.0"
+                          "FareCalculation": "CMB UL X/LON UL MIA 750.00SLOWAALK NUC750.00END ROE1.0"
                       }
                   ]
               },
@@ -129,7 +178,7 @@
                   {
                       "@type": "TermsAndConditionsFullAir",
                       "secureFlightPassengerDataRequiredInd": true,
-                      "ExpiryDate": "2025-02-21T00:00:00Z",
+                      "ExpiryDate": "2025-02-28T00:00:00Z",
                       "BaggageAllowance": [
                           {
                               "@type": "BaggageAllowanceDetail",
@@ -144,22 +193,51 @@
                               "BaggageItem": [
                                   {
                                       "@type": "BaggageItem",
-                                      "quantity": 2,
-                                      "Measurement": [
-                                          {
-                                              "measurementType": "Weight",
-                                              "unit": "Kilograms",
-                                              "value": 30
-                                          }
-                                      ],
-                                      "Text": "CHGS MAY APPLY IF BAGS EXCEED TTL WT ALLOWANCE"
+                                      "quantity": 1,
+                                      "BaggageFee": {
+                                          "code": "LKR",
+                                          "approximateInd": true,
+                                          "value": 0
+                                      },
+                                      "Text": "UPTO50LB/23KG AND UPTO62LI/158LCM"
                                   }
                               ],
                               "SegmentSequenceList": [
-                                  1
+                                  1,
+                                  2
                               ],
                               "Text": [
-                                  "30K"
+                                  "2P"
+                              ]
+                          },
+                          {
+                              "@type": "BaggageAllowanceDetail",
+                              "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/UL",
+                              "passengerTypeCodes": [
+                                  "ADT"
+                              ],
+                              "baggageType": "SecondCheckedBag",
+                              "ProductRef": [
+                                  "p0"
+                              ],
+                              "BaggageItem": [
+                                  {
+                                      "@type": "BaggageItem",
+                                      "quantity": 1,
+                                      "BaggageFee": {
+                                          "code": "LKR",
+                                          "approximateInd": true,
+                                          "value": 0
+                                      },
+                                      "Text": "UPTO50LB/23KG AND UPTO62LI/158LCM"
+                                  }
+                              ],
+                              "SegmentSequenceList": [
+                                  1,
+                                  2
+                              ],
+                              "Text": [
+                                  "2P"
                               ]
                           },
                           {
@@ -189,6 +267,58 @@
                               "Text": [
                                   "1P"
                               ]
+                          },
+                          {
+                              "@type": "BaggageAllowanceDetail",
+                              "passengerTypeCodes": [
+                                  "ADT"
+                              ],
+                              "baggageType": "CarryOn",
+                              "ProductRef": [
+                                  "p0"
+                              ],
+                              "BaggageItem": [
+                                  {
+                                      "@type": "BaggageItem",
+                                      "quantity": 1,
+                                      "BaggageFee": {
+                                          "code": "LKR",
+                                          "approximateInd": true,
+                                          "value": 0
+                                      },
+                                      "Text": "UPTO45LI/115LCM"
+                                  },
+                                  {
+                                      "@type": "BaggageItem",
+                                      "quantity": 1,
+                                      "BaggageFee": {
+                                          "code": "LKR",
+                                          "approximateInd": true,
+                                          "value": 0
+                                      },
+                                      "Text": "UPTO40LI/101LCM"
+                                  }
+                              ],
+                              "SegmentSequenceList": [
+                                  2
+                              ],
+                              "Text": [
+                                  "2P"
+                              ]
+                          },
+                          {
+                              "@type": "BaggageAllowanceDetail",
+                              "url": "http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/AA",
+                              "passengerTypeCodes": [
+                                  "ADT"
+                              ],
+                              "baggageType": "BaggageEmbargo",
+                              "ProductRef": [
+                                  "p0"
+                              ],
+                              "SegmentSequenceList": [
+                                  2
+                              ]
                           }
                       ],
                       "Restriction": [
@@ -211,7 +341,7 @@
                               "Code": "790T"
                           }
                       ],
-                      "PaymentTimeLimit": "2025-02-21T16:40:00Z",
+                      "PaymentTimeLimit": "2025-02-28T10:50:00Z",
                       "FareGuaranteePolicy": [
                           {
                               "@type": "FareGuaranteePolicy",
@@ -235,7 +365,7 @@
           ]
       },
       "Identifier": {
-          "value": "712c1e43-4910-4779-80fe-5d26aae8f357_PC"
+          "value": "6403ea23-1de1-4cc2-a0a6-88d47fa45739_PC"
       },
       "ReferenceList": [
           {
@@ -245,14 +375,11 @@
                       "@type": "Brand",
                       "name": "Econ Value",
                       "tier": 4,
-                      "shelfNumbers": [
-                          3
-                      ],
                       "code": "Econ Value",
                       "id": "b1",
                       "Identifier": {
                           "authority": "Travelport",
-                          "value": "1308417"
+                          "value": "1300776"
                       },
                       "BrandAttribute": [
                           {

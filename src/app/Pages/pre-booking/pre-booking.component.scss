@@ -1,14 +1,14 @@
-.prebooking-container{
+.prebooking-container {
   min-height: 90vh;
   // height: 100%;
 
-  .prebooking-header{
+  .prebooking-header {
     padding: 3rem 0 3rem 0;
     background: #1a374d;
     margin-bottom: 20px;
   }
 
-  .summary-container{
+  .summary-container {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -17,9 +17,7 @@
     padding: 30px;
     text-align: center;
 
-
-    .summary-title{
-
+    .summary-title {
     }
 
     // .summary-fare-container{
@@ -41,7 +39,7 @@
       padding: 20px;
       font-family: Arial, sans-serif;
 
-      .header{
+      .header {
         display: flex;
         background-color: #670b10;
         padding: 12px 20px;
@@ -49,58 +47,58 @@
         justify-content: space-between;
         border-radius: 12px 12px 0px 0px;
 
-        div{
-          font-size: 12px
+        div {
+          font-size: 12px;
         }
       }
-      .farebody{
+      .farebody {
         display: flex;
         flex-direction: row;
         padding: 30px;
         justify-content: space-between;
         box-shadow: -5px 5px 10px rgba(0, 0, 0, 0.1),
-        5px 5px 10px rgba(0, 0, 0, 0.1),
-        0px 5px 10px rgba(0, 0, 0, 0.1);
+          5px 5px 10px rgba(0, 0, 0, 0.1), 0px 5px 10px rgba(0, 0, 0, 0.1);
         border-radius: 0px 0px 12px 12px;
 
-        .segment-left{
+        .segment-left {
           display: flex;
           flex-direction: column;
+          margin-bottom: 20px;
 
-          .segment{
+          .segment {
             display: flex;
             flex-direction: row;
             justify-content: space-between;
             gap: 30px;
 
-            div{
+            div {
               text-align: left;
             }
-            .center{
-              display: flex;      ;
-                  flex-direction: column;
-                  justify-content: space-between;
-                  align-items: center;
+            .center {
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+              align-items: center;
 
-                  .top{
-                    font-size: 12px;
-                    font-weight: 500;
-                  }
-                  .bottom{
-                    height: 80%;
-                  }
+              .top {
+                font-size: 12px;
+                font-weight: 500;
+              }
+              .bottom {
+                height: 80%;
+              }
 
-                  .airline-logo-container{
-                    width: 150px;
+              .airline-logo-container {
+                width: 150px;
 
-                    img{
-                      width: 100%;
-                      height: auto;
-                    }
-                  }
+                img {
+                  width: 100%;
+                  height: auto;
+                }
+              }
             }
           }
-          .divider{
+          .divider {
             display: flex;
             flex-direction: row;
             align-items: center;
@@ -109,7 +107,6 @@
         }
       }
     }
-
 
     h2 {
       font-size: 18px;
@@ -126,11 +123,11 @@
       color: #555;
     }
 
-    .stepper-container{
+    .stepper-container {
       width: 90%;
       padding: 20px;
 
-      .example-stepper{
+      .example-stepper {
         padding: 20px;
       }
     }
@@ -159,16 +156,13 @@
         grid-column: span 1; /* Center the button in the single column layout */
       }
     }
-
   }
 }
-
 
 .stepper-container.disabled {
   pointer-events: none; /* Disable interactions */
   opacity: 0.5; /* Visual indication of disabled state */
 }
-
 
 .brand-card {
   max-width: 600px;
@@ -204,7 +198,7 @@
 .icon-not-offered {
   color: #dc3545;
 }
-li{
+li {
   font-size: 12px;
 }
 
@@ -254,7 +248,6 @@ li{
   background-color: transparent;
 }
 
-
 .section-title:before {
   content: "";
   width: 100%;
@@ -277,7 +270,7 @@ li{
   padding-bottom: 10px;
   margin-bottom: 15px;
 
-  h4{
+  h4 {
     font-size: 15px;
   }
 }

@@ -68,42 +68,42 @@ export class PreBookingComponent implements OnInit {
   stepperOrientation: Observable<StepperOrientation>;
   stepperDisabled = true; // Initially disabled
 
-  offer = {
-    transactionId: "4a6beb6b-64ac-4236-a2b2-0a454afd8041:p",
-    price: {
-      base: 590800,
-      taxes: 33771,
-      total: 624571,
-      currency: "LKR"
-    },
-    flights: [
-      {
-        carrier: "SriLankan Airlines",
-        flightNumber: "UL 151",
-        departure: { location: "CMB", date: "2025-03-10", time: "02:50" },
-        arrival: { location: "KHI", date: "2025-03-10", time: "05:45" },
-        duration: "3h 25m",
-        equipment: "A320",
-      },
-      {
-        carrier: "flydubai",
-        flightNumber: "FZ 330",
-        departure: { location: "KHI", date: "2025-03-10", time: "23:45" },
-        arrival: { location: "DXB", date: "2025-03-11", time: "01:10" },
-        duration: "2h 25m",
-        equipment: "7M8",
-      }
-    ],
-    baggage: [
-      { type: "Checked Bag", allowance: "30kg" },
-      { type: "Carry-On", allowance: "7kg" }
-    ],
-    restrictions: [
-      "Valid on UL only",
-      "Change fee may apply",
-      "No changes/refunds within 24hrs"
-    ]
-  };
+  // offer = {
+  //   transactionId: "4a6beb6b-64ac-4236-a2b2-0a454afd8041:p",
+  //   price: {
+  //     base: 590800,
+  //     taxes: 33771,
+  //     total: 624571,
+  //     currency: "LKR"
+  //   },
+  //   flights: [
+  //     {
+  //       carrier: "SriLankan Airlines",
+  //       flightNumber: "UL 151",
+  //       departure: { location: "CMB", date: "2025-03-10", time: "02:50" },
+  //       arrival: { location: "KHI", date: "2025-03-10", time: "05:45" },
+  //       duration: "3h 25m",
+  //       equipment: "A320",
+  //     },
+  //     {
+  //       carrier: "flydubai",
+  //       flightNumber: "FZ 330",
+  //       departure: { location: "KHI", date: "2025-03-10", time: "23:45" },
+  //       arrival: { location: "DXB", date: "2025-03-11", time: "01:10" },
+  //       duration: "2h 25m",
+  //       equipment: "7M8",
+  //     }
+  //   ],
+  //   baggage: [
+  //     { type: "Checked Bag", allowance: "30kg" },
+  //     { type: "Carry-On", allowance: "7kg" }
+  //   ],
+  //   restrictions: [
+  //     "Valid on UL only",
+  //     "Change fee may apply",
+  //     "No changes/refunds within 24hrs"
+  //   ]
+  // };
 
   constructor(private workbenchService: WorkbenchService, private fb: FormBuilder, private travelService: TravelerService, private bookingService: BookingService, private router:Router) {
     const breakpointObserver = inject(BreakpointObserver);

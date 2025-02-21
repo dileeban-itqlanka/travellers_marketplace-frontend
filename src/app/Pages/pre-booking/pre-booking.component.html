@@ -2,7 +2,337 @@
   <div class="prebooking-header"></div>
 
   <div class="summary-container">
-    <mat-accordion class="example-headers-align" multi style="width: 80%;">
+    <mat-tab-group
+      mat-stretch-tabs="false"
+      mat-align-tabs="center"
+      style="width: 90%"
+    >
+      <mat-tab label="Summary">
+        <div class="summary-fare-container mb-5">
+          <div class="header">
+            <div class="location">
+              {{
+                priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight
+                  .Departure.location
+              }}
+              >
+              {{
+                priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight
+                  .Arrival.location
+              }}
+            </div>
+            <div class="date">
+              {{
+                priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight
+                  .Departure.date
+              }}
+            </div>
+            <div class="duration">
+              Total Duration:
+              {{ getFormattedDuration(priceResponse?.OfferID?.[0]?.Product?.[0]?.FlightSegment?.[0]?.Flight?.duration) }}
+            </div>
+            <div class="brand">
+              {{
+                priceResponse.OfferID[0].Product[0].PassengerFlight[0]
+                  .FlightProduct[0].cabin
+              }}
+            </div>
+          </div>
+          <div class="farebody">
+            <div style="display: flex; flex-direction: column">
+              <div
+                class="segment-left"
+                *ngFor="
+                  let segment of priceResponse.OfferID[0].Product[0]
+                    .FlightSegment
+                "
+              >
+                <div class="segment">
+                  <div class="left">
+                    <div class="small">
+                      {{ segment.Flight?.Departure?.date }}
+                    </div>
+                    <div class="big">
+                      {{ segment.Flight.Departure.time }}
+                      {{ segment.Flight.Departure.location }}
+                    </div>
+                    <div class="small">
+                      {{
+                        segment.Flight.operatingCarrierName ||
+                          segment.Flight.operatingCarrier
+                      }}
+                    </div>
+                    <div class="small">
+                      {{ segment.Flight.carrier }} {{ segment.Flight.number }},
+                      Airbus {{ segment.Flight.equipment }}
+                    </div>
+                  </div>
+                  <div class="center">
+                    <div class="top">
+                      {{ getFormattedDuration(segment.Flight.duration) }}
+                    </div>
+                    <div
+                      class="airline-logo-container bottom"
+                      style="margin-right: 20px"
+                    >
+                      <img
+                        [src]="
+                          getAirlineLogoUrl(
+                            segment.Flight.carrier,
+                            segment.Flight.operatingCarrierName
+                          )
+                        "
+                        alt="Airline Logo"
+                        class="airline-logo"
+                      />
+                    </div>
+                  </div>
+                  <div class="right">
+                    <div class="small">{{ segment.Flight.Arrival.date }}</div>
+                    <div class="big">
+                      {{ segment.Flight.Arrival.time }}
+                      {{ segment.Flight.Arrival.location }}
+                    </div>
+                    <div class="small">
+                      {{
+                        segment.Flight.operatingCarrierName ||
+                          segment.Flight.operatingCarrier
+                      }}
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="divider"
+                  *ngIf="segment.Flight.boundFlightsInd == 'true'"
+                >
+                  <mat-divider></mat-divider>
+                  <span style="font-size: 10px"
+                    >Connection Time
+                    {{
+                      getFormattedDuration(segment.Flight.connectionDuration)
+                    }}</span
+                  >
+                  <mat-divider></mat-divider>
+                </div>
+              </div>
+            </div>
+
+            <div class="segment-right">
+              <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="center">
+                <mat-tab label="Fare Details">
+                  <div class="fare-card">
+                    <p><strong>Total:</strong> {{priceResponse.OfferID[0].Price.TotalPrice}} LKR</p>
+                    <p><strong>Base Fare:</strong> {{priceResponse.OfferID[0].Price
+                    .Base}} LKR</p>
+                    <p><strong>Taxes & Fees:</strong> {{priceResponse.OfferID[0].Price
+                    .TotalPrice + priceResponse.OfferID[0].Price
+                    .TotalFees}} LKR</p>
+
+                    <!-- <ul class="list-group">
+                      <li class="list-group-item">
+                        <i class="fas fa-money-bill icon text-success"></i> LK
+                        Tax: {{priceResponse.OfferID[0].Price[0]
+                          .TotalPrice + priceResponse.OfferID[0].Price[0]
+                          .TotalFees}} LKR
+                      </li>
+                      <li class="list-group-item">
+                        <i class="fas fa-money-bill icon text-success"></i> ZR
+                        Tax: 413 LKR
+                      </li>
+                      <li class="list-group-item">
+                        <i class="fas fa-money-bill icon text-success"></i> YQ
+                        Tax: 15,163 LKR
+                      </li>
+                    </ul> -->
+
+                    <h5 class="section-title">🛄 Baggage Allowance</h5>
+                    <ul class="list-group">
+                      <li class="list-group-item">
+                        <i
+                          class="fas fa-suitcase-rolling icon text-primary"
+                        ></i>
+                        Checked Baggage: 2 Pieces (Up to 30kg)
+                      </li>
+                      <li class="list-group-item">
+                        <i class="fas fa-suitcase icon text-primary"></i>
+                        Carry-On Baggage: 1 Piece (Up to 7kg, Max Dimensions:
+                        115cm)
+                      </li>
+                    </ul>
+                    <p class="mt-2" style="font-size: 10px">
+                      <a
+                        href="http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/FZ"
+                        target="_blank"
+                        class="text-primary"
+                        ><i class="fas fa-info-circle"></i> View Baggage
+                        Policy</a
+                      >
+                    </p>
+
+                    <h5 class="section-title">📜 Fare Rules & Restrictions</h5>
+                    <ul class="list-group">
+                      <li class="list-group-item">
+                        <i class="fas fa-plane-departure icon text-danger"></i>
+                        Valid on UL Only
+                      </li>
+                      <li class="list-group-item">
+                        <i
+                          class="fas fa-exclamation-triangle icon text-warning"
+                        ></i>
+                        Change Fee May Apply
+                      </li>
+                      <li class="list-group-item">
+                        <i class="fas fa-ban icon text-danger"></i>
+                        Non-Refundable After 24 Hours
+                      </li>
+                      <li class="list-group-item">
+                        <i class="fas fa-phone-alt icon text-info"></i> Contact
+                        Travel Agent for Changes
+                      </li>
+                    </ul>
+                  </div>
+                </mat-tab>
+                <mat-tab label="Flight and Cabin Details">
+                  <div class="flight-card">
+                    <div class="flight-header">
+                      <h4>Passenger Flight Details</h4>
+                      <span class="badge-custom">Adult (ADT)</span>
+                    </div>
+
+                    <h5 class="section-title">🛫 Segment 1</h5>
+                    <ul class="list-group">
+                      <li class="list-group-item">
+                        <i class="fas fa-chair icon text-primary"></i> Class of
+                        Service: <strong>E</strong>
+                      </li>
+                      <li class="list-group-item">
+                        <i class="fas fa-couch icon text-success"></i> Cabin:
+                        <strong>Economy</strong>
+                      </li>
+                      <li class="list-group-item">
+                        <i class="fas fa-tag icon text-warning"></i> Fare Basis
+                        Code: <strong>EOWLK</strong>
+                      </li>
+                      <li class="list-group-item">
+                        <i class="fas fa-ticket-alt icon text-info"></i> Fare
+                        Type: <strong>Public Fare</strong> (ER)
+                      </li>
+                      <li class="list-group-item">
+                        <i class="fas fa-star icon text-danger"></i> Brand:
+                        <strong>Econ Semi Flex</strong>
+                      </li>
+                    </ul>
+
+                    <h5 class="section-title">🛬 Segment 2</h5>
+                    <ul class="list-group">
+                      <li class="list-group-item">
+                        <i class="fas fa-chair icon text-primary"></i> Class of
+                        Service: <strong>I</strong>
+                      </li>
+                      <li class="list-group-item">
+                        <i class="fas fa-couch icon text-success"></i> Cabin:
+                        <strong>Economy</strong>
+                      </li>
+                      <li class="list-group-item">
+                        <i class="fas fa-tag icon text-warning"></i> Fare Basis
+                        Code: <strong>IOL7PK1</strong>
+                      </li>
+                      <li class="list-group-item">
+                        <i class="fas fa-ticket-alt icon text-info"></i> Fare
+                        Type: <strong>Public Fare</strong> (XOX)
+                      </li>
+                    </ul>
+                  </div>
+                </mat-tab>
+                <mat-tab label="Brand Info">
+                  <div class="brand-card">
+                    <div class="brand-header">
+                      <div style="text-align: center">
+                        <h4 class="mb-0">Econ Semi Flex</h4>
+                      </div>
+                    </div>
+                    <p><strong>Code:</strong> Econ Semi</p>
+                    <p>Tier 5</p>
+
+                    <div
+                      class="outer"
+                      style="
+                        display: flex;
+                        flex-direction: row;
+                        justify-content: space-between;
+                      "
+                    >
+                      <div class="left">
+                        <h5 style="font-size: 15px">Included Services</h5>
+                        <ul class="list-unstyled">
+                          <li>
+                            <i class="fas fa-check-circle icon-included"></i>
+                            Carry-on Baggage
+                          </li>
+                          <li>
+                            <i class="fas fa-check-circle icon-included"></i>
+                            Refundable Ticket
+                          </li>
+                          <li>
+                            <i class="fas fa-check-circle icon-included"></i>
+                            Rebooking Allowed
+                          </li>
+                          <li>
+                            <i class="fas fa-check-circle icon-included"></i>
+                            Checked Baggage
+                          </li>
+                          <li>
+                            <i class="fas fa-check-circle icon-included"></i>
+                            Seat Assignment
+                          </li>
+                          <li>
+                            <i class="fas fa-check-circle icon-included"></i>
+                            Meals Provided
+                          </li>
+                        </ul>
+                      </div>
+
+                      <div class="right">
+                        <h5 style="font-size: 15px">Chargeable Services</h5>
+                        <ul class="list-unstyled">
+                          <li>
+                            <i class="fas fa-dollar-sign icon-chargeable"></i>
+                            WiFi Available
+                          </li>
+                        </ul>
+
+                        <h5 style="font-size: 15px">Not Offered</h5>
+                        <ul class="list-unstyled">
+                          <li>
+                            <i class="fas fa-times-circle icon-not-offered"></i>
+                            Priority Check-In
+                          </li>
+                          <li>
+                            <i class="fas fa-times-circle icon-not-offered"></i>
+                            Lounge Access
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </mat-tab>
+              </mat-tab-group>
+            </div>
+          </div>
+
+          <div class="example-button-row mt-4">
+            <button mat-flat-button (click)="onConfirmClick()">Confirm</button>
+          </div>
+        </div>
+      </mat-tab>
+      <mat-tab label="Passenger">
+        <app-traveler-form
+          (travelersSubmitted)="onTravelersSubmitted($event)"
+        ></app-traveler-form>
+      </mat-tab>
+    </mat-tab-group>
+
+    <!-- <mat-accordion class="example-headers-align" multi style="width: 80%;">
       <mat-expansion-panel style="background-color: white;" [expanded]="0">
         <mat-expansion-panel-header>
           <mat-panel-title> Fare Summary </mat-panel-title>
@@ -178,8 +508,6 @@
 
         <app-traveler-form (travelersSubmitted)="onTravelersSubmitted($event)"></app-traveler-form>
       </mat-expansion-panel>
-    </mat-accordion>
-
-
+    </mat-accordion> -->
   </div>
 </div>

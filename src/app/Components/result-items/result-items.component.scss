@@ -391,13 +391,12 @@
       }
     }
 
+    .flight-segment{
+      padding: 20px;
+    }
     .segment-details,
     .passenger-flight-details,
     .flight-product-details {
-      background: #ffffff;
-      padding: 15px;
-      border: 1px solid #e6e6e6;
-      border-radius: 6px;
       margin-bottom: 20px;
 
       h3 {

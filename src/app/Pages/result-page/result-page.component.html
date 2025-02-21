@@ -3,10 +3,8 @@
 
   <div class="container">
     <mat-accordion style="margin-bottom: 50px">
-      <mat-expansion-panel
-        style="margin-bottom: 50px; width: 100%;"
-      >
-        <mat-expansion-panel-header style="padding: 30px;">
+      <mat-expansion-panel style="margin-bottom: 50px; width: 100%">
+        <mat-expansion-panel-header style="padding: 30px">
           <div class="result-edit-container">
             <div class="airport single-row">
               <div class="single-column">
@@ -48,20 +46,24 @@
             >
               <div class="single-column">
                 <div class="header">Return Date</div>
-                <div style="
-                display: flex;
-                align-items: center;
-                justify-content: center;
-              ">
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                  "
+                >
                   <span class="material-symbols-outlined"> flight_land </span>
-                  <span class="ml-3">{{ payload.returnDate }}</span>
+                  <span style="margin-left: 10px">{{
+                    payload.returnDate
+                  }}</span>
                 </div>
               </div>
             </div>
             <div class="passenger-container single-row">
               <div class="single-column">
                 <div class="header">Passengers</div>
-                <div style="display: flex; flex-direction: row;">
+                <div style="display: flex; flex-direction: row">
                   <div class="adult">
                     <i class="fas fa-male"></i> {{ payload.passengers.adult }}
                   </div>

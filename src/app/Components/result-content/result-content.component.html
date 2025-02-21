@@ -12,7 +12,7 @@
   <div class="col-9">
     <div class="flight-results">
       <!-- Stepper -->
-      <mat-tab-group animationDuration="0ms">
+      <mat-tab-group [(selectedIndex)]="selectedTabIndex" animationDuration="0ms">
         <mat-tab
           label="Departure"
           *ngIf="

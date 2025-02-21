@@ -19,12 +19,7 @@ import { ResultItemsComponent } from '../result-items/result-items.component';
 import { Observable } from 'rxjs/internal/Observable';
 import { HttpClient } from '@angular/common/http';
 import { ResultSidebarComponent } from '../result-sidebar/result-sidebar.component';
-import {
-  StepperOrientation,
-  MatStepperModule,
-  MatStepper,
-} from '@angular/material/stepper';
-import { MatTabsModule } from '@angular/material/tabs';
+import { MatTabGroup, MatTabsModule } from '@angular/material/tabs';
 import { MatButtonModule } from '@angular/material/button';
 import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
 import { PriceService } from '../../Services/Price/price.service';
@@ -46,7 +41,6 @@ import { LoaderComponent } from '../loader/loader.component';
     MatDividerModule,
     MatExpansionModule,
     ResultSidebarComponent,
-    MatStepperModule,
     MatButtonModule,
     LoaderComponent,
     MatTabsModule,
@@ -57,7 +51,7 @@ import { LoaderComponent } from '../loader/loader.component';
 export class ResultContentComponent implements OnInit {
   @ViewChild('accordion') accordion!: MatAccordion;
   @ViewChild('tariffPanel') tariffPanel!: MatExpansionPanel;
-  @ViewChild('stepper') stepper!: MatStepper; // Reference to the stepper
+  @ViewChild(MatTabGroup) tabGroup!: MatTabGroup;
   allPanelsExpanded = false;
   panelState: boolean[] = [];
   tariffPanelState: boolean[] = [];
@@ -74,6 +68,7 @@ export class ResultContentComponent implements OnInit {
   loading: boolean = false; // New property for loading state
   carriers: any = [];
   filteredData: any[] = []; // Data to be filtered based on selected carriers
+  selectedTabIndex = 0; // Controls active tab index
 
   constructor(
     public dialog: MatDialog,
@@ -135,7 +130,6 @@ export class ResultContentComponent implements OnInit {
                   }
                 }
               });
-              console.log('Carriers:', this.carriers);
             }
           });
 
@@ -230,48 +224,6 @@ export class ResultContentComponent implements OnInit {
     );
   }
 
-  // updateFilters(selectedCarriers: string[]) {
-  //   console.log('Selected carriers:', selectedCarriers);
-
-  //   if (!this.allFlights.length) {
-  //     console.warn('No flights available for filtering.');
-  //     return;
-  //   }
-
-  //   if (selectedCarriers.length === 0) {
-  //     this.sequenceOneOfferings = this.allFlights.filter(
-  //       (flight) => flight.sequence === 1
-  //     );
-  //     this.sequenceTwoOfferings = this.allFlights.filter(
-  //       (flight) => flight.sequence === 2
-  //     );
-  //     this.cdr.detectChanges();
-  //     return;
-  //   }
-
-  //   const filteredFlights = this.allFlights.filter((offering: any) => {
-  //     return offering?.ProductBrandOptions?.some((option: any) => {
-  //       return (option?.flightRefs || []).some((flight: any) =>
-  //         selectedCarriers.includes(
-  //           flight?.operatingCarrierName || flight?.carrier
-  //         )
-  //       );
-  //     });
-  //   });
-
-  //   this.sequenceOneOfferings = filteredFlights.filter(
-  //     (flight) => flight.sequence === 1
-  //   );
-  //   this.sequenceTwoOfferings = filteredFlights.filter(
-  //     (flight) => flight.sequence === 2
-  //   );
-
-  //   console.log('Filtered Departure Flights:', this.sequenceOneOfferings);
-  //   console.log('Filtered Return Flights:', this.sequenceTwoOfferings);
-
-  //   this.cdr.detectChanges();
-  // }
-
   updateFilters(selectedCarriers: string[]) {
     console.log('Selected carriers:', selectedCarriers);
 
@@ -338,7 +290,8 @@ export class ResultContentComponent implements OnInit {
         // No return flights available, proceed with API call
         this.makeApiCall(selection.id, selection.productId);
       } else {
-        this.stepper.next();
+        //shipt code here
+        this.selectedTabIndex++; // Move to the next tab
       }
     } else if (sequence === 2) {
       if (!this.selectedDeparture) {
