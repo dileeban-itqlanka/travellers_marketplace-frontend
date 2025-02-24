@@ -1,14 +1,26 @@
 import { Component, inject, OnInit, viewChild, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
-import {FormBuilder, Validators, FormsModule, ReactiveFormsModule, FormControl, FormGroup, FormArray} from '@angular/forms';
-import {BreakpointObserver} from '@angular/cdk/layout';
-import {StepperOrientation, MatStepperModule, MatStepper} from '@angular/material/stepper';
-import {Observable} from 'rxjs';
-import {map} from 'rxjs/operators';
-import {MatInputModule} from '@angular/material/input';
-import {MatFormFieldModule} from '@angular/material/form-field';
-import {AsyncPipe} from '@angular/common';
+import {
+  FormBuilder,
+  Validators,
+  FormsModule,
+  ReactiveFormsModule,
+  FormControl,
+  FormGroup,
+  FormArray,
+} from '@angular/forms';
+import { BreakpointObserver } from '@angular/cdk/layout';
+import {
+  StepperOrientation,
+  MatStepperModule,
+  MatStepper,
+} from '@angular/material/stepper';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { AsyncPipe } from '@angular/common';
 import { WorkbenchService } from '../../Services/Workbench/workbench.service';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
@@ -17,15 +29,16 @@ import { TravelerFormComponent } from '../../Components/traveler-form/traveler-f
 import { TravelerService } from '../../Services/Traveler/traveler.service';
 import { BookingService } from '../../Services/Booking/booking.service';
 import { Router } from '@angular/router';
-import {MatAccordion, MatExpansionModule} from '@angular/material/expansion';
-import {MatIconModule} from '@angular/material/icon';
-import {MatDividerModule} from '@angular/material/divider';
-import {MatTabsModule} from '@angular/material/tabs';
+import { MatAccordion, MatExpansionModule } from '@angular/material/expansion';
+import { MatIconModule } from '@angular/material/icon';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatTabsModule } from '@angular/material/tabs';
 
 @Component({
   selector: 'app-prbooking',
   standalone: true,
-  imports: [CommonModule,
+  imports: [
+    CommonModule,
     MatStepperModule,
     FormsModule,
     ReactiveFormsModule,
@@ -41,9 +54,10 @@ import {MatTabsModule} from '@angular/material/tabs';
     MatDividerModule,
     MatTabsModule,
     MatIconModule,
-    AsyncPipe,],
+    AsyncPipe,
+  ],
   templateUrl: './pre-booking.component.html',
-  styleUrl: './pre-booking.component.scss'
+  styleUrl: './pre-booking.component.scss',
 })
 export class PreBookingComponent implements OnInit {
   accordion = viewChild.required(MatAccordion);
@@ -55,6 +69,7 @@ export class PreBookingComponent implements OnInit {
   travelerFormGroup: FormGroup;
   maxTravelers = 3; // Maximum number of travelers allowed
   @ViewChild('stepper') stepper!: MatStepper; // Reference to the stepper
+  selectedTabIndex = 0; // Controls active tab index
 
   firstFormGroup = this._formBuilder.group({
     firstCtrl: ['', Validators.required],
@@ -105,50 +120,60 @@ export class PreBookingComponent implements OnInit {
   //   ]
   // };
 
-  constructor(private workbenchService: WorkbenchService, private fb: FormBuilder, private travelService: TravelerService, private bookingService: BookingService, private router:Router) {
+  constructor(
+    private workbenchService: WorkbenchService,
+    private fb: FormBuilder,
+    private travelService: TravelerService,
+    private bookingService: BookingService,
+    private router: Router
+  ) {
     const breakpointObserver = inject(BreakpointObserver);
 
     this.stepperOrientation = breakpointObserver
       .observe('(min-width: 800px)')
-      .pipe(map(({matches}) => (matches ? 'horizontal' : 'vertical')));
+      .pipe(map(({ matches }) => (matches ? 'horizontal' : 'vertical')));
 
-      this.travelerFormGroup = this.fb.group({
-        travelers: this.fb.array([
-          this.fb.group({
-            given: ['', Validators.required],
-            middle: [''],
-            surname: ['', Validators.required],
-            suffix: [''],
-            gender: ['', Validators.required],
-            birthDate: ['', Validators.required],
-            countryCode: ['', Validators.required],
-            areaCityCode: [''],
-            phoneNumber: ['', Validators.required],
-            extension: [''],
-            telephoneId: ['', Validators.required],
-            phoneRole: ['', Validators.required],
-            email: ['', Validators.required],
-            docNumber: ['', Validators.required],
-            docType: ['', Validators.required],
-            expireDate: ['', Validators.required],
-            issueCountry: ['', Validators.required],
-            docBirthDate: ['', Validators.required],
-            birthCountry: [''], // Required for INF
-            docGender: ['', Validators.required],
-            docGiven: ['', Validators.required],
-            docSurname: ['', Validators.required],
-          }),
-        ]),
-      });
+    this.travelerFormGroup = this.fb.group({
+      travelers: this.fb.array([
+        this.fb.group({
+          given: ['', Validators.required],
+          middle: [''],
+          surname: ['', Validators.required],
+          suffix: [''],
+          gender: ['', Validators.required],
+          birthDate: ['', Validators.required],
+          countryCode: ['', Validators.required],
+          areaCityCode: [''],
+          phoneNumber: ['', Validators.required],
+          extension: [''],
+          telephoneId: ['', Validators.required],
+          phoneRole: ['', Validators.required],
+          email: ['', Validators.required],
+          docNumber: ['', Validators.required],
+          docType: ['', Validators.required],
+          expireDate: ['', Validators.required],
+          issueCountry: ['', Validators.required],
+          docBirthDate: ['', Validators.required],
+          birthCountry: [''], // Required for INF
+          docGender: ['', Validators.required],
+          docGiven: ['', Validators.required],
+          docSurname: ['', Validators.required],
+        }),
+      ]),
+    });
   }
 
   ngOnInit(): void {
     this.priceResponse = history.state.data.OfferListResponse;
     this.identifierValue = this.priceResponse.Identifier.value;
-    if (this.priceResponse?.OfferID?.[0]?.TermsAndConditionsFullAir?.[0]?.Restriction) {
-      this.restrictions = this.priceResponse.OfferID[0].TermsAndConditionsFullAir[0].Restriction
-        .map((restriction: any) => restriction.value)
-        .join(', ');
+    if (
+      this.priceResponse?.OfferID?.[0]?.TermsAndConditionsFullAir?.[0]
+        ?.Restriction
+    ) {
+      this.restrictions =
+        this.priceResponse.OfferID[0].TermsAndConditionsFullAir[0].Restriction.map(
+          (restriction: any) => restriction.value
+        ).join(', ');
     }
   }
 
@@ -156,8 +181,9 @@ export class PreBookingComponent implements OnInit {
     this.workbenchService.StartSession().subscribe(
       (results) => {
         console.log('Session started:', results);
-        this.workbenchId = results.ReservationResponse?.Reservation?.Identifier?.value;
-        console.log("workbenchid", this.workbenchId);
+        this.workbenchId =
+          results.ReservationResponse?.Reservation?.Identifier?.value;
+        console.log('workbenchid', this.workbenchId);
         this.addOffer(results.id);
       },
       (error) => {
@@ -170,8 +196,7 @@ export class PreBookingComponent implements OnInit {
   addOffer(workbenchId: any) {
     this.workbenchService.AddOffer(workbenchId, this.priceResponse).subscribe(
       (results) => {
-        console.log('Offer added:', results);
-        this.stepper.next(); // Move to the next step
+        this.selectedTabIndex++; // Move to the next tab
       },
       (error) => {
         console.error('Error adding offer:', error);
@@ -195,10 +220,13 @@ export class PreBookingComponent implements OnInit {
 
   getFormattedDuration(duration: string): string {
     if (!duration) return '';
-    return duration.replace('PT', '').replace('H', ' Hours ').replace('M', ' Minutes');
+    return duration
+      .replace('PT', '')
+      .replace('H', ' Hours ')
+      .replace('M', ' Minutes');
   }
-   // Getter for the travelers FormArray
-   get travelers(): FormArray {
+  // Getter for the travelers FormArray
+  get travelers(): FormArray {
     return this.travelerFormGroup.get('travelers') as FormArray;
   }
 
@@ -209,14 +237,16 @@ export class PreBookingComponent implements OnInit {
     this.travelService.AddTraveler(travelersData, this.workbenchId).subscribe(
       (results) => {
         console.log('Travelers submitted successfully:', results);
-        this.bookingService.Commit().subscribe((results) =>{
-          console.log("commit response", results);
-          this.stepper.next();
-        },
-      (error) => {
-        console.error('Error submitting travelers:', error);
-        alert('Failed to submit travelers. Please try again.');
-      });
+        this.bookingService.Commit().subscribe(
+          (results) => {
+            console.log('commit response', results);
+            this.stepper.next();
+          },
+          (error) => {
+            console.error('Error submitting travelers:', error);
+            alert('Failed to submit travelers. Please try again.');
+          }
+        );
       },
       (error) => {
         console.error('Error submitting travelers:', error);
@@ -224,5 +254,4 @@ export class PreBookingComponent implements OnInit {
       }
     );
   }
-
 }
