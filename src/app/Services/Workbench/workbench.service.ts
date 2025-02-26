@@ -32,7 +32,7 @@ export class WorkbenchService {
       Authorization: `Bearer ${token.token}`,
     });
 
-    const url = `${this.apiUrl}Workbench/initialize`;
+    const url = `${this.apiUrl}Workbench/addOffer`;
     return this.http.post(url, null, { headers });
   }
 

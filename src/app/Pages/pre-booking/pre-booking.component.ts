@@ -183,8 +183,9 @@ export class PreBookingComponent implements OnInit {
         console.log('Session started:', results);
         this.workbenchId =
           results.ReservationResponse?.Reservation?.Identifier?.value;
-        console.log('workbenchid', this.workbenchId);
-        this.addOffer(results.id);
+          this.selectedTabIndex++; // Move to the next tab
+          console.log('workbenchid', this.workbenchId);
+        // this.addOffer(results.id);
       },
       (error) => {
         console.error('Error starting session:', error);
@@ -193,17 +194,17 @@ export class PreBookingComponent implements OnInit {
     );
   }
 
-  addOffer(workbenchId: any) {
-    this.workbenchService.AddOffer(workbenchId, this.priceResponse).subscribe(
-      (results) => {
-        this.selectedTabIndex++; // Move to the next tab
-      },
-      (error) => {
-        console.error('Error adding offer:', error);
-        alert('Failed to add offer. Please try again.');
-      }
-    );
-  }
+  // addOffer(workbenchId: any) {
+  //   this.workbenchService.AddOffer(workbenchId, this.priceResponse).subscribe(
+  //     (results) => {
+  //       this.selectedTabIndex++; // Move to the next tab
+  //     },
+  //     (error) => {
+  //       console.error('Error adding offer:', error);
+  //       alert('Failed to add offer. Please try again.');
+  //     }
+  //   );
+  // }
 
   getAirlineLogoUrl(iataCode: string, operatingCarrier: string): string {
     if (operatingCarrier === 'FITS AVIATION  PVT  LTD' || iataCode === '8D') {

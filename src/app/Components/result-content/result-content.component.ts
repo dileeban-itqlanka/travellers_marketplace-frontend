@@ -209,9 +209,6 @@ export class ResultContentComponent implements OnInit {
       ];
 
       this.flightOptions = this.searchResults;
-      console.log('Final data after processing:', this.flightOptions);
-      console.log('Sequence 1 Offerings:', this.sequenceOneOfferings);
-      console.log('Sequence 2 Offerings:', this.sequenceTwoOfferings);
     } else {
       console.log('No Flight Results for your Requirements');
     }
@@ -286,8 +283,6 @@ export class ResultContentComponent implements OnInit {
         !this.sequenceTwoOfferings ||
         this.sequenceTwoOfferings.length === 0
       ) {
-        console.log('No return flights available, proceed with API call');
-        // No return flights available, proceed with API call
         this.makeApiCall(selection.id, selection.productId);
       } else {
         //shipt code here

@@ -101,7 +101,6 @@ export class FlightSearchComponent implements OnInit {
 
   ngOnInit(): void {
     this.initializeForms();
-    this.fetch();
     this.minDate = new Date();
 
     this.http
@@ -142,17 +141,6 @@ export class FlightSearchComponent implements OnInit {
     ) {
       this.isDropdownOpen = false;
     }
-  }
-
-  fetch() {
-    this.utilityService.fetchAirports().subscribe(
-      (data) => {
-        this.airports = data;
-      },
-      (error) => {
-        console.error('Error fetching airport data', error);
-      }
-    );
   }
 
   initializeForms() {

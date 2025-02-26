@@ -10,7 +10,7 @@
               <div class="single-column">
                 <div class="header">Dept</div>
                 <div class="departure">
-                  {{ payload.onewaydeparture || payload.returndeparture }}
+                  {{ payload?.onewaydeparture || payload?.returndeparture }}
                 </div>
               </div>
               <span class="material-symbols-outlined"> arrow_right_alt </span>

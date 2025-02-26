@@ -16,8 +16,7 @@
         <mat-tab
           label="Departure"
           *ngIf="
-            sequenceOneOfferings && sequenceOneOfferings.length > 0;
-            trackBy: trackByFlight
+            sequenceOneOfferings && sequenceOneOfferings.length > 0
           "
           ><app-result-items
             [flight]="sequenceOneOfferings"
@@ -30,9 +29,7 @@
         <mat-tab
           label="Return"
           *ngIf="
-            sequenceTwoOfferings && sequenceTwoOfferings.length > 0;
-            trackBy: trackByFlight
-          "
+            sequenceTwoOfferings && sequenceTwoOfferings.length > 0"
         >
           <app-result-items
             [flight]="sequenceTwoOfferings"

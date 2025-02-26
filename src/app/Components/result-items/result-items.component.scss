@@ -7,7 +7,6 @@
 }
 
 .flight-card {
-  // box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
   border-radius: 4px;
   margin: 0px;
   padding: 0px 20px 0 20px;
@@ -46,7 +45,6 @@
         align-items: center;
         justify-content: space-between;
         margin: 8px 8px 8px 8px;
-        // background-color: #f2f2f2;
         border-radius: 12px;
 
         .left-panel {
@@ -94,8 +92,8 @@
               font-size: 10px;
               text-align: center;
               bottom: 20px;
-              left: 50%; /* Center horizontally */
-              transform: translateX(-50%); /* Adjust for the element's width */
+              left: 50%;
+              transform: translateX(-50%);
             }
           }
 
@@ -114,8 +112,8 @@
 
           .info-container {
             display: grid;
-            grid-template-columns: repeat(2, 1fr); /* 2 columns */
-            grid-template-rows: repeat(2, auto); /* 2 rows */
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, auto);
             gap: 2px;
 
             .passenger,
@@ -147,8 +145,8 @@
       .FareBreakdown::after {
         content: "";
         flex-grow: 1;
-        margin: 0 10px; /* Adds space between text and the dotted line */
-        border-bottom: 1px dotted #000; /* Dotted line */
+        margin: 0 10px;
+        border-bottom: 1px dotted #000;
       }
     }
 
@@ -217,7 +215,7 @@
         color: red;
 
         &.toggled {
-          color: #1a374d; // Toggled color
+          color: #1a374d;
         }
       }
     }
@@ -268,7 +266,7 @@
     }
 
     .flight-segment {
-      padding: 20px;
+      padding: 20px 20px 0px 20px;
 
       .segment-details {
         display: grid;
@@ -347,7 +345,7 @@
     }
 
     .tariff-details {
-      padding: 20px;
+      padding: 20px 20px 0px 20px;
 
       .tariff-header {
         display: flex;
@@ -398,6 +396,7 @@
     .passenger-flight-details,
     .flight-product-details {
       margin-bottom: 20px;
+      margin-top: 10px;
 
       h3 {
         color: #495057;
@@ -416,8 +415,6 @@
   }
 }
 
-/**/
-/* Styling for the tab container */
 .nav-tabs {
   display: flex;
   flex-wrap: nowrap;
@@ -427,7 +424,6 @@
   margin-bottom: 0px;
 }
 
-/* Styling for each tab item */
 .nav-item {
   margin-right: 5px;
 }
@@ -455,7 +451,6 @@
   color: #1a374d;
 }
 
-/* Add responsiveness */
 .nav-tabs::-webkit-scrollbar {
   height: 6px;
 }
@@ -478,7 +473,6 @@
   flex-shrink: 0;
 }
 
-/* Adjust active tab size */
 .nav-link.active {
   font-weight: bold;
   padding: 10px 20px;
@@ -501,7 +495,6 @@
 }
 
 
-/* Style the tab */
 .tab {
   float: left;
   border: 1px solid #ccc;
@@ -509,7 +502,6 @@
   height: 300px;
 }
 
-/* Style the buttons that are used to open the tab content */
 .tab button {
   display: block;
   background-color: inherit;
@@ -523,17 +515,14 @@
   transition: 0.3s;
 }
 
-/* Change background color of buttons on hover */
 .tab button:hover {
   background-color: #ddd;
 }
 
-/* Create an active/current "tab button" class */
 .tab button.active {
   background-color: #ccc;
 }
 
-/* Style the tab content */
 .tabcontent {
   float: left;
   padding: 0px 12px;
@@ -543,7 +532,6 @@
   height: 300px;
   overflow-y: scroll;
 
-  /* Hide scrollbar for Chrome, Safari, and Edge */
 ::-webkit-scrollbar {
   display: none;
 }

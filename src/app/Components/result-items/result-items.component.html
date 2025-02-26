@@ -6,7 +6,6 @@
     *ngFor="let offering of Productoffering.ProductBrandOptions; let j = index"
   >
     <div class="card">
-      <!-- Navigation Tabs for ProductBrandOffering -->
       <ul class="nav nav-tabs" id="productTabs-{{ i }}-{{ j }}" role="tablist">
         <li
           class="nav-item"
@@ -253,122 +252,113 @@
                   *ngIf="activeTab === 'Flight-Info'"
                 >
                   <div
-                    class="flight-segment"
+                    class="flight-segment, tariff-details"
                     *ngFor="let segment of offering.flightRefs; let o = index"
                   >
-                    <span class="material-symbols-outlined">flight</span>
-                    <span style="margin-left: 20px">Segment {{ o + 1 }}</span>
+                  <div class="tariff-header">
+                    <h2>Flight Info</h2>
+                  </div>
+                    <span><strong>Segment</strong> {{ o + 1 }}</span>
                     <div class="segment-details">
-                      <span class="material-symbols-outlined circle"
-                        >circle</span
-                      >
-                      <span class="flight-time"
-                        >Time: {{ segment.Departure?.date }}/{{
-                          segment.Departure?.time || "N/A"
-                        }}</span
-                      >
-                      <span class="flight-location"
-                        >Departure:
-                        {{ segment.Departure?.location || "N/A" }}</span
-                      >
-                      <br />
-                      <span class="material-symbols-outlined circle"
-                        >circle</span
-                      >
-                      <span class="flight-time"
-                        >Time: {{ segment.Arrival?.date || "N/A" }}/{{
-                          segment.Arrival?.time || "N/A"
-                        }}</span
-                      >
-                      <span class="flight-location"
-                        >Arrival: {{ segment.Arrival?.location || "N/A" }}</span
-                      >
-                      <div class="flight-details">
-                        <span
-                          >Flight duration:
-                          {{
-                            getFormattedDuration(segment.duration || "N/A")
-                          }}</span
-                        >
-                        <br />
-                        <span
-                          >Flight distance:
-                          {{ segment.distance || "N/A" }}</span
-                        >
-                        <br />
-                        <span>
-                          Carrier: {{ segment.carrier }} | Flight number:{{
-                            segment.number
+
+                      <ul>
+                        <li class="flight-time">
+                          <strong>Time:</strong>{{ segment.Departure?.date }}/{{
+                            segment.Departure?.time || "N/A"
                           }}
-                          | Terminal: {{ segment.Arrival?.terminal }}
-                        </span>
-                        <br />
-                        <span>Aircraft: {{ segment.equipment }}</span>
-                        <br />
-                        <span *ngIf="segment.operatingCarrierName"
-                          >Operating Carrier:
-                          {{ segment.operatingCarrierName || "N/A" }}</span
-                        >
-                        <br />
-                      </div>
+                        </li>
+                        <li class="flight-location">
+                          <strong>Departure:</strong> {{ segment.Departure?.location || "N/A" }}
+                        </li>
+                        <li class="flight-time">
+                          <strong>Time:</strong>{{ segment.Arrival?.date || "N/A" }}/{{
+                            segment.Arrival?.time || "N/A"
+                          }}
+                        </li>
+                        <li class="flight-location">
+                          <strong>Arrival:</strong>{{ segment.Arrival?.location || "N/A" }}
+                        </li>
+                        <li class="flight-location">
+                          <strong>Flight duration:</strong>{{
+                            getFormattedDuration(segment.duration || "N/A")
+                          }}
+                        </li>
+                        <li class="flight-location">
+                          <strong>Flight distance:</strong>{{ segment.distance || "N/A" }}
+                        </li>
+                        <li class="flight-location">
+                          <strong>Carrier: {{ segment.carrier }}</strong>
+                        </li>
+                        <li class="flight-location">
+                          <strong>Flight number:</strong> {{ segment.carrier }}
+                        </li>
+                        <li class="flight-location">
+                          <strong>Terminal: </strong>{{ segment.Arrival?.terminal }}
+                        </li>
+                        <li class="flight-location">
+                          <strong>Aircraft: </strong>{{ segment.equipment }}
+                        </li>
+                        <li class="flight-location" *ngIf="segment.operatingCarrierName">
+                          <strong>Operating Carrier: </strong>{{ segment.operatingCarrierName || "N/A" }}
+                        </li>
+                      </ul>
+
                     </div>
                     <div class="stops" *ngIf="segment.IntermediateStop">
-                      <br />
-                      <span class="material-symbols-outlined">
-                        connecting_airports
-                      </span>
-                      <br />
-                      <span
-                        >Arival Flight Duration:
-                        {{
-                          getFormattedDuration(
-                            segment.IntermediateStop[0].arrivalFlightDuration ||
-                              "N/A"
-                          )
-                        }}</span
-                      >
-                      <br />
-                      <span
-                        >Departure Flight Duration:
-                        {{
-                          getFormattedDuration(
-                            segment.IntermediateStop[0]
-                              .departureFlightDuration || "N/A"
-                          )
-                        }}</span
-                      >
-                      <br />
-                      <span
-                        >Stop Duration:
-                        {{
-                          getFormattedDuration(
-                            segment.IntermediateStop[0].duration || "N/A"
-                          )
-                        }}</span
-                      >
-                      <br />
-                      <span
-                        >Stop:
-                        {{ segment.IntermediateStop[0].value || "N/A" }}</span
-                      >
-                      <br />
-                      <span
-                        >Arival Flight Date-Time:
-                        {{
-                          segment.IntermediateStop[0].arrivalDate || "N/A"
-                        }}/{{
-                          segment.IntermediateStop[0].arrivalTime || "N/A"
-                        }}</span
-                      >
-                      <br /><span
-                        >Departure Flight Date-Time:
-                        {{
-                          segment.IntermediateStop[0].departureDate || "N/A"
-                        }}/{{
-                          segment.IntermediateStop[0].departurelTime || "N/A"
-                        }}</span
-                      >
-                      <br />
+                      <div class="tariff-header">
+                        <h2>Connnecting Airports</h2>
+                        <span class="material-symbols-outlined" style="font-size: 12px;">
+                          connecting_airports
+                        </span>
+                      </div>
+                      <div class="segment-details">
+
+                        <ul>
+                          <li class="flight-time">
+                            <strong>Arival Flight Duration::</strong>{{
+                              getFormattedDuration(
+                                segment.IntermediateStop[0].arrivalFlightDuration ||
+                                  "N/A"
+                              )
+                            }}
+                          </li>
+                          <li class="flight-location">
+                            <strong>Departure Flight Duration:</strong> {{
+                              getFormattedDuration(
+                                segment.IntermediateStop[0]
+                                  .departureFlightDuration || "N/A"
+                              )
+                            }}
+                          </li>
+                          <li class="flight-location">
+                            <strong>Stop Duration:</strong>  {{
+                              getFormattedDuration(
+                                segment.IntermediateStop[0].duration || "N/A"
+                              )
+                            }}
+                          </li>
+                          <li class="flight-location">
+                            <strong>Stop:</strong> {{ segment.IntermediateStop[0].value || "N/A" }}
+                          </li> <li class="flight-location">
+                            <strong>Arival Flight Date-Time:</strong>  {{
+                              segment.IntermediateStop[0].arrivalDate || "N/A"
+                            }}/{{
+                              segment.IntermediateStop[0].arrivalTime || "N/A"
+                            }}
+                          </li>
+                          <li class="flight-location">
+                            <strong>Departure Flight Date-Time:</strong> {{
+                              segment.IntermediateStop[0].departureDate || "N/A"
+                            }}/{{
+                              segment.IntermediateStop[0].departurelTime || "N/A"
+                            }}
+                          </li>
+                          <li class="flight-location">
+                            <strong>Stop:</strong> {{ segment.IntermediateStop[0].value || "N/A" }}
+                          </li>
+                        </ul>
+
+                      </div>
                     </div>
                   </div>
                 </div>
