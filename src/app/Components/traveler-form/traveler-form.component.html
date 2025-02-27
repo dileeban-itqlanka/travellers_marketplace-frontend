@@ -6,7 +6,6 @@
     >
       <h2>Passenger {{ i + 1 }}</h2>
       <div [formGroupName]="i" class="traveler-form">
-        <!-- Passenger Type -->
         <mat-form-field appearance="outline" hideRequiredMarker="true">
           <mat-label>Passenger Type</mat-label>
           <mat-select formControlName="passengerTypeCode">
@@ -29,7 +28,6 @@
           </mat-select>
         </mat-form-field>
 
-        <!-- Names -->
         <mat-form-field appearance="outline" hideRequiredMarker="true">
           <mat-label>Given Name</mat-label>
           <input
@@ -55,7 +53,6 @@
           </mat-error>
         </mat-form-field>
 
-        <!-- Additional Fields -->
         <mat-form-field appearance="outline" hideRequiredMarker="true">
           <mat-label>Gender</mat-label>
           <mat-select formControlName="gender" required>
@@ -64,13 +61,6 @@
             <mat-option value="Other">Other</mat-option>
           </mat-select>
         </mat-form-field>
-
-        <!-- <mat-form-field appearance="outline">
-          <mat-label>Birth Date</mat-label>
-          <input matInput [matDatepicker]="birthDatePicker" formControlName="birthDate" />
-          <mat-datepicker-toggle matSuffix [for]="birthDatePicker"></mat-datepicker-toggle>
-          <mat-datepicker #birthDatePicker></mat-datepicker>
-        </mat-form-field> -->
 
         <mat-form-field
           appearance="outline"
@@ -96,35 +86,62 @@
         <h2>Contact</h2>
         <mat-divider></mat-divider>
 
-       <div style="display: flex; flex-direction: row; gap: 30px">
-        <mat-form-field appearance="outline" hideRequiredMarker="true" style="width: 30%;">
-          <mat-label>Telephone Code</mat-label>
-          <mat-select formControlName="code" required>
-            <mat-option *ngFor="let option of options" [value]="option.code">
-              {{ option.code }}
-            </mat-option>
-          </mat-select>
-        </mat-form-field>
-        <mat-form-field appearance="outline" hideRequiredMarker="true" style="width: 100%;">
-          <mat-label>Phone Number</mat-label>
+        <div style="display: flex; flex-direction: row; gap: 30px">
+          <!-- PhONE nUMBERRRRRRRR TEST-->
+          <mat-form-field
+          appearance="outline"
+          floatLabel="always"
+          style="width: 30%"
+          hideRequiredMarker="true"
+        >
+          <mat-label
+            style="display: flex; flex-direction: row; align-items: center"
+          >
+          Telephone Code
+          </mat-label>
           <input
+            type="text"
             matInput
-            formControlName="phoneNumber"
-            placeholder="Enter phone number"
-            required
-            [pattern]="'[0-9]{10}'"
+            [matAutocomplete]="code"
+            [(ngModel)]="code"
+            (input)="filterOptions($event, 'code')"
+            style="font-size: 14px"
+            [formControlName]="'code'"
           />
-          <mat-error *ngIf="traveler.get('phoneNumber')?.hasError('required')">
-            Phone number is required.
-          </mat-error>
-          <mat-error *ngIf="traveler.get('phoneNumber')?.hasError('pattern')">
-            Please enter a valid 10-digit phone number.
-          </mat-error>
+          <mat-autocomplete #code="matAutocomplete">
+            <mat-option
+              *ngFor="let option of filteredCode"
+              [value]="option.code"
+              (onSelectionChange)="selectOption(option, 'code')"
+              style="font-size: 14px"
+            >
+              {{ option.code }} - {{ option.country }}
+            </mat-option>
+          </mat-autocomplete>
         </mat-form-field>
-       </div>
-
-        <!-- Contact Info -->
-
+          <mat-form-field
+            appearance="outline"
+            hideRequiredMarker="true"
+            style="width: 100%"
+          >
+            <mat-label>Phone Number</mat-label>
+            <input
+              matInput
+              formControlName="phoneNumber"
+              placeholder="Enter phone number"
+              required
+              [pattern]="'[0-9]{10}'"
+            />
+            <mat-error
+              *ngIf="traveler.get('phoneNumber')?.hasError('required')"
+            >
+              Phone number is required.
+            </mat-error>
+            <mat-error *ngIf="traveler.get('phoneNumber')?.hasError('pattern')">
+              Please enter a valid 10-digit phone number.
+            </mat-error>
+          </mat-form-field>
+        </div>
 
         <mat-form-field appearance="outline" hideRequiredMarker="true">
           <mat-label>Email</mat-label>
@@ -138,7 +155,6 @@
           </mat-error>
         </mat-form-field>
 
-
         <h2>Travel Document</h2>
         <mat-divider></mat-divider>
         <mat-form-field appearance="outline" hideRequiredMarker="true">
@@ -148,7 +164,6 @@
           </mat-select>
         </mat-form-field>
 
-        <!-- Document Info -->
         <mat-form-field appearance="outline" hideRequiredMarker="true">
           <mat-label>Document Number</mat-label>
           <input
@@ -198,19 +213,39 @@
           <mat-datepicker #expDatePicker></mat-datepicker>
         </mat-form-field>
 
-        <mat-form-field appearance="outline" hideRequiredMarker="true">
-          <mat-label>Passport Issued Country</mat-label>
-          <mat-select formControlName="country" required>
-            <mat-option *ngFor="let option of options" [value]="option.country">
-              {{ option.country }}
-            </mat-option>
-          </mat-select>
-        </mat-form-field>
-
+        <mat-form-field
+        appearance="outline"
+        floatLabel="always"
+        hideRequiredMarker="true"
+      >
+        <mat-label
+          style="display: flex; flex-direction: row; align-items: center"
+        >
+        Passport Issued Country
+        </mat-label>
+        <input
+          type="text"
+          matInput
+          [matAutocomplete]="country"
+          [(ngModel)]="country"
+          (input)="filterOptions($event, 'country')"
+          style="font-size: 14px"
+          [formControlName]="'country'"
+        />
+        <mat-autocomplete #country="matAutocomplete">
+          <mat-option
+            *ngFor="let option of filteredCountry"
+            [value]="option.country"
+            (onSelectionChange)="selectOption(option, 'country')"
+            style="font-size: 14px"
+          >
+            {{ option.country }}
+          </mat-option>
+        </mat-autocomplete>
+      </mat-form-field>
       </div>
     </div>
 
-    <!-- Submit Button -->
     <div class="button-group">
       <button mat-stroked-button (click)="submitTravelers()">
         Submit Travelers

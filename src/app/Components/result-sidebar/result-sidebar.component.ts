@@ -14,6 +14,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { CommonModule } from '@angular/common';
+import { MatDividerModule } from '@angular/material/divider';
 
 @Component({
   selector: 'app-result-sidebar',
@@ -28,6 +29,7 @@ import { CommonModule } from '@angular/common';
     MatSliderModule,
     MatSelectModule,
     ReactiveFormsModule,
+    MatDividerModule
   ],
   templateUrl: './result-sidebar.component.html',
   styleUrl: './result-sidebar.component.scss',

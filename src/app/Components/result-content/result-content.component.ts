@@ -210,7 +210,7 @@ export class ResultContentComponent implements OnInit {
 
       this.flightOptions = this.searchResults;
     } else {
-      console.log('No Flight Results for your Requirements');
+      alert('No Flight Results for your Requirements');
     }
   }
 
@@ -222,18 +222,15 @@ export class ResultContentComponent implements OnInit {
   }
 
   updateFilters(selectedCarriers: string[]) {
-    console.log('Selected carriers:', selectedCarriers);
 
     if (!this.allFlights.length) {
       console.warn('No flights available for filtering.');
       return;
     }
 
-    // 🛠 Reset offerings before filtering to prevent unwanted mutations
     this.sequenceOneOfferings = [];
     this.sequenceTwoOfferings = [];
 
-    // 🟢 If no filters are selected, reset to the original dataset
     if (selectedCarriers.length === 0) {
       this.sequenceOneOfferings = this.allFlights.filter(
         (flight) => flight.sequence === 1
@@ -245,7 +242,6 @@ export class ResultContentComponent implements OnInit {
       return;
     }
 
-    // 🟢 Apply filtering on the full dataset (allFlights)
     const filteredFlights = this.allFlights.filter((offering: any) =>
       offering?.ProductBrandOptions?.some((option: any) =>
         (option?.flightRefs || []).some((flight: any) =>
@@ -270,14 +266,9 @@ export class ResultContentComponent implements OnInit {
     this.cdr.detectChanges();
   }
 
-  trackByFlight(index: number, flight: any): string {
-    return flight.id;
-  }
-
   onFlightSelected(selection: { id: any; productId: any }, sequence: number) {
     if (sequence === 1) {
       this.selectedDeparture = selection;
-      console.log(this.selectedDeparture);
 
       if (
         !this.sequenceTwoOfferings ||
@@ -295,7 +286,6 @@ export class ResultContentComponent implements OnInit {
       }
 
       this.selectedReturn = selection;
-      console.log(this.selectedReturn);
 
       this.makeApiCall(
         this.selectedDeparture.id,
@@ -319,19 +309,20 @@ export class ResultContentComponent implements OnInit {
       returnId,
       returnPid,
     };
-    console.log('data', airpriceData);
     this.loading = true;
     this.airprice.AirPrice(airpriceData).subscribe(
       (results) => {
         this.loading = false;
-        this.cdr.detectChanges(); // Force the UI to update
+        this.cdr.detectChanges();
         if (results) {
           const error = results?.OfferListResponse?.Result?.Error;
           if (error && error.length > 0) {
             const errorMessage =
               error[0]?.Message || 'An unknown error occurred.';
+              //remove this on live
+              this.router.navigate(['/prebooking'], { state: { data: results } });
             alert(`Error: ${errorMessage}`);
-            return;
+            // return;
           }
         }
         this.router.navigate(['/prebooking'], { state: { data: results } });
@@ -339,7 +330,6 @@ export class ResultContentComponent implements OnInit {
       (error) => {
         this.loading = false;
         this.cdr.detectChanges();
-        console.error('Error airprice:', error);
         alert('Failed to airprice. Please try again.');
       }
     );

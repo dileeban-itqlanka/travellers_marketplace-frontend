@@ -9,7 +9,6 @@ import {
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { CommonModule } from '@angular/common';
 import { SharedDataService } from '../../Services/shared/shared-data.service';
@@ -17,6 +16,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { DatePipe } from '@angular/common';
 import { TravelerService } from '../../Services/Traveler/traveler.service';
 import { MatDividerModule } from '@angular/material/divider';
+import { MatInputModule } from '@angular/material/input';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
 
 @Component({
   selector: 'app-traveler-form',
@@ -31,19 +32,27 @@ import { MatDividerModule } from '@angular/material/divider';
     CommonModule,
     MatButtonModule,
     MatDividerModule,
+    MatAutocompleteModule
   ],
   providers: [DatePipe],
   templateUrl: './traveler-form.component.html',
   styleUrls: ['./traveler-form.component.scss'],
 })
 export class TravelerFormComponent implements OnInit {
-  @Output() travelersSubmitted = new EventEmitter<any>(); // EventEmitter to notify the parent
+  @Output() travelersSubmitted = new EventEmitter<any>();
   travelerFormGroup!: FormGroup;
   passengerData: any;
   disableSelect = true;
   minDate: Date | null = null;
   maxDate: Date | null = null;
   expiryDate: Date | undefined;
+  filteredCode: any[] = [];
+  filteredCountry: any[] = [];
+  selectedCountry: string | null = null;
+  selectedCode: string | null = null;
+  code: string | null = null;
+  country: string | null = null;
+
   options = [
     { country: 'Afghanistan', code: '+93' },
     { country: 'Albania', code: '+355' },
@@ -249,16 +258,13 @@ export class TravelerFormComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // Retrieve passenger data from the shared service
     this.passengerData = this.sharedDataService.getPassengerData();
     console.log('Retrieved Passenger Data:', this.passengerData);
 
-    // Initialize the form group
     this.travelerFormGroup = this.fb.group({
       travelers: this.fb.array([]),
     });
 
-    // Add travelers based on passenger data
     if (this.passengerData) {
       this.createFormsFromPassengerData(this.passengerData);
     }
@@ -269,7 +275,6 @@ export class TravelerFormComponent implements OnInit {
     this.expiryDate = maxExpireDate;
   }
 
-  // Getter for the travelers FormArray
   get travelers(): FormArray {
     return this.travelerFormGroup.get('travelers') as FormArray;
   }
@@ -280,40 +285,40 @@ export class TravelerFormComponent implements OnInit {
   } {
     const today = new Date();
     switch (passengerType) {
-      case 'ADT': // Adults (12 years and older)
+      case 'ADT':
         return {
           min: new Date(
             today.getFullYear() - 120,
             today.getMonth(),
             today.getDate()
-          ), // Max age 120
+          ),
           max: new Date(
             today.getFullYear() - 12,
             today.getMonth(),
             today.getDate()
-          ), // Min age 12
+          ),
         };
-      case 'CNN': // Children (2–11 years)
+      case 'CNN':
         return {
           min: new Date(
             today.getFullYear() - 11,
             today.getMonth(),
             today.getDate()
-          ), // Max age 11
+          ),
           max: new Date(
             today.getFullYear() - 2,
             today.getMonth(),
             today.getDate()
-          ), // Min age 2
+          ),
         };
-      case 'INF': // Infants (under 2 years)
+      case 'INF':
         return {
           min: new Date(
             today.getFullYear() - 2,
             today.getMonth(),
             today.getDate()
-          ), // Max age 2
-          max: today, // Current date
+          ),
+          max: today,
         };
       default:
         return {
@@ -321,12 +326,12 @@ export class TravelerFormComponent implements OnInit {
             today.getFullYear() - 120,
             today.getMonth(),
             today.getDate()
-          ), // Max age 120
+          ),
           max: new Date(
             today.getFullYear() - 12,
             today.getMonth(),
             today.getDate()
-          ), // Min age 12
+          ),
         };
     }
   }
@@ -337,27 +342,24 @@ export class TravelerFormComponent implements OnInit {
     this.maxDate = range.max;
   }
 
-  // Create forms based on passenger data
   createFormsFromPassengerData(data: {
     adult: number;
     child: number;
     infant: number;
     student: number;
   }): void {
-    this.addPassengers('ADT', data.adult); // Adults
-    this.addPassengers('CNN', data.child); // Children
-    this.addPassengers('INF', data.infant); // Infants
-    this.addPassengers('STU', data.student); // Students
+    this.addPassengers('ADT', data.adult);
+    this.addPassengers('CNN', data.child);
+    this.addPassengers('INF', data.infant);
+    this.addPassengers('STU', data.student);
   }
 
-  // Method to add travelers based on count
   addPassengers(passengerTypeCode: string, count: number): void {
     for (let i = 0; i < count; i++) {
       this.addTraveler(passengerTypeCode);
     }
   }
 
-  // Method to add a single traveler to the FormArray
   addTraveler(passengerTypeCode: string): void {
     const travelerForm = this.fb.group({
       passengerTypeCode: [
@@ -370,13 +372,13 @@ export class TravelerFormComponent implements OnInit {
       birthDate: [null, Validators.required],
       phoneNumber: [
         '',
-        [Validators.required, Validators.pattern('^[0-9]{10}$')], // Validates 10-digit phone number
+        [Validators.required, Validators.pattern('^[0-9]{10}$')],
       ],
       email: ['', [Validators.email]],
       docNumber: ['', Validators.required],
       docType: ['', Validators.required],
       expireDate: [null, Validators.required],
-      minDate: [null as Date | null], // Define minDate as Date | null
+      minDate: [null as Date | null],
       maxDate: [null as Date | null],
     });
     const range = this.getDateRangeForPassengerType(passengerTypeCode);
@@ -390,31 +392,41 @@ export class TravelerFormComponent implements OnInit {
     if (this.travelerFormGroup.valid) {
       console.log(
         'Submitted Travelers:',
-        this.travelerFormGroup.value.travelers
+        this.travelerFormGroup.value
       );
 
-      // Emit the form data to the parent component
       this.travelersSubmitted.emit(this.travelerFormGroup.value);
     } else {
       console.error('Form is invalid.');
     }
   }
 
-  // Method to submit the form
-  // submitTravelers(): void {
-  //   if (this.travelerFormGroup.valid) {
-  //     console.log('Submitted Travelers:', this.travelerFormGroup.value);
-  //     this.travelService.AddTraveler(this.travelerFormGroup.value).subscribe(
-  //       (results) => {
-  //         console.log('Submitted Travelers:', results);
-  //       },
-  //       (error) => {
-  //         console.error('Error Submitted:', error);
-  //         alert('Failed to Submit. Please try again.');
-  //       }
-  //     );
-  //   } else {
-  //     console.error('Form is invalid.');
-  //   }
-  // }
+  selectOption(option: any, type: string): void {
+    if (type === 'code') {
+      this.code = option.code;
+    }else if ( type === 'country')
+    {
+      this.country = option.country;
+    }
+  }
+
+  filterOptions(event: Event, type: string): void {
+    const input = event.target as HTMLInputElement;
+
+    if (input && input.value && type === 'code') {
+      this.filteredCode = this.options.filter(
+        (option: any) =>
+          option.country.toLowerCase().includes(input.value.toLowerCase()) ||
+          option.code.toLowerCase().includes(input.value.toLowerCase())
+      );
+    }
+    else if (input && input.value && type === 'country') {
+      this.filteredCountry = this.options.filter(
+        (option: any) => option.country.toLowerCase().includes(input.value.toLowerCase()))
+    }
+  }
+
+
+
+
 }

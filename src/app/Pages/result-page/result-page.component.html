@@ -10,14 +10,14 @@
               <div class="single-column">
                 <div class="header">Dept</div>
                 <div class="departure">
-                  {{ payload?.onewaydeparture || payload?.returndeparture }}
+                  {{ (payload?.onewaydeparture || payload?.returndeparture) | uppercase }}
                 </div>
               </div>
               <span class="material-symbols-outlined"> arrow_right_alt </span>
               <div class="single-column">
                 <div class="header">Arr</div>
                 <div class="destination">
-                  {{ payload.onewaydestination || payload.returndestination }}
+                  {{ (payload?.onewaydestination || payload?.returndestination) | uppercase }}
                 </div>
               </div>
             </div>

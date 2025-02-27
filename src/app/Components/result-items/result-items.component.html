@@ -375,11 +375,10 @@
                       ]?.Product[0]?.productRef?.FlightSegment; let index = index"
                       class="segment-details"
                     >
-                      <h3>Segment {{ index + 1 }}</h3>
-                      <ul>
-                        <li>
-                          <strong>Type:</strong> {{ segmentdetail["@type"] }}
-                        </li>
+                      <div class="tariff-header">
+                        <h2 style="font-size: 22px;">Segment {{ index + 1 }}</h2>
+                      </div>
+                      <ul style="list-style-type: none; padding: 0px;">
                         <li>
                           <strong>Sequence:</strong>
                           {{ segmentdetail.sequence }}
@@ -408,7 +407,7 @@
                       <div class="tariff-header">
                         <h2 style="font-size: 22px;">Passenger Flight Details</h2>
                       </div>
-                      <ul>
+                      <ul style="list-style-type: none; padding: 0px;">
                         <li>
                           <strong>Passenger Quantity:</strong>
                           {{ passengerFlight.passengerQuantity }}
@@ -428,7 +427,7 @@
                         <div class="tariff-header">
                           <h2>Flight Product Details</h2>
                         </div>
-                        <ul>
+                        <ul style="list-style-type: none; padding: 0px;">
                           <li>
                             <strong>Class of Service:</strong>
                             {{ flightProduct.classOfService }}
@@ -450,7 +449,7 @@
                       <h3>
                         Price Breakdown {{ pricedetail.requestedPassengerType }}
                       </h3>
-                      <ul>
+                      <ul style="list-style-type: none; padding: 0px;">
                         <li>
                           <strong>Total Fare</strong>
                           {{ pricedetail.Amount.CurrencyCode.value }}

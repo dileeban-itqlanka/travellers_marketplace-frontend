@@ -139,23 +139,6 @@
                       LKR
                     </p>
 
-                    <!-- <ul class="list-group">
-                      <li class="list-group-item">
-                        <i class="fas fa-money-bill icon text-success"></i> LK
-                        Tax: {{priceResponse.OfferID[0].Price[0]
-                          .TotalPrice + priceResponse.OfferID[0].Price[0]
-                          .TotalFees}} LKR
-                      </li>
-                      <li class="list-group-item">
-                        <i class="fas fa-money-bill icon text-success"></i> ZR
-                        Tax: 413 LKR
-                      </li>
-                      <li class="list-group-item">
-                        <i class="fas fa-money-bill icon text-success"></i> YQ
-                        Tax: 15,163 LKR
-                      </li>
-                    </ul> -->
-
                     <h5 class="section-title">🛄 Baggage Allowance</h5>
                     <ul
                       class="list-group"
@@ -177,15 +160,6 @@
                         ({{ baggage.Text }})
                       </li>
                     </ul>
-                    <!-- <p class="mt-2" style="font-size: 10px">
-                      <a
-                        href="http://VIEWTRIP.TRAVELPORT.COM/BAGGAGEPOLICY/FZ"
-                        target="_blank"
-                        class="text-primary"
-                        ><i class="fas fa-info-circle"></i> View Baggage
-                        Policy</a
-                      >
-                    </p> -->
 
                     <h5 class="section-title">📜 Fare Rules & Restrictions</h5>
                     <ul
@@ -219,10 +193,10 @@
 
                     <ng-container *ngFor="let fare of faredetail.FlightProduct">
                       <ng-container
-                        *ngFor="let segemntdetail of fare.segmentSequence"
+                        *ngFor="let segemntdetail of fare.segmentSequence; let i = index"
                       >
-                        <h5 class="section-title">🛫 Segment 1</h5>
-                        <ul class="list-group">
+                      <h5 class="section-title">🛫 Segment {{ i + 1 }}</h5>
+                      <ul class="list-group">
                           <li class="list-group-item">
                             <i class="fas fa-chair icon text-primary"></i> Class
                             of Service:
@@ -358,6 +332,11 @@
         <app-traveler-form
           (travelersSubmitted)="onTravelersSubmitted($event)"
         ></app-traveler-form>
+      </mat-tab>
+      <mat-tab label="Booking">
+        <div class="booking-container">
+          
+        </div>
       </mat-tab>
     </mat-tab-group>
   </div>

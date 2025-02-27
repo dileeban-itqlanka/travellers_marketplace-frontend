@@ -10,6 +10,7 @@ import {
   FormGroup,
   FormArray,
 } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import {
   StepperOrientation,
@@ -67,9 +68,9 @@ export class PreBookingComponent implements OnInit {
   restrictions: string = '';
   private _formBuilder = inject(FormBuilder);
   travelerFormGroup: FormGroup;
-  maxTravelers = 3; // Maximum number of travelers allowed
-  @ViewChild('stepper') stepper!: MatStepper; // Reference to the stepper
-  selectedTabIndex = 0; // Controls active tab index
+  maxTravelers = 3;
+  @ViewChild('stepper') stepper!: MatStepper;
+  selectedTabIndex = 0;
 
   firstFormGroup = this._formBuilder.group({
     firstCtrl: ['', Validators.required],
@@ -81,51 +82,15 @@ export class PreBookingComponent implements OnInit {
     thirdCtrl: ['', Validators.required],
   });
   stepperOrientation: Observable<StepperOrientation>;
-  stepperDisabled = true; // Initially disabled
-
-  // offer = {
-  //   transactionId: "4a6beb6b-64ac-4236-a2b2-0a454afd8041:p",
-  //   price: {
-  //     base: 590800,
-  //     taxes: 33771,
-  //     total: 624571,
-  //     currency: "LKR"
-  //   },
-  //   flights: [
-  //     {
-  //       carrier: "SriLankan Airlines",
-  //       flightNumber: "UL 151",
-  //       departure: { location: "CMB", date: "2025-03-10", time: "02:50" },
-  //       arrival: { location: "KHI", date: "2025-03-10", time: "05:45" },
-  //       duration: "3h 25m",
-  //       equipment: "A320",
-  //     },
-  //     {
-  //       carrier: "flydubai",
-  //       flightNumber: "FZ 330",
-  //       departure: { location: "KHI", date: "2025-03-10", time: "23:45" },
-  //       arrival: { location: "DXB", date: "2025-03-11", time: "01:10" },
-  //       duration: "2h 25m",
-  //       equipment: "7M8",
-  //     }
-  //   ],
-  //   baggage: [
-  //     { type: "Checked Bag", allowance: "30kg" },
-  //     { type: "Carry-On", allowance: "7kg" }
-  //   ],
-  //   restrictions: [
-  //     "Valid on UL only",
-  //     "Change fee may apply",
-  //     "No changes/refunds within 24hrs"
-  //   ]
-  // };
+  stepperDisabled = true;
 
   constructor(
     private workbenchService: WorkbenchService,
     private fb: FormBuilder,
     private travelService: TravelerService,
     private bookingService: BookingService,
-    private router: Router
+    private router: Router,
+    private http: HttpClient
   ) {
     const breakpointObserver = inject(BreakpointObserver);
 
@@ -164,7 +129,11 @@ export class PreBookingComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.priceResponse = history.state.data.OfferListResponse;
+    this.http.get('../../../assets/DATA/test.json').subscribe((data: any) => {
+      this.priceResponse = data.OfferListResponse;
+      console.log(this.priceResponse)
+    });
+    // this.priceResponse = history.state.data.OfferListResponse;
     this.identifierValue = this.priceResponse.Identifier.value;
     if (
       this.priceResponse?.OfferID?.[0]?.TermsAndConditionsFullAir?.[0]
@@ -183,9 +152,8 @@ export class PreBookingComponent implements OnInit {
         console.log('Session started:', results);
         this.workbenchId =
           results.ReservationResponse?.Reservation?.Identifier?.value;
-          this.selectedTabIndex++; // Move to the next tab
+          this.selectedTabIndex++;
           console.log('workbenchid', this.workbenchId);
-        // this.addOffer(results.id);
       },
       (error) => {
         console.error('Error starting session:', error);
@@ -193,18 +161,6 @@ export class PreBookingComponent implements OnInit {
       }
     );
   }
-
-  // addOffer(workbenchId: any) {
-  //   this.workbenchService.AddOffer(workbenchId, this.priceResponse).subscribe(
-  //     (results) => {
-  //       this.selectedTabIndex++; // Move to the next tab
-  //     },
-  //     (error) => {
-  //       console.error('Error adding offer:', error);
-  //       alert('Failed to add offer. Please try again.');
-  //     }
-  //   );
-  // }
 
   getAirlineLogoUrl(iataCode: string, operatingCarrier: string): string {
     if (operatingCarrier === 'FITS AVIATION  PVT  LTD' || iataCode === '8D') {
@@ -226,22 +182,19 @@ export class PreBookingComponent implements OnInit {
       .replace('H', ' Hours ')
       .replace('M', ' Minutes');
   }
-  // Getter for the travelers FormArray
   get travelers(): FormArray {
     return this.travelerFormGroup.get('travelers') as FormArray;
   }
 
   onTravelersSubmitted(travelersData: any): void {
     console.log('Received Travelers Data:', travelersData);
-
-    // Call the service function to submit the data to the backend
-    this.travelService.AddTraveler(travelersData, this.workbenchId).subscribe(
+    this.travelService.AddTraveler(travelersData, "496a40e6-e1a7-4bfc-9d9a-04d8e2690520").subscribe(
       (results) => {
         console.log('Travelers submitted successfully:', results);
         this.bookingService.Commit().subscribe(
           (results) => {
             console.log('commit response', results);
-            this.stepper.next();
+            this.selectedTabIndex++;
           },
           (error) => {
             console.error('Error submitting travelers:', error);
