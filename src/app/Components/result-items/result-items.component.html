@@ -148,10 +148,17 @@
                             <ng-template #noValue></ng-template>
                           </div>
                           <div class="arrow-panel" (click)="togglePanel(i, j)">
-                            <span class="material-symbols-outlined"
-                              >arrow_drop_down</span
+                            <span
+                              class="material-symbols-outlined"
+                              [ngClass]="{
+                                'arrow-drop-up': panelState[i] && panelState[i][j],
+                                'arrow-drop-down': !(panelState[i] && panelState[i][j])
+                              }"
                             >
+                              arrow_drop_down
+                            </span>
                           </div>
+
                         </div>
                       </div>
                     </div>

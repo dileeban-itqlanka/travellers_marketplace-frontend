@@ -35,14 +35,14 @@
                     flight_takeoff
                   </span>
                   <span style="margin-left: 10px">{{
-                    payload.departureDate
+                    payload?.departureDate
                   }}</span>
                 </div>
               </div>
             </div>
             <div
               class="date-container single-row"
-              *ngIf="payload.returnreturnDate"
+              *ngIf="payload?.returnreturnDate"
             >
               <div class="single-column">
                 <div class="header">Return Date</div>
@@ -55,7 +55,7 @@
                 >
                   <span class="material-symbols-outlined"> flight_land </span>
                   <span style="margin-left: 10px">{{
-                    payload.returnDate
+                    payload?.returnDate
                   }}</span>
                 </div>
               </div>

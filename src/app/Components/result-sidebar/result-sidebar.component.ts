@@ -1,10 +1,8 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
   inject,
   Input,
-  Output,
 } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -15,6 +13,7 @@ import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { CommonModule } from '@angular/common';
 import { MatDividerModule } from '@angular/material/divider';
+import { FilterService } from '../../Services/Filter/filter.service';
 
 @Component({
   selector: 'app-result-sidebar',
@@ -39,39 +38,23 @@ export class ResultSidebarComponent {
   @Input() carriers: any[] = [];
   @Input() stops: number[] = [];
   @Input() departureTimes: string[] = [];
-  private readonly _formBuilder = inject(FormBuilder);
-  @Output() filtersChanged = new EventEmitter<any[]>();
+  private readonly filterService = inject(FilterService); // Inject FilterService
   selectedCarriers: string[] = [];
 
   onCarrierChange(carrier: string, event: Event) {
     const inputElement = event.target as HTMLInputElement;
-
-    if (inputElement) {
-      if (inputElement.checked) {
-        this.selectedCarriers.push(carrier);
-        console.log('airline', carrier);
-      } else {
-        this.selectedCarriers = this.selectedCarriers.filter(
-          (c) => c !== carrier
-        );
-      }
-
-      this.filtersChanged.emit(this.selectedCarriers);
+    if (inputElement.checked) {
+      this.selectedCarriers.push(carrier);
+    } else {
+      this.selectedCarriers = this.selectedCarriers.filter(c => c !== carrier);
     }
+    this.filterService.filterFlights(this.selectedCarriers);
   }
-
-  getAirlineLogoUrl(iataCode: string): string {
-    if (iataCode === '8D' || iataCode === 'FITS AVIATION  PVT  LTD') {
+  getAirlineLogoUrl(iataCode: string, operatingCarrier: string): string {
+    if (operatingCarrier === 'FITS AVIATION  PVT  LTD' || iataCode === '8D') {
       return '../../../assets/Fitsair_logo.png';
     } else if (iataCode === 'XY') {
       return '../../../assets/flynaas.png';
-    } else if (iataCode === 'SRILANKAN AIRLINES') {
-      const baseUrl = 'https://images.daisycon.io/airline/';
-      const width = 400;
-      const height = 250;
-      const color = 'ffffff';
-
-      return `${baseUrl}?width=${width}&height=${height}&color=${color}&iata=UL`;
     } else {
       const baseUrl = 'https://images.daisycon.io/airline/';
       const width = 400;
@@ -81,4 +64,5 @@ export class ResultSidebarComponent {
       return `${baseUrl}?width=${width}&height=${height}&color=${color}&iata=${iataCode}`;
     }
   }
+
 }

@@ -536,3 +536,16 @@
   display: none;
 }
 }
+
+
+.arrow-panel .material-symbols-outlined {
+  transition: transform 0.3s ease-in-out; /* Smooth transition for rotation */
+}
+
+.arrow-drop-up {
+  transform: rotate(180deg); /* Rotate the arrow 180 degrees to point up */
+}
+
+.arrow-drop-down {
+  transform: rotate(0deg); /* Keep the arrow pointing down */
+}

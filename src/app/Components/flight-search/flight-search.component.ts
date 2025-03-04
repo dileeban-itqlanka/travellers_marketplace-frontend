@@ -103,6 +103,7 @@ export class FlightSearchComponent implements OnInit {
     this.initializeForms();
     this.minDate = new Date();
 
+    //test end
     this.http
       .get<{ name: string; code: string }[]>(
         '../../../assets/DATA/airports.json'
@@ -198,7 +199,7 @@ export class FlightSearchComponent implements OnInit {
   onSubmitOneWay(): void {
     if (this.oneWayForm.invalid) {
       alert('Please fill in all required fields before submitting.');
-      this.oneWayForm.markAllAsTouched(); // Highlight errors
+      this.oneWayForm.markAllAsTouched();
       return;
     }
 
@@ -214,7 +215,7 @@ export class FlightSearchComponent implements OnInit {
       this.oneWayForm
         .get('onewaydestination')
         ?.setErrors({ sameAsDeparture: true });
-      return; // Prevent submission
+      return;
     }
     this.loading = true;
 
@@ -239,7 +240,7 @@ export class FlightSearchComponent implements OnInit {
           results: results,
           formattedData: formattedData,
         });
-
+        console.log('data', formattedData);
         if (this.router.url !== '/result') {
           this.router.navigate(['/result'], {
             state: { data: results, formattedData: formattedData },

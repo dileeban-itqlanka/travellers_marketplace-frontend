@@ -5,6 +5,7 @@ import {
   ChangeDetectorRef,
   OnInit,
   ViewChild,
+  inject,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatDividerModule } from '@angular/material/divider';
@@ -16,7 +17,7 @@ import {
 } from '@angular/material/expansion';
 import { MatDialog } from '@angular/material/dialog';
 import { ResultItemsComponent } from '../result-items/result-items.component';
-import { Observable } from 'rxjs/internal/Observable';
+import { Observable } from 'rxjs'; // Corrected import
 import { HttpClient } from '@angular/common/http';
 import { ResultSidebarComponent } from '../result-sidebar/result-sidebar.component';
 import { MatTabGroup, MatTabsModule } from '@angular/material/tabs';
@@ -24,6 +25,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
 import { PriceService } from '../../Services/Price/price.service';
 import { LoaderComponent } from '../loader/loader.component';
+import { FilterService } from '../../Services/Filter/filter.service';
 
 @Component({
   selector: 'app-result-content',
@@ -34,7 +36,7 @@ import { LoaderComponent } from '../loader/loader.component';
       useValue: { displayDefaultIndicatorType: false },
     },
   ],
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Default, // Ensure this is set
   imports: [
     ResultItemsComponent,
     CommonModule,
@@ -69,6 +71,7 @@ export class ResultContentComponent implements OnInit {
   carriers: any = [];
   filteredData: any[] = []; // Data to be filtered based on selected carriers
   selectedTabIndex = 0; // Controls active tab index
+  private readonly filterService = inject(FilterService); // Inject FilterService
 
   constructor(
     public dialog: MatDialog,
@@ -207,6 +210,7 @@ export class ResultContentComponent implements OnInit {
         ...(this.sequenceOneOfferings || []),
         ...(this.sequenceTwoOfferings || []),
       ];
+      this.filterService.setFlights(this.sequenceOneOfferings, this.sequenceTwoOfferings);  // Save original flights in FilterService
 
       this.flightOptions = this.searchResults;
     } else {
@@ -221,50 +225,42 @@ export class ResultContentComponent implements OnInit {
     );
   }
 
-  updateFilters(selectedCarriers: string[]) {
 
+  updateFilters(selectedCarriers: string[]) {
     if (!this.allFlights.length) {
       console.warn('No flights available for filtering.');
       return;
     }
 
-    this.sequenceOneOfferings = [];
-    this.sequenceTwoOfferings = [];
+    let filteredFlights;
 
     if (selectedCarriers.length === 0) {
-      this.sequenceOneOfferings = this.allFlights.filter(
-        (flight) => flight.sequence === 1
-      );
-      this.sequenceTwoOfferings = this.allFlights.filter(
-        (flight) => flight.sequence === 2
-      );
-      this.cdr.detectChanges(); // Force UI update
-      return;
-    }
-
-    const filteredFlights = this.allFlights.filter((offering: any) =>
-      offering?.ProductBrandOptions?.some((option: any) =>
-        (option?.flightRefs || []).some((flight: any) =>
-          selectedCarriers.includes(
-            flight?.operatingCarrierName || flight?.carrier
+      // Reset to all flights if no filter is applied
+      filteredFlights = this.allFlights;
+    } else {
+      // Apply filtering logic
+      filteredFlights = this.allFlights.filter((offering: any) =>
+        offering?.ProductBrandOptions?.some((option: any) =>
+          (option?.flightRefs || []).some((flight: any) =>
+            selectedCarriers.includes(flight?.operatingCarrierName || flight?.carrier)
           )
         )
-      )
-    );
+      );
+    }
 
-    this.sequenceOneOfferings = filteredFlights.filter(
-      (flight) => flight.sequence === 1
-    );
-    this.sequenceTwoOfferings = filteredFlights.filter(
-      (flight) => flight.sequence === 2
-    );
+    // Update the sequences with new references
+    this.sequenceOneOfferings = [...filteredFlights.filter(flight => flight.sequence === 1)];
+    this.sequenceTwoOfferings = [...filteredFlights.filter(flight => flight.sequence === 2)];
+
+    // Trigger change detection
+    console.log('Triggering change detection...');
+    this.cdr.markForCheck();
+    this.cdr.detectChanges();
 
     console.log('Filtered Departure Flights:', this.sequenceOneOfferings);
     console.log('Filtered Return Flights:', this.sequenceTwoOfferings);
-
-    this.cdr.markForCheck();
-    this.cdr.detectChanges();
   }
+
 
   onFlightSelected(selection: { id: any; productId: any }, sequence: number) {
     if (sequence === 1) {

@@ -23,6 +23,7 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { PriceService } from '../../Services/Price/price.service';
 import { Route, Router } from '@angular/router';
 import { LoaderComponent } from '../loader/loader.component';
+import { FilterService } from '../../Services/Filter/filter.service'; // Import FilterService
 
 interface FlightDetail {
   carrier: string;
@@ -69,6 +70,7 @@ interface ProductAir {
 @Component({
   selector: 'app-result-items',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Default, // Ensure this is not OnPush
   imports: [
     MatButtonModule,
     MatDividerModule,
@@ -105,13 +107,16 @@ export class ResultItemsComponent {
   profitType: string = 'Rate';
   Percentage: number = 1.1;
   Rate: number = 1000;
+  @Input() carriers: string[] = [];  // Accept carriers from the parent component
+  @Output() filtersChanged = new EventEmitter<any>();  // To emit filter changes
 
   constructor(
     public dialog: MatDialog,
     private cdr: ChangeDetectorRef,
     private airprice: PriceService,
     private router: Router,
-    private ngZone: NgZone
+    private ngZone: NgZone,
+    private filterService: FilterService
   ) {}
 
   ngOnInit(): void {
@@ -124,6 +129,11 @@ export class ResultItemsComponent {
       this.flightOptions.CatalogProductOfferings.CatalogProductOffering.map(
         (offering: any) => offering.ProductBrandOptions.map(() => 0)
       );
+
+      // this.filterService.getFilteredFlights().subscribe((filteredFlights: any) => {
+      //   this.filteredData = filteredFlights; // Update filteredData whenever it changes
+      //   this.cdr.detectChanges(); // Trigger change detection to update the UI
+      // });
   }
 
   closePanel(panel: MatExpansionPanel, event: MouseEvent): void {
@@ -135,19 +145,6 @@ export class ResultItemsComponent {
     this.panelState[cardIndex] = this.panelState[cardIndex] || [];
     this.panelState[cardIndex][panelIndex] =
       !this.panelState[cardIndex][panelIndex];
-  }
-
-  toggleBreakdownPanel(cardIndex: number, panelIndex: number): void {
-    this.farebreakdownState[cardIndex] =
-      this.farebreakdownState[cardIndex] || [];
-    this.farebreakdownState[cardIndex][panelIndex] =
-      !this.farebreakdownState[cardIndex][panelIndex];
-  }
-
-  toggleTariffPanel(cardIndex: number, panelIndex: number): void {
-    this.tariffPanelState[cardIndex] = this.tariffPanelState[cardIndex] || [];
-    this.tariffPanelState[cardIndex][panelIndex] =
-      !this.tariffPanelState[cardIndex][panelIndex];
   }
 
   openBaggageConditionsDialog(baggageDetails: any): void {
