@@ -1,0 +1,81 @@
+<aside>
+  <div class="toggle">
+    <div class="close" id="close-btn">
+      <span class="material-icons-sharp"> close </span>
+    </div>
+  </div>
+
+  <div class="sidebar">
+    <a [class.active]="selectedItem === 0" (click)="selectItem(0)">
+      <span class="material-symbols-outlined">
+        dashboard
+        </span>
+      <h3>Dashboard</h3>
+    </a>
+
+    <a [class.active]="selectedItem === 1" (click)="selectItem(1)">
+      <span class="material-symbols-outlined">
+        person
+        </span>
+      <h3>Customer</h3>
+    </a>
+
+    <a [class.active]="selectedItem === 2" (click)="selectItem(2)">
+      <span class="material-symbols-outlined">
+        receipt_long
+        </span>
+      <h3>Bookings</h3>
+    </a>
+
+    <a [class.active]="selectedItem === 3" (click)="selectItem(3)">
+      <span class="material-symbols-outlined">
+        attach_money
+        </span>
+      <h3>Cash</h3>
+    </a>
+
+    <!-- <a [class.active]="selectedItem === 5" (click)="selectItem(5)">
+      <span class="material-icons-sharp"> discount </span>
+      <h3>Promotions</h3>
+    </a> -->
+
+    <!-- <a [class.active]="selectedItem === 4" (click)="selectItem(4)">
+      <span class="material-symbols-outlined">
+        analytics
+        </span>
+      <h3>Insights</h3>
+    </a> -->
+
+    <a [class.active]="selectedItem === 5" (click)="selectItem(5)">
+      <span class="material-symbols-outlined">
+        storefront
+        </span>
+      <h3>Company Profile</h3>
+    </a>
+
+    <a (click)="toggleDropdown()">
+      <span class="material-symbols-outlined">
+        account_tree
+        </span>
+      <h3>Master Data</h3>
+    </a>
+    <div class="dropdown-content" *ngIf="isDropdownOpen">
+      <a [class.active]="selectedItem === 6" (click)="selectItem(6)">
+        <span class="material-symbols-outlined">
+          sell
+          </span><h3>Mark Up</h3></a
+      >
+      <a [class.active]="selectedItem === 7" (click)="selectItem(7)">
+        <span class="material-symbols-outlined">
+          account_balance_wallet
+          </span><h3>Promotions</h3></a
+      >
+      <a [class.active]="selectedItem === 8" (click)="selectItem(8)">
+        <span class="material-symbols-outlined">
+          outdoor_garden
+          </span><h3>Limitations</h3></a>
+    </div>
+
+
+  </div>
+</aside>

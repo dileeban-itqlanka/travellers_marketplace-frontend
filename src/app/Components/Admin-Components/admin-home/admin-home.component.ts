@@ -3,20 +3,20 @@ import { MatTableModule } from '@angular/material/table'; // Import the MatTable
 import { MatButtonModule } from '@angular/material/button'; // Optional: For buttons
 import { MatIconModule } from '@angular/material/icon'; // Optional: For icons
 import { Chart } from 'chart.js/auto'; // Import from 'chart.js/auto' to avoid common configuration issues
+import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'app-admin',
+  selector: 'app-admin-home',
   standalone: true,
-  imports: [MatTableModule,MatButtonModule,MatIconModule],
-  templateUrl: './admin.component.html',
-  styleUrl: './admin.component.scss'
+  imports: [MatTableModule,MatButtonModule,MatIconModule,CommonModule],
+  templateUrl: './admin-home.component.html',
+  styleUrl: './admin-home.component.scss'
 })
-export class AdminComponent implements OnInit {
+export class AdminHomeComponent implements OnInit{
   frequentFlightsData = [30, 45, 25];
   siteActivityData = [60, 20, 40];
   bookingActivityData = [15, 55, 30];
   labels = ['Jan', 'Feb', 'Mar'];
-
   // Table data
   displayedColumns: string[] = ['ticketNumber', 'passengerName', 'destination', 'date', 'status'];
   bookings = [
@@ -24,10 +24,7 @@ export class AdminComponent implements OnInit {
     { ticketNumber: 'T002', passengerName: 'Jane Smith', destination: 'London', date: '2025-01-07', status: 'Pending' },
     { ticketNumber: 'T003', passengerName: 'Mark Taylor', destination: 'Paris', date: '2025-01-08', status: 'Cancelled' }
   ];
-
-  constructor() {}
-
-  ngOnInit(): void {
+ ngOnInit(): void {
     this.renderChart('frequentFlightsChart', this.frequentFlightsData, 'Frequent Flights');
     this.renderChart('siteActivityChart', this.siteActivityData, 'Site Activity');
     this.renderChart('bookingActivityChart', this.bookingActivityData, 'Booking Activity');

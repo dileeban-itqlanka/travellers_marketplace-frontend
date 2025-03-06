@@ -1,0 +1,90 @@
+<div class="booking-component" fxLayout="column">
+  <div class="booking-content">
+    <div class="filters">
+      <form>
+        <mat-form-field appearance="outline" style="margin-right: 10px;">
+          <mat-label>Origin</mat-label>
+          <mat-select formControlName="origin">
+            <mat-option *ngFor="let origin of origins" [value]="origin">{{ origin }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" style="margin-right: 10px;">
+          <mat-label>Destination</mat-label>
+          <mat-select formControlName="destination">
+            <mat-option *ngFor="let destination of destinations" [value]="destination">{{ destination }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" style="margin-right: 10px;">
+          <mat-label>Trip Type</mat-label>
+          <mat-select formControlName="tripType">
+            <mat-option value="one-way">One-Way</mat-option>
+            <mat-option value="round-trip">Round-Trip</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <button mat-button color="primary" (click)="applyFilters()">Apply Filters</button>
+        <button mat-button color="warn" (click)="resetFilters()">Reset</button>
+      </form>
+    </div>
+
+    <div class="mat-elevation-z8">
+      <table mat-table [dataSource]="dataSource" matSort>
+
+        <!-- ID Column -->
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
+          <td mat-cell *matCellDef="let row">{{ row.id }}</td>
+        </ng-container>
+
+        <!-- Trip Type Column -->
+        <ng-container matColumnDef="tripType">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Trip Type</th>
+          <td mat-cell *matCellDef="let row">{{ row.tripType | titlecase }}</td>
+        </ng-container>
+
+        <!-- Origin Column -->
+        <ng-container matColumnDef="origin">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Origin</th>
+          <td mat-cell *matCellDef="let row">{{ row.origin }}</td>
+        </ng-container>
+
+        <!-- Destination Column -->
+        <ng-container matColumnDef="destination">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Destination</th>
+          <td mat-cell *matCellDef="let row">{{ row.destination }}</td>
+        </ng-container>
+
+        <!-- Passengers Column -->
+        <ng-container matColumnDef="passengers">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Passengers</th>
+          <td mat-cell *matCellDef="let row">{{ row.passengers }}</td>
+        </ng-container>
+
+        <!-- PNR Column -->
+        <ng-container matColumnDef="pnr">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>PNR</th>
+          <td mat-cell *matCellDef="let row">{{ row.pnr }}</td>
+        </ng-container>
+
+        <!-- Amount Column -->
+        <ng-container matColumnDef="amount">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Amount</th>
+          <td mat-cell *matCellDef="let row">{{ row.amount | currency }}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell" colspan="7">
+            No booking data available.
+          </td>
+        </tr>
+      </table>
+
+      <mat-paginator [pageSize]="5" [pageSizeOptions]="[5, 10, 25, 100]" aria-label="Select page of bookings"></mat-paginator>
+    </div>
+  </div>
+</div>
