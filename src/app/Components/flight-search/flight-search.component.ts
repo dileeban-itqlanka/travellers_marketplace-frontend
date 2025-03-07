@@ -241,6 +241,8 @@ export class FlightSearchComponent implements OnInit {
           formattedData: formattedData,
         });
         console.log('data', formattedData);
+        console.log('data results', results);
+
         if (this.router.url !== '/result') {
           this.router.navigate(['/result'], {
             state: { data: results, formattedData: formattedData },

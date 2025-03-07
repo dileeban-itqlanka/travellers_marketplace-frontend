@@ -47,6 +47,7 @@ export class ResultPageComponent implements OnInit {
       if (data) {
         this.payload = data.formattedData;
         this.searchResults = data.results;
+        console.log("searchresults", this.searchResults);
         this.refreshResultPage();
         this.cdr.detectChanges(); // Refresh UI
       } else {

@@ -210,9 +210,12 @@ export class ResultContentComponent implements OnInit {
         ...(this.sequenceOneOfferings || []),
         ...(this.sequenceTwoOfferings || []),
       ];
-      this.filterService.setFlights(this.sequenceOneOfferings, this.sequenceTwoOfferings);  // Save original flights in FilterService
 
       this.flightOptions = this.searchResults;
+      console.log('Final data after processing:', this.flightOptions);
+      console.log('Sequence 1 Offerings:', this.sequenceOneOfferings);
+      console.log('Sequence 2 Offerings:', this.sequenceTwoOfferings);
+      // this.filterService.setFlights(this.sequenceOneOfferings, this.sequenceTwoOfferings);  // Save original flights in FilterService
     } else {
       alert('No Flight Results for your Requirements');
     }

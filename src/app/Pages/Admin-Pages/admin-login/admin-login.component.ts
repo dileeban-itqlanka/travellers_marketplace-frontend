@@ -9,11 +9,12 @@ import { Router } from '@angular/router';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-admin-login',
   standalone: true,
-  imports: [MatCheckboxModule,MatSelectModule,MatFormFieldModule,MatInputModule,ReactiveFormsModule,FormsModule,MatButtonModule],
+  imports: [MatCheckboxModule,MatSelectModule, CommonModule, MatFormFieldModule,MatInputModule,ReactiveFormsModule,FormsModule,MatButtonModule],
   templateUrl: './admin-login.component.html',
   styleUrl: './admin-login.component.scss'
 })
