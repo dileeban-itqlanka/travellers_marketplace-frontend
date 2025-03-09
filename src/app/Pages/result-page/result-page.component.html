@@ -65,22 +65,22 @@
                 <div class="header">Passengers</div>
                 <div style="display: flex; flex-direction: row">
                   <div class="adult">
-                    <i class="fas fa-male"></i> {{ payload.passengers.adult }}
+                    <i class="fas fa-male"></i> {{ payload?.passengers?.adult }}
                   </div>
                   <div class="child">
                     <i class="fas fa-child" style="padding-left: 8px"></i>
-                    {{ payload.passengers.child }}
+                    {{ payload?.passengers?.child }}
                   </div>
                   <div class="infant">
                     <i class="fas fa-baby" style="padding-left: 8px"></i>
-                    {{ payload.passengers.infant }}
+                    {{ payload?.passengers?.infant }}
                   </div>
                   <div class="student">
                     <i
                       class="fas fa-user-graduate"
                       style="padding-left: 8px"
                     ></i>
-                    {{ payload.passengers.student }}
+                    {{ payload?.passengers?.student }}
                   </div>
                 </div>
               </div>
@@ -88,7 +88,7 @@
             <div class="cabin-container single-row">
               <div class="single-column">
                 <div class="header">Cabin</div>
-                <span>{{ payload.selectedClass }}</span>
+                <span>{{ payload?.selectedClass }}</span>
               </div>
             </div>
             <div class="edit-container single-row">
@@ -102,8 +102,8 @@
         <app-flight-search customClass="result-style"></app-flight-search>
       </mat-expansion-panel>
     </mat-accordion>
-
     <!-- <app-option-panel></app-option-panel> -->
+
     <app-result-content
       [searchResults]="searchResults"
       *ngIf="showResultPage"

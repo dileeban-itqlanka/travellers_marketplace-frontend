@@ -23,7 +23,7 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { PriceService } from '../../Services/Price/price.service';
 import { Route, Router } from '@angular/router';
 import { LoaderComponent } from '../loader/loader.component';
-import { FilterService } from '../../Services/Filter/filter.service'; // Import FilterService
+import { FilterService } from '../../Services/Filter/filter.service';
 
 interface FlightDetail {
   carrier: string;
@@ -70,7 +70,7 @@ interface ProductAir {
 @Component({
   selector: 'app-result-items',
   standalone: true,
-  changeDetection: ChangeDetectionStrategy.Default, // Ensure this is not OnPush
+  changeDetection: ChangeDetectionStrategy.Default,
   imports: [
     MatButtonModule,
     MatDividerModule,
@@ -91,10 +91,10 @@ export class ResultItemsComponent {
   @ViewChild('tariffPanel') tariffPanel!: MatExpansionPanel;
   @Output() flightSelected = new EventEmitter<{ id: any; productId: any }>();
   allPanelsExpanded = false;
-  panelState: boolean[][] = []; // Nested array for panel state
-  farebreakdownState: boolean[][] = []; // Nested array for fare breakdown state
+  panelState: boolean[][] = [];
+  farebreakdownState: boolean[][] = [];
   tariffPanelState: boolean[][] = [];
-  activeTabs: number[][] = []; // For tracking active tabs
+  activeTabs: number[][] = [];
   flightOptions: any;
   i: number | undefined;
   id: string = '';
@@ -103,12 +103,12 @@ export class ResultItemsComponent {
   Brand: any;
   activeProductDetail: any;
   passengerCount: number = 0;
-  loading: boolean = false; // New property for loading state
+  loading: boolean = false;
   profitType: string = 'Rate';
   Percentage: number = 1.1;
   Rate: number = 1000;
-  @Input() carriers: string[] = [];  // Accept carriers from the parent component
-  @Output() filtersChanged = new EventEmitter<any>();  // To emit filter changes
+  @Input() carriers: string[] = [];
+  @Output() filtersChanged = new EventEmitter<any>();
 
   constructor(
     public dialog: MatDialog,
@@ -124,16 +124,10 @@ export class ResultItemsComponent {
     this.panelState = new Array(this.flightOptions.length).fill(false);
     this.farebreakdownState = new Array(this.flightOptions.length).fill(false);
     this.tariffPanelState = new Array(this.flightOptions.length).fill(false);
-
-    this.activeTabs =
-      this.flightOptions.CatalogProductOfferings.CatalogProductOffering.map(
-        (offering: any) => offering.ProductBrandOptions.map(() => 0)
-      );
-
-      // this.filterService.getFilteredFlights().subscribe((filteredFlights: any) => {
-      //   this.filteredData = filteredFlights; // Update filteredData whenever it changes
-      //   this.cdr.detectChanges(); // Trigger change detection to update the UI
-      // });
+    console.log("flightoptions", this.flightOptions)
+    this.activeTabs = (this.flightOptions ?? []).map(
+      (offering: any) => (offering.ProductBrandOptions ?? []).map(() => 0)
+    );
   }
 
   closePanel(panel: MatExpansionPanel, event: MouseEvent): void {
@@ -205,7 +199,7 @@ export class ResultItemsComponent {
 
   extractPassengerCount(passengerFlights: any[]): number {
     if (!passengerFlights || !Array.isArray(passengerFlights)) {
-      return 0; // Return 0 if the data is invalid or not an array
+      return 0;
     }
 
     return passengerFlights.reduce((total, flight) => {

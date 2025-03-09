@@ -47,30 +47,28 @@ export class ResultPageComponent implements OnInit {
       if (data) {
         this.payload = data.formattedData;
         this.searchResults = data.results;
-        console.log("searchresults", this.searchResults);
         this.refreshResultPage();
-        this.cdr.detectChanges(); // Refresh UI
+        this.cdr.detectChanges();
       } else {
-        // If no data, redirect to the home page
         console.log('No data available, redirecting to home...');
-        this.router.navigate(['/']); // Replace '/home' with your desired route
+        this.router.navigate(['/']);
       }
     });
   }
 
   @HostListener('window:beforeunload', ['$event'])
   unloadNotification(event: BeforeUnloadEvent): void {
-      event.preventDefault(); // Prevent default behavior
-      event.returnValue = ''; // Required for older browsers
+      event.preventDefault();
+      event.returnValue = '';
   }
 
 
   refreshResultPage() {
-    this.showResultPage = false; // Remove from DOM
-    this.cdr.detectChanges(); // Force update
+    this.showResultPage = false;
+    this.cdr.detectChanges();
 
     setTimeout(() => {
-      this.showResultPage = true; // Reinsert into DOM
+      this.showResultPage = true;
       this.cdr.detectChanges();
     }, 0);
   }

@@ -29,15 +29,15 @@
         <td>{{ item.validatingAirlineCode }}</td>
         <td>
           <!-- Display Weight if available, otherwise show N/A -->
-          <ng-container *ngIf="item.BaggageItem && item.BaggageItem[0]?.Measurement; else noMeasurement">
-            {{ item.BaggageItem[0].Measurement[0]?.value || 'N/A' }}
+          <ng-container *ngIf="item.baggageItem && item.baggageItem[0]?.measurement; else noMeasurement">
+            {{ item.baggageItem[0].measurement[0]?.value || 'N/A' }}
           </ng-container>
           <ng-template #noMeasurement>
             -
           </ng-template>
         </td>
-        <td>{{ item.BaggageItem[0]?.Text || 'No additional info' }}</td>
-        <td>{{ item.SegmentSequenceList.join(', ') }}</td>
+        <td>{{ item.baggageItem[0]?.text || 'No additional info' }}</td>
+        <td>{{ item.segmentSequenceList.join(', ') }}</td>
         <td>
           <a *ngIf="item.url" [href]="item.url" target="_blank">Details</a>
           <span *ngIf="!item.url">N/A</span>
