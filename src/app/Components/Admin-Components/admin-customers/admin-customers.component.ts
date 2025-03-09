@@ -28,8 +28,7 @@ export interface Customer {
   customer_name: string;
   registration_date: string; // Can also be Date type
   contact: string; // Changed from "membership_end_date"
-  customer_discount: number;
-  status: number; // 1 = Active, 0 = Inactive
+  email: string;
 }
 
 @Component({
@@ -49,9 +48,7 @@ export class AdminCustomersComponent {
     'name',
     'registrationDate',
     'contact',
-    'discount',
-    'status',
-    'actions',
+    'email',
   ];
   customerForm: FormGroup;
   showLoader: boolean = false;
@@ -66,8 +63,7 @@ export class AdminCustomersComponent {
       customer_name: ['', Validators.required],
       registration_date: ['', Validators.required],
       contact: ['', Validators.required],
-      customer_discount: ['', Validators.required],
-      status: [false],
+      email: ['', Validators.required],
     });
   }
 
@@ -76,33 +72,29 @@ export class AdminCustomersComponent {
       customer_id: 1,
       customer_name: 'John Doe',
       registration_date: '2025-06-01',
-      contact: 'john.doe@example.com',
-      customer_discount: 10,
-      status: 1,
+      email: 'john.doe@example.com',
+      contact: '0774452475',
     },
     {
       customer_id: 2,
       customer_name: 'Jane Smith',
       registration_date: '2025-12-01',
-      contact: 'jane.smith@example.com',
-      customer_discount: 15,
-      status: 1,
+      email: 'john.doe@example.com',
+      contact: '0774452475',
     },
     {
       customer_id: 3,
       customer_name: 'Alice Johnson',
       registration_date: '2025-11-25',
-      contact: 'alice.johnson@example.com',
-      customer_discount: 20,
-      status: 1,
+      email: 'john.doe@example.com',
+      contact: '0774452475',
     },
     {
       customer_id: 4,
       customer_name: 'Bob Brown',
       registration_date: '2025-12-01',
-      contact: 'bob.brown@example.com',
-      customer_discount: 5,
-      status: 0,
+      email: 'john.doe@example.com',
+      contact: '0774452475',
     },
   ]);
 

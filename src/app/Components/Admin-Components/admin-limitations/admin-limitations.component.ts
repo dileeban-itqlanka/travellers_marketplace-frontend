@@ -24,15 +24,17 @@ import { MatSortModule } from '@angular/material/sort';  // ✅ If sorting is en
 import { MatInputModule } from '@angular/material/input';
 import {MatIconModule} from '@angular/material/icon';
 
-export interface Cashout {
+export interface Limitation {
   id: number;
-  amount: number;
-  date: string;
-  discountApplied: boolean;
+  limit_name: string;
+  limit_type: string;
   airline: string;
   destination: string;
+  from: string;
+  to: string;
+  minvalue: number;
+  maxvalue: number;
 }
-
 
 @Component({
   selector: 'app-admin-limitations',
@@ -42,8 +44,18 @@ export interface Cashout {
   styleUrl: './admin-limitations.component.scss'
 })
 export class AdminLimitationsComponent {
-  displayedColumns: string[] = ['id', 'amount', 'date', 'discountApplied', 'airline', 'destination', 'actions'];
-  dataSource = new MatTableDataSource<Cashout>([]);
+  displayedColumns: string[] = [
+    'id',
+    'limit_name',
+    'limit_type',
+    'airline',
+    'destination',
+    'from',
+    'to',
+    'min-value',
+    'max-value',
+    'actions'
+  ];  dataSource = new MatTableDataSource<Limitation>([]);
   filterForm: FormGroup;
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
@@ -61,10 +73,10 @@ export class AdminLimitationsComponent {
     });
 
     this.dataSource.data = [
-      { id: 1,  amount: 500, date: '2025-06-01', discountApplied: true, airline: 'Emirates', destination: 'New York' },
-      { id: 2,  amount: 300, date: '2025-12-01', discountApplied: false, airline: 'Qatar Airways', destination: 'London' },
-      { id: 3,  amount: 700, date: '2025-11-25', discountApplied: true, airline: 'Turkish Airlines', destination: 'Paris' },
-      { id: 4,  amount: 200, date: '2025-12-01', discountApplied: false, airline: 'British Airways', destination: 'Dubai' }
+      { id: 1, limit_name: 'Limit A', limit_type: 'Type 1', airline: 'Emirates', destination: 'New York', from: '2025-06-01', to: '2025-06-10', minvalue: 100, maxvalue: 500 },
+      { id: 2, limit_name: 'Limit B', limit_type: 'Type 2', airline: 'Qatar Airways', destination: 'London', from: '2025-07-15', to: '2025-07-25', minvalue: 200, maxvalue: 800 },
+      { id: 3, limit_name: 'Limit C', limit_type: 'Type 1', airline: 'Turkish Airlines', destination: 'Paris', from: '2025-08-05', to: '2025-08-15', minvalue: 150, maxvalue: 600 },
+      { id: 4, limit_name: 'Limit D', limit_type: 'Type 3', airline: 'British Airways', destination: 'Dubai', from: '2025-09-01', to: '2025-09-10', minvalue: 50, maxvalue: 400 }
     ];
   }
 
@@ -75,13 +87,13 @@ export class AdminLimitationsComponent {
 
   applyFilters() {
     let filterValues = this.filterForm.value;
-    this.dataSource.filterPredicate = (data: Cashout, filter: string) => {
+    this.dataSource.filterPredicate = (data: Limitation, filter: string) => {
       let filters = JSON.parse(filter);
       return (
         (!filters.airline || data.airline === filters.airline) &&
-        (!filters.destination || data.destination === filters.destination) &&
-        (!filters.minAmount || data.amount >= filters.minAmount) &&
-        (!filters.maxAmount || data.amount <= filters.maxAmount)
+        (!filters.destination || data.destination === filters.destination)
+        // (!filters.minAmount || data.amount >= filters.minAmount) &&
+        // (!filters.maxAmount || data.amount <= filters.maxAmount)
       );
     };
 

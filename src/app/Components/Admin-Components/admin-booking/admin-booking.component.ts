@@ -33,7 +33,7 @@ import {MatIconModule} from '@angular/material/icon';
 })
 export class AdminBookingComponent {
   filterForm: FormGroup;
-  displayedColumns: string[] = ['id', 'tripType', 'origin', 'destination', 'passengers', 'pnr', 'amount'];
+  displayedColumns: string[] = ['id', 'tripType', 'origin', 'destination', 'passengers', 'pnr', 'amount', 'date'];
   dataSource = new MatTableDataSource<any>([]);
 
   origins = ['New York', 'Los Angeles', 'London', 'Dubai'];
@@ -56,10 +56,10 @@ export class AdminBookingComponent {
 
   loadBookings() {
     const bookings = [
-      { id: 'B001', tripType: 'one-way', origin: 'New York', destination: 'Paris', passengers: 2, pnr: 'PNR12345', amount: 450 },
-      { id: 'B002', tripType: 'round-trip', origin: 'Los Angeles', destination: 'Tokyo', passengers: 1, pnr: 'PNR67890', amount: 950 },
-      { id: 'B003', tripType: 'one-way', origin: 'London', destination: 'Sydney', passengers: 3, pnr: 'PNR11223', amount: 1200 },
-      { id: 'B004', tripType: 'round-trip', origin: 'Dubai', destination: 'Toronto', passengers: 2, pnr: 'PNR44556', amount: 800 },
+      { id: 'B001', tripType: 'one-way', origin: 'New York', destination: 'Paris', passengers: 2, pnr: 'PNR12345', amount: 450, date: '2025-02-12' },
+      { id: 'B002', tripType: 'round-trip', origin: 'Los Angeles', destination: 'Tokyo', passengers: 1, pnr: 'PNR67890', amount: 950, date: '2025-02-12' },
+      { id: 'B003', tripType: 'one-way', origin: 'London', destination: 'Sydney', passengers: 3, pnr: 'PNR11223', amount: 1200, date: '2025-02-12' },
+      { id: 'B004', tripType: 'round-trip', origin: 'Dubai', destination: 'Toronto', passengers: 2, pnr: 'PNR44556', amount: 800, date: '2025-02-12' },
     ];
 
     this.dataSource.data = bookings;
@@ -67,17 +67,13 @@ export class AdminBookingComponent {
     this.dataSource.sort = this.sort;
   }
 
-  applyFilters() {
-    const filterValues = this.filterForm.value;
-    this.dataSource.data = this.dataSource.data.filter(booking =>
-      (!filterValues.origin || booking.origin === filterValues.origin) &&
-      (!filterValues.destination || booking.destination === filterValues.destination) &&
-      (!filterValues.tripType || booking.tripType === filterValues.tripType)
-    );
+  applyFilter(event: Event) {
+    const filterValue = (event.target as HTMLInputElement).value;
+    this.dataSource.filter = filterValue.trim().toLowerCase();
+
+    if (this.dataSource.paginator) {
+      this.dataSource.paginator.firstPage();
+    }
   }
 
-  resetFilters() {
-    this.filterForm.reset();
-    this.loadBookings();
-  }
 }

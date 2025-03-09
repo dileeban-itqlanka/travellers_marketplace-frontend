@@ -1,32 +1,15 @@
 <div class="booking-component" fxLayout="column">
   <div class="booking-content">
-    <div class="filters">
-      <form>
-        <mat-form-field appearance="outline" style="margin-right: 10px;">
-          <mat-label>Origin</mat-label>
-          <mat-select formControlName="origin">
-            <mat-option *ngFor="let origin of origins" [value]="origin">{{ origin }}</mat-option>
-          </mat-select>
-        </mat-form-field>
-
-        <mat-form-field appearance="outline" style="margin-right: 10px;">
-          <mat-label>Destination</mat-label>
-          <mat-select formControlName="destination">
-            <mat-option *ngFor="let destination of destinations" [value]="destination">{{ destination }}</mat-option>
-          </mat-select>
-        </mat-form-field>
-
-        <mat-form-field appearance="outline" style="margin-right: 10px;">
-          <mat-label>Trip Type</mat-label>
-          <mat-select formControlName="tripType">
-            <mat-option value="one-way">One-Way</mat-option>
-            <mat-option value="round-trip">Round-Trip</mat-option>
-          </mat-select>
-        </mat-form-field>
-
-        <button mat-button color="primary" (click)="applyFilters()">Apply Filters</button>
-        <button mat-button color="warn" (click)="resetFilters()">Reset</button>
-      </form>
+    <div class="search">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Filter</mat-label>
+        <input
+          matInput
+          (keyup)="applyFilter($event)"
+          placeholder="Search"
+          #input
+        />
+      </mat-form-field>
     </div>
 
     <div class="mat-elevation-z8">
@@ -73,6 +56,12 @@
           <th mat-header-cell *matHeaderCellDef mat-sort-header>Amount</th>
           <td mat-cell *matCellDef="let row">{{ row.amount | currency }}</td>
         </ng-container>
+
+                <!-- Amount Column -->
+                <ng-container matColumnDef="date">
+                  <th mat-header-cell *matHeaderCellDef mat-sort-header>Date</th>
+                  <td mat-cell *matCellDef="let row">{{ row.date }}</td>
+                </ng-container>
 
         <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
         <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>

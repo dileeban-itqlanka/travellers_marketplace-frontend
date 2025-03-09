@@ -33,6 +33,19 @@ export interface Promotion {
   status: number; // 1 = Active, 0 = Inactive
 }
 
+export interface Limitation {
+  id: number;
+  limit_name: string;
+  limit_type: string;
+  airline: string;
+  destination: string;
+  from: string;
+  to: string;
+  minvalue: number;
+  maxvalue: number;
+  status: boolean;
+}
+
 @Component({
   selector: 'app-admin-promotions',
   standalone: true,
