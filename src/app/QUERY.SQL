@@ -51,26 +51,36 @@ CREATE TABLE CompanyProfile (
 CREATE TABLE Booking_Limits (
     ID INT IDENTITY(1,1) PRIMARY KEY,  -- Unique identifier
     Limit_Type VARCHAR(50) NOT NULL,   -- Type of limit (e.g., Airline, Destination, Fare, etc.)
-    Value VARCHAR(255) NOT NULL,       -- The restricted value (e.g., specific airline, max fare, etc.)
+    Value DECIMAL(18, 2) NOT NULL,      -- Markup value (e.g., percentage or fixed rate)
+    Value_Type VARCHAR(50) NOT NULL,    -- Type of value (e.g., Percent, Rate)
     Restriction_Type VARCHAR(50) NOT NULL, -- Whether it's "Allowed" or "Blocked"
+	  Applies_To_Destination VARCHAR(255) NOT NULL,  -- Applies to which destination
+    Applies_To_Airline VARCHAR(255) NOT NULL,      -- Applies to which airline
+    Price_Range_From DECIMAL(18, 2) NULL, -- Minimum price for markup application (NULL means no minimum)
+    Price_Range_To DECIMAL(18, 2) NULL,   -- Maximum price for markup application (NULL means no maximum)
     Effective_From DATE NOT NULL,      -- When the restriction starts
     Effective_To DATE NULL,            -- When the restriction ends (NULL = Permanent)
     Created_At DATETIME DEFAULT GETDATE(),  -- Timestamp when the record is created
 );
 
 -- Promotion
-CREATE TABLE Promotions (
+
+	CREATE TABLE Promotions (
     ID INT IDENTITY(1,1) PRIMARY KEY,  -- Auto-incremented unique ID
     Promo_Name VARCHAR(100) NOT NULL,   -- Name of the promotion (e.g., Summer Sale, New Year Discount)
     Promo_Type VARCHAR(50) NOT NULL,    -- Type of promotion (e.g., Discount, Cashback, Special Fare)
     Value VARCHAR(255) NOT NULL,        -- Promotion value (e.g., 10% off, $50 cashback, etc.)
 	  Amount DECIMAL(18, 2) NOT NULL,      -- Promotion amount (e.g., 10.00, 50.00, etc.)
-    Description TEXT NULL,              -- Additional details (optional)
+	 Applies_To_Destination VARCHAR(255) NOT NULL DEFAULT '',
+    Applies_To_Airline VARCHAR(255) NOT NULL DEFAULT '',
+    Price_Range_From DECIMAL(18, 2) NULL,
+    Price_Range_To DECIMAL(18, 2) NULL,
     Effective_From DATE NOT NULL,       -- Start date of the promotion
     Effective_To DATE NULL,             -- NULL means the promotion is ongoing
     Created_At DATETIME DEFAULT GETDATE(),  -- Auto-set when record is inserted
     Updated_At DATETIME NULL,               -- Will be updated via a trigger
 );
+
 
 
 -- MARKUP

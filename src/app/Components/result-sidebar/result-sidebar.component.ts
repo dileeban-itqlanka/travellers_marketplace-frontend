@@ -3,6 +3,7 @@ import {
   Component,
   inject,
   Input,
+  OnInit,
 } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -34,22 +35,43 @@ import { FilterService } from '../../Services/Filter/filter.service';
   styleUrl: './result-sidebar.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ResultSidebarComponent {
+export class ResultSidebarComponent implements OnInit {
   @Input() carriers: any[] = [];
   @Input() stops: number[] = [];
   @Input() departureTimes: string[] = [];
-  private readonly filterService = inject(FilterService); // Inject FilterService
-  selectedCarriers: string[] = [];
+  selectedFilters: any = { airlines: [], layoverCounts: [], layoverDestinations: [] };
 
-  onCarrierChange(carrier: string, event: Event) {
-    const inputElement = event.target as HTMLInputElement;
-    if (inputElement.checked) {
-      this.selectedCarriers.push(carrier);
-    } else {
-      this.selectedCarriers = this.selectedCarriers.filter(c => c !== carrier);
-    }
-    this.filterService.filterFlights(this.selectedCarriers);
+  filters: any = {
+    airline: '',
+    durationRange: [0, 300],
+    destination: '',
+    departure: ''
+  };
+
+  filterOptions: any = { airlines: [], destinations: [], departures: [], durationRange: [0, 300] };
+  constructor(private filterService: FilterService) {}
+
+  ngOnInit() {
+    this.filterService.filters$.subscribe(options => {
+      this.filterOptions = options;
+      this.filters.durationRange = options.durationRange;
+    });
   }
+
+  applyFilter() {
+    this.filterService.updateFilters(this.filters);
+  }
+
+  // onCarrierChange(carrier: string, event: Event) {
+  //   const inputElement = event.target as HTMLInputElement;
+  //   if (inputElement.checked) {
+  //     this.selectedCarriers.push(carrier);
+  //   } else {
+  //     this.selectedCarriers = this.selectedCarriers.filter(c => c !== carrier);
+  //   }
+  //   this.filterService.filterFlights(this.selectedCarriers);
+  // }
+
   getAirlineLogoUrl(iataCode: string, operatingCarrier: string): string {
     if (operatingCarrier === 'FITS AVIATION  PVT  LTD' || iataCode === '8D') {
       return '../../../assets/Fitsair_logo.png';
@@ -64,5 +86,24 @@ export class ResultSidebarComponent {
       return `${baseUrl}?width=${width}&height=${height}&color=${color}&iata=${iataCode}`;
     }
   }
+
+  onFilterChange(filterName: string, value: any, event: Event) {
+    // Cast the event target to HTMLInputElement to access the 'checked' property
+    const input = event.target as HTMLInputElement;
+    const checked = input.checked; // Now TypeScript knows 'checked' exists
+
+    if (checked) {
+      this.selectedFilters[filterName].push(value);
+    } else {
+      const index = this.selectedFilters[filterName].indexOf(value);
+      if (index !== -1) {
+        this.selectedFilters[filterName].splice(index, 1);
+      }
+    }
+
+    // Update the filters in the service
+    this.filterService.updateFilters(this.selectedFilters);
+  }
+
 
 }

@@ -70,7 +70,7 @@ interface ProductAir {
 @Component({
   selector: 'app-result-items',
   standalone: true,
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     MatButtonModule,
     MatDividerModule,

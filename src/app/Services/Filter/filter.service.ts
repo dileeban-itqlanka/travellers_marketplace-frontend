@@ -13,40 +13,44 @@ export class FilterService {
 
   filteredDepartureFlights$ = this.filteredDepartureFlightsSubject.asObservable();
   filteredReturnFlights$ = this.filteredReturnFlightsSubject.asObservable();
+  private filtersSource = new BehaviorSubject<any>({});
+  filters$ = this.filtersSource.asObservable();
 
+  private selectedFiltersSubject = new BehaviorSubject<any>({
+    airlines: [],
+    destinations: [],
+    departures: [],
+    layoverCounts: [],
+    layoverDestinations: [],
+  });
+  selectedFilters$ = this.selectedFiltersSubject.asObservable();
   constructor() {}
 
-  // Load initial flight data
-  setFlights(departureFlights: any[], returnFlights: any[]) {
-    this.allDepartureFlights = departureFlights;
-    this.allReturnFlights = returnFlights;
-
-    // Initialize filtered flights as full flights
-    this.filteredDepartureFlightsSubject.next(departureFlights);
-    this.filteredReturnFlightsSubject.next(returnFlights);
+  Filters(filters: any) {
+    this.filtersSource.next(filters);
   }
 
-  // Apply filters
-  filterFlights(selectedCarriers: string[]) {
-    const filteredDepartures = this.applyCarrierFilter(this.allDepartureFlights, selectedCarriers);
-    const filteredReturns = this.applyCarrierFilter(this.allReturnFlights, selectedCarriers);
+  updateFilters(updatedFilters: any) {
+    const currentFilters = this.selectedFiltersSubject.value;
 
-    this.filteredDepartureFlightsSubject.next(filteredDepartures);
-    this.filteredReturnFlightsSubject.next(filteredReturns);
+    // Merge current filters with the new filters (use this if you need to preserve existing selections)
+    const newFilters = {
+      ...currentFilters,
+      ...updatedFilters,
+    };
+  console.log("filter choosed", newFilters);
+    // Set the new value for the filters
+    this.selectedFiltersSubject.next(newFilters);
   }
 
-  // Helper function to filter flights based on selected carriers
-  private applyCarrierFilter(flights: any[], selectedCarriers: string[]): any[] {
-    if (!selectedCarriers.length) {
-      return flights; // No filter applied, return all flights
-    }
-
-    return flights.filter(flight =>
-      flight?.ProductBrandOptions?.some((option: any) =>
-        option?.flightRefs?.some((flightRef: any) =>
-          selectedCarriers.includes(flightRef?.operatingCarrierName)
-        )
-      )
-    );
+  // Optionally, reset filters to default (clear selections)
+  resetFilters() {
+    this.selectedFiltersSubject.next({
+      airlines: [],
+      destinations: [],
+      departures: [],
+      layoverCounts: [],
+      layoverDestinations: [],
+    });
   }
 }

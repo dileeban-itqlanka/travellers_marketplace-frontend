@@ -1,34 +1,15 @@
 <div class="cash-component" fxLayout="column">
   <div class="cash-content">
-    <div class="filters">
-      <form>
-        <mat-form-field appearance="outline" style="margin-right: 10px;">
-          <mat-label>Airline</mat-label>
-          <mat-select formControlName="airline">
-            <mat-option *ngFor="let airline of airlines" [value]="airline">{{ airline }}</mat-option>
-          </mat-select>
-        </mat-form-field>
-
-        <mat-form-field appearance="outline" style="margin-right: 10px;">
-          <mat-label>Destination</mat-label>
-          <mat-select formControlName="destination">
-            <mat-option *ngFor="let destination of destinations" [value]="destination">{{ destination }}</mat-option>
-          </mat-select>
-        </mat-form-field>
-
-        <mat-form-field appearance="outline" style="margin-right: 10px;">
-          <mat-label>Min Amount</mat-label>
-          <input matInput type="number" formControlName="minAmount" placeholder="Min Amount">
-        </mat-form-field>
-
-        <mat-form-field appearance="outline">
-          <mat-label>Max Amount</mat-label>
-          <input matInput type="number" formControlName="maxAmount" placeholder="Max Amount">
-        </mat-form-field>
-
-        <button mat-button color="primary" (click)="applyFilters()">Apply Filters</button>
-        <button mat-button color="warn" (click)="resetFilters()">Reset</button>
-      </form>
+    <div class="search">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Filter</mat-label>
+        <input
+          matInput
+          (keyup)="applyFilter($event)"
+          placeholder="Search"
+          #input
+        />
+      </mat-form-field>
     </div>
 
     <div class="mat-elevation-z8">
@@ -41,7 +22,7 @@
 
         <!-- Name Column -->
         <ng-container matColumnDef="name">
-          <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Markup Name</th>
           <td mat-cell *matCellDef="let row">{{ row.name }}</td>
         </ng-container>
 
@@ -53,7 +34,7 @@
 
         <!-- Percent or Rate Column -->
         <ng-container matColumnDef="percentOrRate">
-          <th mat-header-cell *matHeaderCellDef mat-sort-header>Percent/Rate</th>
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Percent / Rate</th>
           <td mat-cell *matCellDef="let row">{{ row.percentOrRate }}%</td>
         </ng-container>
 
@@ -64,23 +45,51 @@
         </ng-container>
 
         <!-- Apply To Column -->
-        <ng-container matColumnDef="applyTo">
-          <th mat-header-cell *matHeaderCellDef mat-sort-header>Apply To</th>
+        <ng-container matColumnDef="applyToDestination">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Destination</th>
           <td mat-cell *matCellDef="let row">
-            <strong>Airlines:</strong> {{ row.applyTo.airlines.join(', ') }}<br>
-            <strong>Destinations:</strong> {{ row.applyTo.destinations.join(', ') }}<br>
-            <strong>Min:</strong> {{ row.applyTo.minValue | currency }} -
-            <strong>Max:</strong> {{ row.applyTo.maxValue | currency }}
+          {{ row.applyToDestination.destinations }}<br>
           </td>
         </ng-container>
+
+                <!-- Apply To Column -->
+                <ng-container matColumnDef="applyToAirline">
+                  <th mat-header-cell *matHeaderCellDef mat-sort-header>Airline</th>
+                  <td mat-cell *matCellDef="let row">
+                  {{ row.applyToDestination.airlines }}<br>
+                  </td>
+                </ng-container>
+
+
+        <!-- Apply To Column -->
+        <ng-container matColumnDef="applyFrom">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Effect From</th>
+          <td mat-cell *matCellDef="let row">{{ row.applyFrom }}</td>
+        </ng-container>
+
+                <!-- Apply To Column -->
+                <ng-container matColumnDef="applyTo">
+                  <th mat-header-cell *matHeaderCellDef mat-sort-header>Effect To</th>
+                  <td mat-cell *matCellDef="let row">{{ row.applyTo }}</td>
+                </ng-container>
+
+                        <!-- Value Column -->
+        <ng-container matColumnDef="priceRangeFrom">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Price From</th>
+          <td mat-cell *matCellDef="let row">{{ row.value | currency }}</td>
+        </ng-container>
+
+                <!-- Value Column -->
+                <ng-container matColumnDef="priceRangeTo">
+                  <th mat-header-cell *matHeaderCellDef mat-sort-header>Price To</th>
+                  <td mat-cell *matCellDef="let row">{{ row.value | currency }}</td>
+                </ng-container>
+
 
         <!-- Actions Column -->
         <ng-container matColumnDef="actions">
           <th mat-header-cell *matHeaderCellDef>Actions</th>
           <td mat-cell *matCellDef="let row">
-            <button mat-icon-button color="primary" aria-label="Edit">
-              <span class="material-symbols-outlined"> edit_note </span>
-            </button>
             <button mat-icon-button color="warn" aria-label="Delete">
               <span class="material-symbols-outlined"> delete </span>
             </button>

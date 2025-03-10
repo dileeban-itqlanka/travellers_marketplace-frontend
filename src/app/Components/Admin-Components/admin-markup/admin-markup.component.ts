@@ -1,4 +1,5 @@
 import {
+  AfterViewInit,
   Component,
   ViewChild,
 } from '@angular/core';
@@ -18,9 +19,9 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatSort } from '@angular/material/sort';
 import { MatSelectModule } from '@angular/material/select';
 import { MatTableDataSource } from '@angular/material/table';
-import { MatTableModule } from '@angular/material/table';  // ✅ Import this
-import { MatPaginatorModule } from '@angular/material/paginator';  // ✅ If using pagination
-import { MatSortModule } from '@angular/material/sort';  // ✅ If sorting is enabled
+import { MatTableModule } from '@angular/material/table';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatSortModule } from '@angular/material/sort';
 import { MatInputModule } from '@angular/material/input';
 import {MatIconModule} from '@angular/material/icon';
 export interface Markup {
@@ -29,12 +30,14 @@ export interface Markup {
   type: 'Tax' | 'Total' | 'Base';
   percentOrRate: number;
   value: number;
-  applyTo: {
+  applyToDestination: {
     airlines: string[];
     destinations: string[];
-    minValue: number;
-    maxValue: number;
   };
+  applyFrom: string;
+  applyTo: string;
+  priceRangeFrom: number;
+  priceRangeTo: number;
 }
 @Component({
   selector: 'app-admin-markup',
@@ -43,23 +46,27 @@ export interface Markup {
   templateUrl: './admin-markup.component.html',
   styleUrl: './admin-markup.component.scss'
 })
-export class AdminMarkupComponent {
-  displayedColumns: string[] = ['id', 'name', 'type', 'percentOrRate', 'value', 'applyTo', 'actions'];
+export class AdminMarkupComponent implements AfterViewInit {
+  displayedColumns: string[] = [
+    'id', 'name', 'type', 'percentOrRate', 'value',
+    'applyToDestination', 'applyToAirline', 'applyFrom', 'applyTo',
+    'priceRangeFrom', 'priceRangeTo', 'actions'
+  ];
+
   dataSource = new MatTableDataSource<Markup>([]);
   filterForm: FormGroup;
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
 
-  airlines = ['Emirates', 'Qatar Airways', 'Turkish Airlines', 'British Airways'];
-  destinations = ['New York', 'London', 'Paris', 'Dubai'];
-
   constructor(private fb: FormBuilder) {
     this.filterForm = this.fb.group({
       airline: [''],
       destination: [''],
       minAmount: [''],
-      maxAmount: ['']
+      maxAmount: [''],
+      applyFrom: [''],
+      applyTo: ['']
     });
 
     this.dataSource.data = [
@@ -69,12 +76,14 @@ export class AdminMarkupComponent {
         type: 'Tax',
         percentOrRate: 5,
         value: 50,
-        applyTo: {
-          airlines: ['Emirates', 'Qatar Airways'],
-          destinations: ['New York', 'London'],
-          minValue: 100,
-          maxValue: 1000
-        }
+        applyToDestination: {
+          airlines: ['Emirates', ' Qatar Airways'],
+          destinations: ['New York', 'London']
+        },
+        applyFrom: '2024-01-01',
+        applyTo: '2024-12-31',
+        priceRangeFrom: 100,
+        priceRangeTo: 1000
       },
       {
         id: 2,
@@ -82,12 +91,14 @@ export class AdminMarkupComponent {
         type: 'Base',
         percentOrRate: 10,
         value: 20,
-        applyTo: {
+        applyToDestination: {
           airlines: ['Turkish Airlines'],
-          destinations: ['Paris'],
-          minValue: 50,
-          maxValue: 500
-        }
+          destinations: ['Paris']
+        },
+        applyFrom: '2024-02-01',
+        applyTo: '2024-11-30',
+        priceRangeFrom: 50,
+        priceRangeTo: 500
       }
     ];
   }
@@ -97,23 +108,15 @@ export class AdminMarkupComponent {
     this.dataSource.sort = this.sort;
   }
 
-  applyFilters() {
-    let filterValues = this.filterForm.value;
-    this.dataSource.filterPredicate = (data: Markup, filter: string) => {
-      let filters = JSON.parse(filter);
-      return (
-        (!filters.airline || data.applyTo.airlines.includes(filters.airline)) &&
-        (!filters.destination || data.applyTo.destinations.includes(filters.destination)) &&
-        (!filters.minAmount || data.applyTo.minValue >= filters.minAmount) &&
-        (!filters.maxAmount || data.applyTo.maxValue <= filters.maxAmount)
-      );
-    };
+  applyFilter(event: Event) {
+    const filterValue = (event.target as HTMLInputElement).value;
+    this.dataSource.filter = filterValue.trim().toLowerCase();
 
-    this.dataSource.filter = JSON.stringify(filterValues);
     if (this.dataSource.paginator) {
       this.dataSource.paginator.firstPage();
     }
   }
+
 
   resetFilters() {
     this.filterForm.reset();

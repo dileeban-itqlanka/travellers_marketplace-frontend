@@ -26,6 +26,7 @@ import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
 import { PriceService } from '../../Services/Price/price.service';
 import { LoaderComponent } from '../loader/loader.component';
 import { FilterService } from '../../Services/Filter/filter.service';
+import { NgZone } from '@angular/core';
 
 @Component({
   selector: 'app-result-content',
@@ -36,7 +37,7 @@ import { FilterService } from '../../Services/Filter/filter.service';
       useValue: { displayDefaultIndicatorType: false },
     },
   ],
-  changeDetection: ChangeDetectionStrategy.Default, // Ensure this is set
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     ResultItemsComponent,
     CommonModule,
@@ -71,6 +72,7 @@ export class ResultContentComponent implements OnInit {
   carriers: any = [];
   filteredData: any[] = [];
   selectedTabIndex = 0;
+  selectedFilters: any = {};
   private readonly filterService = inject(FilterService);
 
   constructor(
@@ -78,18 +80,94 @@ export class ResultContentComponent implements OnInit {
     private cdr: ChangeDetectorRef,
     private router: Router,
     private http: HttpClient,
-    private airprice: PriceService
+    private airprice: PriceService,
+    private zone: NgZone
   ) {}
 
   ngOnInit(): void {
-    if(this.searchResults != null){
-      this.sequenceOneOfferings = this.searchResults.sequenceOneOfferings || this.searchResults.SequenceOneOfferings;
-      this.sequenceTwoOfferings = this.searchResults.sequenceTwoOfferings || this.searchResults.SequenceTwoOfferings;
-      this.identifier = this.searchResults.identifierValue || this.searchResults.IdentifierValue;
+    if (this.searchResults != null) {
+      this.sequenceOneOfferings =
+        this.searchResults.sequenceOneOfferings ||
+        this.searchResults.SequenceOneOfferings;
+      this.sequenceTwoOfferings =
+        this.searchResults.sequenceTwoOfferings ||
+        this.searchResults.SequenceTwoOfferings;
+      this.identifier =
+        this.searchResults.identifierValue ||
+        this.searchResults.IdentifierValue;
 
-      console.log("oneway", this.sequenceOneOfferings)
-      console.log("round", this.sequenceTwoOfferings)
+      this.allFlights = [...(this.sequenceOneOfferings || []), ...(this.sequenceTwoOfferings || [])]; // Add this line
+
+
+      console.log('oneway', this.sequenceOneOfferings);
+      console.log('round', this.sequenceTwoOfferings);
+      this.extractFilterOptions();
     }
+  }
+
+  extractFilterOptions() {
+    this.allFlights = [
+      ...(this.sequenceOneOfferings || []),
+      ...(this.sequenceTwoOfferings || []),
+    ];
+
+    const airlines = new Set<string>();
+    const destinations = new Set<string>();
+    const departureLocations = new Set<string>();
+    const layoverCounts = new Set<number>();
+    const layoverDestinations = new Set<string>();
+    let minDuration = Infinity;
+    let maxDuration = -Infinity;
+
+    this.allFlights.forEach((flight) => {
+      if (flight.productBrandOptions && flight.productBrandOptions.length > 0) {
+        flight.productBrandOptions.forEach((option: any) => {
+          if (option.flightRefsDetails && option.flightRefsDetails.length > 0) {
+            option.flightRefsDetails.forEach((detail: any) => {
+              if (detail.carrier) airlines.add(detail.carrier);
+              if (detail.arrival?.location) destinations.add(detail.arrival.location);
+              if (detail.departure?.location) departureLocations.add(detail.departure.location);
+
+              if (detail.duration) {
+                let durationInMinutes = this.parseDuration(detail.duration);
+                minDuration = Math.min(minDuration, durationInMinutes);
+                maxDuration = Math.max(maxDuration, durationInMinutes);
+              }
+            });
+
+            if (option.flightRefsDetails.length > 1) {
+              const layoverCount = option.flightRefsDetails.length - 1;
+              layoverCounts.add(layoverCount);
+
+              for (let i = 0; i < option.flightRefsDetails.length - 1; i++) {
+                if (option.flightRefsDetails[i].arrival?.location) {
+                  layoverDestinations.add(option.flightRefsDetails[i].arrival.location);
+                }
+              }
+            }
+          }
+        });
+      }
+    });
+
+    const filterOptions = {
+      airlines: Array.from(airlines),
+      destinations: Array.from(destinations),
+      departures: Array.from(departureLocations),
+      layoverCounts: Array.from(layoverCounts),
+      layoverDestinations: Array.from(layoverDestinations),
+    };
+    console.log('Filter Options:', filterOptions);
+    this.filterService.Filters(filterOptions);
+    this.subscribeToFilters();
+  }
+
+  parseDuration(duration: string): number {
+    const match = duration.match(/PT(\d+)H(\d+)M/);
+    if (match) {
+      return parseInt(match[1]) * 60 + parseInt(match[2]);
+    }
+    return 0;
   }
 
   hasResults(): boolean {
@@ -99,40 +177,60 @@ export class ResultContentComponent implements OnInit {
     );
   }
 
+  subscribeToFilters() {
+    this.filterService.selectedFilters$.subscribe((filters: any) => {
+      console.log("subscribeToFilters triggered", filters);
 
-  updateFilters(selectedCarriers: string[]) {
-    if (!this.allFlights.length) {
-      console.warn('No flights available for filtering.');
-      return;
+      this.selectedFilters = { ...filters }; // 🚀 Create a new object reference
+      this.applyFilters();
+    });
+  }
+
+
+  applyFilters() {
+    if (!this.allFlights || this.allFlights.length === 0) {
+      console.warn('No flights available to filter.');
+      return; // Prevent filtering empty data
     }
 
-    let filteredFlights;
+    let filteredFlights = [...this.allFlights];
 
-    if (selectedCarriers.length === 0) {
-      filteredFlights = this.allFlights;
-    } else {
-      filteredFlights = this.allFlights.filter((offering: any) =>
-        offering?.ProductBrandOptions?.some((option: any) =>
-          (option?.flightRefs || []).some((flight: any) =>
-            selectedCarriers.includes(flight?.operatingCarrierName || flight?.carrier)
+    if (this.selectedFilters.airlines?.length > 0) {
+      filteredFlights = filteredFlights.filter(flight =>
+        flight.productBrandOptions.some((option: any) =>
+          option.flightRefsDetails.some((detail: any) =>
+            this.selectedFilters.airlines.includes(detail.carrier)
           )
         )
       );
     }
 
+    if (this.selectedFilters.destinations?.length > 0) {
+      filteredFlights = filteredFlights.filter(flight =>
+        flight.productBrandOptions.some((option: any) =>
+          option.flightRefsDetails.some((detail: any) =>
+            this.selectedFilters.destinations.includes(detail.arrival?.location)
+          )
+        )
+      );
+    }
+
+    // Apply other filters like `departures`, `layoverCounts`, etc.
+
     this.sequenceOneOfferings = [...filteredFlights.filter(flight => flight.sequence === 1)];
     this.sequenceTwoOfferings = [...filteredFlights.filter(flight => flight.sequence === 2)];
-    this.cdr.markForCheck();
-    this.cdr.detectChanges();
-    console.log('Filtered Departure Flights:', this.sequenceOneOfferings);
-    console.log('Filtered Return Flights:', this.sequenceTwoOfferings);
+
+    console.log('Filtered flights:', this.sequenceOneOfferings, this.sequenceTwoOfferings);
+    this.zone.run(() => {
+      this.cdr.detectChanges();
+    });
   }
+
 
 
   onFlightSelected(selection: { id: any; productId: any }, sequence: number) {
     if (sequence === 1) {
       this.selectedDeparture = selection;
-
       if (
         !this.sequenceTwoOfferings ||
         this.sequenceTwoOfferings.length === 0
@@ -146,9 +244,7 @@ export class ResultContentComponent implements OnInit {
         console.error('Departure flight must be selected first.');
         return;
       }
-
       this.selectedReturn = selection;
-
       this.makeApiCall(
         this.selectedDeparture.id,
         this.selectedDeparture.productId,
@@ -157,6 +253,8 @@ export class ResultContentComponent implements OnInit {
       );
     }
   }
+
+
 
   makeApiCall(
     departureId: any,
@@ -181,10 +279,8 @@ export class ResultContentComponent implements OnInit {
           if (error && error.length > 0) {
             const errorMessage =
               error[0]?.Message || 'An unknown error occurred.';
-              //remove this on live
-              this.router.navigate(['/prebooking'], { state: { data: results } });
+            this.router.navigate(['/prebooking'], { state: { data: results } });
             alert(`Error: ${errorMessage}`);
-            // return;
           }
         }
         this.router.navigate(['/prebooking'], { state: { data: results } });
