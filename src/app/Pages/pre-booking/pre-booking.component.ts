@@ -71,6 +71,7 @@ export class PreBookingComponent implements OnInit {
   maxTravelers = 3;
   @ViewChild('stepper') stepper!: MatStepper;
   selectedTabIndex = 0;
+  currentActiveTab = 0;
 
   firstFormGroup = this._formBuilder.group({
     firstCtrl: ['', Validators.required],
@@ -101,6 +102,7 @@ export class PreBookingComponent implements OnInit {
     this.travelerFormGroup = this.fb.group({
       travelers: this.fb.array([
         this.fb.group({
+          passengerTypeCode: ['', Validators.required],
           given: ['', Validators.required],
           middle: [''],
           surname: ['', Validators.required],
@@ -129,11 +131,11 @@ export class PreBookingComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.http.get('../../../assets/DATA/test.json').subscribe((data: any) => {
-      this.priceResponse = data.OfferListResponse;
-      console.log(this.priceResponse)
-    });
-    // this.priceResponse = history.state.data.OfferListResponse;
+    // this.http.get('../../../assets/DATA/test.json').subscribe((data: any) => {
+    //   this.priceResponse = data.OfferListResponse;
+    //   console.log(this.priceResponse)
+    // });
+    this.priceResponse = history.state.data.OfferListResponse;
     this.identifierValue = this.priceResponse.Identifier.value;
     if (
       this.priceResponse?.OfferID?.[0]?.TermsAndConditionsFullAir?.[0]
@@ -154,6 +156,7 @@ export class PreBookingComponent implements OnInit {
           results.ReservationResponse?.Reservation?.Identifier?.value;
           this.selectedTabIndex++;
           console.log('workbenchid', this.workbenchId);
+          this.enableNextTab();
       },
       (error) => {
         console.error('Error starting session:', error);
@@ -195,6 +198,7 @@ export class PreBookingComponent implements OnInit {
           (results) => {
             console.log('commit response', results);
             this.selectedTabIndex++;
+            this.enableNextTab();
           },
           (error) => {
             console.error('Error submitting travelers:', error);
@@ -207,5 +211,11 @@ export class PreBookingComponent implements OnInit {
         alert('Failed to submit travelers. Please try again.');
       }
     );
+  }
+
+  enableNextTab() {
+    if (this.currentActiveTab < 2) {
+      this.currentActiveTab++; // Enable the next tab
+    }
   }
 }

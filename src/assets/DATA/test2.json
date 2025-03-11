@@ -1,0 +1,41 @@
+{
+  "Traveler":{
+     "gender":"Male",
+     "birthDate":"2013-03-07",
+     "id":"trav_1",
+     "passengerTypeCode":"ADT",
+     "PersonName":{
+        "@type":"PersonNameDetail",
+        "Given":"AMM",
+        "Surname":"SHAFWAN"
+     },
+     "Telephone":[
+        {
+           "@type":"Telephone",
+           "countryAccessCode":"+94",
+           "phoneNumber":"0774452475"
+        }
+     ],
+     "Email":[
+        {
+           "value":"shafwan.anwer@gmail.com"
+        }
+     ],
+     "TravelDocument":[
+        {
+           "@type":"TravelDocumentDetail",
+           "docNumber":"rgggrtr",
+           "docType":"Passport",
+           "expireDate":"2025-06-11",
+           "issueCountry":"Sri Lanka",
+           "birthDate":"2013-03-07",
+           "Gender":"Male",
+           "PersonName":{
+              "@type":"PersonNameDetail",
+              "Given":"AMM",
+              "Surname":"SHAFWAN"
+           }
+        }
+     ]
+  }
+}

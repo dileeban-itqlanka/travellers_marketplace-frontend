@@ -8,13 +8,9 @@
       <div [formGroupName]="i" class="traveler-form">
         <mat-form-field appearance="outline" hideRequiredMarker="true">
           <mat-label>Passenger Type</mat-label>
-          <mat-select formControlName="passengerTypeCode">
-            <mat-option value="ADT">Adult</mat-option>
-            <mat-option value="CNN">Child</mat-option>
-            <mat-option value="INF">Infant</mat-option>
-            <mat-option value="STU">Student</mat-option>
-          </mat-select>
+          <input matInput formControlName="passengerTypeCode" readonly>
         </mat-form-field>
+
 
         <mat-form-field appearance="outline" hideRequiredMarker="true">
           <mat-label>Prefix</mat-label>
@@ -106,7 +102,7 @@
             [(ngModel)]="code"
             (input)="filterOptions($event, 'code')"
             style="font-size: 14px"
-            [formControlName]="'code'"
+            [formControlName]="'countryAccessCode'"
           />
           <mat-autocomplete #code="matAutocomplete">
             <mat-option
@@ -230,7 +226,7 @@
           [(ngModel)]="country"
           (input)="filterOptions($event, 'country')"
           style="font-size: 14px"
-          [formControlName]="'country'"
+          [formControlName]="'issueCountry'"
         />
         <mat-autocomplete #country="matAutocomplete">
           <mat-option

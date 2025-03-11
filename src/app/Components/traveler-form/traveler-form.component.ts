@@ -18,6 +18,7 @@ import { TravelerService } from '../../Services/Traveler/traveler.service';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatInputModule } from '@angular/material/input';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-traveler-form',
@@ -48,10 +49,10 @@ export class TravelerFormComponent implements OnInit {
   expiryDate: Date | undefined;
   filteredCode: any[] = [];
   filteredCountry: any[] = [];
-  selectedCountry: string | null = null;
-  selectedCode: string | null = null;
-  code: string | null = null;
-  country: string | null = null;
+  selectedCountry:  string = '';
+  selectedCode:  string = '';
+  code: string = '';
+  country: string = '';
 
   options = [
     { country: 'Afghanistan', code: '+93' },
@@ -254,10 +255,19 @@ export class TravelerFormComponent implements OnInit {
     private fb: FormBuilder,
     private sharedDataService: SharedDataService,
     private datePipe: DatePipe,
-    private travelService: TravelerService
+    private travelService: TravelerService,
+    private http: HttpClient,
   ) {}
 
   ngOnInit(): void {
+    // this.http
+    // .get<[]>(
+    //   '../../../assets/DATA/contact.json'
+    // )
+    // .subscribe((data) => {
+    //   this.options = data;
+    // });
+
     this.passengerData = this.sharedDataService.getPassengerData();
     console.log('Retrieved Passenger Data:', this.passengerData);
 
@@ -363,13 +373,14 @@ export class TravelerFormComponent implements OnInit {
   addTraveler(passengerTypeCode: string): void {
     const travelerForm = this.fb.group({
       passengerTypeCode: [
-        { value: passengerTypeCode, disabled: true },
+         passengerTypeCode,
         Validators.required,
       ],
       given: ['', [Validators.required, Validators.maxLength(20)]],
       surname: ['', [Validators.required, Validators.maxLength(20)]],
       gender: ['', Validators.required],
       birthDate: [null, Validators.required],
+      prefix: ['', Validators.required],
       phoneNumber: [
         '',
         [Validators.required, Validators.pattern('^[0-9]{10}$')],
@@ -380,6 +391,8 @@ export class TravelerFormComponent implements OnInit {
       expireDate: [null, Validators.required],
       minDate: [null as Date | null],
       maxDate: [null as Date | null],
+      countryAccessCode: ['', Validators.required],
+      issueCountry: ['', Validators.required]
     });
     const range = this.getDateRangeForPassengerType(passengerTypeCode);
     travelerForm.get('minDate')?.setValue(range.min);
@@ -387,6 +400,7 @@ export class TravelerFormComponent implements OnInit {
 
     this.travelers.push(travelerForm);
   }
+
 
   submitTravelers(): void {
     if (this.travelerFormGroup.valid) {
@@ -404,11 +418,17 @@ export class TravelerFormComponent implements OnInit {
   selectOption(option: any, type: string): void {
     if (type === 'code') {
       this.code = option.code;
-    }else if ( type === 'country')
-    {
+      this.travelers.controls.forEach((control) => {
+        control.get('code')?.setValue(this.code);
+      });
+    } else if (type === 'country') {
       this.country = option.country;
+      this.travelers.controls.forEach((control) => {
+        control.get('country')?.setValue(this.country);
+      });
     }
   }
+
 
   filterOptions(event: Event, type: string): void {
     const input = event.target as HTMLInputElement;

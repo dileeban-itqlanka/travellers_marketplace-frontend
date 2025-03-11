@@ -162,6 +162,7 @@ export class ResultItemsComponent {
   }
 
   chooseflight(id: any, productId: any) {
+    console.log("id", id, " prodcut id", productId)
     this.flightSelected.emit({ id, productId });
   }
 

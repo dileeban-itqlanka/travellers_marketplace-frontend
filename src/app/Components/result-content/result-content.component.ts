@@ -278,12 +278,13 @@ export class ResultContentComponent implements OnInit {
           const error = results?.OfferListResponse?.Result?.Error;
           if (error && error.length > 0) {
             const errorMessage =
-              error[0]?.Message || 'An unknown error occurred.';
-            this.router.navigate(['/prebooking'], { state: { data: results } });
+            error[0]?.Message || 'An unknown error occurred.';
             alert(`Error: ${errorMessage}`);
           }
+          else{
+            this.router.navigate(['/prebooking'], { state: { data: results } });
+          }
         }
-        this.router.navigate(['/prebooking'], { state: { data: results } });
       },
       (error) => {
         this.loading = false;

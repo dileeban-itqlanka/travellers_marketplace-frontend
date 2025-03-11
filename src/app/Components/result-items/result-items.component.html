@@ -170,13 +170,13 @@
                   </div>
                 </div>
                 <div class="col-lg-3 right-panel">
-                  <!-- <span class="text">
+                  <span class="text">
                     {{
-                    Productoffering.ProductBrandOptions[j].ProductBrandOffering[
+                    Productoffering.productBrandOptions[j].productBrandOffering[
                       activeTabs[i]?.[j] ?? 0
-                    ]?.Price.CurrencyCode.value
+                    ]?.Price?.CurrencyCode?.value
                     }}
-                  </span> -->
+                  </span>
                   <span class="price mb-2">
                     <ng-container
                       *ngIf="profitType === 'Percentage'; else fixedRate"
@@ -203,14 +203,15 @@
                   </span>
 
                   <button
-                    mat-raised-button
-                    color="primary"
-                    (click)="chooseflight(Productoffering.id, Productoffering.productBrandOptions[j].productBrandOffering[
-                    activeTabs[i]?.[j] ?? 0
-                  ]?.Product[0]?.productRef?.id);"
-                  >
-                    CHOOSE FLIGHT
-                  </button>
+                  mat-raised-button
+                  color="primary"
+                  (click)="chooseflight(
+                    Productoffering?.id,
+                    Productoffering?.productBrandOptions?.[j]?.productBrandOffering?.[activeTabs[i]?.[j] ?? 0]?.product?.[0]?.productRef
+                  )"
+                >
+                  CHOOSE FLIGHT
+                </button>
                 </div>
               </div>
             </div>
