@@ -327,7 +327,7 @@
           </div>
         </div>
       </mat-tab>
-      <mat-tab label="Passenger" [disabled]="currentActiveTab < 1">
+      <mat-tab label="Passenger" >
         <app-traveler-form
           (travelersSubmitted)="onTravelersSubmitted($event)"
         ></app-traveler-form>

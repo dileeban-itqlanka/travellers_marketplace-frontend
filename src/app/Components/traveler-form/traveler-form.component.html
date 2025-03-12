@@ -98,17 +98,16 @@
           <input
             type="text"
             matInput
-            [matAutocomplete]="code"
-            [(ngModel)]="code"
+            [matAutocomplete]="codeAuto"
             (input)="filterOptions($event, 'code')"
             style="font-size: 14px"
             [formControlName]="'countryAccessCode'"
           />
-          <mat-autocomplete #code="matAutocomplete">
+          <mat-autocomplete #codeAuto="matAutocomplete">
             <mat-option
               *ngFor="let option of filteredCode"
               [value]="option.code"
-              (onSelectionChange)="selectOption(option, 'code')"
+              (onSelectionChange)="selectOption(option.code, 'code')"
               style="font-size: 14px"
             >
               {{ option.code }} - {{ option.country }}
@@ -222,17 +221,16 @@
         <input
           type="text"
           matInput
-          [matAutocomplete]="country"
-          [(ngModel)]="country"
+          [matAutocomplete]="countryAuto"
           (input)="filterOptions($event, 'country')"
           style="font-size: 14px"
           [formControlName]="'issueCountry'"
         />
-        <mat-autocomplete #country="matAutocomplete">
+        <mat-autocomplete #countryAuto="matAutocomplete">
           <mat-option
             *ngFor="let option of filteredCountry"
             [value]="option.country"
-            (onSelectionChange)="selectOption(option, 'country')"
+            (onSelectionChange)="selectOption(option.country, 'country')"
             style="font-size: 14px"
           >
             {{ option.country }}
