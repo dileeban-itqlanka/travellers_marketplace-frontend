@@ -16,24 +16,24 @@ export class WorkbenchService {
     return value ? JSON.parse(value) : null;
   }
 
-  StartSession(): Observable<any> {
+  StartSession(data: any): Observable<any> {
     const token = this.get('accessToken');
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token.token}`,
     });
 
     const url = `${this.apiUrl}Workbench/initialize`;
-    return this.http.post(url, null, { headers });
+    return this.http.post(url, data, { headers });
   }
 
-  AddOffer(workbenchId: any, priceResponse: any): Observable<any> {
-    const token = this.get('accessToken');
-    const headers = new HttpHeaders({
-      Authorization: `Bearer ${token.token}`,
-    });
+  // AddOffer(workbenchId: any, priceResponse: any): Observable<any> {
+  //   const token = this.get('accessToken');
+  //   const headers = new HttpHeaders({
+  //     Authorization: `Bearer ${token.token}`,
+  //   });
 
-    const url = `${this.apiUrl}Workbench/addOffer`;
-    return this.http.post(url, null, { headers });
-  }
+  //   const url = `${this.apiUrl}Workbench/addOffer`;
+  //   return this.http.post(url, null, { headers });
+  // }
 
 }

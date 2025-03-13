@@ -34,6 +34,7 @@ import { MatAccordion, MatExpansionModule } from '@angular/material/expansion';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatTabsModule } from '@angular/material/tabs';
+import { BookingConfirmComponent } from '../../Components/booking-confirm/booking-confirm.component';
 
 @Component({
   selector: 'app-prbooking',
@@ -56,6 +57,7 @@ import { MatTabsModule } from '@angular/material/tabs';
     MatTabsModule,
     MatIconModule,
     AsyncPipe,
+    BookingConfirmComponent
   ],
   templateUrl: './pre-booking.component.html',
   styleUrl: './pre-booking.component.scss',
@@ -131,11 +133,8 @@ export class PreBookingComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // this.http.get('../../../assets/DATA/test.json').subscribe((data: any) => {
-    //   this.priceResponse = data.OfferListResponse;
-    //   console.log(this.priceResponse)
-    // });
     this.priceResponse = history.state.data.OfferListResponse;
+    console.log("offer resp", this.priceResponse);
     this.identifierValue = this.priceResponse.Identifier.value;
     if (
       this.priceResponse?.OfferID?.[0]?.TermsAndConditionsFullAir?.[0]
@@ -149,11 +148,16 @@ export class PreBookingComponent implements OnInit {
   }
 
   onConfirmClick() {
-    this.workbenchService.StartSession().subscribe(
+    var offerrequestBody = {
+      identifier: this.priceResponse?.Identifier?.value,
+      offerId: this.priceResponse?.OfferID[0]?.id,
+      productId: this.priceResponse?.OfferID[0]?.Product[0]?.id,
+    }
+    console.log("offer are body", offerrequestBody);
+    this.workbenchService.StartSession(offerrequestBody).subscribe(
       (results) => {
         console.log('Session started:', results);
-        this.workbenchId =
-          results.ReservationResponse?.Reservation?.Identifier?.value;
+        this.workbenchId = results.initializeResponse;
           this.selectedTabIndex++;
           console.log('workbenchid', this.workbenchId);
           this.enableNextTab();
@@ -191,7 +195,7 @@ export class PreBookingComponent implements OnInit {
 
   onTravelersSubmitted(travelersData: any): void {
     console.log('Received Travelers Data:', travelersData);
-    this.travelService.AddTraveler(travelersData, "496a40e6-e1a7-4bfc-9d9a-04d8e2690520").subscribe(
+    this.travelService.AddTraveler(travelersData, this.workbenchId).subscribe(
       (results) => {
         console.log('Travelers submitted successfully:', results);
         this.bookingService.Commit().subscribe(
@@ -203,6 +207,8 @@ export class PreBookingComponent implements OnInit {
           (error) => {
             console.error('Error submitting travelers:', error);
             alert('Failed to submit travelers. Please try again.');
+            this.selectedTabIndex++;
+            this.enableNextTab();
           }
         );
       },
@@ -215,7 +221,7 @@ export class PreBookingComponent implements OnInit {
 
   enableNextTab() {
     if (this.currentActiveTab < 2) {
-      this.currentActiveTab++; // Enable the next tab
+      this.currentActiveTab++;
     }
   }
 }

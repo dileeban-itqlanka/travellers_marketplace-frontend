@@ -23,6 +23,9 @@ import { MatPaginatorModule } from '@angular/material/paginator';  // ✅ If usi
 import { MatSortModule } from '@angular/material/sort';  // ✅ If sorting is enabled
 import { MatInputModule } from '@angular/material/input';
 import {MatIconModule} from '@angular/material/icon';
+import {MatAccordion, MatExpansionModule} from '@angular/material/expansion';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatNativeDateModule } from '@angular/material/core';
 
 export interface Promotion {
   promotion_id: number;
@@ -53,7 +56,7 @@ export interface Limitation {
 @Component({
   selector: 'app-admin-promotions',
   standalone: true,
-  imports: [MatFormFieldModule,MatIconModule,MatButtonModule,MatDatepickerModule,MatInputModule,MatCheckboxModule,MatTableModule,MatPaginatorModule,MatSortModule,CommonModule],
+  imports: [MatNativeDateModule,MatAccordion,MatExpansionModule,ReactiveFormsModule,MatFormFieldModule,MatIconModule,MatButtonModule,MatDatepickerModule,MatInputModule,MatCheckboxModule,MatTableModule,MatPaginatorModule,MatSortModule,CommonModule],
   templateUrl: './admin-promotions.component.html',
   styleUrl: './admin-promotions.component.scss'
 })
@@ -74,6 +77,8 @@ export class AdminPromotionsComponent implements AfterViewInit {
     'actions',
   ];
   promotionForm: FormGroup;
+  dataForm: FormGroup;
+
   dataSource = new MatTableDataSource<Promotion>([
     {
       promotion_id: 1,
@@ -101,6 +106,17 @@ export class AdminPromotionsComponent implements AfterViewInit {
       discount_percentage: ['', Validators.required],
       status: [false],
     });
+    this.dataForm = this.fb.group({
+      id: ['', Validators.required],
+      name: ['', Validators.required],
+      applyToDestination: ['', Validators.required],
+      applyToAirline: ['', Validators.required],
+      minVal: ['', [Validators.required, Validators.min(0)]],
+      maxVal: ['', [Validators.required, Validators.min(0)]],
+      startDate: ['', Validators.required],
+      endDate: ['', Validators.required],
+      percentage: ['', [Validators.required, Validators.min(0), Validators.max(100)]],
+    });
   }
 
   ngAfterViewInit() {
@@ -125,5 +141,10 @@ export class AdminPromotionsComponent implements AfterViewInit {
     this.isAdd = true;
     this.isFormDisabled = true;
     this.promotionForm.reset();
+  }
+  onSubmit(): void {
+    if (this.dataForm.valid) {
+      console.log('Form Data:', this.dataForm.value);
+    }
   }
 }

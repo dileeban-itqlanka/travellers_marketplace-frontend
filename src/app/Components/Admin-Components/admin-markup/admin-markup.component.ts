@@ -24,6 +24,9 @@ import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatSortModule } from '@angular/material/sort';
 import { MatInputModule } from '@angular/material/input';
 import {MatIconModule} from '@angular/material/icon';
+import {MatAccordion, MatExpansionModule} from '@angular/material/expansion';
+import { ReactiveFormsModule } from '@angular/forms';
+
 export interface Markup {
   id: number;
   name: string;
@@ -42,7 +45,7 @@ export interface Markup {
 @Component({
   selector: 'app-admin-markup',
   standalone: true,
-  imports: [MatFormFieldModule,MatSelectModule,MatIconModule,MatButtonModule,MatDatepickerModule,MatInputModule,MatCheckboxModule,MatTableModule,MatPaginatorModule,MatSortModule,CommonModule],
+  imports: [MatFormFieldModule,MatAccordion, ReactiveFormsModule, MatExpansionModule,MatSelectModule,MatIconModule,MatButtonModule,MatDatepickerModule,MatInputModule,MatCheckboxModule,MatTableModule,MatPaginatorModule,MatSortModule,CommonModule],
   templateUrl: './admin-markup.component.html',
   styleUrl: './admin-markup.component.scss'
 })
@@ -55,6 +58,7 @@ export class AdminMarkupComponent implements AfterViewInit {
 
   dataSource = new MatTableDataSource<Markup>([]);
   filterForm: FormGroup;
+  dataForm: FormGroup;
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
@@ -67,6 +71,19 @@ export class AdminMarkupComponent implements AfterViewInit {
       maxAmount: [''],
       applyFrom: [''],
       applyTo: ['']
+    });
+    this.dataForm = this.fb.group({
+      id: ['', Validators.required],
+      name: ['', Validators.required],
+      type: ['', Validators.required],
+      percentOrRate: ['', Validators.required],
+      value: ['', Validators.required],
+      applyToDestination: ['', Validators.required],
+      applyToAirline: ['', Validators.required],
+      applyFrom: ['', Validators.required],
+      applyTo: ['', Validators.required],
+      priceRangeFrom: ['', Validators.required],
+      priceRangeTo: ['', Validators.required]
     });
 
     this.dataSource.data = [
@@ -121,5 +138,12 @@ export class AdminMarkupComponent implements AfterViewInit {
   resetFilters() {
     this.filterForm.reset();
     this.dataSource.filter = '';
+  }
+  onSubmit() {
+    if (this.dataForm.valid) {
+      // Push the form data to the dataSource (table)
+      // Reset the form
+      this.dataForm.reset();
+    }
   }
 }

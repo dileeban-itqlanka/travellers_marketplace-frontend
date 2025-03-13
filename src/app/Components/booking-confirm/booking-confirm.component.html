@@ -1,0 +1,184 @@
+<!-- <div class="container mt-4">
+  <div class="card">
+    <div class="card-header text-white text-center">
+      <h3>Booking Confirmed!</h3>
+    </div>
+    <div class="card-body">
+      <h5>📌 Booking Details</h5>
+      <p><strong>PNR (Booking Reference):</strong> <span>{{ bookingRef }}</span></p>
+      <p><strong>Airline Reference:</strong> <span>{{ airlineRef }}</span></p>
+      <p><strong>Status:</strong> <span class="badge bg-success">{{ status }}</span></p>
+
+      <hr />
+
+      <h5>✈ Flight Details</h5>
+      <div *ngFor="let flight of flights" class="mb-3">
+        <div class="card">
+          <div class="card-body">
+            <h6><strong>Flight {{ flight.sequence }}</strong> - {{ flight.carrier }} {{ flight.number }}</h6>
+            <p><strong>From:</strong> {{ flight.departure.location }} ({{ flight.departure.date }} at {{ flight.departure.time }})</p>
+            <p><strong>To:</strong> {{ flight.arrival.location }} ({{ flight.arrival.date }} at {{ flight.arrival.time }})</p>
+            <p><strong>Duration:</strong> {{ flight.duration }}</p>
+          </div>
+        </div>
+      </div>
+
+      <hr />
+
+      <h5>👤 Passenger Details</h5>
+      <p><strong>Name:</strong> {{ traveler.name }}</p>
+      <p><strong>Date of Birth:</strong> {{ traveler.birthDate }}</p>
+      <p><strong>Gender:</strong> {{ traveler.gender }}</p>
+      <p><strong>Phone:</strong> {{ traveler.phone }}</p>
+      <p><strong>Email:</strong> {{ traveler.email }}</p>
+
+      <hr />
+
+      <h5>👤 Document Details</h5>
+      <p><strong>docType:</strong> {{ travelDocument.docType }}</p>
+      <p><strong>docNumber:</strong> {{ travelDocument.docNumber }}</p>
+      <p><strong>Given:</strong> {{ travelDocument.PersonName.Given }}</p>
+      <p><strong>Surname:</strong> {{ travelDocument.PersonName.Surname }}</p>
+      <p><strong>expireDate:</strong> {{ travelDocument.expireDate }}</p>
+
+      <hr />
+
+      <h5>💰 Pricing Details</h5>
+      <p><strong>Currency:</strong> {{ price.currency }}</p>
+      <p><strong>Total Fare:</strong> <span class="fw-bold">{{ price.total | currency: price.currency }}</span></p>
+      <div class="text-center mt-3">
+        <button class="btn btn-success">Download Itinerary</button>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<div class="summary-fare-container mb-5 mt-5">
+  <div class="header">
+    <div class="location">
+      Booking Ref:
+      {{
+        bookingRef
+      }}
+    </div>
+    <div class="date">
+      Airline Ref:
+      {{
+        airlineRef
+      }}
+    </div>
+    <div class="duration">
+      Booking Status:
+    {{status}}
+    </div>
+    <div class="brand">
+      {{
+        price.currency
+      }} {{price.total}}
+    </div>
+  </div>
+  <div class="farebody">
+    <div style="display: flex; flex-direction: column">
+      <div
+        class="segment-left"
+        *ngFor="
+          let segment of flights
+        "
+      >
+        <div class="segment">
+          <div class="left">
+            <div class="small">
+              {{ segment.departure?.date }}
+            </div>
+            <div class="big">
+              {{ segment.departure.time }}
+              {{ segment.departure.location }}
+            </div>
+            <div class="small">
+              {{
+                segment.carrier
+              }} | {{ segment.number }}
+            </div>
+          </div>
+          <div class="center">
+            <div class="top">
+              {{ getFormattedDuration(segment.duration) }}
+            </div>
+            <div
+              class="airline-logo-container bottom"
+              style="margin-right: 20px"
+            >
+              <img
+                [src]="
+                  getAirlineLogoUrl(
+                    segment.carrier
+                  )
+                "
+                alt="Airline Logo"
+                class="airline-logo"
+              />
+            </div>
+          </div>
+        </div>
+        <!-- <div
+          class="divider"
+          *ngIf="segment.Flight.boundFlightsInd == 'true'"
+        >
+          <mat-divider></mat-divider>
+          <span style="font-size: 10px"
+            >Connection Time
+            {{
+              getFormattedDuration(segment.Flight.connectionDuration)
+            }}</span
+          >
+          <mat-divider></mat-divider>
+        </div> -->
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column">
+      <div class="segment" style="text-align: left;">
+        <div class="left">
+          <div class="big">
+            {{ traveler.name }}
+          </div>
+          <div class="small">
+            {{ traveler.birthDate }} {{ traveler.gender }}
+          </div>
+          <div class="small">
+            {{ traveler.phone }}
+          </div>
+          <div class="small">
+            {{ traveler.email }}
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="display: flex; flex-direction: column">
+      <div class="segment" style="text-align: left;">
+        <div class="left">
+          <div class="big">
+            {{ travelDocument.docType }} {{travelDocument.docNumber}}
+          </div>
+          <div class="small">
+            {{ travelDocument.issueCountry }} {{ travelDocument.expireDate }}
+          </div>
+          <div class="small">
+            {{ travelDocument.PersonName.Given }} {{ travelDocument.PersonName.Surname }}
+          </div>
+          <div class="small">
+            {{ travelDocument.Gender }}
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+
+  </div>
+  <div class="message-text mt-3" style="font-weight: 500; font-size: 18px;">
+    Your booking has been placed. One of our staff members will contact you shortly for further procedures.
+  </div>
+</div>

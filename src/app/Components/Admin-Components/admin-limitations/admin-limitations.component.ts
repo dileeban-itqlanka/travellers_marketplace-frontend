@@ -23,6 +23,8 @@ import { MatPaginatorModule } from '@angular/material/paginator';  // ✅ If usi
 import { MatSortModule } from '@angular/material/sort';  // ✅ If sorting is enabled
 import { MatInputModule } from '@angular/material/input';
 import {MatIconModule} from '@angular/material/icon';
+import {MatAccordion, MatExpansionModule} from '@angular/material/expansion';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 export interface Limitation {
   id: number;
@@ -39,7 +41,7 @@ export interface Limitation {
 @Component({
   selector: 'app-admin-limitations',
   standalone: true,
-  imports: [MatFormFieldModule,MatSelectModule,MatIconModule,MatButtonModule,MatDatepickerModule,MatInputModule,MatCheckboxModule,MatTableModule,MatPaginatorModule,MatSortModule,CommonModule],
+  imports: [MatFormFieldModule, ReactiveFormsModule, MatSelectModule, MatAccordion, MatExpansionModule,MatIconModule,MatButtonModule,MatDatepickerModule,MatInputModule,MatCheckboxModule,MatTableModule,MatPaginatorModule,MatSortModule,CommonModule],
   templateUrl: './admin-limitations.component.html',
   styleUrl: './admin-limitations.component.scss'
 })
@@ -63,6 +65,8 @@ export class AdminLimitationsComponent {
 
   airlines = ['Emirates', 'Qatar Airways', 'Turkish Airlines', 'British Airways'];
   destinations = ['New York', 'London', 'Paris', 'Dubai'];
+  dataForm: FormGroup;
+
 
   constructor(private fb: FormBuilder) {
     this.filterForm = this.fb.group({
@@ -70,6 +74,17 @@ export class AdminLimitationsComponent {
       destination: [''],
       minAmount: [''],
       maxAmount: ['']
+    });
+    this.dataForm = this.fb.group({
+      id: [''],
+      limit_name: [''],
+      limit_type: [''],
+      airline: [''],
+      destination: [''],
+      from: [''],
+      to: [''],
+      min_value: [''],
+      max_value: ['']
     });
 
     this.dataSource.data = [
@@ -101,6 +116,12 @@ export class AdminLimitationsComponent {
     if (this.dataSource.paginator) {
       this.dataSource.paginator.firstPage();
     }
+  }
+
+  onSubmit() {
+    console.log('Form Data:', this.dataForm.value);
+    alert('Data Submitted Successfully!');
+    this.dataForm.reset();
   }
 
   resetFilters() {

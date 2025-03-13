@@ -12,6 +12,81 @@
       </mat-form-field>
     </div>
 
+    <div class="add-form mb-3">
+      <mat-accordion>
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              Add New Markup
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <form [formGroup]="dataForm" (ngSubmit)="onSubmit()">
+            <div fxLayout="row" fxLayoutAlign="start center">
+              <mat-form-field appearance="outline">
+                <mat-label>Id</mat-label>
+                <input matInput formControlName="id">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Name</mat-label>
+                <input matInput formControlName="name">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Type</mat-label>
+                <input matInput formControlName="type">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Percent/Rate</mat-label>
+                <input matInput formControlName="percentOrRate">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Value</mat-label>
+                <input matInput formControlName="value">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Apply To Destination</mat-label>
+                <input matInput formControlName="applyToDestination">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Apply To Airline</mat-label>
+                <input matInput formControlName="applyToAirline">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Apply From</mat-label>
+                <input matInput formControlName="applyFrom">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Apply To</mat-label>
+                <input matInput formControlName="applyTo">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Price Range From</mat-label>
+                <input matInput formControlName="priceRangeFrom">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Price Range To</mat-label>
+                <input matInput formControlName="priceRangeTo">
+              </mat-form-field>
+
+              <div fxLayout="row" fxLayoutAlign="start center">
+                <button mat-raised-button color="primary" type="submit" [disabled]="dataForm.invalid">Submit</button>
+              </div>
+            </div>
+          </form>
+        </mat-expansion-panel>
+
+        </mat-accordion>
+    </div>
     <div class="mat-elevation-z8">
       <table mat-table [dataSource]="dataSource" matSort>
         <!-- ID Column -->

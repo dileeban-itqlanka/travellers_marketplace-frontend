@@ -9,7 +9,7 @@
       [(selectedIndex)]="selectedTabIndex" animationDuration="0ms"
     >
       <mat-tab label="Summary">
-        <div class="summary-fare-container mb-5">
+        <div class="summary-fare-container mb-5 mt-5">
           <div class="header">
             <div class="location">
               {{
@@ -332,11 +332,11 @@
           (travelersSubmitted)="onTravelersSubmitted($event)"
         ></app-traveler-form>
       </mat-tab>
-      <mat-tab label="Booking" [disabled]="currentActiveTab < 2">
-        <div class="booking-container">
-
-        </div>
+      <mat-tab label="Booking" >
+        <app-booking-confirm></app-booking-confirm>
       </mat-tab>
     </mat-tab-group>
   </div>
 </div>
+
+<!-- [disabled]="currentActiveTab < 2" -->

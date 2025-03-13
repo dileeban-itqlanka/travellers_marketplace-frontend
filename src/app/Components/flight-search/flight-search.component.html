@@ -70,7 +70,6 @@
                 type="text"
                 matInput
                 [matAutocomplete]="departureAuto"
-                [(ngModel)]="selectedDeparture"
                 (input)="filterOptions($event, 'departure')"
                 style="font-size: 14px"
                 [formControlName]="'onewaydeparture'"
@@ -79,7 +78,7 @@
                 <mat-option
                   *ngFor="let option of filteredDepartureOptions"
                   [value]="option.code"
-                  (onSelectionChange)="selectOption(option, 'departure')"
+                  (onSelectionChange)="selectOption(option.code, 'departure')"
                   style="font-size: 14px"
                 >
                   {{ option.name }} - {{ option.code }}
@@ -105,7 +104,6 @@
                 type="text"
                 matInput
                 [matAutocomplete]="destinationAuto"
-                [(ngModel)]="selectedDestination"
                 (input)="filterOptions($event, 'destination')"
                 style="font-size: 14px"
                 [formControlName]="'onewaydestination'"
@@ -114,7 +112,7 @@
                 <mat-option
                   *ngFor="let option of filteredDestinationOptions"
                   [value]="option.code"
-                  (onSelectionChange)="selectOption(option, 'destination')"
+                  (onSelectionChange)="selectOption(option.code, 'destination')"
                   style="font-size: 14px"
                 >
                   {{ option.name }} - {{ option.code }}
@@ -366,7 +364,6 @@
                 type="text"
                 matInput
                 [matAutocomplete]="departureAuto"
-                [(ngModel)]="selectedDeparture"
                 (input)="filterOptions($event, 'departure')"
                 style="font-size: 14px"
                 [formControlName]="'returndeparture'"
@@ -375,7 +372,7 @@
                 <mat-option
                   *ngFor="let option of filteredDepartureOptions"
                   [value]="option.code"
-                  (onSelectionChange)="selectOption(option, 'departure')"
+                  (onSelectionChange)="selectOption(option.code, 'departure')"
                   style="font-size: 14px"
                 >
                   {{ option.name }} - {{ option.code }}
@@ -401,7 +398,6 @@
                 type="text"
                 matInput
                 [matAutocomplete]="destinationAuto"
-                [(ngModel)]="selectedDestination"
                 (input)="filterOptions($event, 'destination')"
                 style="font-size: 14px"
                 [formControlName]="'returndestination'"
@@ -410,7 +406,7 @@
                 <mat-option
                   *ngFor="let option of filteredDestinationOptions"
                   [value]="option.code"
-                  (onSelectionChange)="selectOption(option, 'destination')"
+                  (onSelectionChange)="selectOption(option.code, 'destination')"
                   style="font-size: 14px"
                 >
                   {{ option.name }} - {{ option.code }}
