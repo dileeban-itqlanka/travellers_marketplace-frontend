@@ -43,4 +43,12 @@ export class UtilityServiceService {
   addMarkups(data: any): Observable<any> {
     return this.http.post(`${this.apiUrl}AdminUtility/markup`, data);
   }
+  fetchCustomer(): Observable<any> {
+    const url = `${this.apiUrl}AdminUtility/customer`;
+    return this.http.get(url);
+  }
+  fetchBooking(): Observable<any> {
+    const url = `${this.apiUrl}AdminUtility/booking`;
+    return this.http.get(url);
+  }
 }

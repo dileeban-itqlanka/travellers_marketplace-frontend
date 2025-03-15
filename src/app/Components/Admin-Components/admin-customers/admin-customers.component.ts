@@ -22,11 +22,12 @@ import { MatPaginatorModule } from '@angular/material/paginator';  // ✅ If usi
 import { MatSortModule } from '@angular/material/sort';  // ✅ If sorting is enabled
 import { MatInputModule } from '@angular/material/input';
 import {MatIconModule} from '@angular/material/icon';
+import { UtilityServiceService } from '../../../Services/Admin-Services/UtilityService/utility-service.service';
 
 export interface Customer {
-  customer_id: number;
-  customer_name: string;
-  registration_date: string; // Can also be Date type
+  customerID: number;
+  customerName: string;
+  bookingDate: string; // Can also be Date type
   contact: string; // Changed from "membership_end_date"
   email: string;
 }
@@ -44,12 +45,13 @@ export class AdminCustomersComponent {
   isAdd: boolean = true;
   customerData: any[] = [];
   displayedColumns: string[] = [
-    'id',
-    'name',
-    'registrationDate',
+    'customerID',
+    'customerName',
+    'bookingDate',
     'contact',
     'email',
   ];
+  dataSource = new MatTableDataSource<Customer>([]);
   customerForm: FormGroup;
   showLoader: boolean = false;
   @ViewChild(MatPaginator) paginator!: MatPaginator;
@@ -57,6 +59,7 @@ export class AdminCustomersComponent {
 
   constructor(
     private fb: FormBuilder,
+    private utilityService:UtilityServiceService
   ) {
     this.customerForm = this.fb.group({
       customer_id: [''],
@@ -67,36 +70,20 @@ export class AdminCustomersComponent {
     });
   }
 
-  dataSource = new MatTableDataSource<Customer>([
-    {
-      customer_id: 1,
-      customer_name: 'John Doe',
-      registration_date: '2025-06-01',
-      email: 'john.doe@example.com',
-      contact: '0774452475',
-    },
-    {
-      customer_id: 2,
-      customer_name: 'Jane Smith',
-      registration_date: '2025-12-01',
-      email: 'john.doe@example.com',
-      contact: '0774452475',
-    },
-    {
-      customer_id: 3,
-      customer_name: 'Alice Johnson',
-      registration_date: '2025-11-25',
-      email: 'john.doe@example.com',
-      contact: '0774452475',
-    },
-    {
-      customer_id: 4,
-      customer_name: 'Bob Brown',
-      registration_date: '2025-12-01',
-      email: 'john.doe@example.com',
-      contact: '0774452475',
-    },
-  ]);
+  ngOnInit(): void {
+    this.fetchCustomer();
+  }
+
+  fetchCustomer(){
+    this.utilityService.fetchCustomer().subscribe({
+      next: (data) => {
+        this.dataSource.data = data;
+      },
+      error: (err) => {
+        console.error("Error fetching limits:", err);
+      }
+    });
+  }
 
   ngAfterViewInit() {
     this.dataSource.paginator = this.paginator;

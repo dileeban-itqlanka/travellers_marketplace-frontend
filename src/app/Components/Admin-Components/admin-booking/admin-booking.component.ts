@@ -23,6 +23,15 @@ import { MatPaginatorModule } from '@angular/material/paginator';  // ✅ If usi
 import { MatSortModule } from '@angular/material/sort';  // ✅ If sorting is enabled
 import { MatInputModule } from '@angular/material/input';
 import {MatIconModule} from '@angular/material/icon';
+import { UtilityServiceService } from '../../../Services/Admin-Services/UtilityService/utility-service.service';
+
+export interface Booking {
+  customerID: number;
+  customerName: string;
+  bookingDate: string; // Can also be Date type
+  contact: string; // Changed from "membership_end_date"
+  email: string;
+}
 
 @Component({
   selector: 'app-admin-booking',
@@ -34,15 +43,14 @@ import {MatIconModule} from '@angular/material/icon';
 export class AdminBookingComponent {
   filterForm: FormGroup;
   displayedColumns: string[] = ['id', 'tripType', 'origin', 'destination', 'passengers', 'pnr', 'amount', 'date'];
-  dataSource = new MatTableDataSource<any>([]);
-
-  origins = ['New York', 'Los Angeles', 'London', 'Dubai'];
-  destinations = ['Paris', 'Tokyo', 'Sydney', 'Toronto'];
+  dataSource = new MatTableDataSource<Booking>([]);
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
 
-  constructor(private fb: FormBuilder) {
+  constructor(private fb: FormBuilder,
+  private utilityService:UtilityServiceService
+  ) {
     this.filterForm = this.fb.group({
       origin: [''],
       destination: [''],
@@ -50,19 +58,23 @@ export class AdminBookingComponent {
     });
   }
 
+
   ngOnInit(): void {
-    this.loadBookings();
+    this.fetchBooking();
   }
 
-  loadBookings() {
-    const bookings = [
-      { id: 'B001', tripType: 'one-way', origin: 'New York', destination: 'Paris', passengers: 2, pnr: 'PNR12345', amount: 450, date: '2025-02-12' },
-      { id: 'B002', tripType: 'round-trip', origin: 'Los Angeles', destination: 'Tokyo', passengers: 1, pnr: 'PNR67890', amount: 950, date: '2025-02-12' },
-      { id: 'B003', tripType: 'one-way', origin: 'London', destination: 'Sydney', passengers: 3, pnr: 'PNR11223', amount: 1200, date: '2025-02-12' },
-      { id: 'B004', tripType: 'round-trip', origin: 'Dubai', destination: 'Toronto', passengers: 2, pnr: 'PNR44556', amount: 800, date: '2025-02-12' },
-    ];
+  fetchBooking(){
+    this.utilityService.fetchBooking().subscribe({
+      next: (data) => {
+        this.dataSource.data = data;
+      },
+      error: (err) => {
+        console.error("Error fetching limits:", err);
+      }
+    });
+  }
 
-    this.dataSource.data = bookings;
+  ngAfterViewInit() {
     this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
   }
@@ -75,5 +87,4 @@ export class AdminBookingComponent {
       this.dataSource.paginator.firstPage();
     }
   }
-
 }
