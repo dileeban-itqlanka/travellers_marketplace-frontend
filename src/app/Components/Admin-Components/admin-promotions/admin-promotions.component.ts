@@ -1,3 +1,4 @@
+import { UtilityService } from './../../../Services/Utility/utility.service';
 import {
   AfterViewInit,
   Component,
@@ -26,7 +27,9 @@ import {MatIconModule} from '@angular/material/icon';
 import {MatAccordion, MatExpansionModule} from '@angular/material/expansion';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatNativeDateModule } from '@angular/material/core';
+import { UtilityServiceService
 
+ } from '../../../Services/Admin-Services/UtilityService/utility-service.service';
 export interface Promotion {
   promotion_id: number;
   promotion_name: string;
@@ -76,28 +79,14 @@ export class AdminPromotionsComponent implements AfterViewInit {
     'status',
     'actions',
   ];
+  dataSource = new MatTableDataSource<Promotion>([]);
   promotionForm: FormGroup;
   dataForm: FormGroup;
-
-  dataSource = new MatTableDataSource<Promotion>([
-    {
-      promotion_id: 1,
-      promotion_name: 'Summer Sale',
-      start_date: '2025-06-01',
-      end_date: '2025-06-30',
-      discount_percentage: 50,
-      status: 1,
-      applyToDestination: { destinations: 'USA, UK, Canada' },
-      applyToAirline: { airlines: 'Delta, Emirates' },
-      minval: 100,
-      maxval: 500,
-    }
-  ]);
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
 
-  constructor(private fb: FormBuilder) {
+  constructor(private fb: FormBuilder, private UtilityService:UtilityServiceService) {
     this.promotionForm = this.fb.group({
       promotion_id: [''],
       promotion_name: ['', Validators.required],
@@ -107,22 +96,50 @@ export class AdminPromotionsComponent implements AfterViewInit {
       status: [false],
     });
     this.dataForm = this.fb.group({
-      id: ['', Validators.required],
-      name: ['', Validators.required],
-      applyToDestination: ['', Validators.required],
-      applyToAirline: ['', Validators.required],
-      minVal: ['', [Validators.required, Validators.min(0)]],
-      maxVal: ['', [Validators.required, Validators.min(0)]],
-      startDate: ['', Validators.required],
-      endDate: ['', Validators.required],
-      percentage: ['', [Validators.required, Validators.min(0), Validators.max(100)]],
+      promo_name: ['', Validators.required],
+      promo_type: ['', Validators.required],
+      applies_To_Destination: ['', Validators.required],
+      applies_To_Airline: ['', Validators.required],
+      price_Range_From: ['', [Validators.required, Validators.min(0)]],
+      price_Range_To: ['', [Validators.required, Validators.min(0)]],
+      effective_from: ['', Validators.required],
+      effective_to: ['', Validators.required],
+      amount: ['', [Validators.required, Validators.min(0)]],
     });
+  }
+
+
+  ngOnInit(): void {
+    this.fetchPromotions();
   }
 
   ngAfterViewInit() {
     this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
   }
+
+  fetchPromotions(){
+    this.UtilityService.fetchPromotions().subscribe({
+      next: (data) => {
+        this.dataSource.data = data;
+      },
+      error: (err) => {
+        console.error("Error fetching promotions:", err);
+      }
+    });
+  }
+
+//   {
+//     "name": "frve",
+//     "type": "gergeg",
+//     "applyToDestination": "rege",
+//     "applyToAirline": "rgeg",
+//     "minVal": 343,
+//     "maxVal": 43435,
+//     "startDate": "2025-03-02T18:30:00.000Z",
+//     "endDate": "2025-03-19T18:30:00.000Z",
+//     "amount": 4334
+// }
 
   applyFilter(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value;
@@ -142,9 +159,42 @@ export class AdminPromotionsComponent implements AfterViewInit {
     this.isFormDisabled = true;
     this.promotionForm.reset();
   }
+
   onSubmit(): void {
     if (this.dataForm.valid) {
-      console.log('Form Data:', this.dataForm.value);
+      this.UtilityService.addPromotion(this.dataForm.value).subscribe({
+        next: (response) => {
+          alert('Booking promotion added successfully.');
+          this.dataForm.reset();
+        },
+        error: (err: any) => {
+          console.error('Error adding booking promotion:', err);
+          alert('Failed to add booking promotion.');
+        }
+      });
+    } else {
+      alert('Please fill in all required fields.');
     }
   }
+
+  resetFilters() {
+    this.promotionForm.reset();
+    this.dataSource.filter = '';
+  }
+
+  DeletePromotion(id: number) {
+    if (confirm("Are you sure you want to delete this promotion?")) {
+      this.UtilityService.deletePromotions(id).subscribe({
+        next: () => {
+          alert("promotion deleted successfully.");
+          this.fetchPromotions(); // Refresh the list after deletion
+        },
+        error: (err:any) => {
+          console.error("Error deleting promotion:", err);
+          alert("Failed to delete promotion.");
+        }
+      });
+    }
+  }
+
 }

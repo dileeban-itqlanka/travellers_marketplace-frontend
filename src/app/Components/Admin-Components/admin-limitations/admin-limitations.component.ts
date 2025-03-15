@@ -1,5 +1,7 @@
+import { UtilityService } from './../../../Services/Utility/utility.service';
 import {
   Component,
+  OnInit,
   ViewChild,
 } from '@angular/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
@@ -25,31 +27,34 @@ import { MatInputModule } from '@angular/material/input';
 import {MatIconModule} from '@angular/material/icon';
 import {MatAccordion, MatExpansionModule} from '@angular/material/expansion';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { UtilityServiceService } from '../../../Services/Admin-Services/UtilityService/utility-service.service';
+import { HttpClient } from '@angular/common/http';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
 
 export interface Limitation {
   id: number;
   limit_name: string;
   limit_type: string;
-  airline: string;
-  destination: string;
+  applies_To_Airline: string;
+  applies_To_Destination: string;
   from: string;
   to: string;
-  minvalue: number;
-  maxvalue: number;
+  price_Range_From: number;
+  price_Range_To: number;
 }
 
 @Component({
   selector: 'app-admin-limitations',
   standalone: true,
-  imports: [MatFormFieldModule, ReactiveFormsModule, MatSelectModule, MatAccordion, MatExpansionModule,MatIconModule,MatButtonModule,MatDatepickerModule,MatInputModule,MatCheckboxModule,MatTableModule,MatPaginatorModule,MatSortModule,CommonModule],
+  imports: [MatFormFieldModule, MatAutocompleteModule, ReactiveFormsModule, MatSelectModule, MatAccordion, MatExpansionModule,MatIconModule,MatButtonModule,MatDatepickerModule,MatInputModule,MatCheckboxModule,MatTableModule,MatPaginatorModule,MatSortModule,CommonModule],
   templateUrl: './admin-limitations.component.html',
   styleUrl: './admin-limitations.component.scss'
 })
-export class AdminLimitationsComponent {
+export class AdminLimitationsComponent implements OnInit{
   displayedColumns: string[] = [
     'id',
-    'limit_name',
     'limit_type',
+    'limit_name',
     'airline',
     'destination',
     'from',
@@ -58,41 +63,46 @@ export class AdminLimitationsComponent {
     'max-value',
     'actions'
   ];  dataSource = new MatTableDataSource<Limitation>([]);
-  filterForm: FormGroup;
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
 
-  airlines = ['Emirates', 'Qatar Airways', 'Turkish Airlines', 'British Airways'];
-  destinations = ['New York', 'London', 'Paris', 'Dubai'];
   dataForm: FormGroup;
-
-
-  constructor(private fb: FormBuilder) {
+  filterForm: FormGroup;
+  filteredDestinationOptions: any[] = [];
+  constructor(private fb: FormBuilder, private UtilityService: UtilityServiceService, private http: HttpClient,
+  ) {
     this.filterForm = this.fb.group({
-      airline: [''],
-      destination: [''],
-      minAmount: [''],
-      maxAmount: ['']
+      applies_To_Airline: [''],
+      applies_To_Destination: [''],
+      price_Range_From: [null],
+      price_Range_To: [null]
     });
     this.dataForm = this.fb.group({
-      id: [''],
-      limit_name: [''],
-      limit_type: [''],
-      airline: [''],
-      destination: [''],
-      from: [''],
-      to: [''],
-      min_value: [''],
-      max_value: ['']
+      limit_type: ['', Validators.required],
+      restriction_Type: ['', Validators.required],
+      applies_To_Airline: [''],
+      applies_To_Destination: [''],
+      effective_from: ['', Validators.required],
+      effective_to: ['', Validators.required],
+      price_Range_From: [null],
+      price_Range_To: [null]
     });
+  }
 
-    this.dataSource.data = [
-      { id: 1, limit_name: 'Limit A', limit_type: 'Type 1', airline: 'Emirates', destination: 'New York', from: '2025-06-01', to: '2025-06-10', minvalue: 100, maxvalue: 500 },
-      { id: 2, limit_name: 'Limit B', limit_type: 'Type 2', airline: 'Qatar Airways', destination: 'London', from: '2025-07-15', to: '2025-07-25', minvalue: 200, maxvalue: 800 },
-      { id: 3, limit_name: 'Limit C', limit_type: 'Type 1', airline: 'Turkish Airlines', destination: 'Paris', from: '2025-08-05', to: '2025-08-15', minvalue: 150, maxvalue: 600 },
-      { id: 4, limit_name: 'Limit D', limit_type: 'Type 3', airline: 'British Airways', destination: 'Dubai', from: '2025-09-01', to: '2025-09-10', minvalue: 50, maxvalue: 400 }
-    ];
+  ngOnInit(): void {
+    this.fetchLimits();
+  }
+
+  fetchLimits(){
+    this.UtilityService.fetchLimits().subscribe({
+      next: (data) => {
+        this.dataSource.data = data;
+      },
+      error: (err) => {
+        console.error("Error fetching limits:", err);
+      }
+    });
   }
 
   ngAfterViewInit() {
@@ -102,30 +112,68 @@ export class AdminLimitationsComponent {
 
   applyFilters() {
     let filterValues = this.filterForm.value;
+
     this.dataSource.filterPredicate = (data: Limitation, filter: string) => {
       let filters = JSON.parse(filter);
+
       return (
-        (!filters.airline || data.airline === filters.airline) &&
-        (!filters.destination || data.destination === filters.destination)
-        // (!filters.minAmount || data.amount >= filters.minAmount) &&
-        // (!filters.maxAmount || data.amount <= filters.maxAmount)
+        (!filters.applies_To_Airline ||
+          data.applies_To_Airline?.toLowerCase().includes(filters.applies_To_Airline.toLowerCase())) &&
+
+        (!filters.applies_To_Destination ||
+          data.applies_To_Destination?.toLowerCase().includes(filters.applies_To_Destination.toLowerCase())) &&
+
+        (!filters.price_Range_From || (data.price_Range_From !== null && +data.price_Range_From >= +filters.price_Range_From)) &&
+
+        (!filters.price_Range_To || (data.price_Range_To !== null && +data.price_Range_To <= +filters.price_Range_To))
       );
     };
 
-    this.dataSource.filter = JSON.stringify(filterValues);
+    console.log("Applying filters:", filterValues);  // Debugging output
+    this.dataSource.filter = JSON.stringify(filterValues); // This triggers filterPredicate
+
+    console.log("Filtered Data:", this.dataSource.filteredData);  // Check filtered output
     if (this.dataSource.paginator) {
       this.dataSource.paginator.firstPage();
     }
   }
 
-  onSubmit() {
-    console.log('Form Data:', this.dataForm.value);
-    alert('Data Submitted Successfully!');
-    this.dataForm.reset();
+
+  onSubmit(): void {
+    if (this.dataForm.valid) {
+      this.UtilityService.addBookingLimit(this.dataForm.value).subscribe({
+        next: (response) => {
+          alert('Booking limit added successfully.');
+          this.dataForm.reset();
+        },
+        error: (err: any) => {
+          console.error('Error adding booking limit:', err);
+          alert('Failed to add booking limit.');
+        }
+      });
+    } else {
+      alert('Please fill in all required fields.');
+    }
   }
 
   resetFilters() {
     this.filterForm.reset();
     this.dataSource.filter = '';
   }
+
+  DeleteLimit(id: number) {
+    if (confirm("Are you sure you want to delete this limit?")) {
+      this.UtilityService.deleteLimit(id).subscribe({
+        next: () => {
+          alert("Limit deleted successfully.");
+          this.fetchLimits(); // Refresh the list after deletion
+        },
+        error: (err:any) => {
+          console.error("Error deleting limit:", err);
+          alert("Failed to delete limit.");
+        }
+      });
+    }
+  }
+
 }

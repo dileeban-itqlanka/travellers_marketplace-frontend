@@ -1,7 +1,7 @@
 <div *ngIf="loading" class="loading-overlay">
   <app-loader></app-loader>
 </div>
-<div *ngFor="let Productoffering of flightOptions; let i = index">
+<div *ngFor="let Productoffering of flightOptions; let i = index; trackBy: trackByFlight">
   <div
     *ngFor="let offering of Productoffering.productBrandOptions; let j = index"
   >

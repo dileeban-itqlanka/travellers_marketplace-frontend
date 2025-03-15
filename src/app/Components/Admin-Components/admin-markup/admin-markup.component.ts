@@ -1,3 +1,4 @@
+import { UtilityService } from './../../../Services/Utility/utility.service';
 import {
   AfterViewInit,
   Component,
@@ -26,22 +27,21 @@ import { MatInputModule } from '@angular/material/input';
 import {MatIconModule} from '@angular/material/icon';
 import {MatAccordion, MatExpansionModule} from '@angular/material/expansion';
 import { ReactiveFormsModule } from '@angular/forms';
+import { UtilityServiceService } from '../../../Services/Admin-Services/UtilityService/utility-service.service';
 
 export interface Markup {
   id: number;
-  name: string;
-  type: 'Tax' | 'Total' | 'Base';
-  percentOrRate: number;
+  markup_Name: string;
+  markup_Type: 'Tax' | 'Total' | 'Base';
   value: number;
-  applyToDestination: {
-    airlines: string[];
-    destinations: string[];
-  };
-  applyFrom: string;
-  applyTo: string;
-  priceRangeFrom: number;
-  priceRangeTo: number;
+  applies_To_Airline: string;
+  applies_To_Destination: string;
+  effective_From: string;
+  effective_To: string;
+  price_Range_From: number;
+  price_Range_To: number;
 }
+
 @Component({
   selector: 'app-admin-markup',
   standalone: true,
@@ -51,9 +51,9 @@ export interface Markup {
 })
 export class AdminMarkupComponent implements AfterViewInit {
   displayedColumns: string[] = [
-    'id', 'name', 'type', 'percentOrRate', 'value',
-    'applyToDestination', 'applyToAirline', 'applyFrom', 'applyTo',
-    'priceRangeFrom', 'priceRangeTo', 'actions'
+    'id', 'markup_Name', 'markup_Type', 'value',
+    'applies_To_Destination', 'applies_To_Airline', 'effective_From', 'effective_To',
+    'price_Range_From', 'price_Range_To', 'actions'
   ];
 
   dataSource = new MatTableDataSource<Markup>([]);
@@ -63,7 +63,7 @@ export class AdminMarkupComponent implements AfterViewInit {
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
 
-  constructor(private fb: FormBuilder) {
+  constructor(private fb: FormBuilder, private utilityService:UtilityServiceService) {
     this.filterForm = this.fb.group({
       airline: [''],
       destination: [''],
@@ -73,51 +73,31 @@ export class AdminMarkupComponent implements AfterViewInit {
       applyTo: ['']
     });
     this.dataForm = this.fb.group({
-      id: ['', Validators.required],
-      name: ['', Validators.required],
-      type: ['', Validators.required],
-      percentOrRate: ['', Validators.required],
+      markup_Name: ['', Validators.required],
+      markup_Type: ['', Validators.required],
       value: ['', Validators.required],
-      applyToDestination: ['', Validators.required],
-      applyToAirline: ['', Validators.required],
-      applyFrom: ['', Validators.required],
-      applyTo: ['', Validators.required],
-      priceRangeFrom: ['', Validators.required],
-      priceRangeTo: ['', Validators.required]
+      applies_To_Destination: ['', Validators.required],
+      applies_To_Airline: ['', Validators.required],
+      effective_From: ['', Validators.required],
+      effective_To: ['', Validators.required],
+      price_Range_From: ['', Validators.required],
+      price_Range_To: ['', Validators.required]
     });
+  }
 
-    this.dataSource.data = [
-      {
-        id: 1,
-        name: 'VAT',
-        type: 'Tax',
-        percentOrRate: 5,
-        value: 50,
-        applyToDestination: {
-          airlines: ['Emirates', ' Qatar Airways'],
-          destinations: ['New York', 'London']
-        },
-        applyFrom: '2024-01-01',
-        applyTo: '2024-12-31',
-        priceRangeFrom: 100,
-        priceRangeTo: 1000
+  ngOnInit(): void {
+    this.fetchMarkups();
+  }
+
+  fetchMarkups(){
+    this.utilityService.fetchMarkups().subscribe({
+      next: (data) => {
+        this.dataSource.data = data;
       },
-      {
-        id: 2,
-        name: 'Service Charge',
-        type: 'Base',
-        percentOrRate: 10,
-        value: 20,
-        applyToDestination: {
-          airlines: ['Turkish Airlines'],
-          destinations: ['Paris']
-        },
-        applyFrom: '2024-02-01',
-        applyTo: '2024-11-30',
-        priceRangeFrom: 50,
-        priceRangeTo: 500
+      error: (err) => {
+        console.error("Error fetching limits:", err);
       }
-    ];
+    });
   }
 
   ngAfterViewInit() {
@@ -139,11 +119,36 @@ export class AdminMarkupComponent implements AfterViewInit {
     this.filterForm.reset();
     this.dataSource.filter = '';
   }
-  onSubmit() {
+
+  onSubmit(): void {
     if (this.dataForm.valid) {
-      // Push the form data to the dataSource (table)
-      // Reset the form
-      this.dataForm.reset();
+      this.utilityService.addMarkups(this.dataForm.value).subscribe({
+        next: (response) => {
+          alert('Booking Markup added successfully.');
+          this.dataForm.reset();
+        },
+        error: (err: any) => {
+          console.error('Error adding booking Markup:', err);
+          alert('Failed to add booking Markup.');
+        }
+      });
+    } else {
+      alert('Please fill in all required fields.');
+    }
+  }
+
+  DeleteLimit(id: number) {
+    if (confirm("Are you sure you want to delete this Markup?")) {
+      this.utilityService.deleteMarkups(id).subscribe({
+        next: () => {
+          alert("Markup deleted successfully.");
+          this.fetchMarkups(); // Refresh the list after deletion
+        },
+        error: (err:any) => {
+          console.error("Error deleting Markup:", err);
+          alert("Failed to delete Markup.");
+        }
+      });
     }
   }
 }

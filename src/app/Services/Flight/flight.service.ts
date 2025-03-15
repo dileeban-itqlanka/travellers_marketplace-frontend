@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { catchError, map, Observable, throwError } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { BehaviorSubject } from 'rxjs';
 
@@ -78,6 +78,16 @@ export class FlightService {
 
   getFlightData() {
     return this.flightDataSubject.value; // Get the current value if needed
+  }
+
+  getAirportByIATA(iataCode: string): Observable<any> {
+    return this.http.get<{ [key: string]: any }>('https://raw.githubusercontent.com/mwgg/Airports/master/airports.json').pipe(
+      map(data => data[iataCode.toUpperCase()] || null),
+      catchError(error => {
+        console.error('Error fetching airport data:', error);
+        return throwError(() => new Error('Failed to fetch airport data'));
+      })
+    );
   }
 
 }

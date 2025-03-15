@@ -15,26 +15,35 @@
           *ngIf="
             sequenceOneOfferings && sequenceOneOfferings.length > 0
           "
-          ><app-result-items
+          >
+          <!-- <app-result-items
             [flight]="sequenceOneOfferings"
             [Identity]="identifier"
             [sequence]="1"
             (flightSelected)="onFlightSelected($event, 1)"
           >
-          </app-result-items
-        ></mat-tab>
+          </app-result-items> -->
+          <app-result-items
+          [flight]="sequenceOneOfferings && sequenceOneOfferings.length > 0 ? sequenceOneOfferings.slice() : []"
+          [Identity]="identifier"
+          [sequence]="1"
+          (flightSelected)="onFlightSelected($event, 1)"
+        ></app-result-items>
+
+
+      </mat-tab>
         <mat-tab
           label="Return"
           *ngIf="
             sequenceTwoOfferings && sequenceTwoOfferings.length > 0"
         >
-          <app-result-items
-            [flight]="sequenceTwoOfferings"
-            [Identity]="identifier"
-            [sequence]="2"
-            (flightSelected)="onFlightSelected($event, 2)"
-          >
-          </app-result-items>
+        <app-result-items
+        [flight]="sequenceTwoOfferings && sequenceTwoOfferings.length > 0 ? sequenceTwoOfferings.slice() : []"
+        [Identity]="identifier"
+        [sequence]="2"
+        (flightSelected)="onFlightSelected($event, 2)"
+      ></app-result-items>
+
         </mat-tab>
       </mat-tab-group>
       <div *ngIf="!hasResults()" class="more-results my-5">

@@ -18,12 +18,7 @@ export class AdminHomeComponent implements OnInit{
   bookingActivityData = [15, 55, 30];
   labels = ['Jan', 'Feb', 'Mar'];
   // Table data
-  displayedColumns: string[] = ['ticketNumber', 'passengerName', 'destination', 'date', 'status'];
-  bookings = [
-    { ticketNumber: 'T001', passengerName: 'John Doe', destination: 'New York', date: '2025-01-05', status: 'Confirmed' },
-    { ticketNumber: 'T002', passengerName: 'Jane Smith', destination: 'London', date: '2025-01-07', status: 'Pending' },
-    { ticketNumber: 'T003', passengerName: 'Mark Taylor', destination: 'Paris', date: '2025-01-08', status: 'Cancelled' }
-  ];
+
  ngOnInit(): void {
     this.renderChart('frequentFlightsChart', this.frequentFlightsData, 'Frequent Flights');
     this.renderChart('siteActivityChart', this.siteActivityData, 'Site Activity');

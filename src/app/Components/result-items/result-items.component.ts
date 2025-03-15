@@ -70,7 +70,7 @@ interface ProductAir {
 @Component({
   selector: 'app-result-items',
   standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  changeDetection: ChangeDetectionStrategy.Default,
   imports: [
     MatButtonModule,
     MatDividerModule,
@@ -119,16 +119,36 @@ export class ResultItemsComponent {
     private filterService: FilterService
   ) {}
 
+  // ngOnInit(): void {
+  //   this.flightOptions = this.flight;
+  //   this.panelState = new Array(this.flightOptions.length).fill(false);
+  //   this.farebreakdownState = new Array(this.flightOptions.length).fill(false);
+  //   this.tariffPanelState = new Array(this.flightOptions.length).fill(false);
+  //   console.log("flightoptions", this.flightOptions)
+  //   this.activeTabs = (this.flightOptions ?? []).map(
+  //     (offering: any) => (offering.ProductBrandOptions ?? []).map(() => 0)
+  //   );
+  // }
   ngOnInit(): void {
-    this.flightOptions = this.flight;
+    this.flightOptions = JSON.parse(JSON.stringify(this.flight)); // Create a deep copy
     this.panelState = new Array(this.flightOptions.length).fill(false);
     this.farebreakdownState = new Array(this.flightOptions.length).fill(false);
     this.tariffPanelState = new Array(this.flightOptions.length).fill(false);
-    console.log("flightoptions", this.flightOptions)
+
+    console.log("flightoptions", this.flightOptions);
+
     this.activeTabs = (this.flightOptions ?? []).map(
       (offering: any) => (offering.ProductBrandOptions ?? []).map(() => 0)
     );
+
+    // 🔥 Manually detect changes after setting flightOptions
+    this.cdr.detectChanges();
   }
+
+  trackByFlight(index: number, offering: any): any {
+    return offering.id || index;  // Ensure offering has a unique identifier like id
+  }
+
 
   closePanel(panel: MatExpansionPanel, event: MouseEvent): void {
     event.stopPropagation();
@@ -221,4 +241,6 @@ export class ResultItemsComponent {
   openCity(cityName: string) {
     this.activeTab = cityName;
   }
+
+  
 }

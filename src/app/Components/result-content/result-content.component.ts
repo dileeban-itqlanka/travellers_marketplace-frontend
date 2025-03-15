@@ -2,7 +2,6 @@ import {
   ChangeDetectionStrategy,
   Component,
   Input,
-  ChangeDetectorRef,
   OnInit,
   ViewChild,
   inject,
@@ -26,7 +25,7 @@ import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
 import { PriceService } from '../../Services/Price/price.service';
 import { LoaderComponent } from '../loader/loader.component';
 import { FilterService } from '../../Services/Filter/filter.service';
-import { NgZone } from '@angular/core';
+import { ChangeDetectorRef, NgZone } from '@angular/core';
 
 @Component({
   selector: 'app-result-content',
@@ -37,7 +36,7 @@ import { NgZone } from '@angular/core';
       useValue: { displayDefaultIndicatorType: false },
     },
   ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  changeDetection: ChangeDetectionStrategy.Default,
   imports: [
     ResultItemsComponent,
     CommonModule,
@@ -124,7 +123,18 @@ export class ResultContentComponent implements OnInit {
         flight.productBrandOptions.forEach((option: any) => {
           if (option.flightRefsDetails && option.flightRefsDetails.length > 0) {
             option.flightRefsDetails.forEach((detail: any) => {
-              if (detail.carrier) airlines.add(detail.carrier);
+              if (detail.carrier) {
+                // Check if operatingCarrierName is empty or undefined
+                if (!detail.operatingCarrierName) {
+                  // If operatingCarrierName is empty, push the carrier value to the airlines set
+                  airlines.add(detail.carrier);
+                } else {
+                  // If operatingCarrierName is not empty, push operatingCarrierName to the airlines set
+                  airlines.add(detail.operatingCarrierName);
+                }
+              }
+
+
               if (detail.arrival?.location) destinations.add(detail.arrival.location);
               if (detail.departure?.location) departureLocations.add(detail.departure.location);
 
@@ -157,7 +167,6 @@ export class ResultContentComponent implements OnInit {
       layoverCounts: Array.from(layoverCounts),
       layoverDestinations: Array.from(layoverDestinations),
     };
-    console.log('Filter Options:', filterOptions);
     this.filterService.Filters(filterOptions);
     this.subscribeToFilters();
   }
@@ -186,11 +195,10 @@ export class ResultContentComponent implements OnInit {
     });
   }
 
-
   applyFilters() {
     if (!this.allFlights || this.allFlights.length === 0) {
       console.warn('No flights available to filter.');
-      return; // Prevent filtering empty data
+      return;
     }
 
     let filteredFlights = [...this.allFlights];
@@ -205,27 +213,18 @@ export class ResultContentComponent implements OnInit {
       );
     }
 
-    if (this.selectedFilters.destinations?.length > 0) {
-      filteredFlights = filteredFlights.filter(flight =>
-        flight.productBrandOptions.some((option: any) =>
-          option.flightRefsDetails.some((detail: any) =>
-            this.selectedFilters.destinations.includes(detail.arrival?.location)
-          )
-        )
-      );
-    }
+    console.log('Filtered flights before assigning:', filteredFlights);
 
-    // Apply other filters like `departures`, `layoverCounts`, etc.
-
+    // ✅ Assign new reference
     this.sequenceOneOfferings = [...filteredFlights.filter(flight => flight.sequence === 1)];
     this.sequenceTwoOfferings = [...filteredFlights.filter(flight => flight.sequence === 2)];
 
-    console.log('Filtered flights:', this.sequenceOneOfferings, this.sequenceTwoOfferings);
-    this.zone.run(() => {
-      this.cdr.detectChanges();
-    });
-  }
+    console.log('Updated Sequence One:', this.sequenceOneOfferings);
+    console.log('Updated Sequence Two:', this.sequenceTwoOfferings);
 
+    // 🔥 Force UI Update
+    this.zone.run(() => this.cdr.markForCheck());
+  }
 
 
   onFlightSelected(selection: { id: any; productId: any }, sequence: number) {
@@ -253,8 +252,6 @@ export class ResultContentComponent implements OnInit {
       );
     }
   }
-
-
 
   makeApiCall(
     departureId: any,

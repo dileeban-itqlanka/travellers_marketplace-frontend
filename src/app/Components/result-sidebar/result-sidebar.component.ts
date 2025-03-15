@@ -15,6 +15,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { CommonModule } from '@angular/common';
 import { MatDividerModule } from '@angular/material/divider';
 import { FilterService } from '../../Services/Filter/filter.service';
+import { FlightService } from '../../Services/Flight/flight.service';
 
 @Component({
   selector: 'app-result-sidebar',
@@ -40,6 +41,8 @@ export class ResultSidebarComponent implements OnInit {
   @Input() stops: number[] = [];
   @Input() departureTimes: string[] = [];
   selectedFilters: any = { airlines: [], layoverCounts: [], layoverDestinations: [] };
+  airportData: any = null;
+  iataCode: string = '';
 
   filters: any = {
     airline: '',
@@ -49,7 +52,7 @@ export class ResultSidebarComponent implements OnInit {
   };
 
   filterOptions: any = { airlines: [], destinations: [], departures: [], durationRange: [0, 300] };
-  constructor(private filterService: FilterService) {}
+  constructor(private filterService: FilterService, private FlightService:FlightService) {}
 
   ngOnInit() {
     this.filterService.filters$.subscribe(options => {
@@ -73,7 +76,7 @@ export class ResultSidebarComponent implements OnInit {
   // }
 
   getAirlineLogoUrl(iataCode: string, operatingCarrier: string): string {
-    if (operatingCarrier === 'FITS AVIATION  PVT  LTD' || iataCode === '8D') {
+    if (iataCode === 'FITS AVIATION  PVT  LTD' || iataCode === '8D') {
       return '../../../assets/Fitsair_logo.png';
     } else if (iataCode === 'XY') {
       return '../../../assets/flynaas.png';
