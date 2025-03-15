@@ -5,9 +5,6 @@ import { BehaviorSubject } from 'rxjs';
   providedIn: 'root'
 })
 export class FilterService {
-  private allDepartureFlights: any[] = [];
-  private allReturnFlights: any[] = [];
-
   private filteredDepartureFlightsSubject = new BehaviorSubject<any[]>([]);
   private filteredReturnFlightsSubject = new BehaviorSubject<any[]>([]);
 

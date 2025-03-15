@@ -41,7 +41,7 @@
           </div>
           <div class="farebody">
             <div style="display: flex; flex-direction: column">
-              <div
+              <!-- <div
                 class="segment-left"
                 *ngFor="
                   let segment of priceResponse.OfferID[0].Product[0]
@@ -115,7 +115,58 @@
                   >
                   <mat-divider></mat-divider>
                 </div>
+              </div> -->
+              <div class="segment-left" *ngFor="let product of priceResponse.OfferID[0].Product; let i = index">
+                <div class="segment" *ngFor="let segment of product.FlightSegment">
+                  <div class="left">
+                    <div class="small">
+                      {{ segment.Flight?.Departure?.date }}
+                    </div>
+                    <div class="big">
+                      {{ segment.Flight.Departure.time }} {{ segment.Flight.Departure.location }}
+                    </div>
+                    <div class="small">
+                      {{ segment.Flight.operatingCarrierName || segment.Flight.operatingCarrier }}
+                    </div>
+                    <div class="small">
+                      {{ segment.Flight.carrier }} {{ segment.Flight.number }}, Airbus {{ segment.Flight.equipment }}
+                    </div>
+                  </div>
+
+                  <div class="center">
+                    <div class="top">
+                      {{ getFormattedDuration(segment.Flight.duration) }}
+                    </div>
+                    <div class="airline-logo-container bottom" style="margin-right: 20px">
+                      <img
+                        [src]="getAirlineLogoUrl(segment.Flight.carrier, segment.Flight.operatingCarrierName)"
+                        alt="Airline Logo"
+                        class="airline-logo"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="right">
+                    <div class="small">{{ segment.Flight.Arrival.date }}</div>
+                    <div class="big">
+                      {{ segment.Flight.Arrival.time }} {{ segment.Flight.Arrival.location }}
+                    </div>
+                    <div class="small">
+                      {{ segment.Flight.operatingCarrierName || segment.Flight.operatingCarrier }}
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Connection Time -->
+                <div class="divider" *ngIf="product.FlightSegment.Flight?.boundFlightsInd == 'true'">
+                  <mat-divider></mat-divider>
+                  <span style="font-size: 10px">
+                    Connection Time {{ getFormattedDuration(product.FlightSegment.Flight?.connectionDuration) }}
+                  </span>
+                  <mat-divider></mat-divider>
+                </div>
               </div>
+
             </div>
 
             <div class="segment-right">
@@ -327,12 +378,12 @@
           </div>
         </div>
       </mat-tab>
-      <mat-tab label="Passenger" >
+      <mat-tab label="Passenger" [disabled]="currentActiveTab < 1">
         <app-traveler-form
           (travelersSubmitted)="onTravelersSubmitted($event)"
         ></app-traveler-form>
       </mat-tab>
-      <mat-tab label="Booking" >
+      <mat-tab label="Booking" [disabled]="currentActiveTab < 2">
         <app-booking-confirm></app-booking-confirm>
       </mat-tab>
     </mat-tab-group>

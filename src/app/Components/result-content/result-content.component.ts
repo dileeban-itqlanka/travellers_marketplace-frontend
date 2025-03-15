@@ -168,7 +168,7 @@ export class ResultContentComponent implements OnInit {
       layoverDestinations: Array.from(layoverDestinations),
     };
     this.filterService.Filters(filterOptions);
-    this.subscribeToFilters();
+    // this.subscribeToFilters();
   }
 
   parseDuration(duration: string): number {
@@ -186,45 +186,43 @@ export class ResultContentComponent implements OnInit {
     );
   }
 
-  subscribeToFilters() {
-    this.filterService.selectedFilters$.subscribe((filters: any) => {
-      console.log("subscribeToFilters triggered", filters);
+  // subscribeToFilters() {
+  //   this.filterService.selectedFilters$.subscribe((filters: any) => {
+  //     console.log("subscribeToFilters triggered", filters);
 
-      this.selectedFilters = { ...filters }; // 🚀 Create a new object reference
-      this.applyFilters();
-    });
-  }
+  //     this.selectedFilters = { ...filters }; // 🚀 Create a new object reference
+  //     this.applyFilters();
+  //   });
+  // }
 
-  applyFilters() {
-    if (!this.allFlights || this.allFlights.length === 0) {
-      console.warn('No flights available to filter.');
-      return;
-    }
+  // applyFilters() {
+  //   if (!this.allFlights || this.allFlights.length === 0) {
+  //     console.warn('No flights available to filter.');
+  //     return;
+  //   }
 
-    let filteredFlights = [...this.allFlights];
+  //   let filteredFlights = [...this.allFlights];
 
-    if (this.selectedFilters.airlines?.length > 0) {
-      filteredFlights = filteredFlights.filter(flight =>
-        flight.productBrandOptions.some((option: any) =>
-          option.flightRefsDetails.some((detail: any) =>
-            this.selectedFilters.airlines.includes(detail.carrier)
-          )
-        )
-      );
-    }
+  //   if (this.selectedFilters.airlines?.length > 0) {
+  //     filteredFlights = filteredFlights.filter(flight =>
+  //       flight.productBrandOptions.some((option: any) =>
+  //         option.flightRefsDetails.some((detail: any) =>
+  //           this.selectedFilters.airlines.includes(detail.carrier)
+  //         )
+  //       )
+  //     );
+  //   }
 
-    console.log('Filtered flights before assigning:', filteredFlights);
+  //   // ✅ Assign new reference
+  //   this.sequenceOneOfferings = [...filteredFlights.filter(flight => flight.sequence === 1)];
+  //   this.sequenceTwoOfferings = [...filteredFlights.filter(flight => flight.sequence === 2)];
 
-    // ✅ Assign new reference
-    this.sequenceOneOfferings = [...filteredFlights.filter(flight => flight.sequence === 1)];
-    this.sequenceTwoOfferings = [...filteredFlights.filter(flight => flight.sequence === 2)];
+  //   console.log('Updated Sequence One:', this.sequenceOneOfferings);
+  //   console.log('Updated Sequence Two:', this.sequenceTwoOfferings);
 
-    console.log('Updated Sequence One:', this.sequenceOneOfferings);
-    console.log('Updated Sequence Two:', this.sequenceTwoOfferings);
-
-    // 🔥 Force UI Update
-    this.zone.run(() => this.cdr.markForCheck());
-  }
+  //   // 🔥 Force UI Update
+  //   this.zone.run(() => this.cdr.markForCheck());
+  // }
 
 
   onFlightSelected(selection: { id: any; productId: any }, sequence: number) {

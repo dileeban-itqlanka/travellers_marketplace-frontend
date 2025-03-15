@@ -24,6 +24,7 @@ import { PriceService } from '../../Services/Price/price.service';
 import { Route, Router } from '@angular/router';
 import { LoaderComponent } from '../loader/loader.component';
 import { FilterService } from '../../Services/Filter/filter.service';
+import { Subscription } from 'rxjs';
 
 interface FlightDetail {
   carrier: string;
@@ -96,6 +97,7 @@ export class ResultItemsComponent {
   tariffPanelState: boolean[][] = [];
   activeTabs: number[][] = [];
   flightOptions: any;
+  originalFlightOptions: any;
   i: number | undefined;
   id: string = '';
   Departure: undefined;
@@ -109,6 +111,7 @@ export class ResultItemsComponent {
   Rate: number = 1000;
   @Input() carriers: string[] = [];
   @Output() filtersChanged = new EventEmitter<any>();
+  private filterSubscription: Subscription | undefined;
 
   constructor(
     public dialog: MatDialog,
@@ -119,31 +122,69 @@ export class ResultItemsComponent {
     private filterService: FilterService
   ) {}
 
-  // ngOnInit(): void {
-  //   this.flightOptions = this.flight;
-  //   this.panelState = new Array(this.flightOptions.length).fill(false);
-  //   this.farebreakdownState = new Array(this.flightOptions.length).fill(false);
-  //   this.tariffPanelState = new Array(this.flightOptions.length).fill(false);
-  //   console.log("flightoptions", this.flightOptions)
-  //   this.activeTabs = (this.flightOptions ?? []).map(
-  //     (offering: any) => (offering.ProductBrandOptions ?? []).map(() => 0)
-  //   );
-  // }
   ngOnInit(): void {
-    this.flightOptions = JSON.parse(JSON.stringify(this.flight)); // Create a deep copy
+    this.flightOptions = this.flight;
     this.panelState = new Array(this.flightOptions.length).fill(false);
     this.farebreakdownState = new Array(this.flightOptions.length).fill(false);
     this.tariffPanelState = new Array(this.flightOptions.length).fill(false);
-
-    console.log("flightoptions", this.flightOptions);
+    this.originalFlightOptions = [...this.flightOptions];
 
     this.activeTabs = (this.flightOptions ?? []).map(
       (offering: any) => (offering.ProductBrandOptions ?? []).map(() => 0)
     );
-
-    // 🔥 Manually detect changes after setting flightOptions
+      this.filterSubscription = this.filterService.selectedFilters$.subscribe((filters: any) => {
+      this.applyFilters(filters);
+    });
     this.cdr.detectChanges();
   }
+
+  ngOnDestroy() {
+    if (this.filterSubscription) {
+      this.filterSubscription.unsubscribe();
+    }
+  }
+
+  applyFilters(filters: any) {
+    // if (!this.flightOptions || this.flightOptions.length === 0) {
+    //   console.warn('No flights available to filter.');
+    //   return;
+    // }
+    console.log("filter", filters)
+    this.ngZone.run(() => {
+      if (!filters.airlines?.length) {
+        if (this.originalFlightOptions?.length > 0) {
+          this.flightOptions = JSON.parse(JSON.stringify(this.originalFlightOptions));
+
+          this.cdr.markForCheck();
+          this.cdr.detectChanges();
+        } else {
+          console.warn('Original flight options are empty.');
+        }
+        return;
+      }
+
+      let updatedFlightOptions = JSON.parse(JSON.stringify(this.originalFlightOptions));
+
+      updatedFlightOptions = updatedFlightOptions.map((flight:any) => {
+        if (flight.productBrandOptions) {
+          flight.productBrandOptions = flight.productBrandOptions.map((option: any) => {
+            if (option.flightRefsDetails) {
+              option.flightRefsDetails = option.flightRefsDetails.filter((detail: any) =>
+                filters.airlines.includes(detail.carrier)
+              );
+            }
+            return option;
+          }).filter((option: any) => option.flightRefsDetails.length > 0);
+        }
+        return flight;
+      }).filter((flight:any) => flight.productBrandOptions.length > 0);
+
+      this.flightOptions = updatedFlightOptions;
+      this.cdr.markForCheck();
+      setTimeout(() => this.cdr.detectChanges(), 0);  // Delayed trigger for stability
+    });
+  }
+
 
   trackByFlight(index: number, offering: any): any {
     return offering.id || index;  // Ensure offering has a unique identifier like id
@@ -242,5 +283,5 @@ export class ResultItemsComponent {
     this.activeTab = cityName;
   }
 
-  
+
 }

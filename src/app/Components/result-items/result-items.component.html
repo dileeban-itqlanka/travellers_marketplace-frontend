@@ -99,9 +99,9 @@
                           />
                         </svg>
                         <span class="journey-duration">{{
-                        getFormattedDuration( Productoffering.productBrandOptions[j].productBrandOffering[
-                          activeTabs[i]?.[j] ?? 0
-                        ]?.productDetail[0]?.[0]?.totalDuration || '')
+                        getFormattedDuration(Productoffering?.productBrandOptions?.[j]?.productBrandOffering?.[
+                            activeTabs?.[i]?.[j] ?? 0
+                          ]?.productDetail?.[0]?.totalDuration || '')
                         }}</span>
                       </div>
 
