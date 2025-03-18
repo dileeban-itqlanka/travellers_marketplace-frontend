@@ -79,7 +79,7 @@
                   *ngFor="let option of filteredDepartureOptions"
                   [value]="option.code"
                   (onSelectionChange)="selectOption(option.code, 'departure')"
-                  style="font-size: 14px"
+                  style="font-size: 14px;"
                 >
                   {{ option.name }} - {{ option.code }}
                 </mat-option>
@@ -189,6 +189,7 @@
                       <button
                         class="btn btn-outline-secondary btn-sm"
                         (click)="increment('adult', oneWayForm)"
+                        [disabled]="oneWayForm.get(['passengers', 'adult'])?.value >= maxAdults"
                         type="button"
                       >
                         +
@@ -214,6 +215,7 @@
                       <button
                         class="btn btn-outline-secondary btn-sm"
                         (click)="increment('child', oneWayForm)"
+                        [disabled]="oneWayForm.get(['passengers', 'child'])?.value >= maxChildren"
                         type="button"
                       >
                         +
@@ -239,6 +241,7 @@
                       <button
                         class="btn btn-outline-secondary btn-sm"
                         (click)="increment('infant', oneWayForm)"
+                        [disabled]="oneWayForm.get(['passengers', 'infant'])?.value >= maxInfants"
                         type="button"
                       >
                         +
@@ -261,6 +264,7 @@
                       <button
                         class="btn btn-outline-secondary btn-sm"
                         (click)="increment('student', oneWayForm)"
+                        [disabled]="oneWayForm.get(['passengers', 'student'])?.value >= maxStudents"
                         type="button"
                       >
                         +
@@ -480,6 +484,7 @@
                       <button
                         class="btn btn-outline-secondary btn-sm"
                         (click)="increment('adult', returnForm)"
+                        [disabled]="returnForm.get(['passengers', 'infant'])?.value >= maxInfants"
                         type="button"
                       >
                         +
@@ -505,6 +510,7 @@
                       <button
                         class="btn btn-outline-secondary btn-sm"
                         (click)="increment('child', returnForm)"
+                        [disabled]="returnForm.get(['passengers', 'child'])?.value >= maxChildren"
                         type="button"
                       >
                         +
@@ -530,6 +536,7 @@
                       <button
                         class="btn btn-outline-secondary btn-sm"
                         (click)="increment('infant', returnForm)"
+                        [disabled]="returnForm.get(['passengers', 'student'])?.value >= maxStudents"
                         type="button"
                       >
                         +
@@ -552,6 +559,7 @@
                       <button
                         class="btn btn-outline-secondary btn-sm"
                         (click)="increment('student', returnForm)"
+                        [disabled]="returnForm.get(['passengers', 'student'])?.value <= 0"
                         type="button"
                       >
                         +

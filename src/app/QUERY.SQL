@@ -97,3 +97,10 @@ CREATE TABLE Markups (
     Updated_At DATETIME NULL             -- Will be updated via a trigger
 );
 
+CREATE TABLE UserPreferences (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    ContentType NVARCHAR(3) CHECK (ContentType IN ('NDC', 'GDS')) NOT NULL,
+    UpdatedAt DATETIME DEFAULT GETDATE()
+);
+
+

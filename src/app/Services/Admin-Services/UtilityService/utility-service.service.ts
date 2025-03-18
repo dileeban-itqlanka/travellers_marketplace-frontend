@@ -51,4 +51,13 @@ export class UtilityServiceService {
     const url = `${this.apiUrl}AdminUtility/booking`;
     return this.http.get(url);
   }
+  fetchContent(): Observable<any> {
+    const url = `${this.apiUrl}AdminUtility/content`;
+    return this.http.get(url);
+  }
+
+  updateUserContentType(Id: number, contentType: string): Observable<any> {
+    const url = `${this.apiUrl}AdminUtility/content/${Id}`;
+    return this.http.put(url, { contentType });
+  }
 }

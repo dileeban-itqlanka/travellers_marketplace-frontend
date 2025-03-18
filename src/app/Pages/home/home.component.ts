@@ -35,56 +35,69 @@ export class HomeComponent implements OnInit {
   constructor(
     private authService: AuthService,
     @Inject(PLATFORM_ID) private platformId: Object,
-  ) {}
+  ) {
+  }
 
   ngOnInit(): void {
-    this.authService.requestAccessToken().subscribe(
-    );
+    this.authService.requestAccessToken().subscribe({
+      next: (token) => {
+        console.log('Access token received:', token);
+        // Store token, navigate, or update UI
+      },
+      error: (err) => {
+        console.error('Error fetching access token:', err);
+        // Handle error, show message, or retry
+      }
+    });
 
 
     if (isPlatformBrowser(this.platformId)) {
       // Array of background images to match with typed words
       const backgroundImages = [
-        'url(../../../assets/hero/dubai.jpg)',
-        'url(../../../assets/hero/slider-5.jpg)',
-        'url(../../../assets/hero/hero-slider-1.jpg)',
-        'url(../../../assets/hero/maldives.jpg)',
-        'url(../../../assets/hero/Sigiriya.jpg)',
+        'url(../../../assets/hero/slider-1.jpg)',
+        'url(../../../assets/hero/slider-3.jpg)',
+        'url(../../../assets/hero/slider-4.jpg)',
+        'url(../../../assets/article8.png)',
+        'url(../../../assets/hero/slider-3.jpg)',
         'url(../../../assets/hero/slider_2.jpg)',
-        'url(../../../assets/hero/turkey.jpg)'
+        'url(../../../assets/hero/slider-5.jpg)',
       ];
 
-  // Set up Typed.js options
-  const options = {
-    strings: [
-      'Dubai.',
-      'Greece.',
-      'San Francisco.',
-      'Maldives.',
-      'Sigiriya.',
-      'Spain.',
-      'Turkey.'
-    ],
-    typeSpeed: 80,
-    backSpeed: 80,
-    backDelay: 4000,
-    startDelay: 1000,
-    loop: true,
-    showCursor: true,
-    onStringTyped: (arrayPos: any) => {
-      // Update the background image on each new word
+      // Set the default background image
       const heroBg = document.getElementById('hero-bg');
       if (heroBg) {
-        heroBg.style.backgroundImage = backgroundImages[arrayPos];
+        heroBg.style.backgroundImage = backgroundImages[0]; // Set the initial background
       }
-    },
-  };
 
+      // Set up Typed.js options
+      const options = {
+        strings: [
+          'Dubai.',
+          'Jordan.',
+          'South America.',
+          'Sri Lanka.',
+          'Jordan.',
+          'Spain.',
+          'Greece.',
+        ],
+        typeSpeed: 80,
+        backSpeed: 80,
+        backDelay: 4000,
+        startDelay: 1000,
+        loop: true,
+        showCursor: true,
+        onStringTyped: (arrayPos: any) => {
+          // Update the background image on each new word
+          if (heroBg) {
+            heroBg.style.transition = 'background-image 1s ease-in-out'; // Add smooth transition
+            heroBg.style.backgroundImage = backgroundImages[arrayPos];
+          }
+        },
+      };
 
       // Initialize Typed.js
       new Typed('.typed-words', options);
     }
-
   }
 
   updateSlides(slides: NodeListOf<HTMLImageElement>, activeIndex: number) {
@@ -92,5 +105,4 @@ export class HomeComponent implements OnInit {
       slide.classList.toggle('active', index === activeIndex);
     });
   }
-
 }

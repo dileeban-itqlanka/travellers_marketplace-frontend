@@ -17,14 +17,14 @@
         id="{{ airline }}"
       />
       <img
-        [src]="getAirlineLogoUrl(airline, airline)"
-        alt="Airline Logo"
-        class="airline-logo"
-      />
+      [src]="getAirlineLogoUrl(extractIataCode(airline), extractOperatingCarrier(airline))"
+      alt="Airline Logo"
+      class="airline-logo"
+    />
     </div>
   </div>
 
-  <div class="section mb-3 mt-3">
+  <!-- <div class="section mb-3 mt-3">
     <span class="transfers">Layover Points</span>
   </div>
 
@@ -40,7 +40,8 @@
       />
       <label>{{count}}</label>
     </div>
-  </div>
+  </div> -->
+  <mat-divider></mat-divider>
 
   <div class="section mb-3 mt-3">
     <span class="transfers">Layover</span>
@@ -55,7 +56,7 @@
         (change)="onFilterChange('layoverDestinations', destination, $event)"
         id="{{ destination }}"
       />
-      <label>{{destination}}</label>
+      <label>{{fetchCityName(destination)}}</label>
     </div>
   </div>
 </div>

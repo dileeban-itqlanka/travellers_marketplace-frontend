@@ -6,11 +6,11 @@
 }
 
 #hero-bg {
-  background-image: url('../../../assets/article5.png'); /* Set your initial image here */
+  background-image: url('../../../assets/hero/slider-1.jpg'); /* Set your initial image here */
   background-size: cover;
   background-position: center;
   height: 100vh;
-  transition: background-image 1s ease-in-out;
+  transition: background-image 2s ease-in-out;
 }
 
 .hero h1 {
@@ -36,7 +36,7 @@
   position: absolute;
   border-radius: 200px;
   opacity: 0;
-  transition: 4s opacity ease;
+  transition: opacity 2s ease-in-out; /* Adjusted transition duration and easing */
   background: $text;
 }
 
@@ -58,4 +58,31 @@
   border-radius: 0px 10px 10px 10px;
   z-index: 9;
   padding: 30px;
+  // height: 100vh;
+}
+
+
+.typing-text {
+  font-size: 2rem;
+  font-weight: bold;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid white;
+  display: inline-block;
+  animation: typing 2s steps(20, end), blink 0.75s step-end infinite;
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
 }

@@ -7,11 +7,23 @@
 
 .nav-tabs .nav-link {
   color: $text-dark;
+  background-color: rgba($color: $text, $alpha: 0.6);
 }
+
+/* Style for the first tab (One Way) */
+.nav-tabs .nav-item:first-child .nav-link {
+  border-radius: 4px 0 0 0; /* Round the left corners of the first tab */
+}
+
+/* Style for the second tab (Return) */
+.nav-tabs .nav-item:nth-child(2) .nav-link {
+  border-radius: 0 4px 0 0; /* Round the right corners of the second tab */
+}
+
 
 .nav-tabs .nav-link.active {
   color: $text-dark;
-  background-color: rgba($color: $text, $alpha: 0.8);
+  background-color: rgba($color: $text, $alpha: 1);
   border: rgba($color: $text, $alpha: 0.8);
 }
 

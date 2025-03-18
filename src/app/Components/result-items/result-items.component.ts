@@ -144,40 +144,37 @@ export class ResultItemsComponent {
     }
   }
 
-  applyFilters(filters: any) {
-    // if (!this.flightOptions || this.flightOptions.length === 0) {
-    //   console.warn('No flights available to filter.');
-    //   return;
-    // }
-    console.log("filter", filters)
-    this.ngZone.run(() => {
-      if (!filters.airlines?.length) {
-        if (this.originalFlightOptions?.length > 0) {
-          this.flightOptions = JSON.parse(JSON.stringify(this.originalFlightOptions));
 
-          this.cdr.markForCheck();
-          this.cdr.detectChanges();
-        } else {
-          console.warn('Original flight options are empty.');
-        }
+  applyFilters(filters: any) {
+    console.log("filter", filters);
+
+    this.ngZone.run(() => {
+      if (!this.originalFlightOptions?.length) {
+        console.warn('Original flight options are empty.');
         return;
       }
 
       let updatedFlightOptions = JSON.parse(JSON.stringify(this.originalFlightOptions));
 
-      updatedFlightOptions = updatedFlightOptions.map((flight:any) => {
+      updatedFlightOptions = updatedFlightOptions.map((flight: any) => {
         if (flight.productBrandOptions) {
           flight.productBrandOptions = flight.productBrandOptions.map((option: any) => {
             if (option.flightRefsDetails) {
-              option.flightRefsDetails = option.flightRefsDetails.filter((detail: any) =>
-                filters.airlines.includes(detail.carrier)
-              );
+              option.flightRefsDetails = option.flightRefsDetails.filter((detail: any) => {
+                return (
+                  (filters.airlines.length === 0 || filters.airlines.includes(detail.carrier)) &&
+                  (filters.destinations.length === 0 || filters.destinations.includes(detail.destination)) &&
+                  (filters.departures.length === 0 || filters.departures.includes(detail.departure)) &&
+                  (filters.layoverCounts.length === 0 || filters.layoverCounts.includes(detail.layoverCount)) &&
+                  (filters.layoverDestinations.length === 0 || filters.layoverDestinations.includes(detail.arrival.location))
+                );
+              });
             }
             return option;
           }).filter((option: any) => option.flightRefsDetails.length > 0);
         }
         return flight;
-      }).filter((flight:any) => flight.productBrandOptions.length > 0);
+      }).filter((flight: any) => flight.productBrandOptions.length > 0);
 
       this.flightOptions = updatedFlightOptions;
       this.cdr.markForCheck();

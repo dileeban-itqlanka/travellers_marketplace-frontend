@@ -3,6 +3,10 @@
     "target": "https://oauth.pp.travelport.com",
     "secure": false,
     "changeOrigin": true,
+    "logLevel": "debug",
+    "headers": {
+      "Connection": "keep-alive"
+    },
     "pathRewrite": {
       "^/api": ""
     }

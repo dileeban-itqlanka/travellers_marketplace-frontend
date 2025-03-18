@@ -1,9 +1,13 @@
 import { Component, EventEmitter, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import {MatDialog, MatDialogModule} from '@angular/material/dialog';
+import { inject } from '@angular/core/testing';
+import { ItemDialogComponent } from '../item-dialog/item-dialog.component';
+
 @Component({
   selector: 'app-admin-sidebar',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule,MatDialogModule],
   templateUrl: './admin-sidebar.component.html',
   styleUrl: './admin-sidebar.component.scss'
 })
@@ -13,6 +17,7 @@ export class AdminSidebarComponent {
   selectedItem: number | null = 0;
   isDropdownOpen: boolean = false;
   panelOpenState = false;
+  constructor(private dialog: MatDialog){}
 
   toggleDropdown(): void {
     this.isDropdownOpen = !this.isDropdownOpen;
@@ -23,7 +28,19 @@ export class AdminSidebarComponent {
   }
 
   selectItem(item: number): void {
+    if(item === 9){
+      this.openDialog('300ms', '200ms'); // Open the modal when item is 9
+    }else{
     this.selectedItem = item;
     this.itemSelected.emit(item);
+    }
+  }
+
+  openDialog(enterAnimationDuration: string, exitAnimationDuration: string): void {
+    this.dialog.open(ItemDialogComponent, {
+      width: '250px',
+      enterAnimationDuration,
+      exitAnimationDuration,
+    });
   }
 }

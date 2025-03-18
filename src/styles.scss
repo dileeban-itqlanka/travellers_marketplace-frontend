@@ -385,3 +385,11 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
     --box-shadow: 0 2rem 3rem var(--color-light);
 }
 
+
+.mat-mdc-option.mdc-list-item {
+  background: white !important;
+}
+
+div.mat-mdc-autocomplete-panel {
+  background: white !important;
+}

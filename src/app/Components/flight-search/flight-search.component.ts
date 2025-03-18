@@ -102,6 +102,8 @@ export class FlightSearchComponent implements OnInit {
   ngOnInit(): void {
     this.initializeForms();
     this.minDate = new Date();
+    this.minDate.setDate(this.minDate.getDate() + 3);
+
 
     //test end
     this.http

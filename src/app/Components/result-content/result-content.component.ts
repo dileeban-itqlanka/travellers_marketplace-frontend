@@ -123,17 +123,22 @@ export class ResultContentComponent implements OnInit {
         flight.productBrandOptions.forEach((option: any) => {
           if (option.flightRefsDetails && option.flightRefsDetails.length > 0) {
             option.flightRefsDetails.forEach((detail: any) => {
-              if (detail.carrier) {
-                // Check if operatingCarrierName is empty or undefined
-                if (!detail.operatingCarrierName) {
-                  // If operatingCarrierName is empty, push the carrier value to the airlines set
-                  airlines.add(detail.carrier);
-                } else {
-                  // If operatingCarrierName is not empty, push operatingCarrierName to the airlines set
-                  airlines.add(detail.operatingCarrierName);
-                }
+              // if (detail.carrier) {
+              //   // Check if operatingCarrierName is empty or undefined
+              //   // if (!detail.operatingCarrierName || detail.operatingCarrierName.includes(" ")) {
+              //     if (!detail.operatingCarrierName) {
+              //     airlines.add(detail.carrier);
+              //   } else {
+              //     airlines.add(detail.operatingCarrierName);
+              //   }
+              // }
+              if (detail.carrier && detail.operatingCarrierName) {
+                airlines.add(`${detail.carrier} (${detail.operatingCarrierName})`);
+              } else if (detail.carrier) {
+                airlines.add(detail.carrier);
+              } else if (detail.operatingCarrierName) {
+                airlines.add(detail.operatingCarrierName);
               }
-
 
               if (detail.arrival?.location) destinations.add(detail.arrival.location);
               if (detail.departure?.location) departureLocations.add(detail.departure.location);
