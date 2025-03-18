@@ -2,6 +2,8 @@
   <!-- Number of Transfers -->
   <h4>Filters</h4>
   <mat-divider></mat-divider>
+  <div *ngIf="filterOptions.airlines?.length > 0" class="mb-3">
+
   <div class="section mb-3 mt-3">
     <span class="transfers">Airlines</span>
   </div>
@@ -24,6 +26,8 @@
     </div>
   </div>
 
+</div>
+
   <!-- <div class="section mb-3 mt-3">
     <span class="transfers">Layover Points</span>
   </div>
@@ -42,6 +46,7 @@
     </div>
   </div> -->
   <mat-divider></mat-divider>
+  <div *ngIf="filterOptions.layoverDestinations?.length > 0" class="mb-3">
 
   <div class="section mb-3 mt-3">
     <span class="transfers">Layover</span>
@@ -59,4 +64,6 @@
       <label>{{fetchCityName(destination)}}</label>
     </div>
   </div>
+</div>
+
 </div>
