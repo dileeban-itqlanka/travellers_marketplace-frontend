@@ -549,3 +549,18 @@
 .arrow-drop-down {
   transform: rotate(0deg); /* Keep the arrow pointing down */
 }
+
+.no-results {
+  display: flex;
+  gap: 30px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: #d3d3d3;
+  margin-top: 20px;
+  height: 50px;
+}
+

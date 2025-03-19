@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import {MatDialog, MatDialogModule} from '@angular/material/dialog';
 import { inject } from '@angular/core/testing';
 import { ItemDialogComponent } from '../item-dialog/item-dialog.component';
-
+import { HxDialogComponent } from '../hx-dialog/hx-dialog.component';
 @Component({
   selector: 'app-admin-sidebar',
   standalone: true,
@@ -30,6 +30,8 @@ export class AdminSidebarComponent {
   selectItem(item: number): void {
     if(item === 9){
       this.openDialog('300ms', '200ms'); // Open the modal when item is 9
+    }else if(item === 10){
+      this.openHXDialog('300ms', '200ms'); // Open the modal when item is 9
     }else{
     this.selectedItem = item;
     this.itemSelected.emit(item);
@@ -38,6 +40,14 @@ export class AdminSidebarComponent {
 
   openDialog(enterAnimationDuration: string, exitAnimationDuration: string): void {
     this.dialog.open(ItemDialogComponent, {
+      width: '250px',
+      enterAnimationDuration,
+      exitAnimationDuration,
+    });
+  }
+
+  openHXDialog(enterAnimationDuration: string, exitAnimationDuration: string): void {
+    this.dialog.open(HxDialogComponent, {
       width: '250px',
       enterAnimationDuration,
       exitAnimationDuration,

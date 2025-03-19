@@ -18,7 +18,7 @@ import { FilterService } from '../../Services/Filter/filter.service';
 import { FlightService } from '../../Services/Flight/flight.service';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-
+import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 @Component({
   selector: 'app-result-sidebar',
   standalone: true,
@@ -32,7 +32,8 @@ import { Injectable } from '@angular/core';
     MatSliderModule,
     MatSelectModule,
     ReactiveFormsModule,
-    MatDividerModule
+    MatDividerModule,
+    MatProgressSpinnerModule
   ],
   templateUrl: './result-sidebar.component.html',
   styleUrl: './result-sidebar.component.scss',
@@ -47,6 +48,9 @@ export class ResultSidebarComponent implements OnInit {
   iataCode: string = '';
   private airports: any[] = [];
   private processedLogos: Set<string> = new Set();
+  isAirLoading: boolean = true;
+  isLayLoading: boolean = true;
+
 
   filters: any = {
     airline: '',
@@ -64,6 +68,10 @@ export class ResultSidebarComponent implements OnInit {
     this.filterService.filters$.subscribe(options => {
       this.filterOptions = options;
       this.filters.durationRange = options.durationRange;
+
+      // Ensure both loading flags are updated here after the filter options are fully loaded
+      this.isAirLoading = false;
+      this.isLayLoading = false;
     });
   }
 
@@ -77,6 +85,31 @@ export class ResultSidebarComponent implements OnInit {
     });
   }
 
+  // fetchCityName(iataCode: string): string {
+  //   const airport = this.airports.find(a => a.code === iataCode.toUpperCase());
+  //   if (!airport) return 'Unknown City';
+
+  //   // Extract the city name between the first and second comma
+  //   const match = airport.name.match(/^(?:[^,]+),\s*([^,]+)/);
+  //   this.isLayLoading = false;
+  //   return match ? match[1].trim() : 'Unknown City';
+  // }
+
+  extractIataCode(airline: string): string {
+    // Remove everything in parentheses and trim extra spaces
+    return airline.split(" ")[0].split("(")[0].trim();
+  }
+
+  // extractOperatingCarrier(airline: string): string {
+  //   // Remove the IATA code (first word) and also everything inside parentheses
+  //   console.log("airlinr", airline);
+  //   const parts = airline.split(" ");
+  //   if (parts.length > 1) {
+  //     return airline.split("(")[1].split(")")[0].trim();
+  //   }
+  //   return ''; // Return an empty string if no operating carrier part is found
+  // }
+
   fetchCityName(iataCode: string): string {
     const airport = this.airports.find(a => a.code === iataCode.toUpperCase());
     if (!airport) return 'Unknown City';
@@ -86,75 +119,23 @@ export class ResultSidebarComponent implements OnInit {
     return match ? match[1].trim() : 'Unknown City';
   }
 
-
-  // onCarrierChange(carrier: string, event: Event) {
-  //   const inputElement = event.target as HTMLInputElement;
-  //   if (inputElement.checked) {
-  //     this.selectedCarriers.push(carrier);
-  //   } else {
-  //     this.selectedCarriers = this.selectedCarriers.filter(c => c !== carrier);
-  //   }
-  //   this.filterService.filterFlights(this.selectedCarriers);
-  // }
-
-  extractIataCode(airline: string): string {
-    // Remove everything in parentheses and trim extra spaces
-    return airline.split(" ")[0].split("(")[0].trim();
-  }
-
-  extractOperatingCarrier(airline: string): string {
-    // Remove the IATA code (first word) and also everything inside parentheses
-    const parts = airline.split(" ");
-    if (parts.length > 1) {
-      return airline.split("(")[1].split(")")[0].trim();
-    }
-    return ''; // Return an empty string if no operating carrier part is found
-  }
-
-
-  // getAirlineLogoUrl(iataCode: string, operatingCarrier: string): string {
-  //   console.log(iataCode, operatingCarrier)
-  //   if (operatingCarrier === 'FITS AVIATION  PVT  LTD' || iataCode === '8D') {
-  //     return '../../../assets/Fitsair_logo.png';
-  //   } else if (iataCode === 'XY') {
-  //     return '../../../assets/flynaas.png';
-  //   } else {
-  //     const baseUrl = 'https://images.daisycon.io/airline/';
-  //     const width = 400;
-  //     const height = 250;
-  //     const color = 'ffffff';
-
-  //     return `${baseUrl}?width=${width}&height=${height}&color=${color}&iata=${iataCode}`;
-  //   }
-  // }
-
   getAirlineLogoUrl(iataCode: string, operatingCarrier: string): string {
-    // Combine the IATA code and operating carrier to form a unique key
-    const uniqueKey = `${iataCode}-${operatingCarrier}`;
-
-    // If the logo for this airline has already been processed, skip it
-    if (this.processedLogos.has(uniqueKey)) {
-      return ''; // Return an empty string or null to indicate no need to generate again
-    }
-
-    // Otherwise, add the unique key to the processedLogos set
-    this.processedLogos.add(uniqueKey);
-
-    console.log(iataCode, operatingCarrier);
-
-    // Custom logic for specific carriers
     if (operatingCarrier === 'FITS AVIATION  PVT  LTD' || iataCode === '8D') {
+      // Ensure the loader stops once the specific logo URL is determined
+      this.isAirLoading = false;
       return '../../../assets/Fitsair_logo.png';
     } else if (iataCode === 'XY') {
+      this.isAirLoading = false;
       return '../../../assets/flynaas.png';
     } else {
       const baseUrl = 'https://images.daisycon.io/airline/';
       const width = 400;
       const height = 250;
       const color = 'ffffff';
-
+      this.isAirLoading = false;  // Hide loader after data is loaded
       return `${baseUrl}?width=${width}&height=${height}&color=${color}&iata=${iataCode}`;
     }
+    this.isAirLoading = false;  // Hide loader after data is loaded
   }
 
   onFilterChange(filterName: string, value: any, event: Event) {

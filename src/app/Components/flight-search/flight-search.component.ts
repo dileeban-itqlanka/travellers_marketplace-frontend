@@ -30,6 +30,7 @@ import { HttpClient } from '@angular/common/http';
 import { LoaderComponent } from '../loader/loader.component';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { SharedDataService } from '../../Services/shared/shared-data.service';
+import { UtilityServiceService } from '../../Services/Admin-Services/UtilityService/utility-service.service';
 
 @Component({
   selector: 'app-flight-search',
@@ -87,7 +88,7 @@ export class FlightSearchComponent implements OnInit {
   filteredOptions: { name: string; code: string }[] = [...this.options];
   selectedOption: string | null = null;
   showDropdown: boolean = false;
-
+  hxValue: number | undefined;
   constructor(
     private flightService: FlightService,
     private utilityService: UtilityService,
@@ -96,15 +97,12 @@ export class FlightSearchComponent implements OnInit {
     private router: Router,
     private fb: FormBuilder,
     private shared: SharedDataService,
-    private elementRef: ElementRef
+    private elementRef: ElementRef,
+    private adminutilityService: UtilityServiceService
   ) {}
 
   ngOnInit(): void {
     this.initializeForms();
-    this.minDate = new Date();
-    this.minDate.setDate(this.minDate.getDate() + 3);
-
-
     //test end
     this.http
       .get<{ name: string; code: string }[]>(
@@ -132,6 +130,17 @@ export class FlightSearchComponent implements OnInit {
           returndeparture && returndestination
             ? returndeparture === returndestination
             : false;
+      }
+    });
+
+    this.adminutilityService.fetchContent().subscribe({
+      next: (data) => {
+        this.hxValue = data?.[0]?.hx;
+        this.minDate = new Date();
+        this.minDate.setDate(this.minDate.getDate() + (this.hxValue ?? 0));
+      },
+      error: (err) => {
+        console.error("Error fetching content:", err);
       }
     });
   }

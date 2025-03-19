@@ -95,8 +95,10 @@ export class ResultContentComponent implements OnInit {
         this.searchResults.identifierValue ||
         this.searchResults.IdentifierValue;
 
-      this.allFlights = [...(this.sequenceOneOfferings || []), ...(this.sequenceTwoOfferings || [])]; // Add this line
-
+      this.allFlights = [
+        ...(this.sequenceOneOfferings || []),
+        ...(this.sequenceTwoOfferings || []),
+      ]; // Add this line
 
       console.log('oneway', this.sequenceOneOfferings);
       console.log('round', this.sequenceTwoOfferings);
@@ -123,6 +125,7 @@ export class ResultContentComponent implements OnInit {
         flight.productBrandOptions.forEach((option: any) => {
           if (option.flightRefsDetails && option.flightRefsDetails.length > 0) {
             option.flightRefsDetails.forEach((detail: any) => {
+              console.log('detail', detail);
               // if (detail.carrier) {
               //   // Check if operatingCarrierName is empty or undefined
               //   // if (!detail.operatingCarrierName || detail.operatingCarrierName.includes(" ")) {
@@ -132,16 +135,52 @@ export class ResultContentComponent implements OnInit {
               //     airlines.add(detail.operatingCarrierName);
               //   }
               // }
-              if (detail.carrier && detail.operatingCarrierName) {
-                airlines.add(`${detail.carrier} (${detail.operatingCarrierName})`);
+              // if (detail.carrier && detail.operatingCarrierName) {
+              //   airlines.add(`${detail.carrier} (${detail.operatingCarrierName})`);
+              // } else if (detail.carrier) {
+              //   airlines.add(detail.carrier);
+              // } else if (detail.operatingCarrierName) {
+              //   airlines.add(detail.operatingCarrierName);
+              // }
+
+              if (detail.operatingCarrierName) {
+                // If operating carrier name is available
+                if (
+                  detail.operatingCarrierName.toLowerCase() ===
+                  'FITS AVIATION  PVT  LTD'
+                ) {
+                  // Check if 'fits' or carrier '8D' already exists
+                  if (
+                    !airlines.has('8D') &&
+                    !Array.from(airlines).some((airline) =>
+                      airline.toLowerCase().includes('FITS AVIATION  PVT  LTD')
+                    )
+                  ) {
+                    airlines.add('8D'); // Add carrier '8D' if neither is present
+                  }
+                } else {
+                  console
+                  // Add operating carrier name if it's not already in the set
+                  airlines.add(detail.operatingCarrierName);
+                }
               } else if (detail.carrier) {
-                airlines.add(detail.carrier);
-              } else if (detail.operatingCarrierName) {
-                airlines.add(detail.operatingCarrierName);
+                // If operating carrier name is not available, check carrier
+                if (
+                  detail.carrier === '8D' || // Always add 8D if carrier is 8D
+                  !airlines.has('8D') // If '8D' is not in the set already
+                ) {
+                  airlines.add('8D'); // Add carrier '8D' if it's not already present
+                } else {
+                  // Otherwise, add the carrier if it's not already in the set
+                  airlines.add(detail.carrier);
+                }
               }
 
-              if (detail.arrival?.location) destinations.add(detail.arrival.location);
-              if (detail.departure?.location) departureLocations.add(detail.departure.location);
+
+              if (detail.arrival?.location)
+                destinations.add(detail.arrival.location);
+              if (detail.departure?.location)
+                departureLocations.add(detail.departure.location);
 
               if (detail.duration) {
                 let durationInMinutes = this.parseDuration(detail.duration);
@@ -156,7 +195,9 @@ export class ResultContentComponent implements OnInit {
 
               for (let i = 0; i < option.flightRefsDetails.length - 1; i++) {
                 if (option.flightRefsDetails[i].arrival?.location) {
-                  layoverDestinations.add(option.flightRefsDetails[i].arrival.location);
+                  layoverDestinations.add(
+                    option.flightRefsDetails[i].arrival.location
+                  );
                 }
               }
             }
@@ -229,7 +270,6 @@ export class ResultContentComponent implements OnInit {
   //   this.zone.run(() => this.cdr.markForCheck());
   // }
 
-
   onFlightSelected(selection: { id: any; productId: any }, sequence: number) {
     if (sequence === 1) {
       this.selectedDeparture = selection;
@@ -278,10 +318,9 @@ export class ResultContentComponent implements OnInit {
           const error = results?.OfferListResponse?.Result?.Error;
           if (error && error.length > 0) {
             const errorMessage =
-            error[0]?.Message || 'An unknown error occurred.';
+              error[0]?.Message || 'An unknown error occurred.';
             alert(`Error: ${errorMessage}`);
-          }
-          else{
+          } else {
             this.router.navigate(['/prebooking'], { state: { data: results } });
           }
         }

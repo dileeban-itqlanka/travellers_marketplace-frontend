@@ -1,6 +1,13 @@
 <div *ngIf="loading" class="loading-overlay">
   <app-loader></app-loader>
 </div>
+<div *ngIf="flightOptions.length === 0" class="no-results">
+  <span class="material-symbols-outlined">
+    sentiment_dissatisfied
+    </span>
+  No flights match your selected filters. .
+</div>
+
 <div *ngFor="let Productoffering of flightOptions; let i = index; trackBy: trackByFlight">
   <div
     *ngFor="let offering of Productoffering.productBrandOptions; let j = index"

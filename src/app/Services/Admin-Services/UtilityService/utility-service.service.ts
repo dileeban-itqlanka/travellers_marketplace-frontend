@@ -60,4 +60,10 @@ export class UtilityServiceService {
     const url = `${this.apiUrl}AdminUtility/content/${Id}`;
     return this.http.put(url, { contentType });
   }
+
+  updateHXValue(Id: number, hxValue: number): Observable<any> {
+    const url = `${this.apiUrl}AdminUtility/contentHx/${Id}`;
+    return this.http.put(url, { Hx: hxValue });
+  }
+
 }
