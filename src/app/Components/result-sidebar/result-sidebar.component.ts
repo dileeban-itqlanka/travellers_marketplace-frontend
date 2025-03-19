@@ -110,14 +110,23 @@ export class ResultSidebarComponent implements OnInit {
   //   return ''; // Return an empty string if no operating carrier part is found
   // }
 
-  fetchCityName(iataCode: string): string {
+  fetchCityAndCountry(iataCode: string): string {
     const airport = this.airports.find(a => a.code === iataCode.toUpperCase());
     if (!airport) return 'Unknown City';
 
-    // Extract the city name between the first and second comma
-    const match = airport.name.match(/^(?:[^,]+),\s*([^,]+)/);
-    return match ? match[1].trim() : 'Unknown City';
-  }
+    // Extract city and country
+    const match = airport.name.match(/^(?:[^,]+),\s*([^,]+)(?:,\s*(.+))?/);
+    if (match) {
+        const city = match[1].trim();
+        const country = match[2] ? match[2].trim() : ''; // Handle cases with no third part
+        return country ? `${city}, ${country}` : city; // Return formatted string
+    }
+    else{
+      return 'Loading...';
+    }
+}
+
+
 
   getAirlineLogoUrl(iataCode: string, operatingCarrier: string): string {
     if (operatingCarrier === 'FITS AVIATION  PVT  LTD' || iataCode === '8D') {

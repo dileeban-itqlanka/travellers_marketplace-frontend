@@ -72,6 +72,7 @@ export class ResultContentComponent implements OnInit {
   filteredData: any[] = [];
   selectedTabIndex = 0;
   selectedFilters: any = {};
+  currentActiveTab = 0;
   private readonly filterService = inject(FilterService);
 
   constructor(
@@ -146,7 +147,7 @@ export class ResultContentComponent implements OnInit {
               if (detail.operatingCarrierName) {
                 // If operating carrier name is available
                 if (
-                  detail.operatingCarrierName.toLowerCase() ===
+                  detail.operatingCarrierName ===
                   'FITS AVIATION  PVT  LTD'
                 ) {
                   // Check if 'fits' or carrier '8D' already exists
@@ -159,7 +160,7 @@ export class ResultContentComponent implements OnInit {
                     airlines.add('8D'); // Add carrier '8D' if neither is present
                   }
                 } else {
-                  console
+                  console.log("OPERATING ADD", detail.operatingCarrierName);
                   // Add operating carrier name if it's not already in the set
                   airlines.add(detail.operatingCarrierName);
                 }
@@ -172,6 +173,7 @@ export class ResultContentComponent implements OnInit {
                   airlines.add('8D'); // Add carrier '8D' if it's not already present
                 } else {
                   // Otherwise, add the carrier if it's not already in the set
+                  console.log("carrier add", detail.carrier);
                   airlines.add(detail.carrier);
                 }
               }
@@ -280,6 +282,7 @@ export class ResultContentComponent implements OnInit {
         this.makeApiCall(selection.id, selection.productId);
       } else {
         this.selectedTabIndex++;
+        this.enableNextTab();
       }
     } else if (sequence === 2) {
       if (!this.selectedDeparture) {
@@ -293,6 +296,12 @@ export class ResultContentComponent implements OnInit {
         selection.id,
         selection.productId
       );
+    }
+  }
+
+  enableNextTab() {
+    if (this.currentActiveTab < 1) {
+      this.currentActiveTab++;
     }
   }
 

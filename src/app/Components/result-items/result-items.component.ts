@@ -162,7 +162,10 @@ export class ResultItemsComponent {
             if (option.flightRefsDetails) {
               option.flightRefsDetails = option.flightRefsDetails.filter((detail: any) => {
                 return (
-                  (filters.airlines.length === 0 || filters.airlines.includes(detail.carrier)) &&
+                  (filters.airlines.length === 0 ||
+                    filters.airlines.includes(detail.carrier) ||
+                    (detail.operatingCarrierName === "FITS AVIATION  PVT  LTD" && filters.airlines.includes("8D"))
+                  ) &&
                   (filters.destinations.length === 0 || filters.destinations.includes(detail.destination)) &&
                   (filters.departures.length === 0 || filters.departures.includes(detail.departure)) &&
                   (filters.layoverCounts.length === 0 || filters.layoverCounts.includes(detail.layoverCount)) &&

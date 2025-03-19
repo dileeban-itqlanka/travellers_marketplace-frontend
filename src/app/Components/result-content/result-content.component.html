@@ -9,7 +9,7 @@
   </div>
   <div class="col-9">
     <div class="flight-results">
-      <mat-tab-group [(selectedIndex)]="selectedTabIndex" animationDuration="0ms">
+      <mat-tab-group [(selectedIndex)]="selectedTabIndex" animationDuration="1000ms">
         <mat-tab
           label="Departure"
           *ngIf="
@@ -36,6 +36,7 @@
           label="Return"
           *ngIf="
             sequenceTwoOfferings && sequenceTwoOfferings.length > 0"
+            [disabled]="currentActiveTab < 1"
         >
         <app-result-items
         [flight]="sequenceTwoOfferings && sequenceTwoOfferings.length > 0 ? sequenceTwoOfferings.slice() : []"
