@@ -242,20 +242,20 @@
                   >
                     Flight Info
                   </button>
-                  <button
+                  <!-- <button
                     class="tablinks"
                     (click)="openCity('Itineary')"
                     [class.active]="activeTab === 'Itineary'"
                   >
                     Itineary
-                  </button>
-                  <button
+                  </button> -->
+                  <!-- <button
                     class="tablinks"
                     (click)="openCity('Rules')"
                     [class.active]="activeTab === 'Rules'"
                   >
                     Rules
-                  </button>
+                  </button> -->
                   <button
                     class="tablinks"
                     (click)="openBaggageConditionsDialog(Productoffering.productBrandOptions[j].productBrandOffering[
@@ -305,13 +305,10 @@
                           }}
                         </li>
                         <li class="flight-location">
-                          <strong>Flight distance:</strong> {{ segment.distance || "N/A" }}
-                        </li>
-                        <li class="flight-location">
                           <strong>Carrier: {{ segment.carrier }}</strong>
                         </li>
                         <li class="flight-location">
-                          <strong>Flight number:</strong> {{ segment.carrier }}
+                          <strong>Flight number:</strong> {{ segment.number }}
                         </li>
                         <li class="flight-location" *ngIf="segment.arrival?.terminal">
                           <strong>Terminal: </strong> {{ segment.arrival?.terminal }}
@@ -384,7 +381,7 @@
                   </div>
                 </div>
 
-                <div
+                <!-- <div
                   id="Itineary"
                   class="tabcontent"
                   *ngIf="activeTab === 'Itineary'"
@@ -460,7 +457,7 @@
                       </div>
                     </ng-container>
 
-                    <!-- <div
+                     <div
                       *ngFor="let pricedetail of Productoffering.productBrandOptions[j].productBrandOffering[
                       activeTabs[i]?.[j] ?? 0
                       ]?.Price?.PriceBreakdown; let index = index"
@@ -477,11 +474,11 @@
                           {{ pricedetail.Amount.Total }}
                         </li>
                       </ul>
-                    </div> -->
+                    </div>
                   </div>
-                </div>
+                </div> -->
 
-                <div
+                <!-- <div
                   id="Rules"
                   class="tabcontent"
                   *ngIf="activeTab === 'Rules'"
@@ -532,7 +529,7 @@
                       </ul>
                     </div>
                   </div>
-                </div>
+                </div> -->
               </mat-expansion-panel>
             </mat-accordion>
           </div>

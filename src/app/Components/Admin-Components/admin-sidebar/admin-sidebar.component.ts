@@ -48,7 +48,7 @@ export class AdminSidebarComponent {
 
   openHXDialog(enterAnimationDuration: string, exitAnimationDuration: string): void {
     this.dialog.open(HxDialogComponent, {
-      width: '250px',
+      width: '500px',
       enterAnimationDuration,
       exitAnimationDuration,
     });

@@ -12,6 +12,7 @@ import { FlightService } from '../../Services/Flight/flight.service';
 import { ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 
+
 @Component({
   selector: 'app-result-page',
   standalone: true,

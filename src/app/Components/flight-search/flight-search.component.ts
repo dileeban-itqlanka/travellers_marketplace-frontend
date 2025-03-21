@@ -66,10 +66,11 @@ export class FlightSearchComponent implements OnInit {
   isDropdownOpen = false;
   isReturnDropdownOpen = false;
   loading: boolean = false;
-  readonly maxAdults = 5;
-  readonly maxChildren = 3;
-  readonly maxInfants = 2;
-  readonly maxStudents = 2;
+  readonly maxAdults = 9;
+readonly maxChildren = 9;
+readonly maxInfants = 9;
+readonly maxStudents = 2;
+readonly maxPassengers = 9; // Max for adults + children
   airports: any[] = [];
   minDate: Date | undefined;
   totalTravellers = 1;
@@ -217,21 +218,21 @@ export class FlightSearchComponent implements OnInit {
     const departureField = this.oneWayForm.get('onewaydeparture')?.value;
     const destinationField = this.oneWayForm.get('onewaydestination')?.value;
 
-    if (
-      departureField &&
-      destinationField &&
-      departureField === destinationField
-    ) {
+    // Extract the airport codes
+    const departureCode = departureField?.split('-').pop().trim();
+    const destinationCode = destinationField?.split('-').pop().trim();
+
+    if (departureCode && destinationCode && departureCode === destinationCode) {
       alert('Departure and Destination cannot be the same.');
-      this.oneWayForm
-        .get('onewaydestination')
-        ?.setErrors({ sameAsDeparture: true });
+      this.oneWayForm.get('onewaydestination')?.setErrors({ sameAsDeparture: true });
       return;
     }
     this.loading = true;
 
     const formattedData = {
       ...this.oneWayForm.value,
+      onewaydeparture: departureCode,
+      onewaydestination: destinationCode,
       departureDate: this.formatDate(this.oneWayForm.value.onewaydepartureDate),
       passengers: {
         adult: this.oneWayForm.get(['passengers', 'adult'])?.value || 0,
@@ -290,8 +291,23 @@ export class FlightSearchComponent implements OnInit {
         return; // Prevent form submission
       }
 
+      const departureField = this.returnForm.get('returndeparture')?.value;
+      const destinationField = this.returnForm.get('returndestination')?.value;
+
+      // Extract the airport codes
+      const departureCode = departureField?.split('-').pop().trim();
+      const destinationCode = destinationField?.split('-').pop().trim();
+
+      if (departureCode && destinationCode && departureCode === destinationCode) {
+        alert('Departure and Destination cannot be the same.');
+        this.oneWayForm.get('onewaydestination')?.setErrors({ sameAsDeparture: true });
+        return;
+      }
+
       const formattedData = {
         ...this.returnForm.value,
+        returndeparture: departureCode,
+        returndestination: destinationCode,
         departureDate: this.formatDate(
           this.returnForm.value.returndepartureDate
         ),
@@ -344,20 +360,34 @@ export class FlightSearchComponent implements OnInit {
 
   increment(type: string, form: FormGroup): void {
     const control = form.get(['passengers', type]);
+    const passengers = form.get('passengers')?.value;
     const adultControl = form.get(['passengers', 'adult']);
 
-    if (control) {
-      if (type === 'infant' && (adultControl?.value || 0) === 0) {
-        this.warningMessage =
-          'An infant must be accompanied by at least one adult.';
-        setTimeout(() => (this.warningMessage = null), 3000);
-        return;
-      }
-
-      control.setValue(control.value + 1);
-      this.updateTotalTravellers(form);
+    if (!control) return;
+    if (type === 'infant' && (adultControl?.value || 0) === 0) {
+            this.warningMessage =
+              'An infant must be accompanied by at least one adult.';
+            setTimeout(() => (this.warningMessage = null), 3000);
+            return;
+          }
+    // Check limits before incrementing
+    if (
+      (type === 'adult' && control.value >= this.maxAdults) ||
+      (type === 'child' && control.value >= this.maxChildren) ||
+      (type === 'infant' && control.value >= this.maxInfants) ||
+      (type === 'student' && control.value >= this.maxStudents) ||
+      (passengers.adult + passengers.child + passengers.infant + passengers.student>= this.maxPassengers) // Max total limit
+    ) {
+      this.warningMessage = 'Passenger limit reached.';
+      setTimeout(() => (this.warningMessage = null), 3000);
+      return;
     }
+
+
+    control.setValue(control.value + 1);
+    this.updateTotalTravellers(form);
   }
+
 
   decrement(type: string, form: FormGroup): void {
     const control = form.get(['passengers', type]);

@@ -126,24 +126,6 @@ export class ResultContentComponent implements OnInit {
         flight.productBrandOptions.forEach((option: any) => {
           if (option.flightRefsDetails && option.flightRefsDetails.length > 0) {
             option.flightRefsDetails.forEach((detail: any) => {
-              console.log('detail', detail);
-              // if (detail.carrier) {
-              //   // Check if operatingCarrierName is empty or undefined
-              //   // if (!detail.operatingCarrierName || detail.operatingCarrierName.includes(" ")) {
-              //     if (!detail.operatingCarrierName) {
-              //     airlines.add(detail.carrier);
-              //   } else {
-              //     airlines.add(detail.operatingCarrierName);
-              //   }
-              // }
-              // if (detail.carrier && detail.operatingCarrierName) {
-              //   airlines.add(`${detail.carrier} (${detail.operatingCarrierName})`);
-              // } else if (detail.carrier) {
-              //   airlines.add(detail.carrier);
-              // } else if (detail.operatingCarrierName) {
-              //   airlines.add(detail.operatingCarrierName);
-              // }
-
               if (detail.operatingCarrierName) {
                 // If operating carrier name is available
                 if (
@@ -160,20 +142,15 @@ export class ResultContentComponent implements OnInit {
                     airlines.add('8D'); // Add carrier '8D' if neither is present
                   }
                 } else {
-                  console.log("OPERATING ADD", detail.operatingCarrierName);
-                  // Add operating carrier name if it's not already in the set
                   airlines.add(detail.operatingCarrierName);
                 }
               } else if (detail.carrier) {
-                // If operating carrier name is not available, check carrier
                 if (
                   detail.carrier === '8D' || // Always add 8D if carrier is 8D
                   !airlines.has('8D') // If '8D' is not in the set already
                 ) {
                   airlines.add('8D'); // Add carrier '8D' if it's not already present
                 } else {
-                  // Otherwise, add the carrier if it's not already in the set
-                  console.log("carrier add", detail.carrier);
                   airlines.add(detail.carrier);
                 }
               }
@@ -216,7 +193,6 @@ export class ResultContentComponent implements OnInit {
       layoverDestinations: Array.from(layoverDestinations),
     };
     this.filterService.Filters(filterOptions);
-    // this.subscribeToFilters();
   }
 
   parseDuration(duration: string): number {
@@ -233,44 +209,6 @@ export class ResultContentComponent implements OnInit {
       (this.sequenceTwoOfferings && this.sequenceTwoOfferings.length > 0)
     );
   }
-
-  // subscribeToFilters() {
-  //   this.filterService.selectedFilters$.subscribe((filters: any) => {
-  //     console.log("subscribeToFilters triggered", filters);
-
-  //     this.selectedFilters = { ...filters }; // 🚀 Create a new object reference
-  //     this.applyFilters();
-  //   });
-  // }
-
-  // applyFilters() {
-  //   if (!this.allFlights || this.allFlights.length === 0) {
-  //     console.warn('No flights available to filter.');
-  //     return;
-  //   }
-
-  //   let filteredFlights = [...this.allFlights];
-
-  //   if (this.selectedFilters.airlines?.length > 0) {
-  //     filteredFlights = filteredFlights.filter(flight =>
-  //       flight.productBrandOptions.some((option: any) =>
-  //         option.flightRefsDetails.some((detail: any) =>
-  //           this.selectedFilters.airlines.includes(detail.carrier)
-  //         )
-  //       )
-  //     );
-  //   }
-
-  //   // ✅ Assign new reference
-  //   this.sequenceOneOfferings = [...filteredFlights.filter(flight => flight.sequence === 1)];
-  //   this.sequenceTwoOfferings = [...filteredFlights.filter(flight => flight.sequence === 2)];
-
-  //   console.log('Updated Sequence One:', this.sequenceOneOfferings);
-  //   console.log('Updated Sequence Two:', this.sequenceTwoOfferings);
-
-  //   // 🔥 Force UI Update
-  //   this.zone.run(() => this.cdr.markForCheck());
-  // }
 
   onFlightSelected(selection: { id: any; productId: any }, sequence: number) {
     if (sequence === 1) {
