@@ -118,6 +118,7 @@ export class ResultContentComponent implements OnInit {
     const departureLocations = new Set<string>();
     const layoverCounts = new Set<number>();
     const layoverDestinations = new Set<string>();
+    layoverCounts.add(0);
     let minDuration = Infinity;
     let maxDuration = -Infinity;
 
@@ -168,8 +169,11 @@ export class ResultContentComponent implements OnInit {
               }
             });
 
+            console.log("flightderef", option.flightRefsDetails.length);
             if (option.flightRefsDetails.length > 1) {
-              const layoverCount = option.flightRefsDetails.length - 1;
+              console.log("length", option.flightRefsDetails.length)
+              const layoverCount = option.flightRefsDetails.length-1;
+              console.log("layovercount", layoverCount)
               layoverCounts.add(layoverCount);
 
               for (let i = 0; i < option.flightRefsDetails.length - 1; i++) {

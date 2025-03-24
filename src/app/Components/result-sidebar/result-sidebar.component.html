@@ -25,12 +25,7 @@
             id="{{ airline }}"
           />
           <img
-            [src]="
-              getAirlineLogoUrl(
-                extractIataCode(airline),
-                airline
-              )
-            "
+            [src]="getAirlineLogoUrl(extractIataCode(airline), airline)"
             alt="Airline Lgo"
             class="airline-logo"
           />
@@ -39,28 +34,35 @@
     </div>
   </div>
 
-  <!-- <div class="section mb-3 mt-3">
-    <span class="transfers">Layover Points</span>
-  </div>
-
-  <div *ngFor="let count of filterOptions.layoverCounts">
-    <div class="form-check" style="display: flex; align-items: center; gap: 15px;">
-      <input
-        class="form-check-input"
-        type="checkbox"
-        [checked]="selectedFilters.layoverCounts.includes(count)"
-        (change)="onFilterChange('layoverCounts', count, $event)"
-        [value]="count"
-        id="{{ count }}"
-      />
-      <label>{{count}}</label>
-    </div>
-  </div> -->
-
   <mat-divider></mat-divider>
   <div *ngIf="filterOptions.layoverDestinations?.length > 0" class="mb-3">
     <div class="section mb-3 mt-3">
       <span class="transfers">Layover</span>
+    </div>
+
+    <div *ngIf="isLayLoading" class="loading-spinner">
+      <mat-spinner diameter="30"></mat-spinner>
+    </div>
+    <div *ngIf="!isLayLoading">
+      <div *ngFor="let count of filterOptions.layoverCounts">
+        <div class="form-check" style="display: flex; align-items: center; gap: 15px">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            [checked]="selectedFilters.layoverCounts.includes(count)"
+            (change)="onFilterChange('layoverCounts', count, $event)"
+            [value]="count"
+            id="{{ count }}"
+          />
+          <label>{{ count === 0 ? 'Direct Flight' : count }}</label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <mat-divider></mat-divider>
+  <div *ngIf="filterOptions.layoverDestinations?.length > 0" class="mb-3">
+    <div class="section mb-3 mt-3">
+      <span class="transfers">Layover Points</span>
     </div>
     <div *ngIf="isLayLoading" class="loading-spinner">
       <mat-spinner diameter="30"></mat-spinner>
@@ -84,7 +86,6 @@
             id="{{ destination }}"
           />
           <span class="transfers">{{ fetchCityAndCountry(destination) }}</span>
-
         </div>
       </div>
     </div>

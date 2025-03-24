@@ -66,10 +66,20 @@ export class AdminLimitationsComponent implements OnInit{
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
-
+  restTypes: string[] = ['Allowed', 'Restricted'];
   dataForm: FormGroup;
   filterForm: FormGroup;
   filteredDestinationOptions: any[] = [];
+  options: { name: string; code: string }[] = [];
+  flightoptions: { name: string; code: string }[] = [];
+  filteredOptions: { name: string; code: string }[] = [...this.options];
+  filteredflights: { name: string; code: string }[] = [...this.flightoptions];
+  selectedDeparture: string | null = null;
+  selectedDepartureCode: string | null = null;
+  selectedAirline: string | null = null;
+  selectedAirlineCode: string | null = null;
+  filteredDepartureOptions: any[] = [];
+  filteredAirlineOptions: any[] = [];
   constructor(private fb: FormBuilder, private UtilityService: UtilityServiceService, private http: HttpClient,
   ) {
     this.filterForm = this.fb.group({
@@ -92,6 +102,22 @@ export class AdminLimitationsComponent implements OnInit{
 
   ngOnInit(): void {
     this.fetchLimits();
+    this.http
+    .get<{ name: string; code: string }[]>(
+      '../../../assets/DATA/airports.json'
+    )
+    .subscribe((data) => {
+      this.options = data;
+      this.filteredOptions = [...this.options];
+    });
+    this.http
+    .get<{ name: string; code: string }[]>(
+      '../../../assets/DATA/airline.json'
+    )
+    .subscribe((data) => {
+      this.flightoptions = data;
+      this.filteredflights = [...this.flightoptions];
+    });
   }
 
   fetchLimits(){
@@ -175,5 +201,33 @@ export class AdminLimitationsComponent implements OnInit{
       });
     }
   }
+  filterOptions(event: Event, type: string): void {
+    const input = event.target as HTMLInputElement;
 
+    if (input && input.value) {
+      if (type === 'departure') {
+        this.filteredDepartureOptions = this.options.filter(
+          (option: any) =>
+            option.name.toLowerCase().includes(input.value.toLowerCase()) ||
+            option.code.toLowerCase().includes(input.value.toLowerCase())
+        );
+      } else if (type === 'airline') {
+        this.filteredAirlineOptions = this.flightoptions.filter(
+          (option: any) =>
+            option.name.toLowerCase().includes(input.value.toLowerCase()) ||
+            option.code.toLowerCase().includes(input.value.toLowerCase())
+        );
+      }
+    }
+  }
+
+  selectOption(option: any, type: string): void {
+    if (type === 'departure') {
+      this.selectedDeparture = option.name;
+      this.selectedDepartureCode = option.code;
+    } else if (type === 'airline') {
+      this.selectedAirline = option.name;
+      this.selectedAirlineCode = option.code;
+    }
+  }
 }

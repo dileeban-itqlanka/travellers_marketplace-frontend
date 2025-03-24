@@ -45,26 +45,65 @@
               </mat-error>
             </mat-form-field>
 
-            <!-- Restriction Type -->
-            <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Restriction Type</mat-label>
-              <input matInput formControlName="restriction_Type" required>
-              <mat-error *ngIf="dataForm.get('restriction_Type')?.invalid && dataForm.get('restriction_Type')?.touched">
-                Restriction Type is required.
-              </mat-error>
+            <mat-form-field appearance="outline">
+              <mat-label>Type</mat-label>
+              <mat-select formControlName="restriction_Type">
+                <mat-option *ngFor="let type of restTypes" [value]="type">
+                  {{ type }}
+                </mat-option>
+              </mat-select>
             </mat-form-field>
 
-            <!-- Airline -->
-            <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Airline</mat-label>
-              <input matInput formControlName="applies_To_Airline">
+            <mat-form-field
+            appearance="outline">
+              <mat-label>
+                Apply To Destination
+              </mat-label>
+              <input
+                type="text"
+                matInput
+                [matAutocomplete]="departureAuto"
+                (input)="filterOptions($event, 'departure')"
+                style="font-size: 14px"
+                [formControlName]="'applies_To_Destination'"
+              />
+              <mat-autocomplete #departureAuto="matAutocomplete">
+                <mat-option
+                  *ngFor="let option of filteredDepartureOptions"
+                  [value]="option.name + ' - ' + option.code"
+                  (onSelectionChange)="selectOption(option.code, 'departure')"
+                  style="font-size: 14px;"
+                >
+                  {{ option.name }} - {{ option.code }}
+                </mat-option>
+              </mat-autocomplete>
+          </mat-form-field>
+
+            <mat-form-field
+              appearance="outline">
+                <mat-label>
+                  Apply To Airline
+                </mat-label>
+                <input
+                  type="text"
+                  matInput
+                  [matAutocomplete]="airlineAuto"
+                  (input)="filterOptions($event, 'airline')"
+                  style="font-size: 14px"
+                  [formControlName]="'applies_To_Airline'"
+                />
+                <mat-autocomplete #airlineAuto="matAutocomplete">
+                  <mat-option
+                    *ngFor="let option of filteredAirlineOptions"
+                    [value]="option.name + ' - ' + option.code"
+                    (onSelectionChange)="selectOption(option.code, 'airline')"
+                    style="font-size: 14px;"
+                  >
+                    {{ option.name }} - {{ option.code }}
+                  </mat-option>
+                </mat-autocomplete>
             </mat-form-field>
 
-            <!-- Destination -->
-            <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Destination</mat-label>
-              <input matInput formControlName="applies_To_Destination">
-            </mat-form-field>
 
             <!-- Effective From (Date Picker) -->
             <mat-form-field appearance="outline" class="full-width">

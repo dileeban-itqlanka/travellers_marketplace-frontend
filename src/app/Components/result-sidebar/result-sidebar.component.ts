@@ -112,7 +112,7 @@ export class ResultSidebarComponent implements OnInit {
 
   fetchCityAndCountry(iataCode: string): string {
     const airport = this.airports.find(a => a.code === iataCode.toUpperCase());
-    if (!airport) return 'Unknown City';
+    if (!airport) return iataCode;
 
     // Extract city and country
     const match = airport.name.match(/^(?:[^,]+),\s*([^,]+)(?:,\s*(.+))?/);

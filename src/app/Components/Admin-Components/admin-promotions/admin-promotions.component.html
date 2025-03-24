@@ -26,19 +26,63 @@
                 <input matInput formControlName="promo_name" type="text">
               </mat-form-field>
 
-              <mat-form-field appearance="outline" class="full-width">
+              <mat-form-field appearance="outline">
                 <mat-label>Type</mat-label>
-                <input matInput formControlName="promo_type" type="text">
+                <mat-select formControlName="promo_type">
+                  <mat-option *ngFor="let type of promotionTypes" [value]="type">
+                    {{ type }}
+                  </mat-option>
+                </mat-select>
               </mat-form-field>
 
-              <mat-form-field appearance="outline" class="full-width">
-                <mat-label>Apply to Destination</mat-label>
-                <input matInput formControlName="applies_To_Destination" type="text">
-              </mat-form-field>
+              <mat-form-field
+              appearance="outline">
+                <mat-label>
+                  Apply To Destination
+                </mat-label>
+                <input
+                  type="text"
+                  matInput
+                  [matAutocomplete]="departureAuto"
+                  (input)="filterOptions($event, 'departure')"
+                  style="font-size: 14px"
+                  [formControlName]="'applies_To_Destination'"
+                />
+                <mat-autocomplete #departureAuto="matAutocomplete">
+                  <mat-option
+                    *ngFor="let option of filteredDepartureOptions"
+                    [value]="option.name + ' - ' + option.code"
+                    (onSelectionChange)="selectOption(option.code, 'departure')"
+                    style="font-size: 14px;"
+                  >
+                    {{ option.name }} - {{ option.code }}
+                  </mat-option>
+                </mat-autocomplete>
+            </mat-form-field>
 
-              <mat-form-field appearance="outline" class="full-width">
-                <mat-label>Apply to Airline</mat-label>
-                <input matInput formControlName="applies_To_Airline" type="text">
+              <mat-form-field
+                appearance="outline">
+                  <mat-label>
+                    Apply To Airline
+                  </mat-label>
+                  <input
+                    type="text"
+                    matInput
+                    [matAutocomplete]="airlineAuto"
+                    (input)="filterOptions($event, 'airline')"
+                    style="font-size: 14px"
+                    [formControlName]="'applies_To_Airline'"
+                  />
+                  <mat-autocomplete #airlineAuto="matAutocomplete">
+                    <mat-option
+                      *ngFor="let option of filteredAirlineOptions"
+                      [value]="option.name + ' - ' + option.code"
+                      (onSelectionChange)="selectOption(option.code, 'airline')"
+                      style="font-size: 14px;"
+                    >
+                      {{ option.name }} - {{ option.code }}
+                    </mat-option>
+                  </mat-autocomplete>
               </mat-form-field>
 
               <mat-form-field appearance="outline" class="full-width">

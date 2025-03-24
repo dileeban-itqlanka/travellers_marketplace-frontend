@@ -192,14 +192,6 @@
     "code": "CMB"
   },
   {
-    "name": "Colombo, Sri Lanka - All Airports",
-    "code": "CMB"
-  },
-  {
-    "name": "Sri Lanka, Sri Lanka - All Airports",
-    "code": "CMB"
-  },
-  {
     "name": "Dubai Intl Arpt, Dubai, UAE",
     "code": "DXB"
   },
@@ -2506,10 +2498,6 @@
   {
     "name": "Dabolim Airport, Goa, India",
     "code": "GOI"
-  },
-  {
-    "name": "Bandaranaike International Colombo Airport, Colombo, Sri Lanka",
-    "code": "CMB"
   },
   {
     "name": "Phnom Penh International Airport, Phnom Penh, Cambodia",

@@ -67,10 +67,10 @@ export class FlightSearchComponent implements OnInit {
   isReturnDropdownOpen = false;
   loading: boolean = false;
   readonly maxAdults = 9;
-readonly maxChildren = 9;
-readonly maxInfants = 9;
-readonly maxStudents = 2;
-readonly maxPassengers = 9; // Max for adults + children
+  readonly maxChildren = 9;
+  readonly maxInfants = 9;
+  readonly maxStudents = 2;
+  readonly maxPassengers = 9;
   airports: any[] = [];
   minDate: Date | undefined;
   totalTravellers = 1;

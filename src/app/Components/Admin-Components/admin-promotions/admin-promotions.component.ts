@@ -27,6 +27,9 @@ import {MatIconModule} from '@angular/material/icon';
 import {MatAccordion, MatExpansionModule} from '@angular/material/expansion';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatNativeDateModule } from '@angular/material/core';
+import { HttpClient } from '@angular/common/http';
+import { MatSelectModule } from '@angular/material/select';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { UtilityServiceService
 
  } from '../../../Services/Admin-Services/UtilityService/utility-service.service';
@@ -59,7 +62,7 @@ export interface Limitation {
 @Component({
   selector: 'app-admin-promotions',
   standalone: true,
-  imports: [MatNativeDateModule,MatAccordion,MatExpansionModule,ReactiveFormsModule,MatFormFieldModule,MatIconModule,MatButtonModule,MatDatepickerModule,MatInputModule,MatCheckboxModule,MatTableModule,MatPaginatorModule,MatSortModule,CommonModule],
+  imports: [MatNativeDateModule,MatAccordion, MatAutocompleteModule, MatSelectModule, MatExpansionModule,ReactiveFormsModule,MatFormFieldModule,MatIconModule,MatButtonModule,MatDatepickerModule,MatInputModule,MatCheckboxModule,MatTableModule,MatPaginatorModule,MatSortModule,CommonModule],
   templateUrl: './admin-promotions.component.html',
   styleUrl: './admin-promotions.component.scss'
 })
@@ -82,11 +85,21 @@ export class AdminPromotionsComponent implements AfterViewInit {
   dataSource = new MatTableDataSource<Promotion>([]);
   promotionForm: FormGroup;
   dataForm: FormGroup;
-
+  options: { name: string; code: string }[] = [];
+  flightoptions: { name: string; code: string }[] = [];
+  filteredOptions: { name: string; code: string }[] = [...this.options];
+  filteredflights: { name: string; code: string }[] = [...this.flightoptions];
+  selectedDeparture: string | null = null;
+  selectedDepartureCode: string | null = null;
+  selectedAirline: string | null = null;
+  selectedAirlineCode: string | null = null;
+  filteredDepartureOptions: any[] = [];
+  filteredAirlineOptions: any[] = [];
+  promotionTypes: string[] = ['Fixed', 'Percentage']; // Add your required options
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
 
-  constructor(private fb: FormBuilder, private UtilityService:UtilityServiceService) {
+  constructor(private fb: FormBuilder, private UtilityService:UtilityServiceService, private http: HttpClient) {
     this.promotionForm = this.fb.group({
       promotion_id: [''],
       promotion_name: ['', Validators.required],
@@ -111,6 +124,22 @@ export class AdminPromotionsComponent implements AfterViewInit {
 
   ngOnInit(): void {
     this.fetchPromotions();
+    this.http
+    .get<{ name: string; code: string }[]>(
+      '../../../assets/DATA/airports.json'
+    )
+    .subscribe((data) => {
+      this.options = data;
+      this.filteredOptions = [...this.options];
+    });
+    this.http
+    .get<{ name: string; code: string }[]>(
+      '../../../assets/DATA/airline.json'
+    )
+    .subscribe((data) => {
+      this.flightoptions = data;
+      this.filteredflights = [...this.flightoptions];
+    });
   }
 
   ngAfterViewInit() {
@@ -128,18 +157,6 @@ export class AdminPromotionsComponent implements AfterViewInit {
       }
     });
   }
-
-//   {
-//     "name": "frve",
-//     "type": "gergeg",
-//     "applyToDestination": "rege",
-//     "applyToAirline": "rgeg",
-//     "minVal": 343,
-//     "maxVal": 43435,
-//     "startDate": "2025-03-02T18:30:00.000Z",
-//     "endDate": "2025-03-19T18:30:00.000Z",
-//     "amount": 4334
-// }
 
   applyFilter(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value;
@@ -196,5 +213,33 @@ export class AdminPromotionsComponent implements AfterViewInit {
       });
     }
   }
+  filterOptions(event: Event, type: string): void {
+    const input = event.target as HTMLInputElement;
 
+    if (input && input.value) {
+      if (type === 'departure') {
+        this.filteredDepartureOptions = this.options.filter(
+          (option: any) =>
+            option.name.toLowerCase().includes(input.value.toLowerCase()) ||
+            option.code.toLowerCase().includes(input.value.toLowerCase())
+        );
+      } else if (type === 'airline') {
+        this.filteredAirlineOptions = this.flightoptions.filter(
+          (option: any) =>
+            option.name.toLowerCase().includes(input.value.toLowerCase()) ||
+            option.code.toLowerCase().includes(input.value.toLowerCase())
+        );
+      }
+    }
+  }
+
+  selectOption(option: any, type: string): void {
+    if (type === 'departure') {
+      this.selectedDeparture = option.name;
+      this.selectedDepartureCode = option.code;
+    } else if (type === 'airline') {
+      this.selectedAirline = option.name;
+      this.selectedAirlineCode = option.code;
+    }
+  }
 }

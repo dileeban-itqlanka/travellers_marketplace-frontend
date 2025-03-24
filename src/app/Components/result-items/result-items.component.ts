@@ -25,6 +25,7 @@ import { Route, Router } from '@angular/router';
 import { LoaderComponent } from '../loader/loader.component';
 import { FilterService } from '../../Services/Filter/filter.service';
 import { Subscription } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
 
 interface FlightDetail {
   carrier: string;
@@ -112,6 +113,8 @@ export class ResultItemsComponent {
   @Input() carriers: string[] = [];
   @Output() filtersChanged = new EventEmitter<any>();
   private filterSubscription: Subscription | undefined;
+  aircraftData: { aircraft_code: string; model: string; variant: string; make: string }[] = [];
+  options: { name: string; code: string }[] = [];
 
   constructor(
     public dialog: MatDialog,
@@ -119,7 +122,8 @@ export class ResultItemsComponent {
     private airprice: PriceService,
     private router: Router,
     private ngZone: NgZone,
-    private filterService: FilterService
+    private filterService: FilterService,
+    private http: HttpClient
   ) {}
 
   ngOnInit(): void {
@@ -135,6 +139,27 @@ export class ResultItemsComponent {
       this.filterSubscription = this.filterService.selectedFilters$.subscribe((filters: any) => {
       this.applyFilters(filters);
     });
+      // Fetch aircraft data
+    this.http.get<{ aircraft_code: string; model: string; variant: string; make: string }[]>(
+      '../../../assets/DATA/aircraft.json'
+      ).subscribe(
+        (data) => {
+          this.aircraftData = data;
+          // You can perform additional operations if needed once data is loaded
+        },
+        (error) => {
+          console.error('Error loading aircraft data:', error);
+          // Optionally, you can provide a fallback if data cannot be loaded
+          this.aircraftData = []; // Or some default data
+        }
+      );
+      this.http
+      .get<{ name: string; code: string }[]>(
+        '../../../assets/DATA/airports.json'
+      )
+      .subscribe((data) => {
+        this.options = data;
+      });
     this.cdr.detectChanges();
   }
 
@@ -158,26 +183,50 @@ export class ResultItemsComponent {
 
       updatedFlightOptions = updatedFlightOptions.map((flight: any) => {
         if (flight.productBrandOptions) {
-          flight.productBrandOptions = flight.productBrandOptions.map((option: any) => {
-            if (option.flightRefsDetails) {
-              option.flightRefsDetails = option.flightRefsDetails.filter((detail: any) => {
-                return (
-                  (filters.airlines.length === 0 ||
-                    filters.airlines.includes(detail.carrier) ||
-                    (detail.operatingCarrierName === "FITS AVIATION  PVT  LTD" && filters.airlines.includes("8D"))
-                  ) &&
-                  (filters.destinations.length === 0 || filters.destinations.includes(detail.destination)) &&
-                  (filters.departures.length === 0 || filters.departures.includes(detail.departure)) &&
-                  (filters.layoverCounts.length === 0 || filters.layoverCounts.includes(detail.layoverCount)) &&
-                  (filters.layoverDestinations.length === 0 || filters.layoverDestinations.includes(detail.arrival.location))
-                );
-              });
-            }
-            return option;
-          }).filter((option: any) => option.flightRefsDetails.length > 0);
+          flight.productBrandOptions = flight.productBrandOptions
+            .map((option: any) => {
+              if (option.flightRefsDetails) {
+                console.log("Count of flightRefsDetails instances:", option.flightRefsDetails.length);
+
+                // Filter `flightRefsDetails`
+                option.flightRefsDetails = option.flightRefsDetails.filter((detail: any) => {
+                  return (
+                    (filters.airlines.length === 0 ||
+                      filters.airlines.includes(detail.carrier) ||
+                      (detail.operatingCarrierName === "FITS AVIATION  PVT  LTD" && filters.airlines.includes("8D"))
+                    ) &&
+                    (filters.destinations.length === 0 || filters.destinations.includes(detail.destination)) &&
+                    (filters.departures.length === 0 || filters.departures.includes(detail.departure)) &&
+                    (filters.layoverDestinations.length === 0 || filters.layoverDestinations.includes(detail.arrival.location))
+                  );
+                });
+
+                // Ensure `productBrandOptions` is filtered based on layover counts
+                const hasMatchingLayover = option.flightRefsDetails.some((detail: any) => {
+                  const layoverCount = detail.flightRefsDetails ? detail.flightRefsDetails.length - 1 : 0;
+
+                  console.log("Detail:", detail);
+                  console.log("FlightRefs Length:", detail.flightRefsDetails ? detail.flightRefsDetails.length : "No flightRefs");
+                  console.log("Calculated Layover Count:", layoverCount);
+                  console.log("Filter Layover Counts:", filters.layoverCounts);
+                  console.log("Match Found:", filters.layoverCounts.length === 0 || filters.layoverCounts.includes(layoverCount));
+
+                  return filters.layoverCounts.length === 0 || filters.layoverCounts.includes(layoverCount - 1);
+                });
+
+                console.log("Has Matching Layover:", hasMatchingLayover);
+
+                if (!hasMatchingLayover) {
+                  return null; // Exclude this option if no matching layover
+                }
+              }
+              return option;
+            })
+            .filter((option: any) => option !== null && option.flightRefsDetails.length > 0); // Filter out null and empty `flightRefsDetails`
         }
+
         return flight;
-      }).filter((flight: any) => flight.productBrandOptions.length > 0);
+      }).filter((flight: any) => flight.productBrandOptions.length > 0); // Remove flights with empty `productBrandOptions`
 
       this.flightOptions = updatedFlightOptions;
       this.cdr.markForCheck();
@@ -194,6 +243,24 @@ export class ResultItemsComponent {
   closePanel(panel: MatExpansionPanel, event: MouseEvent): void {
     event.stopPropagation();
     panel.close();
+  }
+
+  getAircraftInfo(code: string): string {
+    const aircraft = this.aircraftData.find((a: any) => a.aircraft_code === code);
+    if (aircraft) {
+      return `${aircraft.make} ${aircraft.variant}`;
+    } else {
+      return code; // In case of no match
+    }
+  }
+
+  getAirportInfo(code: string): string {
+    const aircraft = this.options.find((a: any) => a.code === code);
+    if (aircraft) {
+      return `${aircraft.name} - ${aircraft.code}`;
+    } else {
+      return code; // In case of no match
+    }
   }
 
   togglePanel(cardIndex: number, panelIndex: number): void {
