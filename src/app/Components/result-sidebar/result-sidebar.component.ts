@@ -67,6 +67,7 @@ export class ResultSidebarComponent implements OnInit {
   ngOnInit() {
     this.filterService.filters$.subscribe(options => {
       this.filterOptions = options;
+      console.log("fil option", this.filterOptions)
       this.filters.durationRange = options.durationRange;
 
       // Ensure both loading flags are updated here after the filter options are fully loaded

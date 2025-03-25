@@ -202,19 +202,9 @@ export class ResultItemsComponent {
                 });
 
                 // Ensure `productBrandOptions` is filtered based on layover counts
-                const hasMatchingLayover = option.flightRefsDetails.some((detail: any) => {
-                  const layoverCount = detail.flightRefsDetails ? detail.flightRefsDetails.length - 1 : 0;
+                const originalLayoverCount = option.flightRefsDetails ? option.flightRefsDetails.length - 1: 0;
 
-                  console.log("Detail:", detail);
-                  console.log("FlightRefs Length:", detail.flightRefsDetails ? detail.flightRefsDetails.length : "No flightRefs");
-                  console.log("Calculated Layover Count:", layoverCount);
-                  console.log("Filter Layover Counts:", filters.layoverCounts);
-                  console.log("Match Found:", filters.layoverCounts.length === 0 || filters.layoverCounts.includes(layoverCount));
-
-                  return filters.layoverCounts.length === 0 || filters.layoverCounts.includes(layoverCount - 1);
-                });
-
-                console.log("Has Matching Layover:", hasMatchingLayover);
+                const hasMatchingLayover = filters.layoverCounts.length === 0 || filters.layoverCounts.includes(originalLayoverCount);
 
                 if (!hasMatchingLayover) {
                   return null; // Exclude this option if no matching layover

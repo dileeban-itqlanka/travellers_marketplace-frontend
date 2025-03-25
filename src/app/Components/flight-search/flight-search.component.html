@@ -129,11 +129,17 @@
               floatLabel="always"
               hideRequiredMarker="true"
             >
-              <mat-label>Departure</mat-label>
+                <mat-label
+                style="display: flex; flex-direction: row; align-items: center"
+              >
+              <span class="material-symbols-outlined mr-2">
+                calendar_month
+                </span>
+                Departure
+              </mat-label>
               <input
                 matInput
                 [matDatepicker]="pickerOneWay"
-                placeholder="Choose a date"
                 formControlName="onewaydepartureDate"
                 [min]="minDate"
               />
@@ -141,7 +147,7 @@
                 matSuffix
                 [for]="pickerOneWay"
               ></mat-datepicker-toggle>
-              <mat-datepicker #pickerOneWay></mat-datepicker>
+              <mat-datepicker touchUi #pickerOneWay></mat-datepicker>
             </mat-form-field>
           </div>
           <div style="display: flex; flex-direction: row; gap: 50px">
@@ -422,27 +428,23 @@
               </mat-autocomplete>
             </mat-form-field>
           </div>
-
-          <div class="col-12 col-md-6 col-lg-4">
-            <mat-form-field
-              appearance="outline"
-              class="w-100"
-              floatLabel="always"
-              hideRequiredMarker="true"
-            >
-              <mat-label>Departure</mat-label>
-              <input
-                matInput
-                [matDatepicker]="pickerReturnDep"
-                placeholder="Choose a date"
-                formControlName="returndepartureDate"
-                [min]="minDate"
-              />
-              <mat-datepicker-toggle
-                matSuffix
-                [for]="pickerReturnDep"
-              ></mat-datepicker-toggle>
-              <mat-datepicker #pickerReturnDep></mat-datepicker>
+          <div class="col-12 col-md-6 col-lg-3">
+            <mat-form-field appearance="outline" class="w-100" floatLabel="always" hideRequiredMarker="true">
+              <mat-label
+                style="display: flex; flex-direction: row; align-items: center"
+              >
+              <span class="material-symbols-outlined mr-2">
+                calendar_month
+                </span>
+                From - To
+              </mat-label>
+              <mat-date-range-input [rangePicker]="pickerReturn" [min]="minDate">
+                <input matInput matStartDate  formControlName="returndepartureDate">
+                <input matInput matEndDate  formControlName="returnreturnDate"
+                >
+              </mat-date-range-input>
+              <mat-datepicker-toggle matIconSuffix [for]="pickerReturn"></mat-datepicker-toggle>
+              <mat-date-range-picker touchUi #pickerReturn ></mat-date-range-picker>
             </mat-form-field>
           </div>
           <div style="display: flex; flex-direction: row; gap: 50px">
@@ -597,26 +599,6 @@
               </div>
             </div>
           </div>
-          <div class="col-12 col-md-6 col-lg-3">
-            <mat-form-field appearance="outline" class="w-100" floatLabel="always"
-            hideRequiredMarker="true"
-            >
-              <mat-label>Return</mat-label>
-              <input
-                matInput
-                [matDatepicker]="pickerReturn"
-                placeholder="Choose a date"
-                formControlName="returnreturnDate"
-                [min]="minDate"
-              />
-              <mat-datepicker-toggle
-                matSuffix
-                [for]="pickerReturn"
-              ></mat-datepicker-toggle>
-              <mat-datepicker #pickerReturn></mat-datepicker>
-            </mat-form-field>
-          </div>
-
           <div class="col-12 col-lg-2 mt-2 mt-lg-0">
             <mat-checkbox formControlName="returndirectFlights">
               Direct Flights

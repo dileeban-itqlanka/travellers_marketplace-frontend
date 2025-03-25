@@ -31,10 +31,12 @@ import { LoaderComponent } from '../loader/loader.component';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { SharedDataService } from '../../Services/shared/shared-data.service';
 import { UtilityServiceService } from '../../Services/Admin-Services/UtilityService/utility-service.service';
+import {provideNativeDateAdapter} from '@angular/material/core';
 
 @Component({
   selector: 'app-flight-search',
   standalone: true,
+  providers: [provideNativeDateAdapter()],
   imports: [
     RouterModule,
     MatDatepickerModule,

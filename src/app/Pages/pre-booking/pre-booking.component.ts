@@ -86,6 +86,8 @@ export class PreBookingComponent implements OnInit {
   });
   stepperOrientation: Observable<StepperOrientation>;
   stepperDisabled = true;
+  aircraftData: { aircraft_code: string; model: string; variant: string; make: string }[] = [];
+  options: { name: string; code: string }[] = [];
 
   constructor(
     private workbenchService: WorkbenchService,
@@ -145,6 +147,26 @@ export class PreBookingComponent implements OnInit {
           (restriction: any) => restriction.value
         ).join(', ');
     }
+    this.http.get<{ aircraft_code: string; model: string; variant: string; make: string }[]>(
+      '../../../assets/DATA/aircraft.json'
+      ).subscribe(
+        (data) => {
+          this.aircraftData = data;
+          // You can perform additional operations if needed once data is loaded
+        },
+        (error) => {
+          console.error('Error loading aircraft data:', error);
+          // Optionally, you can provide a fallback if data cannot be loaded
+          this.aircraftData = []; // Or some default data
+        }
+      );
+      this.http
+      .get<{ name: string; code: string }[]>(
+        '../../../assets/DATA/airports.json'
+      )
+      .subscribe((data) => {
+        this.options = data;
+      });
   }
 
   onConfirmClick() {
@@ -193,6 +215,11 @@ export class PreBookingComponent implements OnInit {
     return this.travelerFormGroup.get('travelers') as FormArray;
   }
 
+  get hasNotOfferedItems(): boolean {
+    return this.priceResponse.ReferenceList[0]?.Brand[0]?.AdditionalBrandAttribute
+      ?.some((item: any) => item.inclusion === 'Not Offered') || false;
+  }
+
   onTravelersSubmitted(travelersData: any): void {
     console.log('Received Travelers Data:', travelersData);
     this.travelService.AddTraveler(travelersData, this.workbenchId).subscribe(
@@ -222,6 +249,24 @@ export class PreBookingComponent implements OnInit {
   enableNextTab() {
     if (this.currentActiveTab < 2) {
       this.currentActiveTab++;
+    }
+  }
+
+  getAircraftInfo(code: string): string {
+    const aircraft = this.aircraftData.find((a: any) => a.aircraft_code === code);
+    if (aircraft) {
+      return `${aircraft.make} ${aircraft.variant}`;
+    } else {
+      return code; // In case of no match
+    }
+  }
+
+  getAirportInfo(code: string): string {
+    const aircraft = this.options.find((a: any) => a.code === code);
+    if (aircraft) {
+      return `${aircraft.name} - ${aircraft.code}`;
+    } else {
+      return code; // In case of no match
     }
   }
 }

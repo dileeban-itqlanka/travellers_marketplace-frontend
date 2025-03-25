@@ -181,7 +181,7 @@
                     {{
                     Productoffering.productBrandOptions[j].productBrandOffering[
                       activeTabs[i]?.[j] ?? 0
-                    ]?.Price?.CurrencyCode?.value
+                    ]?.bestCombinablePrice?.CurrencyCode?.value
                     }}
                   </span>
                   <span class="price mb-2">
@@ -191,21 +191,21 @@
                       {{
                         (Productoffering.productBrandOptions[j].productBrandOffering[
                           activeTabs[i]?.[j] ?? 0
-                        ]?.price?.base * 1.1 +
+                        ]?.bestCombinablePrice?.base * 1.1 +
                           Productoffering.productBrandOptions[j].productBrandOffering[
                           activeTabs[i]?.[j] ?? 0
-                        ]?.price?.totalTaxes) | number: '1.2-2'
+                        ]?.bestCombinablePrice?.totalTaxes) | number: '1.2-2'
                       }}
                     </ng-container>
 
                     <ng-template #fixedRate>
                       {{ (Productoffering.productBrandOptions[j].productBrandOffering[
                           activeTabs[i]?.[j] ?? 0
-                        ]?.price?.base +
+                        ]?.bestCombinablePrice?.base +
                           Productoffering.productBrandOptions[j].productBrandOffering
                           [
                           activeTabs[i]?.[j] ?? 0
-                        ]?.price?.totalTaxes + Rate) | number: '1.2-2' }}
+                        ]?.bestCombinablePrice?.totalTaxes + Rate) | number: '1.2-2' }}
                     </ng-template>
                   </span>
 

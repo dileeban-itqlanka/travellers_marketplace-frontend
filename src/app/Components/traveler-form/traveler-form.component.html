@@ -1,6 +1,253 @@
-<div class="mt-5">
+<div class="mt-1">
   <form [formGroup]="travelerFormGroup">
-    <div
+    <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="center" animationDuration="500ms" #tabGroup>
+      <mat-tab formArrayName="travelers"
+      *ngFor="let traveler of travelers.controls; let i = index" label="{{ 'Passenger ' + (i + 1) }}">
+      <div [formGroupName]="i" class="traveler-form">
+        <div style="display: flex; flex-direction: row; width: 100%; gap: 20px">
+        <mat-form-field appearance="outline" hideRequiredMarker="true" style="width: 250px;">
+          <mat-label>Type</mat-label>
+          <input matInput formControlName="passengerTypeCode" readonly>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" hideRequiredMarker="true" style="width: 300px;">
+          <mat-label>Prefix</mat-label>
+          <mat-select formControlName="prefix" required>
+            <mat-option value="Mr">Mr</mat-option>
+            <mat-option value="Mrs">Mrs</mat-option>
+            <mat-option value="Ms">Ms</mat-option>
+            <mat-option value="Miss">Miss</mat-option>
+            <mat-option value="Dr">Dr</mat-option>
+            <mat-option value="Rev">Rev</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" hideRequiredMarker="true" style="width: 90%;">
+          <mat-label>Given Name</mat-label>
+          <input
+            matInput
+            formControlName="given"
+            placeholder="Enter first name"
+            required
+          />
+          <mat-error *ngIf="traveler.get('given')?.hasError('maxlength')">
+            Maximum length of 20 characters exceeded.
+          </mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline" hideRequiredMarker="true" style="width: 90%;">
+          <mat-label>Surname</mat-label>
+          <input
+            matInput
+            formControlName="surname"
+            placeholder="Enter last name"
+            required
+          />
+          <mat-error *ngIf="traveler.get('surname')?.hasError('maxlength')">
+            Maximum length of 20 characters exceeded.
+          </mat-error>
+        </mat-form-field>
+      </div>
+       <div style="display: flex; flex-direction: row; width: 100%; gap: 20px">
+        <mat-form-field appearance="outline" hideRequiredMarker="true" style="width: 50%;">
+          <mat-label>Gender</mat-label>
+          <mat-select formControlName="gender" required>
+            <mat-option value="Male">Male</mat-option>
+            <mat-option value="Female">Female</mat-option>
+            <mat-option value="Other">Other</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field
+          appearance="outline"
+          class="w-100"
+          hideRequiredMarker="true"
+          style="width: 50%;"
+        >
+          <mat-label>Birth Date</mat-label>
+          <input
+            matInput
+            [matDatepicker]="birthDatePicker"
+            placeholder="Choose a date"
+            formControlName="birthDate"
+            [min]="traveler.get('minDate')?.value"
+            [max]="traveler.get('maxDate')?.value"
+            style="width: 50%;"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="birthDatePicker"
+          ></mat-datepicker-toggle>
+          <mat-datepicker touchUi #birthDatePicker></mat-datepicker>
+        </mat-form-field>
+      </div>
+        <h2>Contact</h2>
+        <mat-divider></mat-divider>
+
+        <div style="display: flex; flex-direction: row; gap: 20px; width: 100%;">
+          <mat-form-field
+          appearance="outline"
+          floatLabel="always"
+          style="width: 30%"
+          hideRequiredMarker="true"
+        >
+          <mat-label
+            style="display: flex; flex-direction: row; align-items: center"
+          >
+          Telephone Code
+          </mat-label>
+          <input
+            type="text"
+            matInput
+            [matAutocomplete]="codeAuto"
+            (input)="filterOptions($event, 'code')"
+            style="font-size: 14px"
+            [formControlName]="'countryAccessCode'"
+          />
+          <mat-autocomplete #codeAuto="matAutocomplete">
+            <mat-option
+              *ngFor="let option of filteredCode"
+              [value]="option.countryAccessCode"
+              (onSelectionChange)="selectOption(option.countryAccessCode, 'code')"
+              style="font-size: 14px"
+            >
+              {{ option.countryAccessCode }} - {{ option.issueCountry }}
+            </mat-option>
+          </mat-autocomplete>
+        </mat-form-field>
+          <mat-form-field
+            appearance="outline"
+            hideRequiredMarker="true"
+            style="width: 50%"
+          >
+            <mat-label>Phone Number</mat-label>
+            <input
+              matInput
+              formControlName="phoneNumber"
+              placeholder="Enter phone number"
+              required
+              [pattern]="'[0-9]{10}'"
+            />
+            <mat-error
+              *ngIf="traveler.get('phoneNumber')?.hasError('required')"
+            >
+              Phone number is required.
+            </mat-error>
+            <mat-error *ngIf="traveler.get('phoneNumber')?.hasError('pattern')">
+              Please enter a valid 10-digit phone number.
+            </mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline" hideRequiredMarker="true" style="width: 50%">
+            <mat-label>Email</mat-label>
+            <input
+              matInput
+              formControlName="email"
+              placeholder="Enter email address"
+            />
+            <mat-error *ngIf="traveler.get('email')?.hasError('email')">
+              Please enter a valid email address.
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <h2>Travel Document</h2>
+        <mat-divider></mat-divider>
+        <div style="display: flex; flex-direction: row; gap: 20px; width: 100%;">
+        <mat-form-field appearance="outline" hideRequiredMarker="true" style="width: 550px;">
+          <mat-label>Document Type</mat-label>
+          <mat-select formControlName="docType" required>
+            <mat-option value="Passport">Passport</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" hideRequiredMarker="true" style="width: 50%;">
+          <mat-label>Document Number</mat-label>
+          <input
+            matInput
+            formControlName="docNumber"
+            placeholder="Enter document number"
+            required
+          />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" hideRequiredMarker="true" style="width: 100%;">
+          <mat-label>Given Name</mat-label>
+          <input
+            matInput
+            formControlName="given"
+            placeholder="Enter first name"
+            required
+          />
+          <mat-error *ngIf="traveler.get('given')?.hasError('maxlength')">
+            Maximum length of 20 characters exceeded.
+          </mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline" hideRequiredMarker="true" style="width: 100%;">
+          <mat-label>Surname</mat-label>
+          <input
+            matInput
+            formControlName="surname"
+            placeholder="Enter last name"
+            required
+          />
+          <mat-error *ngIf="traveler.get('surname')?.hasError('maxlength')">
+            Maximum length of 20 characters exceeded.
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div style="display: flex; flex-direction: row; gap: 20px; width: 100%;">
+        <mat-form-field appearance="outline" hideRequiredMarker="true" style="width: 50%">
+          <mat-label>Expiration Date</mat-label>
+          <input
+            matInput
+            [matDatepicker]="expDatePicker"
+            formControlName="expireDate"
+            [min]="expiryDate"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="expDatePicker"
+          ></mat-datepicker-toggle>
+          <mat-datepicker touchUi #expDatePicker></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field
+        appearance="outline"
+        floatLabel="always"
+        hideRequiredMarker="true"
+        style="width: 50%"
+      >
+        <mat-label
+          style="display: flex; flex-direction: row; align-items: center"
+        >
+        Passport Issued Country
+        </mat-label>
+        <input
+          type="text"
+          matInput
+          [matAutocomplete]="countryAuto"
+          (input)="filterOptions($event, 'country')"
+          style="font-size: 14px"
+          [formControlName]="'issueCountry'"
+        />
+        <mat-autocomplete #countryAuto="matAutocomplete">
+          <mat-option
+            *ngFor="let option of filteredCountry"
+            [value]="option.issueCountry"
+            (onSelectionChange)="selectOption(option.issueCountry, 'country')"
+            style="font-size: 14px"
+          >
+            {{ option.issueCountry }}
+          </mat-option>
+        </mat-autocomplete>
+      </mat-form-field>
+      </div>
+
+
+    </div>
+    </mat-tab>
+    </mat-tab-group>
+    <!-- <div
       formArrayName="travelers"
       *ngFor="let traveler of travelers.controls; let i = index"
     >
@@ -83,7 +330,6 @@
         <mat-divider></mat-divider>
 
         <div style="display: flex; flex-direction: row; gap: 30px">
-          <!-- PhONE nUMBERRRRRRRR TEST-->
           <mat-form-field
           appearance="outline"
           floatLabel="always"
@@ -238,11 +484,11 @@
         </mat-autocomplete>
       </mat-form-field>
       </div>
-    </div>
+    </div> -->
 
     <div class="button-group">
       <button mat-stroked-button (click)="submitTravelers()">
-        Submit Travelers
+        {{ tabGroup?.selectedIndex === travelers.length - 1 ? 'Submit' : 'Next' }}
       </button>
     </div>
   </form>

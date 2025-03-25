@@ -41,95 +41,20 @@
           </div>
           <div class="farebody">
             <div style="display: flex; flex-direction: column">
-              <!-- <div
-                class="segment-left"
-                *ngFor="
-                  let segment of priceResponse.OfferID[0].Product[0]
-                    .FlightSegment
-                "
-              >
-                <div class="segment">
-                  <div class="left">
-                    <div class="small">
-                      {{ segment.Flight?.Departure?.date }}
-                    </div>
-                    <div class="big">
-                      {{ segment.Flight.Departure.time }}
-                      {{ segment.Flight.Departure.location }}
-                    </div>
-                    <div class="small">
-                      {{
-                        segment.Flight.operatingCarrierName ||
-                          segment.Flight.operatingCarrier
-                      }}
-                    </div>
-                    <div class="small">
-                      {{ segment.Flight.carrier }} {{ segment.Flight.number }},
-                      Airbus {{ segment.Flight.equipment }}
-                    </div>
-                  </div>
-                  <div class="center">
-                    <div class="top">
-                      {{ getFormattedDuration(segment.Flight.duration) }}
-                    </div>
-                    <div
-                      class="airline-logo-container bottom"
-                      style="margin-right: 20px"
-                    >
-                      <img
-                        [src]="
-                          getAirlineLogoUrl(
-                            segment.Flight.carrier,
-                            segment.Flight.operatingCarrierName
-                          )
-                        "
-                        alt="Airline Logo"
-                        class="airline-logo"
-                      />
-                    </div>
-                  </div>
-                  <div class="right">
-                    <div class="small">{{ segment.Flight.Arrival.date }}</div>
-                    <div class="big">
-                      {{ segment.Flight.Arrival.time }}
-                      {{ segment.Flight.Arrival.location }}
-                    </div>
-                    <div class="small">
-                      {{
-                        segment.Flight.operatingCarrierName ||
-                          segment.Flight.operatingCarrier
-                      }}
-                    </div>
-                  </div>
-                </div>
-                <div
-                  class="divider"
-                  *ngIf="segment.Flight.boundFlightsInd == 'true'"
-                >
-                  <mat-divider></mat-divider>
-                  <span style="font-size: 10px"
-                    >Connection Time
-                    {{
-                      getFormattedDuration(segment.Flight.connectionDuration)
-                    }}</span
-                  >
-                  <mat-divider></mat-divider>
-                </div>
-              </div> -->
               <div class="segment-left" *ngFor="let product of priceResponse.OfferID[0].Product; let i = index">
                 <div class="segment" *ngFor="let segment of product.FlightSegment">
-                  <div class="left">
+                  <div class="left" style="width: 100%;">
                     <div class="small">
-                      {{ segment.Flight?.Departure?.date }}
+                      {{ segment.Flight?.Departure?.date }} {{ segment.Flight.Departure.time }}
                     </div>
-                    <div class="big">
-                      {{ segment.Flight.Departure.time }} {{ segment.Flight.Departure.location }}
+                    <div class="small" style="font-size: 14px;">
+                       {{ getAirportInfo(segment?.Flight?.Departure?.location) }}
                     </div>
                     <div class="small">
                       {{ segment.Flight.operatingCarrierName || segment.Flight.operatingCarrier }}
                     </div>
                     <div class="small">
-                      {{ segment.Flight.carrier }} {{ segment.Flight.number }}, Airbus {{ segment.Flight.equipment }}
+                      {{ segment.Flight.carrier }} {{ segment.Flight.number }}, {{ getAircraftInfo(segment.equipment) }}
                     </div>
                   </div>
 
@@ -146,10 +71,10 @@
                     </div>
                   </div>
 
-                  <div class="right">
-                    <div class="small">{{ segment.Flight.Arrival.date }}</div>
-                    <div class="big">
-                      {{ segment.Flight.Arrival.time }} {{ segment.Flight.Arrival.location }}
+                  <div class="right" style="width: 100%;">
+                    <div class="small">{{ segment.Flight.Arrival.date }} {{ segment.Flight.Arrival.time }}</div>
+                    <div class="small" style="font-size: 14px;">
+                      {{ getAirportInfo(segment?.Flight?.Arrival?.location) }}
                     </div>
                     <div class="small">
                       {{ segment.Flight.operatingCarrierName || segment.Flight.operatingCarrier }}
@@ -166,7 +91,6 @@
                   <mat-divider></mat-divider>
                 </div>
               </div>
-
             </div>
 
             <div class="segment-right">
@@ -190,26 +114,31 @@
                     </p>
 
                     <h5 class="section-title">🛄 Baggage Allowance</h5>
-                    <ul
-                      class="list-group"
-                      *ngFor="
-                        let baggage of priceResponse.OfferID[0]
-                          .TermsAndConditionsFull[0].BaggageAllowance
-                      "
-                    >
-                      <li class="list-group-item">
-                        <i
-                          *ngIf="baggage.baggageType === 'CarryOn'"
-                          class="fas fa-suitcase icon text-primary"
-                        ></i>
-                        <i
-                          *ngIf="baggage.baggageType !== 'CarryOn'"
-                          class="fas fa-suitcase-rolling icon text-primary"
-                        ></i>
-                        {{ baggage.baggageType }}: {{ baggage.quantity }} Pieces
-                        ({{ baggage.Text }})
-                      </li>
+                    <ul class="list-group">
+                      <ng-container
+                        *ngFor="let baggage of priceResponse.OfferID[0].TermsAndConditionsFull[0].BaggageAllowance"
+                      >
+                        <ng-container
+                          *ngFor="let item of baggage.BaggageItem"
+                        >
+                          <li class="list-group-item">
+                            <i
+                              *ngIf="baggage.baggageType === 'CarryOn'"
+                              class="fas fa-suitcase icon text-primary"
+                            ></i>
+                            <i
+                              *ngIf="baggage.baggageType !== 'CarryOn'"
+                              class="fas fa-suitcase-rolling icon text-primary"
+                            ></i>
+                            {{ baggage.baggageType }}: {{ item.quantity }} Pieces
+                            <span *ngIf="item.Measurement && item.Measurement.length > 0">
+                              {{ item.Measurement[0].value }} {{ item.Measurement[0].unit }}
+                            </span>
+                          </li>
+                        </ng-container>
+                      </ng-container>
                     </ul>
+
 
                     <h5 class="section-title">📜 Fare Rules & Restrictions</h5>
                     <ul
@@ -247,7 +176,7 @@
                       >
                       <h5 class="section-title">🛫 Segment {{ i + 1 }}</h5>
                       <ul class="list-group">
-  
+
                           <li class="list-group-item">
                             <i class="fas fa-couch icon text-success"></i>
                             Cabin:
@@ -256,26 +185,6 @@
                         </ul>
                       </ng-container>
                     </ng-container>
-
-                    <!-- <h5 class="section-title">🛬 Segment 2</h5>
-                    <ul class="list-group">
-                      <li class="list-group-item">
-                        <i class="fas fa-chair icon text-primary"></i> Class of
-                        Service: <strong>I</strong>
-                      </li>
-                      <li class="list-group-item">
-                        <i class="fas fa-couch icon text-success"></i> Cabin:
-                        <strong>Economy</strong>
-                      </li>
-                      <li class="list-group-item">
-                        <i class="fas fa-tag icon text-warning"></i> Fare Basis
-                        Code: <strong>IOL7PK1</strong>
-                      </li>
-                      <li class="list-group-item">
-                        <i class="fas fa-ticket-alt icon text-info"></i> Fare
-                        Type: <strong>Public Fare</strong> (XOX)
-                      </li>
-                    </ul> -->
                   </div>
                 </mat-tab>
                 <mat-tab label="Brand Info">
@@ -336,7 +245,7 @@
                           </ng-container>
                         </ul>
 
-                        <h5 style="font-size: 15px">Not Offered</h5>
+                        <h5 *ngIf="hasNotOfferedItems" style="font-size: 15px">Not Offered</h5>
                         <ul class="list-unstyled">
                           <ng-container
                             *ngFor="
@@ -376,5 +285,3 @@
     </mat-tab-group>
   </div>
 </div>
-
-<!-- [disabled]="currentActiveTab < 2" -->
