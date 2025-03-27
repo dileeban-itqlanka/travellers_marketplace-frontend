@@ -1,3 +1,6 @@
+<div *ngIf="loading" class="loading-overlay">
+  <app-loader></app-loader>
+</div>
 <div class="prebooking-container">
   <div class="prebooking-header"></div>
 
@@ -94,7 +97,7 @@
             </div>
 
             <div class="segment-right">
-              <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="center">
+              <mat-tab-group mat-stretch-tabs="true" mat-align-tabs="center">
                 <mat-tab label="Fare Details">
                   <div class="fare-card">
                     <p>
@@ -139,6 +142,30 @@
                       </ng-container>
                     </ul>
 
+                    <h5 class="section-title">Cabin</h5>
+                    <ul class="list-group">
+                      <ng-container *ngFor="
+                      let faredetail of priceResponse.OfferID[0].Product[0]
+                        .PassengerFlight
+                    ">
+
+                      <ng-container *ngFor="let fare of faredetail.FlightProduct">
+                        <ng-container
+                          *ngFor="let segemntdetail of fare.segmentSequence; let i = index"
+                        >
+                        <ul class="list-group">
+                            <li class="list-group-item">
+                              <i class="fas fa-couch icon text-success"></i>
+                              Cabin:
+                              <strong>{{ fare.cabin }}</strong> - <span>{{
+                                faredetail.passengerTypeCode
+                              }}</span>
+                            </li>
+                          </ul>
+                        </ng-container>
+                      </ng-container>
+                    </ng-container>
+                  </ul>
 
                     <h5 class="section-title">📜 Fare Rules & Restrictions</h5>
                     <ul
@@ -153,38 +180,6 @@
                         {{ rule.value }}
                       </li>
                     </ul>
-                  </div>
-                </mat-tab>
-                <mat-tab label="Flight and Cabin Details">
-                  <div
-                    class="flight-card"
-                    *ngFor="
-                      let faredetail of priceResponse.OfferID[0].Product[0]
-                        .PassengerFlight
-                    "
-                  >
-                    <div class="flight-header">
-                      <h4>Passenger Flight Details</h4>
-                      <span class="badge-custom">{{
-                        faredetail.passengerTypeCode
-                      }}</span>
-                    </div>
-
-                    <ng-container *ngFor="let fare of faredetail.FlightProduct">
-                      <ng-container
-                        *ngFor="let segemntdetail of fare.segmentSequence; let i = index"
-                      >
-                      <h5 class="section-title">🛫 Segment {{ i + 1 }}</h5>
-                      <ul class="list-group">
-
-                          <li class="list-group-item">
-                            <i class="fas fa-couch icon text-success"></i>
-                            Cabin:
-                            <strong>{{ fare.cabin }}</strong>
-                          </li>
-                        </ul>
-                      </ng-container>
-                    </ng-container>
                   </div>
                 </mat-tab>
                 <mat-tab label="Brand Info">
@@ -270,7 +265,7 @@
           </div>
 
           <div class="example-button-row mt-4">
-            <button mat-flat-button (click)="onConfirmClick()">Confirm</button>
+            <button style="background-color: rgba(26, 55, 77, 0.7); border-radius: 25px;" mat-flat-button (click)="onConfirmClick()">Confirm</button>
           </div>
         </div>
       </mat-tab>

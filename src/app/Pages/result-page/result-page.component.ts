@@ -1,7 +1,7 @@
 import { Component, OnInit, HostListener  } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { FlightSearchComponent } from '../../Components/flight-search/flight-search.component';
+import { PostFlightsearchComponent } from '../../Components/post-flightsearch/post-flightsearch.component';
 import { ResultSidebarComponent } from '../../Components/result-sidebar/result-sidebar.component';
 import { ResultItemsComponent } from '../../Components/result-items/result-items.component';
 import { OptionPanelComponent } from '../../Components/option-panel/option-panel.component';
@@ -17,7 +17,7 @@ import { Router } from '@angular/router';
   selector: 'app-result-page',
   standalone: true,
   imports: [
-    FlightSearchComponent,
+    PostFlightsearchComponent,
     ResultSidebarComponent,
     ResultItemsComponent,
     OptionPanelComponent,

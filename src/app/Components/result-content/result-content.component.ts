@@ -169,11 +169,8 @@ export class ResultContentComponent implements OnInit {
               }
             });
 
-            console.log("flightderef", option.flightRefsDetails.length);
             if (option.flightRefsDetails.length > 0) {
-              console.log("length", option.flightRefsDetails.length)
               const layoverCount = option.flightRefsDetails.length-1;
-              console.log("layovercount", layoverCount)
               layoverCounts.add(layoverCount);
 
               for (let i = 0; i < option.flightRefsDetails.length - 1; i++) {

@@ -35,12 +35,13 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatTabsModule } from '@angular/material/tabs';
 import { BookingConfirmComponent } from '../../Components/booking-confirm/booking-confirm.component';
-
+import { LoaderComponent } from '../../Components/loader/loader.component';
 @Component({
   selector: 'app-prbooking',
   standalone: true,
   imports: [
     CommonModule,
+    LoaderComponent,
     MatStepperModule,
     FormsModule,
     ReactiveFormsModule,
@@ -63,6 +64,7 @@ import { BookingConfirmComponent } from '../../Components/booking-confirm/bookin
   styleUrl: './pre-booking.component.scss',
 })
 export class PreBookingComponent implements OnInit {
+  loading: boolean = false;
   accordion = viewChild.required(MatAccordion);
   priceResponse: any;
   identifierValue: string | undefined;
@@ -170,21 +172,21 @@ export class PreBookingComponent implements OnInit {
   }
 
   onConfirmClick() {
+    this.loading = true;
     var offerrequestBody = {
       identifier: this.priceResponse?.Identifier?.value,
       offerId: this.priceResponse?.OfferID[0]?.id,
       productId: this.priceResponse?.OfferID[0]?.Product[0]?.id,
     }
-    console.log("offer are body", offerrequestBody);
     this.workbenchService.StartSession(offerrequestBody).subscribe(
       (results) => {
-        console.log('Session started:', results);
         this.workbenchId = results.initializeResponse;
           this.selectedTabIndex++;
-          console.log('workbenchid', this.workbenchId);
+          this.loading = false;
           this.enableNextTab();
       },
       (error) => {
+        this.loading = false;
         console.error('Error starting session:', error);
         alert('Failed to start session. Please try again.');
       }
@@ -221,6 +223,7 @@ export class PreBookingComponent implements OnInit {
   }
 
   onTravelersSubmitted(travelersData: any): void {
+    this.loading = true;
     console.log('Received Travelers Data:', travelersData);
     this.travelService.AddTraveler(travelersData, this.workbenchId).subscribe(
       (results) => {
@@ -229,10 +232,12 @@ export class PreBookingComponent implements OnInit {
           (results) => {
             console.log('commit response', results);
             this.selectedTabIndex++;
+            this.loading = false;
             this.enableNextTab();
           },
           (error) => {
             console.error('Error submitting travelers:', error);
+            this.loading = false;
             alert('Failed to submit travelers. Please try again.');
             this.selectedTabIndex++;
             this.enableNextTab();

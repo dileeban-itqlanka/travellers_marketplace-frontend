@@ -171,7 +171,6 @@ export class ResultItemsComponent {
 
 
   applyFilters(filters: any) {
-    console.log("filter", filters);
 
     this.ngZone.run(() => {
       if (!this.originalFlightOptions?.length) {
@@ -186,9 +185,6 @@ export class ResultItemsComponent {
           flight.productBrandOptions = flight.productBrandOptions
             .map((option: any) => {
               if (option.flightRefsDetails) {
-                console.log("Count of flightRefsDetails instances:", option.flightRefsDetails.length);
-
-                // Filter `flightRefsDetails`
                 option.flightRefsDetails = option.flightRefsDetails.filter((detail: any) => {
                   return (
                     (filters.airlines.length === 0 ||
@@ -200,14 +196,10 @@ export class ResultItemsComponent {
                     (filters.layoverDestinations.length === 0 || filters.layoverDestinations.includes(detail.arrival.location))
                   );
                 });
-
-                // Ensure `productBrandOptions` is filtered based on layover counts
                 const originalLayoverCount = option.flightRefsDetails ? option.flightRefsDetails.length - 1: 0;
-
                 const hasMatchingLayover = filters.layoverCounts.length === 0 || filters.layoverCounts.includes(originalLayoverCount);
-
                 if (!hasMatchingLayover) {
-                  return null; // Exclude this option if no matching layover
+                  return null;
                 }
               }
               return option;
@@ -268,9 +260,6 @@ export class ResultItemsComponent {
     });
 
     dialogRef.afterClosed().subscribe((result) => {
-      if (result) {
-        console.log('Dialog result:', result);
-      }
     });
   }
 
@@ -280,7 +269,6 @@ export class ResultItemsComponent {
   }
 
   chooseflight(id: any, productId: any) {
-    console.log("id", id, " prodcut id", productId)
     this.flightSelected.emit({ id, productId });
   }
 

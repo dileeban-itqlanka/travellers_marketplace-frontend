@@ -179,47 +179,51 @@
                 <div class="col-lg-3 right-panel">
                   <span class="text">
                     {{
-                    Productoffering.productBrandOptions[j].productBrandOffering[
-                      activeTabs[i]?.[j] ?? 0
-                    ]?.bestCombinablePrice?.CurrencyCode?.value
+                      Productoffering.productBrandOptions[j].productBrandOffering[
+                        activeTabs[i]?.[j] ?? 0
+                      ]?.bestCombinablePrice?.priceBreakdown[0]?.amount?.currencyCode?.value
                     }}
                   </span>
                   <span class="price mb-2">
-                    <ng-container
-                      *ngIf="profitType === 'Percentage'; else fixedRate"
-                    >
+                    <ng-container *ngIf="profitType === 'Percentage'; else fixedRate">
                       {{
                         (Productoffering.productBrandOptions[j].productBrandOffering[
                           activeTabs[i]?.[j] ?? 0
-                        ]?.bestCombinablePrice?.base * 1.1 +
+                        ]?.bestCombinablePrice?.priceBreakdown[0]?.amount?.base * 1.1 +
                           Productoffering.productBrandOptions[j].productBrandOffering[
-                          activeTabs[i]?.[j] ?? 0
-                        ]?.bestCombinablePrice?.totalTaxes) | number: '1.2-2'
+                            activeTabs[i]?.[j] ?? 0
+                          ]?.bestCombinablePrice?.priceBreakdown[0]?.amount?.taxes?.totalTaxes) |
+                        number: '1.2-2'
                       }}
                     </ng-container>
 
                     <ng-template #fixedRate>
-                      {{ (Productoffering.productBrandOptions[j].productBrandOffering[
-                          activeTabs[i]?.[j] ?? 0
-                        ]?.bestCombinablePrice?.base +
-                          Productoffering.productBrandOptions[j].productBrandOffering
-                          [
-                          activeTabs[i]?.[j] ?? 0
-                        ]?.bestCombinablePrice?.totalTaxes + Rate) | number: '1.2-2' }}
+                      {{
+                        (
+                          Productoffering.productBrandOptions[j].productBrandOffering[
+                            activeTabs[i]?.[j] ?? 0
+                          ]?.bestCombinablePrice?.priceBreakdown[0]?.amount?.base +
+                          Productoffering.productBrandOptions[j].productBrandOffering[
+                            activeTabs[i]?.[j] ?? 0
+                          ]?.bestCombinablePrice?.priceBreakdown[0]?.amount?.taxes?.totalTaxes +
+                          Rate
+                        ) |
+                        number: '1.2-2'
+                      }}
                     </ng-template>
                   </span>
-
                   <button
-                  mat-raised-button
-                  color="primary"
-                  (click)="chooseflight(
-                    Productoffering?.id,
-                    Productoffering?.productBrandOptions?.[j]?.productBrandOffering?.[activeTabs[i]?.[j] ?? 0]?.product?.[0]?.productRef
-                  )"
-                >
-                  CHOOSE FLIGHT
-                </button>
+                    mat-raised-button
+                    color="primary"
+                    (click)="chooseflight(
+                      Productoffering?.id,
+                      Productoffering?.productBrandOptions?.[j]?.productBrandOffering?.[activeTabs[i]?.[j] ?? 0]?.product?.[0]?.productRef
+                    )"
+                  >
+                    CHOOSE FLIGHT
+                  </button>
                 </div>
+
               </div>
             </div>
 
@@ -383,10 +387,12 @@
                   class="tabcontent"
                   *ngIf="activeTab === 'Itineary'"
                 >
-                  <div class="tariff-details">
-                    <div class="brand-card" *ngFor="let info in Productoffering.productBrandOptions[j].productBrandOffering[
+                  <div class="tariff-details" *ngIf="Productoffering.productBrandOptions[j].productBrandOffering[
+                  activeTabs[i]?.[j] ?? 0
+                ]?.brandDetail">
+                    <div class="brand-card" *ngFor="let info of Productoffering.productBrandOptions[j].productBrandOffering[
                     activeTabs[i]?.[j] ?? 0
-                  ]?.brandDetail[0]">
+                  ]?.brandDetail">
                       <div class="brand-header">
                         <div style="text-align: center">
                           <h4 class="mb-0">
@@ -415,7 +421,7 @@
                           <ul class="list-unstyled">
                             <ng-container
                               *ngFor="
-                                let item of info.BrandAttribute
+                                let item of info.brandAttribute
                               "
                             >
                               <li *ngIf="item.inclusion === 'Included'">
@@ -431,7 +437,7 @@
                           <ul class="list-unstyled">
                             <ng-container
                               *ngFor="
-                                let item of info.BrandAttribute
+                                let item of info.brandAttribute
                               "
                             >
                               <li *ngIf="item.inclusion === 'Chargeable'">
@@ -445,7 +451,7 @@
                           <ul class="list-unstyled">
                             <ng-container
                               *ngFor="
-                                let item of info.AdditionalBrandAttribute
+                                let item of info.brandAttribute
                               "
                             >
                               <li *ngIf="item.inclusion === 'Not Offered'">

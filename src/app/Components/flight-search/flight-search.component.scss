@@ -171,3 +171,13 @@
 .mat-date-range-input-separator {
   display: none !important;
 }
+
+.align-style{
+  display: flex;
+  align-items: center;
+}
+
+.example-custom-date-class {
+  background: rgba(255, 165, 0, 0.5) !important;
+  border-radius: 100%!important;
+}

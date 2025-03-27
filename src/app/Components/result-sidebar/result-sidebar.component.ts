@@ -19,6 +19,8 @@ import { FlightService } from '../../Services/Flight/flight.service';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
+import { MatCheckboxChange } from '@angular/material/checkbox';
+
 @Component({
   selector: 'app-result-sidebar',
   standalone: true,
@@ -33,7 +35,7 @@ import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
     MatSelectModule,
     ReactiveFormsModule,
     MatDividerModule,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
   ],
   templateUrl: './result-sidebar.component.html',
   styleUrl: './result-sidebar.component.scss',
@@ -67,10 +69,8 @@ export class ResultSidebarComponent implements OnInit {
   ngOnInit() {
     this.filterService.filters$.subscribe(options => {
       this.filterOptions = options;
-      console.log("fil option", this.filterOptions)
       this.filters.durationRange = options.durationRange;
 
-      // Ensure both loading flags are updated here after the filter options are fully loaded
       this.isAirLoading = false;
       this.isLayLoading = false;
     });
@@ -86,36 +86,14 @@ export class ResultSidebarComponent implements OnInit {
     });
   }
 
-  // fetchCityName(iataCode: string): string {
-  //   const airport = this.airports.find(a => a.code === iataCode.toUpperCase());
-  //   if (!airport) return 'Unknown City';
-
-  //   // Extract the city name between the first and second comma
-  //   const match = airport.name.match(/^(?:[^,]+),\s*([^,]+)/);
-  //   this.isLayLoading = false;
-  //   return match ? match[1].trim() : 'Unknown City';
-  // }
-
   extractIataCode(airline: string): string {
-    // Remove everything in parentheses and trim extra spaces
     return airline.split(" ")[0].split("(")[0].trim();
   }
-
-  // extractOperatingCarrier(airline: string): string {
-  //   // Remove the IATA code (first word) and also everything inside parentheses
-  //   console.log("airlinr", airline);
-  //   const parts = airline.split(" ");
-  //   if (parts.length > 1) {
-  //     return airline.split("(")[1].split(")")[0].trim();
-  //   }
-  //   return ''; // Return an empty string if no operating carrier part is found
-  // }
 
   fetchCityAndCountry(iataCode: string): string {
     const airport = this.airports.find(a => a.code === iataCode.toUpperCase());
     if (!airport) return iataCode;
 
-    // Extract city and country
     const match = airport.name.match(/^(?:[^,]+),\s*([^,]+)(?:,\s*(.+))?/);
     if (match) {
         const city = match[1].trim();
@@ -148,18 +126,15 @@ export class ResultSidebarComponent implements OnInit {
     this.isAirLoading = false;  // Hide loader after data is loaded
   }
 
-  onFilterChange(filterName: string, value: any, event: Event) {
-    // Cast the event target to HTMLInputElement to access the 'checked' property
-    const input = event.target as HTMLInputElement;
-    const checked = input.checked; // Now TypeScript knows 'checked' exists
+  onFilterChange(filterName: string, value: any, event: MatCheckboxChange) {
+    const checked = event.checked; // Use event.checked directly
 
     if (checked) {
       this.selectedFilters[filterName].push(value);
     } else {
-      const index = this.selectedFilters[filterName].indexOf(value);
-      if (index !== -1) {
-        this.selectedFilters[filterName].splice(index, 1);
-      }
+      this.selectedFilters[filterName] = this.selectedFilters[filterName].filter(
+        (item: any) => item !== value
+      );
     }
 
     // Update the filters in the service

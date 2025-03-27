@@ -1,6 +1,5 @@
 <div *ngIf="loading" class="loading-overlay">
   <app-loader></app-loader>
-  <p>Processing your request, please wait...</p>
 </div>
 <div class="container">
   <ul class="nav nav-tabs" id="myTab" role="tablist">
@@ -147,7 +146,7 @@
                 matSuffix
                 [for]="pickerOneWay"
               ></mat-datepicker-toggle>
-              <mat-datepicker touchUi #pickerOneWay></mat-datepicker>
+              <mat-datepicker touchUi [dateClass]="dateClass" #pickerOneWay></mat-datepicker>
             </mat-form-field>
           </div>
           <div style="display: flex; flex-direction: row; gap: 50px">
@@ -304,7 +303,7 @@
               </div>
             </div>
           </div>
-          <div class="col-12 col-lg-2 mt-2 mt-lg-0">
+          <div class="col-12 col-lg-2 mt-2 mt-lg-0 align-style">
             <mat-checkbox formControlName="onewaydirectFlights">
             Direct Flights
             </mat-checkbox>
@@ -314,19 +313,21 @@
               Flex Dates
             </mat-checkbox>
           </div> -->
+          <div class="col-12 col-lg-2 mt-2 mt-lg-0 align-style">
+            <button
+            color="primary"
+            type="submit"
+            class="btn btn-primary btn-block w-100"
+            style="border-radius: 8px !important"
+          >
+            Search
+          </button>
+          </div>
         </div>
         <div
           class="row align-items-center mt-3 w-100"
           style="justify-content: center"
         >
-          <button
-            color="primary"
-            type="submit"
-            class="btn btn-primary btn-block"
-            style="width: 200px !important"
-          >
-            Search
-          </button>
           <!-- <div class="col-12 col-lg-4 mt-2 mt-lg-0" >
             <input
               type="number"
@@ -340,7 +341,7 @@
           </div> -->
         </div>
         <div class="air-reference" style="position: absolute;right: 10px; bottom: 10px;">
-          <span style="color: red;font-size: 12px;">Already Boooked! Check Reference</span>
+          <span style="color: red;font-size: 12px;">Already Boooked!</span>
         </div>
       </form>
     </div>
@@ -599,10 +600,20 @@
               </div>
             </div>
           </div>
-          <div class="col-12 col-lg-2 mt-2 mt-lg-0">
+          <div class="col-12 col-lg-2 mt-2 mt-lg-0 align-style">
             <mat-checkbox formControlName="returndirectFlights">
               Direct Flights
             </mat-checkbox>
+          </div>
+          <div class="col-12 col-lg-2 mt-2 mt-lg-0 align-style">
+            <button
+            color="primary"
+            type="submit"
+            class="btn btn-primary btn-block w-100"
+            style="border-radius: 8px !important"
+          >
+            Search
+          </button>
           </div>
           <!-- <div class="col-12 col-lg-2 mt-2 mt-lg-0">
             <mat-checkbox formControlName="returnflexibility">
@@ -615,15 +626,6 @@
           class="row align-items-center mt-3 w-100"
           style="justify-content: center"
         >
-          <button
-            color="primary"
-            type="submit"
-            class="btn btn-primary btn-block w-100"
-            style="width: 200px !important"
-          >
-            Search
-          </button>
-
           <!-- <div class="col-12 col-lg-4 mt-2 mt-lg-0" style="display: none">
             <input
               type="number"
@@ -635,6 +637,9 @@
               formControlName="returnflexibility"
             />
           </div> -->
+        </div>
+        <div class="air-reference" style="position: absolute;right: 10px; bottom: 10px;">
+          <span style="color: red;font-size: 12px;">Already Boooked!</span>
         </div>
       </form>
     </div>

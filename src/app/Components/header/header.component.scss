@@ -44,7 +44,6 @@ $white-color: #fff;
   position: fixed;
   right: 0;
   z-index: 2000;
-  padding-top: 20px;
   background: $white-color;
   height: calc(100vh);
   transform: translateX(100%);
@@ -170,7 +169,6 @@ $white-color: #fff;
   top: 0;
   z-index: 9;
   width: 100%;
-  padding: 20px 0;
 
   h1 {
     margin: 0;
@@ -419,3 +417,28 @@ $white-color: #fff;
   color: white;
   font-weight: 500;
 }
+
+
+.contact-header{
+  background-color: rgba(26, 55, 77, 0.7);
+  color: white;
+  height: 25px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: end;
+  padding: 0px 20px;
+  align-items: center;
+  gap: 12px;
+
+  .contact-link {
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 300;
+    color: white;
+  }
+
+  .contact-link:hover {
+    color: #d2d2d2;
+  }
+}
+

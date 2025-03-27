@@ -6,8 +6,9 @@ import {
   ElementRef,
   HostListener,
   Input,
+  ViewEncapsulation,
 } from '@angular/core';
-import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatCalendarCellClassFunction, MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -36,6 +37,7 @@ import {provideNativeDateAdapter} from '@angular/material/core';
 @Component({
   selector: 'app-flight-search',
   standalone: true,
+  encapsulation: ViewEncapsulation.None,
   providers: [provideNativeDateAdapter()],
   imports: [
     RouterModule,
@@ -140,7 +142,7 @@ export class FlightSearchComponent implements OnInit {
       next: (data) => {
         this.hxValue = data?.[0]?.hx;
         this.minDate = new Date();
-        this.minDate.setDate(this.minDate.getDate() + (this.hxValue ?? 0));
+        this.minDate.setDate(this.minDate.getDate());
       },
       error: (err) => {
         console.error("Error fetching content:", err);
@@ -157,6 +159,21 @@ export class FlightSearchComponent implements OnInit {
       this.isDropdownOpen = false;
     }
   }
+
+  dateClass: MatCalendarCellClassFunction<Date> = (cellDate, view) => {
+    if (view === 'month' && this.hxValue) {
+      const today = new Date();
+      const start = new Date(today.setHours(0, 0, 0, 0)); // Normalize to start of day
+      const end = new Date(start);
+      end.setDate(start.getDate() + this.hxValue); // Add hxValue days
+
+      // Check if the cell date is within the range
+      if (cellDate >= start && cellDate <= end) {
+        return 'example-custom-date-class';
+      }
+    }
+    return '';
+  };
 
   initializeForms() {
     this.oneWayForm = this.fb.group({

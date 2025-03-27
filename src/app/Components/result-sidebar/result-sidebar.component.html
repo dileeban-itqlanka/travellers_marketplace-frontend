@@ -16,19 +16,20 @@
           class="form-check"
           style="display: flex; align-items: center; gap: 15px"
         >
-          <input
-            class="form-check-input"
-            type="checkbox"
-            [checked]="selectedFilters.airlines.includes(airline)"
-            (change)="onFilterChange('airlines', airline, $event)"
-            [value]="airline"
-            id="{{ airline }}"
-          />
-          <img
-            [src]="getAirlineLogoUrl(extractIataCode(airline), airline)"
-            alt="Airline Lgo"
-            class="airline-logo"
-          />
+        <mat-checkbox
+        style="float: left; margin-left: -1.5em;"
+        [checked]="selectedFilters.airlines.includes(airline)"
+        (change)="onFilterChange('airlines', airline, $event)"
+        [value]="airline"
+        id="{{ airline }}"
+      >
+
+      </mat-checkbox>
+      <img
+      [src]="getAirlineLogoUrl(extractIataCode(airline), airline)"
+      alt="Airline Logo"
+      class="airline-logo"
+    />
         </div>
       </div>
     </div>
@@ -46,16 +47,16 @@
     <div *ngIf="!isLayLoading">
       <div *ngFor="let count of filterOptions.layoverCounts">
         <div class="form-check" style="display: flex; align-items: center; gap: 15px">
-          <input
-            class="form-check-input"
-            type="checkbox"
-            [checked]="selectedFilters.layoverCounts.includes(count)"
-            (change)="onFilterChange('layoverCounts', count, $event)"
-            [value]="count"
-            id="{{ count }}"
-          />
-          <label>{{ count === 0 ? 'Direct Flight' : count }}</label>
-        </div>
+          <mat-checkbox
+          style="float: left; margin-left: -1.5em;"
+          [checked]="selectedFilters.layoverCounts.includes(count)"
+          (change)="onFilterChange('layoverCounts', count, $event)"
+          [value]="count"
+          id="{{ count }}"
+        >
+        </mat-checkbox>
+        <label>{{ count === 0 ? 'Direct Flight' : count + ' Stop' }}</label>
+      </div>
       </div>
     </div>
   </div>
@@ -73,18 +74,18 @@
           class="form-check"
           style="display: flex; align-items: center; gap: 15px"
         >
-          <input
-            class="form-check-input"
-            type="checkbox"
-            [value]="destination"
-            [checked]="
-              selectedFilters.layoverDestinations.includes(destination)
-            "
-            (change)="
-              onFilterChange('layoverDestinations', destination, $event)
-            "
-            id="{{ destination }}"
-          />
+        <mat-checkbox
+        style="float: left; margin-left: -1.5em;"
+        [value]="destination"
+        [checked]="
+          selectedFilters.layoverDestinations.includes(destination)
+        "
+        (change)="
+          onFilterChange('layoverDestinations', destination, $event)
+        "
+        id="{{ destination }}"
+      >
+      </mat-checkbox>
           <span class="transfers">{{ fetchCityAndCountry(destination) }}</span>
         </div>
       </div>

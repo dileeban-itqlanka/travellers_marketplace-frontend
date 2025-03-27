@@ -35,7 +35,6 @@ export class FilterService {
       ...currentFilters,
       ...updatedFilters,
     };
-  console.log("filter choosed", newFilters);
     // Set the new value for the filters
     this.selectedFiltersSubject.next(newFilters);
   }
