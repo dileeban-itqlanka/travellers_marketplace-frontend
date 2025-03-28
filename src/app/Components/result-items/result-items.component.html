@@ -2,13 +2,17 @@
   <app-loader></app-loader>
 </div>
 <div *ngIf="flightOptions.length === 0" class="no-results">
-  <span class="material-symbols-outlined">
-    sentiment_dissatisfied
-    </span>
+  <span class="material-symbols-outlined"> sentiment_dissatisfied </span>
   No flights match your selected filters. .
 </div>
 
-<div *ngFor="let Productoffering of flightOptions; let i = index; trackBy: trackByFlight">
+<div
+  *ngFor="
+    let Productoffering of flightOptions;
+    let i = index;
+    trackBy: trackByFlight
+  "
+>
   <div
     *ngFor="let offering of Productoffering.productBrandOptions; let j = index"
   >
@@ -34,7 +38,7 @@
             [attr.aria-selected]="a === (activeTabs[i]?.[j] ?? 0) ? 'true' : 'false'"
             (click)="setActiveTab(i, j, a)"
           >
-          {{ productdetail.brandDetail?.[0]?.name || "Basic" }}
+            {{ productdetail.brandDetail?.[0]?.name || "Basic" }}
           </button>
         </li>
       </ul>
@@ -83,12 +87,17 @@
                         </div>
                         <div class="origin-bottom">
                           <span>
-                            {{ offering.flightRefsDetails[0].departure.date | date:'yyyy-MM-dd' }}
+                            {{
+                              offering.flightRefsDetails[0].departure.date
+                                | date : "yyyy-MM-dd"
+                            }}
                           </span>
                           <span>
-                            {{ offering.flightRefsDetails[0].departure.time | slice:0:5 }}
+                            {{
+                              offering.flightRefsDetails[0].departure.time
+                                | slice : 0 : 5
+                            }}
                           </span>
-
                         </div>
                       </div>
 
@@ -121,12 +130,14 @@
                         </div>
                         <div class="destination-bottom">
                           <span>{{
-                            offering.flightRefsDetails[offering.flightRefsDetails.length - 1]
-                              .arrival.date | date:'yyyy-MM-dd'
+                            offering.flightRefsDetails[
+                              offering.flightRefsDetails.length - 1
+                            ].arrival.date | date : "yyyy-MM-dd"
                           }}</span>
                           <span>{{
-                            offering.flightRefsDetails[offering.flightRefsDetails.length - 1]
-                              .arrival.time | slice:0:5
+                            offering.flightRefsDetails[
+                              offering.flightRefsDetails.length - 1
+                            ].arrival.time | slice : 0 : 5
                           }}</span>
                         </div>
                       </div>
@@ -163,14 +174,16 @@
                             <span
                               class="material-symbols-outlined"
                               [ngClass]="{
-                                'arrow-drop-up': panelState[i] && panelState[i][j],
-                                'arrow-drop-down': !(panelState[i] && panelState[i][j])
+                                'arrow-drop-up':
+                                  panelState[i] && panelState[i][j],
+                                'arrow-drop-down': !(
+                                  panelState[i] && panelState[i][j]
+                                )
                               }"
                             >
                               arrow_drop_down
                             </span>
                           </div>
-
                         </div>
                       </div>
                     </div>
@@ -185,7 +198,9 @@
                     }}
                   </span>
                   <span class="price mb-2">
-                    <ng-container *ngIf="profitType === 'Percentage'; else fixedRate">
+                    <ng-container
+                      *ngIf="profitType === 'Percentage'; else fixedRate"
+                    >
                       {{
                         (Productoffering.productBrandOptions[j].productBrandOffering[
                           activeTabs[i]?.[j] ?? 0
@@ -223,7 +238,6 @@
                     CHOOSE FLIGHT
                   </button>
                 </div>
-
               </div>
             </div>
 
@@ -232,181 +246,206 @@
                 *ngIf="panelState[i]?.[j]"
                 style="display: block"
                 [expanded]="panelState[i]?.[j]"
-                style="
-                  margin-bottom: 12px;
-                  padding: 20px;
-                  background-color: transparent;
-                "
+                style="margin-bottom: 12px; background-color: transparent"
               >
-                <div class="tab">
-                  <button
-                    class="tablinks"
-                    (click)="openCity('Flight-Info')"
-                    [class.active]="activeTab === 'Flight-Info'"
-                  >
-                    Flight Info
-                  </button>
-                  <button
-                    class="tablinks"
-                    (click)="openCity('Itineary')"
-                    [class.active]="activeTab === 'Itineary'"
-                  >
-                    Brand Info
-                  </button>
-                  <!-- <button
-                    class="tablinks"
-                    (click)="openCity('Rules')"
-                    [class.active]="activeTab === 'Rules'"
-                  >
-                    Rules
-                  </button> -->
-                  <button
-                    class="tablinks"
-                    (click)="openBaggageConditionsDialog(Productoffering.productBrandOptions[j].productBrandOffering[
-                  activeTabs[i]?.[j] ?? 0
-                ]?.termsAndConditionDetail?.[0]?.baggageAllowance)"
-                    [class.active]="activeTab === 'Baggage'"
-                  >
-                    Baggage
-                  </button>
-                </div>
+                <ul class="nav nav-tabs" id="productTabs" role="tablist">
+                  <li class="nav-item" role="presentation">
+                    <button
+                      class="nav-link"
+                      [class.active]="activeTab === 'Flight-Info'"
+                      id="flight-info-tab"
+                      data-bs-toggle="tab"
+                      data-bs-target="#flight-info"
+                      type="button"
+                      role="tab"
+                      aria-controls="flight-info"
+                      (click)="activeTab = 'Flight-Info'"
+                    >
+                      Flight Info
+                    </button>
+                  </li>
+                  <li class="nav-item" role="presentation" *ngIf="Productoffering.productBrandOptions[j]?.productBrandOffering[activeTabs[i]?.[j] ?? 0]?.brandDetail?.length > 0"
+                    >
+                    <button
+                      class="nav-link"
+                      [class.active]="activeTab === 'Itinerary'"
+                      id="itinerary-tab"
+                      data-bs-toggle="tab"
+                      data-bs-target="#itinerary"
+                      type="button"
+                      role="tab"
+                      aria-controls="itinerary"
+                      (click)="activeTab = 'Itinerary'"
+                    >
+                      Brand Info
+                    </button>
+                  </li>
+                  <li class="nav-item" role="presentation">
+                    <button
+                      class="nav-link"
+                      [class.active]="activeTab === 'Baggage'"
+                      id="baggage-tab"
+                      data-bs-toggle="tab"
+                      data-bs-target="#baggage"
+                      type="button"
+                      role="tab"
+                      aria-controls="baggage"
+                      (click)="activeTab = 'Baggage'"
+                    >
+                      Baggage
+                    </button>
+                  </li>
+                </ul>
 
                 <div
                   id="Flight-Info"
-                  class="tabcontent"
+                  class="tabcontent-info"
                   *ngIf="activeTab === 'Flight-Info'"
                 >
-                  <div
-                    class="flight-segment, tariff-details"
-                    *ngFor="let segment of offering.flightRefsDetails; let o = index"
-                  >
-                  <div class="tariff-header">
-                    <h2>Flight Info</h2>
-                  </div>
-                    <span><strong>Segment</strong> {{ o + 1 }}</span>
-                    <div class="segment-details">
+                  <!-- Main Flight Table -->
+                  <table class="table table-bordered">
+                    <thead class="thead-light" style="font-size: 11px">
+                      <tr>
+                        <th>Segment</th>
+                        <th>Departure</th>
+                        <th>Time</th>
+                        <th>Arrival</th>
+                        <th>Time</th>
+                        <th>Flight Duration</th>
+                        <th>Carrier</th>
+                        <th>Flight Number</th>
+                        <th>Aircraft</th>
+                        <th>Operating Carrier</th>
+                      </tr>
+                    </thead>
+                    <tbody style="font-size: 11px">
+                      <tr
+                        *ngFor="
+                          let segment of offering.flightRefsDetails;
+                          let o = index
+                        "
+                      >
+                        <td>{{ o + 1 }}</td>
+                        <td>
+                          {{ segment.departure?.date | date : "yyyy-MM-dd" }} |
+                          {{ segment.departure?.time | slice : 0 : 5 }}
+                        </td>
+                        <td>
+                          {{ getAirportInfo(segment.departure?.location) }}
+                        </td>
+                        <td>{{ getAirportInfo(segment.arrival?.location) }}</td>
+                        <td>
+                          {{ segment.arrival?.date | date : "yyyy-MM-dd" }} |
+                          {{ segment.arrival?.time | slice : 0 : 5 }}
+                        </td>
+                        <td>
+                          {{ getFormattedDuration(segment.duration || "N/A") }}
+                        </td>
+                        <td>{{ segment.carrier }}</td>
+                        <td>{{ segment.number }}</td>
+                        <td>{{ getAircraftInfo(segment.equipment) }}</td>
+                        <td>{{ segment.operatingCarrierName || "N/A" }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
 
-                      <ul>
-                        <li class="flight-time">
-                          <strong>Time:</strong>
-                          {{ segment.departure?.date | date:'yyyy-MM-dd' }} |
-                          {{ segment.departure?.time | slice:0:5 }}
-                        </li>
-                        <li class="flight-location">
-                          <strong>Departure:</strong> {{ getAirportInfo(segment.departure?.location) }}
-                        </li>
-                        <li class="flight-time">
-                          <strong>Time:</strong> {{ segment.arrival?.date | date:'yyyy-MM-dd' }} | {{
-                            segment.arrival?.time | slice:0:5
-                          }}
-                        </li>
-                        <li class="flight-location">
-                          <strong>Arrival:</strong> {{ getAirportInfo(segment.arrival?.location) }}
-                        </li>
-                        <li class="flight-location">
-                          <strong>Flight duration:</strong> {{
-                            getFormattedDuration(segment.duration || "N/A")
-                          }}
-                        </li>
-                        <li class="flight-location">
-                          <strong>Carrier: {{ segment.carrier }}</strong>
-                        </li>
-                        <li class="flight-location">
-                          <strong>Flight number:</strong> {{ segment.number }}
-                        </li>
-                        <li class="flight-location" *ngIf="segment.arrival?.terminal">
-                          <strong>Terminal: </strong> {{ segment.arrival?.terminal }}
-                        </li>
-                        <li class="flight-location">
-                          <strong>Aircraft: </strong> {{ getAircraftInfo(segment.equipment) }}
-                        </li>
-                        <li class="flight-location" *ngIf="segment.operatingCarrierName">
-                          <strong>Operating Carrier: </strong>{{ segment.operatingCarrierName || "N/A" }}
-                        </li>
-                      </ul>
-
-                    </div>
-                    <div class="stops" *ngIf="segment.intermediateStop">
+                  <!-- Connecting Airports Section (for each segment with intermediateStop) -->
+                  <div *ngFor="let segment of offering.flightRefsDetails">
+                    <div *ngIf="hasIntermediateStop(segment)">
                       <div class="tariff-header">
-                        <h2>Connnecting Airports</h2>
-                        <span class="material-symbols-outlined" style="font-size: 12px;">
-                          connecting_airports
-                        </span>
+                        <h2 style="font-size: 16px">Connecting Airports</h2>
                       </div>
-                      <div class="segment-details">
-
-                        <ul>
-                          <li class="flight-time">
-                            <strong>Arival Flight Duration::</strong>{{
-                              getFormattedDuration(
-                                segment.intermediateStop[0].arrivalFlightDuration ||
-                                  "N/A"
-                              )
-                            }}
-                          </li>
-                          <li class="flight-location">
-                            <strong>Departure Flight Duration:</strong> {{
-                              getFormattedDuration(
-                                segment.intermediateStop[0]
-                                  .departureFlightDuration || "N/A"
-                              )
-                            }}
-                          </li>
-                          <li class="flight-location">
-                            <strong>Stop Duration:</strong>  {{
-                              getFormattedDuration(
-                                segment.intermediateStop[0].duration || "N/A"
-                              )
-                            }}
-                          </li>
-                          <li class="flight-location">
-                            <strong>Stop:</strong> {{ getAirportInfo(segment.intermediateStop[0].value) }}
-                          </li> <li class="flight-location">
-                            <strong>Arival Flight Date-Time:</strong>  {{
-                              segment.intermediateStop[0].arrivalDate | date:'yyyy-MM-dd'
-                            }} | {{
-                              segment.intermediateStop[0].arrivalTime | slice:0:5
-                            }}
-                          </li>
-                          <li class="flight-location">
-                            <strong>Departure Flight Date-Time:</strong> {{
-                              segment.intermediateStop[0].departureDate | date:'yyyy-MM-dd'
-                            }} | {{
-                              segment.intermediateStop[0].departurelTime | slice:0:5
-                            }}
-                          </li>
-                        </ul>
-
-                      </div>
+                      <table class="table table-bordered">
+                        <thead class="thead-light" style="font-size: 11px">
+                          <tr>
+                            <th>Stop</th>
+                            <th>Arrival Flight Duration</th>
+                            <th>Departure Flight Duration</th>
+                            <th>Stop Duration</th>
+                            <th>Arrival Date-Time</th>
+                            <th>Departure Date-Time</th>
+                          </tr>
+                        </thead>
+                        <tbody style="font-size: 11px">
+                          <!-- Display connecting stops for segments with intermediateStop -->
+                          <tr *ngIf="segment.intermediateStop">
+                            <td>
+                              {{
+                                getAirportInfo(
+                                  segment.intermediateStop[0].value
+                                )
+                              }}
+                            </td>
+                            <td>
+                              {{
+                                getFormattedDuration(
+                                  segment.intermediateStop[0]
+                                    .arrivalFlightDuration || "N/A"
+                                )
+                              }}
+                            </td>
+                            <td>
+                              {{
+                                getFormattedDuration(
+                                  segment.intermediateStop[0]
+                                    .departureFlightDuration || "N/A"
+                                )
+                              }}
+                            </td>
+                            <td>
+                              {{
+                                getFormattedDuration(
+                                  segment.intermediateStop[0].duration || "N/A"
+                                )
+                              }}
+                            </td>
+                            <td>
+                              {{
+                                segment.intermediateStop[0].arrivalDate
+                                  | date : "yyyy-MM-dd"
+                              }}
+                              |
+                              {{
+                                segment.intermediateStop[0].arrivalTime
+                                  | slice : 0 : 5
+                              }}
+                            </td>
+                            <td>
+                              {{
+                                segment.intermediateStop[0].departureDate
+                                  | date : "yyyy-MM-dd"
+                              }}
+                              |
+                              {{
+                                segment.intermediateStop[0].departureTime
+                                  | slice : 0 : 5
+                              }}
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
                     </div>
                   </div>
                 </div>
 
                 <div
-                  id="Itineary"
-                  class="tabcontent"
-                  *ngIf="activeTab === 'Itineary'"
+                  id="Itinerary"
+                  class="tabcontent-info"
+                  *ngIf="activeTab === 'Itinerary'"
                 >
-                  <div class="tariff-details" *ngIf="Productoffering.productBrandOptions[j].productBrandOffering[
-                  activeTabs[i]?.[j] ?? 0
-                ]?.brandDetail">
-                    <div class="brand-card" *ngFor="let info of Productoffering.productBrandOptions[j].productBrandOffering[
-                    activeTabs[i]?.[j] ?? 0
-                  ]?.brandDetail">
+                  <div
+                    class="tariff-details"
+                    *ngIf="Productoffering.productBrandOptions[j].productBrandOffering[activeTabs[i]?.[j] ?? 0]?.brandDetail"
+                  >
+                    <div
+                      class="brand-card"
+                      *ngFor="let info of Productoffering.productBrandOptions[j].productBrandOffering[activeTabs[i]?.[j] ?? 0]?.brandDetail"
+                    >
                       <div class="brand-header">
                         <div style="text-align: center">
-                          <h4 class="mb-0">
-                            {{ info.name }}
-                          </h4>
+                          <h4 class="mb-0">{{ info.name }}</h4>
                         </div>
                       </div>
-                      <p>
-                        <strong>Code:</strong>
-                        {{ info.code }}
-                      </p>
-                      <p>
-                        Tier {{ info.tier }}
-                      </p>
 
                       <div
                         class="outer"
@@ -414,61 +453,118 @@
                           display: flex;
                           flex-direction: row;
                           justify-content: space-between;
+                          width: 100%;
                         "
                       >
-                        <div class="left">
-                          <h5 style="font-size: 15px">Included Services</h5>
-                          <ul class="list-unstyled">
-                            <ng-container
-                              *ngFor="
-                                let item of info.brandAttribute
-                              "
-                            >
-                              <li *ngIf="item.inclusion === 'Included'">
-                                <i class="fas fa-check-circle icon-included"></i>
-                                {{ item.classification }}
-                              </li>
-                            </ng-container>
-                          </ul>
-                        </div>
-
-                        <div class="right">
-                          <h5 style="font-size: 15px">Chargeable Services</h5>
-                          <ul class="list-unstyled">
-                            <ng-container
-                              *ngFor="
-                                let item of info.brandAttribute
-                              "
-                            >
-                              <li *ngIf="item.inclusion === 'Chargeable'">
-                                <i class="fas fa-dollar-sign icon-chargeable"></i>
-                                {{ item.classification }}
-                              </li>
-                            </ng-container>
-                          </ul>
-
-                          <h5 style="font-size: 15px">Not Offered</h5>
-                          <ul class="list-unstyled">
-                            <ng-container
-                              *ngFor="
-                                let item of info.brandAttribute
-                              "
-                            >
-                              <li *ngIf="item.inclusion === 'Not Offered'">
-                                <i
-                                  class="fas fa-times-circle icon-not-offered"
-                                ></i>
-                                {{ item.classification }}
-                              </li>
-                            </ng-container>
-                          </ul>
-                        </div>
+                        <!-- Table for Service Details -->
+                        <table
+                          class="table table-bordered"
+                          style="font-size: 12px; width: 100%"
+                        >
+                          <thead class="thead-light">
+                            <tr>
+                              <th style="width: 20%">Code</th>
+                              <th style="width: 10%">Tier</th>
+                              <th style="width: 30%">Included</th>
+                              <th style="width: 30%">Chargeable</th>
+                              <th style="width: 30%">Not Offered</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td>{{ info.code }}</td>
+                              <td>{{ info.tier }}</td>
+                              <td>
+                                <!-- Display Included Services -->
+                                <ng-container
+                                  *ngFor="let item of info.brandAttribute"
+                                >
+                                  <div *ngIf="item.inclusion === 'Included'">
+                                    <i
+                                      class="fas fa-check-circle icon-included"
+                                    ></i>
+                                    {{ item.classification }}
+                                  </div>
+                                </ng-container>
+                              </td>
+                              <td>
+                                <!-- Display Chargeable Services -->
+                                <ng-container
+                                  *ngFor="let item of info.brandAttribute"
+                                >
+                                  <div *ngIf="item.inclusion === 'Chargeable'">
+                                    <i
+                                      class="fas fa-dollar-sign icon-chargeable"
+                                    ></i>
+                                    {{ item.classification }}
+                                  </div>
+                                </ng-container>
+                              </td>
+                              <td>
+                                <!-- Display Not Offered Services -->
+                                <ng-container
+                                  *ngFor="let item of info.brandAttribute"
+                                >
+                                  <div *ngIf="item.inclusion === 'Not Offered'">
+                                    <i
+                                      class="fas fa-times-circle icon-not-offered"
+                                    ></i>
+                                    {{ item.classification }}
+                                  </div>
+                                </ng-container>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </div>
-
                   </div>
                 </div>
-
+                <div
+                id="Baggage"
+                class="tabcontent-info"
+                *ngIf="activeTab === 'Baggage'"
+              >
+              <table class="table table-bordered">
+                <thead class="thead-light" style="font-size: 11px">
+                  <tr>
+                    <th>#</th>
+                    <th>Passenger Type</th>
+                    <th>Baggage Type</th>
+                    <th>Validating Airline</th>
+                    <th>Weight (kg)</th>
+                    <th>Notes</th>
+                    <th>Segment Sequences</th>
+                    <th>Details Link</th>
+                  </tr>
+                </thead>
+                <tbody style="font-size: 11px">
+                  <tr *ngFor="let item of Productoffering.productBrandOptions[j].productBrandOffering[
+                  activeTabs[i]?.[j] ?? 0
+                ]?.termsAndConditionDetail?.[0]?.baggageAllowance; let i = index">
+                    <td>{{ i + 1 }}</td>
+                    <td>{{ item.passengerTypeCodes.join(', ') }}</td>
+                    <td>{{ item.baggageType }}</td>
+                    <td>{{ item.validatingAirlineCode }}</td>
+                    <td>
+                      <!-- Display Weight if available, otherwise show N/A -->
+                      <ng-container *ngIf="item.baggageItem && item.baggageItem[0]?.measurement; else noMeasurement">
+                        {{ item.baggageItem[0].measurement[0]?.value || 'N/A' }}
+                      </ng-container>
+                      <ng-template #noMeasurement>
+                        -
+                      </ng-template>
+                    </td>
+                    <td>{{ item.baggageItem[0]?.text || 'No additional info' }}</td>
+                    <td>{{ item.segmentSequenceList.join(', ') }}</td>
+                    <td>
+                      <a *ngIf="item.url" [href]="item.url" target="_blank">Details</a>
+                      <span *ngIf="!item.url">N/A</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              </div>
                 <!-- <div
                   id="Rules"
                   class="tabcontent"

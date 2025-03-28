@@ -169,6 +169,11 @@ export class ResultItemsComponent {
     }
   }
 
+hasIntermediateStop(segment: any): boolean {
+  return segment.intermediateStop && segment.intermediateStop.length > 0;
+}
+
+
 
   applyFilters(filters: any) {
 

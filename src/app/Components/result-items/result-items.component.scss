@@ -537,6 +537,20 @@
 }
 }
 
+.tabcontent-info {
+  float: left;
+  padding: 12px 12px;
+  border: 1px solid #ccc;
+  width: 100%;
+  border-left: none;
+  height: 300px;
+  overflow-y: scroll;
+
+::-webkit-scrollbar {
+  display: none;
+}
+}
+
 
 .arrow-panel .material-symbols-outlined {
   transition: transform 0.3s ease-in-out; /* Smooth transition for rotation */

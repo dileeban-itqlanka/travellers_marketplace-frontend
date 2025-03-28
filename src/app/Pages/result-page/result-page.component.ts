@@ -1,4 +1,4 @@
-import { Component, OnInit, HostListener  } from '@angular/core';
+import { Component, OnInit, HostListener, ViewEncapsulation  } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { PostFlightsearchComponent } from '../../Components/post-flightsearch/post-flightsearch.component';
@@ -27,6 +27,7 @@ import { Router } from '@angular/router';
     CommonModule,
   ],
   templateUrl: './result-page.component.html',
+  encapsulation: ViewEncapsulation.Emulated,
   styleUrl: './result-page.component.scss',
 })
 export class ResultPageComponent implements OnInit {
