@@ -441,12 +441,6 @@
                       class="brand-card"
                       *ngFor="let info of Productoffering.productBrandOptions[j].productBrandOffering[activeTabs[i]?.[j] ?? 0]?.brandDetail"
                     >
-                      <div class="brand-header">
-                        <div style="text-align: center">
-                          <h4 class="mb-0">{{ info.name }}</h4>
-                        </div>
-                      </div>
-
                       <div
                         class="outer"
                         style="
@@ -463,6 +457,7 @@
                         >
                           <thead class="thead-light">
                             <tr>
+                              <th style="width: 20%">Name</th>
                               <th style="width: 20%">Code</th>
                               <th style="width: 10%">Tier</th>
                               <th style="width: 30%">Included</th>
@@ -472,6 +467,7 @@
                           </thead>
                           <tbody>
                             <tr>
+                              <td>{{ info.name }}</td>
                               <td>{{ info.code }}</td>
                               <td>{{ info.tier }}</td>
                               <td>
@@ -565,58 +561,6 @@
                 </tbody>
               </table>
               </div>
-                <!-- <div
-                  id="Rules"
-                  class="tabcontent"
-                  *ngIf="activeTab === 'Rules'"
-                >
-                  <div class="tariff-details">
-                    <div class="tariff-header">
-                      <h2>Tariff Conditions</h2>
-                    </div>
-                    <div
-                      *ngFor="let termdetail of Productoffering.productBrandOptions[j].productBrandOffering[
-                      activeTabs[i]?.[j] ?? 0
-                    ]?.termsAndConditionDetail?.[0]?.penalties; let index = index"
-                    >
-                      <ul>
-                        <li *ngFor="let change of termdetail?.change">
-                          <strong>Change Penalty Type:</strong>
-                          {{ change["@type"] }}<br />
-                          <strong>Amount:</strong>
-                          {{
-                            change.penalty[0]?.amount
-                              ? change.penalty[0]?.amount.value === 0
-                                ? "Free"
-                                : change.penalty[0]?.amount.code +
-                                  " " +
-                                  change.penalty[0]?.amount.value
-                              : change.penalty[0]?.percent
-                              ? change.penalty[0]?.percent + "%"
-                              : ""
-                          }}
-                        </li>
-
-                        <li *ngFor="let cancel of termdetail?.cancel">
-                          <strong>Cancel Penalty Type:</strong>
-                          {{ cancel["@type"] }}<br />
-                          <strong>Amount:</strong>
-                          {{
-                            cancel.penalty[0]?.amount
-                              ? cancel.penalty[0]?.amount.value === 0
-                                ? "Free"
-                                : cancel.penalty[0]?.amount.code +
-                                  " " +
-                                  cancel.penalty[0]?.amount.value
-                              : cancel.penalty[0]?.percent
-                              ? cancel.penalty[0]?.percent + "%"
-                              : ""
-                          }}
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div> -->
               </mat-expansion-panel>
             </mat-accordion>
           </div>

@@ -7,7 +7,7 @@ import {
   HostListener,
   Input,
 } from '@angular/core';
-import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatCalendarCellClassFunction, MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -73,7 +73,6 @@ export class PostFlightsearchComponent implements OnInit {
   readonly maxStudents = 2;
   readonly maxPassengers = 9;
   airports: any[] = [];
-  minDate: Date | undefined;
   totalTravellers = 1;
   departureMatchesDestination: boolean = false;
   departureMatchesReturnDestination: boolean = false;
@@ -92,6 +91,7 @@ export class PostFlightsearchComponent implements OnInit {
   showDropdown: boolean = false;
   hxValue: number | undefined;
   @Input() payload: any;
+  minDate: Date;
 
   constructor(
     private flightService: FlightService,
@@ -103,7 +103,9 @@ export class PostFlightsearchComponent implements OnInit {
     private shared: SharedDataService,
     private elementRef: ElementRef,
     private adminutilityService: UtilityServiceService
-  ) {}
+  ) {
+    this.minDate = new Date();
+  }
 
   ngOnInit(): void {
     this.initializeForms();
@@ -140,8 +142,6 @@ export class PostFlightsearchComponent implements OnInit {
     this.adminutilityService.fetchContent().subscribe({
       next: (data) => {
         this.hxValue = data?.[0]?.hx;
-        this.minDate = new Date();
-        this.minDate.setDate(this.minDate.getDate() + (this.hxValue ?? 0));
       },
       error: (err) => {
         console.error("Error fetching content:", err);
@@ -158,6 +158,21 @@ export class PostFlightsearchComponent implements OnInit {
       this.isDropdownOpen = false;
     }
   }
+
+    dateClass: MatCalendarCellClassFunction<Date> = (cellDate, view) => {
+      if (view === 'month' && this.hxValue) {
+        const today = new Date();
+        const start = new Date(today.setHours(0, 0, 0, 0)); // Normalize to start of day
+        const end = new Date(start);
+        end.setDate(start.getDate() + this.hxValue); // Add hxValue days
+
+        // Check if the cell date is within the range
+        if (cellDate >= start && cellDate <= end) {
+          return 'example-custom-date-class';
+        }
+      }
+      return '';
+    };
 
   initializeForms() {
     this.oneWayForm = this.fb.group({

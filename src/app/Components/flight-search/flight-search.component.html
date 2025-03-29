@@ -127,6 +127,9 @@
               class="w-100"
               floatLabel="always"
               hideRequiredMarker="true"
+              #tooltip="matTooltip"
+              matTooltip="Higlighted Dates Requires Immediate Booking"
+              matTooltipHideDelay="100"
             >
                 <mat-label
                 style="display: flex; flex-direction: row; align-items: center"
@@ -431,7 +434,10 @@
             </mat-form-field>
           </div>
           <div class="col-12 col-md-6 col-lg-3">
-            <mat-form-field appearance="outline" class="w-100" floatLabel="always" hideRequiredMarker="true">
+            <mat-form-field appearance="outline" class="w-100" floatLabel="always" hideRequiredMarker="true"
+            #tooltip="matTooltip"
+            matTooltip="Higlighted Dates Requires Immediate Booking"
+            matTooltipHideDelay="100">
               <mat-label
                 style="display: flex; flex-direction: row; align-items: center"
               >
@@ -440,9 +446,9 @@
                 </span>
                 From - To
               </mat-label>
-              <mat-date-range-input [rangePicker]="pickerReturn">
-                <input matInput matStartDate [min]="minDate"  formControlName="returndepartureDate">
-                <input matInput matEndDate [min]="minDate" formControlName="returnreturnDate"
+              <mat-date-range-input [rangePicker]="pickerReturn" [min]="minDate" >
+                <input matInput matStartDate formControlName="returndepartureDate">
+                <input matInput matEndDate formControlName="returnreturnDate"
                 >
               </mat-date-range-input>
               <mat-datepicker-toggle matIconSuffix [for]="pickerReturn"></mat-datepicker-toggle>

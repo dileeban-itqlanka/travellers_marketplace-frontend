@@ -13,6 +13,7 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import {MatTooltipModule} from '@angular/material/tooltip';
 import {
   AbstractControl,
   FormBuilder,
@@ -50,6 +51,7 @@ import {provideNativeDateAdapter} from '@angular/material/core';
     CommonModule,
     LoaderComponent,
     MatCheckboxModule,
+    MatTooltipModule,
     MatAutocompleteModule,
     FormsModule,
   ],
@@ -76,7 +78,6 @@ export class FlightSearchComponent implements OnInit {
   readonly maxStudents = 2;
   readonly maxPassengers = 9;
   airports: any[] = [];
-  minDate: Date | undefined;
   totalTravellers = 1;
   departureMatchesDestination: boolean = false;
   departureMatchesReturnDestination: boolean = false;
@@ -94,6 +95,7 @@ export class FlightSearchComponent implements OnInit {
   selectedOption: string | null = null;
   showDropdown: boolean = false;
   hxValue: number | undefined;
+  minDate: Date;
   constructor(
     private flightService: FlightService,
     private utilityService: UtilityService,
@@ -104,7 +106,9 @@ export class FlightSearchComponent implements OnInit {
     private shared: SharedDataService,
     private elementRef: ElementRef,
     private adminutilityService: UtilityServiceService
-  ) {}
+  ) {
+    this.minDate = new Date();
+  }
 
   ngOnInit(): void {
     this.initializeForms();
@@ -141,8 +145,6 @@ export class FlightSearchComponent implements OnInit {
     this.adminutilityService.fetchContent().subscribe({
       next: (data) => {
         this.hxValue = data?.[0]?.hx;
-        this.minDate = new Date();
-        this.minDate.setDate(this.minDate.getDate());
       },
       error: (err) => {
         console.error("Error fetching content:", err);

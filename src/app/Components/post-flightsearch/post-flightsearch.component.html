@@ -146,7 +146,7 @@
                 matSuffix
                 [for]="pickerOneWay"
               ></mat-datepicker-toggle>
-              <mat-datepicker touchUi #pickerOneWay></mat-datepicker>
+              <mat-datepicker touchUi [dateClass]="dateClass" #pickerOneWay></mat-datepicker>
             </mat-form-field>
           </div>
           <div style="display: flex; flex-direction: row; gap: 50px">
@@ -416,12 +416,12 @@
                 From - To
               </mat-label>
               <mat-date-range-input [rangePicker]="pickerReturn" [min]="minDate">
-                <input matInput matStartDate  formControlName="returndepartureDate">
-                <input matInput matEndDate  formControlName="returnreturnDate"
+                <input matInput matStartDate formControlName="returndepartureDate">
+                <input matInput matEndDate formControlName="returnreturnDate"
                 >
               </mat-date-range-input>
               <mat-datepicker-toggle matIconSuffix [for]="pickerReturn"></mat-datepicker-toggle>
-              <mat-date-range-picker touchUi #pickerReturn ></mat-date-range-picker>
+              <mat-date-range-picker touchUi [dateClass]="dateClass" #pickerReturn ></mat-date-range-picker>
             </mat-form-field>
           </div>
           <div style="display: flex; flex-direction: row; gap: 50px">
