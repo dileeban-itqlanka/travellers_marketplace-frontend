@@ -121,7 +121,7 @@ export class ResultContentComponent implements OnInit {
     layoverCounts.add(0);
     let minDuration = Infinity;
     let maxDuration = -Infinity;
-
+console.log("fresh", airlines);
     this.allFlights.forEach((flight) => {
       if (flight.productBrandOptions && flight.productBrandOptions.length > 0) {
         flight.productBrandOptions.forEach((option: any) => {
@@ -140,19 +140,23 @@ export class ResultContentComponent implements OnInit {
                       airline.toLowerCase().includes('FITS AVIATION  PVT  LTD')
                     )
                   ) {
+                    console.log("add 8D")
                     airlines.add('8D'); // Add carrier '8D' if neither is present
                   }
                 } else {
                   airlines.add(detail.operatingCarrierName);
+                  console.log("add", detail.operatingCarrierName)
                 }
               } else if (detail.carrier) {
                 if (
-                  detail.carrier === '8D' || // Always add 8D if carrier is 8D
-                  !airlines.has('8D') // If '8D' is not in the set already
+                  detail.carrier === '8D' // If '8D' is not in the set already
                 ) {
+                  console.log("details 8d error area", detail.carrier)
                   airlines.add('8D'); // Add carrier '8D' if it's not already present
+                  console.log('addingg 8D'); // Add carrier '8D' if neither is present
                 } else {
                   airlines.add(detail.carrier);
+                  console.log('ADD', detail.carrier); // Add carrier '8D' if neither is present
                 }
               }
 
@@ -185,6 +189,7 @@ export class ResultContentComponent implements OnInit {
         });
       }
     });
+    console.log("Final airlines set:", airlines); // Log final list before assigning
 
     const filterOptions = {
       airlines: Array.from(airlines),
@@ -193,6 +198,7 @@ export class ResultContentComponent implements OnInit {
       layoverCounts: Array.from(layoverCounts),
       layoverDestinations: Array.from(layoverDestinations),
     };
+    console.log("mappeed", filterOptions)
     this.filterService.Filters(filterOptions);
   }
 

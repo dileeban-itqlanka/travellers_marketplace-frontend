@@ -447,8 +447,8 @@
                 From - To
               </mat-label>
               <mat-date-range-input [rangePicker]="pickerReturn" [min]="minDate" >
-                <input matInput matStartDate formControlName="returndepartureDate">
-                <input matInput matEndDate formControlName="returnreturnDate"
+                <input matStartDate formControlName="returndepartureDate">
+                <input matEndDate formControlName="returnreturnDate"
                 >
               </mat-date-range-input>
               <mat-datepicker-toggle matIconSuffix [for]="pickerReturn"></mat-datepicker-toggle>

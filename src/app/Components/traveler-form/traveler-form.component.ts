@@ -88,7 +88,7 @@ export class TravelerFormComponent implements OnInit {
 
     const today = new Date();
     const maxExpireDate = new Date(today);
-    maxExpireDate.setMonth(today.getMonth() + 3);
+    maxExpireDate.setMonth(today.getMonth() + 6);
     this.expiryDate = maxExpireDate;
   }
 

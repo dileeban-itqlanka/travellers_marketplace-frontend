@@ -151,6 +151,10 @@
   .done-button-container {
     text-align: center;
   }
+  .traveller-dropdown {
+    display: flex;
+    flex-direction: column;
+  }
 }
 
 .loading-overlay {

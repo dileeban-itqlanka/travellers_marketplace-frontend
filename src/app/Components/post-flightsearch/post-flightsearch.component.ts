@@ -6,12 +6,16 @@ import {
   ElementRef,
   HostListener,
   Input,
+  EventEmitter,
+  Output,
+  signal,
 } from '@angular/core';
 import { MatCalendarCellClassFunction, MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import {MatTooltipModule} from '@angular/material/tooltip';
 import {
   AbstractControl,
   FormBuilder,
@@ -49,12 +53,15 @@ import {provideNativeDateAdapter} from '@angular/material/core';
     LoaderComponent,
     MatCheckboxModule,
     MatAutocompleteModule,
+    MatTooltipModule,
     FormsModule,
   ],  templateUrl: './post-flightsearch.component.html',
   styleUrl: './post-flightsearch.component.scss'
 })
 export class PostFlightsearchComponent implements OnInit {
   @HostListener('document:click', ['$event'])
+  @Output() closeAccordion = new EventEmitter<void>(); // EventEmitter to notify parent
+  readonly panelOpenState = signal(false);
   oneWayForm!: FormGroup;
   returnForm!: FormGroup;
   passengers = {
@@ -275,6 +282,7 @@ export class PostFlightsearchComponent implements OnInit {
         });
         console.log('data', formattedData);
         console.log('data results', results);
+        this.closeAccordion.emit();
 
         if (this.router.url !== '/result') {
           this.router.navigate(['/result'], {
@@ -360,7 +368,7 @@ export class PostFlightsearchComponent implements OnInit {
             results: results,
             formattedData: formattedData,
           });
-
+          this.closeAccordion.emit();
           if (this.router.url !== '/result') {
             this.router.navigate(['/result'], {
               state: { data: results, formattedData: formattedData },

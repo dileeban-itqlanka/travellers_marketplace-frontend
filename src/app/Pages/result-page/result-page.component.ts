@@ -1,4 +1,4 @@
-import { Component, OnInit, HostListener, ViewEncapsulation  } from '@angular/core';
+import { Component, OnInit, HostListener, ViewEncapsulation, viewChild  } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { PostFlightsearchComponent } from '../../Components/post-flightsearch/post-flightsearch.component';
@@ -36,6 +36,7 @@ export class ResultPageComponent implements OnInit {
   showResultPage: boolean = true;
   payload: any;
   isPanelOpen = false;
+  accordion = viewChild.required(MatAccordion);
 
   constructor(
     private route: ActivatedRoute,
