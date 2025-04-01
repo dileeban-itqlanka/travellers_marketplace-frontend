@@ -10,7 +10,9 @@
       [(selectedIndex)]="selectedTabIndex" animationDuration="500ms"
     >
       <mat-tab label="Summary">
-      <div class="summary-fare-container mb-2 mt-2">
+        <app-booking-confirm></app-booking-confirm>
+
+      <!-- <div class="summary-fare-container mb-2 mt-2">
           <div class="header">
             <div class="location">
               {{
@@ -83,7 +85,6 @@
                   </div>
                 </div>
 
-                <!-- Connection Time -->
                 <div class="divider" *ngIf="product.FlightSegment.Flight?.boundFlightsInd == 'true'">
                   <mat-divider></mat-divider>
                   <span style="font-size: 10px">
@@ -265,7 +266,7 @@
           <div class="example-button-row mt-4">
             <button style="background-color: rgba(26, 55, 77, 0.7); border-radius: 25px;" mat-flat-button (click)="onConfirmClick()">Confirm</button>
           </div>
-        </div>
+        </div> -->
       </mat-tab>
       <mat-tab label="Passenger" [disabled]="currentActiveTab < 1">
         <app-traveler-form
