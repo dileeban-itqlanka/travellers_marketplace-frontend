@@ -17,7 +17,7 @@
     *ngFor="let offering of Productoffering.productBrandOptions; let j = index"
   >
     <div class="card">
-      <ul class="nav nav-tabs" id="productTabs-{{ i }}-{{ j }}" role="tablist">
+      <ul class="nav nav-tabs" id="productTabs-{{ i }}-{{ j }}" role="tablist" style="border-bottom: 2px solid #ddd !important;">
         <li
           class="nav-item"
           *ngFor="
@@ -204,10 +204,7 @@
                       {{
                         (Productoffering.productBrandOptions[j].productBrandOffering[
                           activeTabs[i]?.[j] ?? 0
-                        ]?.bestCombinablePrice?.priceBreakdown[0]?.amount?.base * 1.1 +
-                          Productoffering.productBrandOptions[j].productBrandOffering[
-                            activeTabs[i]?.[j] ?? 0
-                          ]?.bestCombinablePrice?.priceBreakdown[0]?.amount?.taxes?.totalTaxes) |
+                        ]?.bestCombinablePrice?.totalPrice * 1.1 ) |
                         number: '1.2-2'
                       }}
                     </ng-container>
@@ -217,10 +214,7 @@
                         (
                           Productoffering.productBrandOptions[j].productBrandOffering[
                             activeTabs[i]?.[j] ?? 0
-                          ]?.bestCombinablePrice?.priceBreakdown[0]?.amount?.base +
-                          Productoffering.productBrandOptions[j].productBrandOffering[
-                            activeTabs[i]?.[j] ?? 0
-                          ]?.bestCombinablePrice?.priceBreakdown[0]?.amount?.taxes?.totalTaxes +
+                          ]?.bestCombinablePrice?.totalPrice +
                           Rate
                         ) |
                         number: '1.2-2'
@@ -247,6 +241,7 @@
                 style="display: block"
                 [expanded]="panelState[i]?.[j]"
                 style="margin-bottom: 12px; background-color: transparent"
+                class="reducespace"
               >
                 <ul class="nav nav-tabs" id="productTabs" role="tablist">
                   <li class="nav-item" role="presentation">
@@ -278,6 +273,21 @@
                       (click)="activeTab = 'Itinerary'"
                     >
                       Brand Info
+                    </button>
+                  </li>
+                  <li class="nav-item" role="presentation">
+                    <button
+                      class="nav-link"
+                      [class.active]="activeTab === 'PriceBreakdown'"
+                      id="PriceBreakdown"
+                      data-bs-toggle="tab"
+                      data-bs-target="#PriceBreakdown"
+                      type="button"
+                      role="tab"
+                      aria-controls="PriceBreakdown"
+                      (click)="activeTab = 'PriceBreakdown'"
+                    >
+                      Pricing
                     </button>
                   </li>
                   <li class="nav-item" role="presentation">
@@ -516,6 +526,36 @@
                     </div>
                   </div>
                 </div>
+
+                <div
+                id="PriceBreakdown"
+                class="tabcontent-info"
+                *ngIf="activeTab === 'PriceBreakdown'"
+              >
+              <table class="table table-bordered">
+                <thead class="thead-light" style="font-size: 11px">
+                  <tr>
+                    <th>#</th>
+                    <th>Passenger Type</th>
+                    <th>Quantity</th>
+                    <th>Currency</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody style="font-size: 11px">
+                  <tr *ngFor="let item of Productoffering.productBrandOptions[j].productBrandOffering[
+                  activeTabs[i]?.[j] ?? 0
+                ]?.bestCombinablePrice?.priceBreakdown; let i = index">
+                    <td>{{ i + 1 }}</td>
+                    <td>{{ item.requestedPassengerType}}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ item?.amount?.currencyCode?.value }}</td>
+                    <td>{{ item?.amount?.total}}</td>
+                  </tr>
+                </tbody>
+              </table>
+              </div>
+
                 <div
                 id="Baggage"
                 class="tabcontent-info"

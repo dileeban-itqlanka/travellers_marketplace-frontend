@@ -62,6 +62,7 @@ export class ResultContentComponent implements OnInit {
   transactionId: any;
   data$: Observable<any[]> | undefined;
   allFlights: any[] = [];
+  mergedFlights: any[] = [];
   sequenceOneOfferings: any;
   sequenceTwoOfferings: any;
   identifier: any;
@@ -101,11 +102,51 @@ export class ResultContentComponent implements OnInit {
         ...(this.sequenceTwoOfferings || []),
       ]; // Add this line
 
-      console.log('oneway', this.sequenceOneOfferings);
-      console.log('round', this.sequenceTwoOfferings);
+      console.log('going', this.sequenceOneOfferings);
+      console.log('coming', this.sequenceTwoOfferings);
+      this.mergeCompatibleFlights();
       this.extractFilterOptions();
     }
   }
+
+  mergeCompatibleFlights() {
+    // Assuming each flight has a `combinabilityCode` inside `productBrandOffering` to compare
+    this.sequenceOneOfferings.forEach((flight1: any) => {
+        this.sequenceTwoOfferings.forEach((flight2: any) => {
+            // Access combinabilityCode inside productBrandOffering
+            const compatibilityCode1 = flight1.productBrandOptions?.[0]?.productBrandOffering?.[0]?.combinabilityCode?.[0];
+            const compatibilityCode2 = flight2.productBrandOptions?.[0]?.productBrandOffering?.[0]?.combinabilityCode?.[0];
+
+            if (compatibilityCode1 === compatibilityCode2) {
+                // If they match, merge them into a single entry (you can customize this as needed)
+                const mergedFlight = {
+                    ...flight1,
+                    ...flight2,
+                    merged: true, // Optional flag to show it's merged
+                    productBrandOptions: [
+                        ...(flight1.productBrandOptions || []),
+                        ...(flight2.productBrandOptions || []),
+                    ],
+                    productBrandOffering: [
+                        ...(flight1.productBrandOffering || []),
+                        ...(flight2.productBrandOffering || []),
+                    ],
+                    termsAndConditionDetail: [
+                        ...(flight1.termsAndConditionDetail || []),
+                        ...(flight2.termsAndConditionDetail || []),
+                    ]
+                };
+                this.mergedFlights.push(mergedFlight);
+            }
+        });
+    });
+
+    // Now, mergedFlights will contain the merged entries
+    this.allFlights = this.mergedFlights;
+
+    console.log('Merged Flights:', this.allFlights);
+  }
+
 
   extractFilterOptions() {
     this.allFlights = [
@@ -140,23 +181,18 @@ console.log("fresh", airlines);
                       airline.toLowerCase().includes('FITS AVIATION  PVT  LTD')
                     )
                   ) {
-                    console.log("add 8D")
                     airlines.add('8D'); // Add carrier '8D' if neither is present
                   }
                 } else {
                   airlines.add(detail.operatingCarrierName);
-                  console.log("add", detail.operatingCarrierName)
                 }
               } else if (detail.carrier) {
                 if (
                   detail.carrier === '8D' // If '8D' is not in the set already
                 ) {
-                  console.log("details 8d error area", detail.carrier)
                   airlines.add('8D'); // Add carrier '8D' if it's not already present
-                  console.log('addingg 8D'); // Add carrier '8D' if neither is present
                 } else {
                   airlines.add(detail.carrier);
-                  console.log('ADD', detail.carrier); // Add carrier '8D' if neither is present
                 }
               }
 
@@ -189,7 +225,6 @@ console.log("fresh", airlines);
         });
       }
     });
-    console.log("Final airlines set:", airlines); // Log final list before assigning
 
     const filterOptions = {
       airlines: Array.from(airlines),
@@ -198,7 +233,6 @@ console.log("fresh", airlines);
       layoverCounts: Array.from(layoverCounts),
       layoverDestinations: Array.from(layoverDestinations),
     };
-    console.log("mappeed", filterOptions)
     this.filterService.Filters(filterOptions);
   }
 

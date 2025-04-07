@@ -30,15 +30,6 @@ export class BookingConfirmComponent implements OnInit{
   constructor(private http: HttpClient){}
   ngOnInit(): void {
 
-    // const dialogRef = this.dialog.open(ConfirmDialogComponent, {
-    //   width: '400px' // Set the desired width
-    // });
-
-    // dialogRef.afterClosed().subscribe(result => {
-    //   console.log(`Dialog result: ${result}`);
-    // });
-
-
     this.http.get<{ aircraft_code: string; model: string; variant: string; make: string }[]>(
       '../../../assets/DATA/aircraft.json'
       ).subscribe(

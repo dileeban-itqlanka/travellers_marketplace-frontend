@@ -36,6 +36,8 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatTabsModule } from '@angular/material/tabs';
 import { BookingConfirmComponent } from '../../Components/booking-confirm/booking-confirm.component';
 import { LoaderComponent } from '../../Components/loader/loader.component';
+import { MatDialog } from '@angular/material/dialog';
+import { ConfirmDialogComponent } from '../../Components/confirm-dialog/confirm-dialog.component';
 @Component({
   selector: 'app-prbooking',
   standalone: true,
@@ -75,6 +77,7 @@ export class PreBookingComponent implements OnInit {
   maxTravelers = 3;
   @ViewChild('stepper') stepper!: MatStepper;
   selectedTabIndex = 0;
+  readonly dialog = inject(MatDialog);
   currentActiveTab = 0;
 
   firstFormGroup = this._formBuilder.group({
@@ -273,5 +276,24 @@ export class PreBookingComponent implements OnInit {
     } else {
       return code; // In case of no match
     }
+  }
+
+  onTabChange(event: any): void {
+    const currentActiveTab = event.index; // Get the current active tab index
+
+    // Assuming the "Booking" tab is the 2nd tab (index 2)
+    if (currentActiveTab === 2) {
+      this.openConfirmationDialog();
+    }
+  }
+  openConfirmationDialog(): void {
+    const dialogRef = this.dialog.open(ConfirmDialogComponent, {
+      width: '400px' // Set the desired width
+    });
+
+    dialogRef.afterClosed().subscribe((result: any) => {
+      console.log(`Dialog result: ${result}`);
+      // Handle the result if needed
+    });
   }
 }

@@ -529,7 +529,7 @@
   border: 1px solid #ccc;
   width: 70%;
   border-left: none;
-  height: 300px;
+  height: auto;
   overflow-y: scroll;
 
 ::-webkit-scrollbar {
@@ -543,7 +543,7 @@
   border: 1px solid #ccc;
   width: 100%;
   border-left: none;
-  height: 300px;
+  height: auto;
   overflow-y: scroll;
 
 ::-webkit-scrollbar {
@@ -578,3 +578,12 @@
   height: 50px;
 }
 
+
+
+.reducespace{
+  .mat-expansion-panel-content{
+    .mat-expansion-panel-body {
+      padding-bottom: 20px !important;
+    }
+  }
+}

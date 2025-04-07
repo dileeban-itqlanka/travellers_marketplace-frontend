@@ -139,18 +139,15 @@ export class ResultItemsComponent {
       this.filterSubscription = this.filterService.selectedFilters$.subscribe((filters: any) => {
       this.applyFilters(filters);
     });
-      // Fetch aircraft data
     this.http.get<{ aircraft_code: string; model: string; variant: string; make: string }[]>(
       '../../../assets/DATA/aircraft.json'
       ).subscribe(
         (data) => {
           this.aircraftData = data;
-          // You can perform additional operations if needed once data is loaded
         },
         (error) => {
           console.error('Error loading aircraft data:', error);
-          // Optionally, you can provide a fallback if data cannot be loaded
-          this.aircraftData = []; // Or some default data
+          this.aircraftData = [];
         }
       );
       this.http
@@ -213,17 +210,17 @@ hasIntermediateStop(segment: any): boolean {
         }
 
         return flight;
-      }).filter((flight: any) => flight.productBrandOptions.length > 0); // Remove flights with empty `productBrandOptions`
+      }).filter((flight: any) => flight.productBrandOptions.length > 0);
 
       this.flightOptions = updatedFlightOptions;
       this.cdr.markForCheck();
-      setTimeout(() => this.cdr.detectChanges(), 0);  // Delayed trigger for stability
+      setTimeout(() => this.cdr.detectChanges(), 0);
     });
   }
 
 
   trackByFlight(index: number, offering: any): any {
-    return offering.id || index;  // Ensure offering has a unique identifier like id
+    return offering.id || index;
   }
 
 

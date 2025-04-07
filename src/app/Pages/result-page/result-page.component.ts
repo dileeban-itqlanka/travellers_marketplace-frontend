@@ -80,4 +80,5 @@ export class ResultPageComponent implements OnInit {
     console.log('open');
     this.isPanelOpen = !this.isPanelOpen;
   }
+  
 }

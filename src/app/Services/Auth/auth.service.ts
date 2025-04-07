@@ -10,6 +10,7 @@ import { environment } from '../../../environments/environment';
 })
 export class AuthService {
   private tokenUrl = environment.apiUrl; // Token API URL
+  private isLoggedIn = false;
 
   constructor(
     private http: HttpClient,
@@ -83,5 +84,17 @@ export class AuthService {
     return this.requestAccessToken().pipe(
       tap(() => console.log('Fetched a new token'))
     );
+  }
+
+  login() {
+    this.isLoggedIn = true;
+  }
+
+  logout() {
+    this.isLoggedIn = false;
+  }
+
+  isAuthenticated(): boolean {
+    return this.isLoggedIn;
   }
 }

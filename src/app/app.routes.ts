@@ -6,8 +6,8 @@ import { LoginComponent } from './Components/login/login.component';
 import { SignupComponent } from './Components/signup/signup.component';
 import { PreBookingComponent } from './Pages/pre-booking/pre-booking.component';
 import { AdminComponent } from './Pages/Admin-Pages/admin/admin.component';
-import { AdminConfigComponent } from './Pages/Admin-Pages/admin-config/admin-config.component';
 import { AdminLoginComponent } from './Pages/Admin-Pages/admin-login/admin-login.component';
+import { AuthGuard } from './Services/Auth/auth.guard';
 
 export const routes: Routes = [
    { path: '', component: HomeComponent},
@@ -24,8 +24,8 @@ export const routes: Routes = [
   {
     path: 'admin-dashboard',
     component: AdminComponent,
+    canActivate: [AuthGuard]
   },
   { path: '', redirectTo: 'admin-dashboard', pathMatch: 'full' },
-  { path: 'admin-config', component: AdminConfigComponent }
 ];
 

@@ -9,6 +9,7 @@ import {
   EventEmitter,
   Output,
   signal,
+  ViewEncapsulation,
 } from '@angular/core';
 import { MatCalendarCellClassFunction, MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
@@ -41,6 +42,7 @@ import {provideNativeDateAdapter} from '@angular/material/core';
   selector: 'app-post-flightsearch',
   standalone: true,
   providers: [provideNativeDateAdapter()],
+  encapsulation: ViewEncapsulation.None,
   imports: [
     RouterModule,
     MatDatepickerModule,

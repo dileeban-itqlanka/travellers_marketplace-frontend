@@ -8,6 +8,7 @@
       mat-align-tabs="center"
       style="width: 90%"
       [(selectedIndex)]="selectedTabIndex" animationDuration="500ms"
+      (selectedTabChange)="onTabChange($event)"
     >
       <mat-tab label="Summary">
 

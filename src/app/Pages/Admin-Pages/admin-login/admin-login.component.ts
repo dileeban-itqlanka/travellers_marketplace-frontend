@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -11,24 +11,28 @@ import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { CommonModule } from '@angular/common';
 import { AdminLoginService } from '../../../Services/Admin-Services/Login/admin-login.service';
-
+import {MatSnackBarModule} from '@angular/material/snack-bar';
+import { HttpErrorResponse } from '@angular/common/http';
+import { AuthService } from '../../../Services/Auth/auth.service';
 @Component({
   selector: 'app-admin-login',
   standalone: true,
-  imports: [MatCheckboxModule,MatSelectModule, CommonModule, MatFormFieldModule,MatInputModule,ReactiveFormsModule,FormsModule,MatButtonModule],
+  imports: [MatCheckboxModule,MatSelectModule, CommonModule, MatFormFieldModule,MatInputModule,MatSnackBarModule,ReactiveFormsModule,FormsModule,MatButtonModule],
   templateUrl: './admin-login.component.html',
   styleUrl: './admin-login.component.scss'
 })
 export class AdminLoginComponent {
   loginForm: FormGroup;
   showPassword: boolean = false;
+  private _snackBar = inject(MatSnackBar);
 
   constructor(
     private sanitizer: DomSanitizer,
     private formBuilder: FormBuilder,
     private route: Router,
     private snackBar: MatSnackBar,
-    private adminLogin: AdminLoginService
+    private adminLogin: AdminLoginService,
+    private authService: AuthService
   ) {
     this.loginForm = this.formBuilder.group({
       email: ['', [Validators.required, Validators.email]],
@@ -41,49 +45,38 @@ export class AdminLoginComponent {
       const email = this.loginForm.value.email;
       const password = this.loginForm.value.password;
 
-      if(email === 'shafwan.anwer@gmail.com' && password === 'pass123')
-      {
+      this.adminLogin.login(email, password).subscribe({
+        next: (response) => {
+          this.authService.login();
+          this.openSnackBar('Login successful');
           this.route.navigate(['/admin-dashboard']);
-      }
-
-      // this.adminLogin.login(email, password).subscribe(
-      //   (response) => {
-      //     // this.openSnackBar('Successful Login');
-      //     this.adminlogin.setSession(response);
-      //     this.route.navigate(['/admin-dashboard']);
-      //   },
-        // (error: HttpErrorResponse) => {
-        //   if (error.status === 401) {
-        //     console.error(
-        //       'Login failed:',
-        //       error.error?.error || 'Invalid credentials'
-        //     );
-        //     // this.openErrorSnackBar(error.error?.error || 'Invalid credentials');
-        //   } else {
-        //     console.error(
-        //       'Login failed:',
-        //       error.message || 'An error occurred'
-        //     );
-        //     // this.openErrorSnackBar(error.message || 'An error occurred');
-        //   }
-        // }
-      // );
+        },
+        error: (error) => {
+          this.openErrorSnackBar('Invalid email or password');
+        }
+      });
+    } else {
+      this.openErrorSnackBar('Please fill in all fields correctly');
     }
   }
 
-  // openSnackBar(message: string) {
-  //   this.snackBar.openFromComponent(SnackbarComponent, {
-  //     data: { message },
-  //     duration: 3000,
-  //     panelClass: 'success-snackbar',
-  //   });
-  // }
 
-  // openErrorSnackBar(message: string) {
-  //   this.snackBar.openFromComponent(SnackbarComponent, {
-  //     data: { message },
-  //     duration: 3000,
-  //     panelClass: 'error-snackbar',
-  //   });
-  // }
+  logout() {
+    this.authService.logout();
+    this.route.navigate(['/admin-login']);
+  }
+
+  openSnackBar(message: string) {
+    this._snackBar.open(message, 'Close', {
+      duration: 3000,
+      panelClass: 'success-snackbar',
+    });
+  }
+
+  openErrorSnackBar(message: string) {
+    this._snackBar.open(message, 'Close', {
+      duration: 3000,
+      panelClass: 'success-snackbar',
+    });
+  }
 }

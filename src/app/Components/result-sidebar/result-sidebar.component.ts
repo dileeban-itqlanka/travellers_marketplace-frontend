@@ -70,7 +70,6 @@ export class ResultSidebarComponent implements OnInit {
     this.filterService.filters$.subscribe(options => {
       this.filterOptions = options;
       this.filters.durationRange = options.durationRange;
-      console.log("options", this.filterOptions)
       this.isAirLoading = false;
       this.isLayLoading = false;
     });
