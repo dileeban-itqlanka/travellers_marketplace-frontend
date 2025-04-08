@@ -115,6 +115,27 @@
                       LKR
                     </p>
 
+                    <h5 class="section-title">Price Breakdown</h5>
+                    <table class="table table-bordered">
+                      <thead class="thead-light" style="font-size: 8px">
+                        <tr>
+                          <th>#</th>
+                          <th>Passenger Type</th>
+                          <th>Quantity</th>
+                          <th>Total</th>
+                        </tr>
+                      </thead>
+                      <tbody style="font-size: 11px">
+                        <tr *ngFor="let item of priceResponse.OfferID[0].Price.PriceBreakdown; let i = index">
+                          <td>{{ i + 1 }}</td>
+                          <td>{{ item.requestedPassengerType}}</td>
+                          <td>{{ item.quantity }}</td>
+                          <td>{{ item?.Amount?.Total}}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+
                     <h5 class="section-title">🛄 Baggage Allowance</h5>
                     <ul class="list-group">
                       <ng-container

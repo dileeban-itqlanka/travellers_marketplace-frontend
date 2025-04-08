@@ -115,6 +115,7 @@ export class ResultItemsComponent {
   private filterSubscription: Subscription | undefined;
   aircraftData: { aircraft_code: string; model: string; variant: string; make: string }[] = [];
   options: { name: string; code: string }[] = [];
+  combinationCodeHistory: string[] = [];
 
   constructor(
     public dialog: MatDialog,
@@ -128,6 +129,7 @@ export class ResultItemsComponent {
 
   ngOnInit(): void {
     this.flightOptions = this.flight;
+    console.log("resultitem", this.flightOptions)
     this.panelState = new Array(this.flightOptions.length).fill(false);
     this.farebreakdownState = new Array(this.flightOptions.length).fill(false);
     this.tariffPanelState = new Array(this.flightOptions.length).fill(false);
@@ -139,6 +141,7 @@ export class ResultItemsComponent {
       this.filterSubscription = this.filterService.selectedFilters$.subscribe((filters: any) => {
       this.applyFilters(filters);
     });
+    console.log("active tabs", this.activeTabs)
     this.http.get<{ aircraft_code: string; model: string; variant: string; make: string }[]>(
       '../../../assets/DATA/aircraft.json'
       ).subscribe(
@@ -169,6 +172,46 @@ export class ResultItemsComponent {
 hasIntermediateStop(segment: any): boolean {
   return segment.intermediateStop && segment.intermediateStop.length > 0;
 }
+
+// shouldMergeCards(i: number, j: number): boolean {
+//   const currentCombinationCode = this.flightOptions[i]?.productBrandOptions[j]?.productBrandOffering[0]?.combinabilityCode;
+//   // Check if the combination code exists in history
+//   console.log("meger id", currentCombinationCode)
+//   if (this.combinationCodeHistory.includes(currentCombinationCode)) {
+//     return true; // We should merge
+//   } else {
+//     // Add the new combination code to history
+//     this.combinationCodeHistory.push(currentCombinationCode);
+//     return false;
+//   }
+// }
+
+// getMergedData(i: number, j: number) {
+//   console.log("i", i);
+//   console.log("j", j);
+
+//   const sequence1 = this.flightOptions[i];  // Sequence 1
+
+//   // Extract the compatibilityCode from sequence1 (or sequence2, as needed)
+//   const compatibilityCode1 = sequence1.productBrandOptions?.[0]?.productBrandOffering?.[0]?.combinabilityCode?.[0];
+// console.log("comp cide", compatibilityCode1);
+//   // Loop through all flight options and find a match based on compatibility code and sequence number
+//   for (let option of this.flightOptions) {
+//     const compatibilityCode = option.productBrandOptions?.[0]?.productBrandOffering?.[0]?.combinabilityCode?.[0];
+
+//     // If compatibility code matches and sequence number is 2, return this option
+//     if (compatibilityCode === compatibilityCode1 && option.sequence === 2) {
+//       console.log("Found matching flight with sequence number 2:", option);
+//       return option;  // Return the full matched element
+//     }
+//   }
+
+//   // If no matching element is found, return null or handle accordingly
+//   console.log("No matching data found");
+//   return null;
+// }
+
+
 
 
 

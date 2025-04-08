@@ -41,7 +41,6 @@ export class HomeComponent implements OnInit {
   ngOnInit(): void {
     this.authService.requestAccessToken().subscribe({
       next: (token) => {
-        console.log('Access token received:', token);
         // Store token, navigate, or update UI
       },
       error: (err) => {

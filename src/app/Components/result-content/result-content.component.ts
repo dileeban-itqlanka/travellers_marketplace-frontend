@@ -90,68 +90,52 @@ export class ResultContentComponent implements OnInit {
       this.sequenceOneOfferings =
         this.searchResults.sequenceOneOfferings ||
         this.searchResults.SequenceOneOfferings;
-      this.sequenceTwoOfferings =
-        this.searchResults.sequenceTwoOfferings ||
-        this.searchResults.SequenceTwoOfferings;
+      // this.sequenceTwoOfferings =
+      //   this.searchResults.sequenceTwoOfferings ||
+      //   this.searchResults.SequenceTwoOfferings;
       this.identifier =
         this.searchResults.identifierValue ||
         this.searchResults.IdentifierValue;
 
       this.allFlights = [
         ...(this.sequenceOneOfferings || []),
-        ...(this.sequenceTwoOfferings || []),
-      ]; // Add this line
+        // ...(this.sequenceTwoOfferings || []),
+      ];
 
-      console.log('going', this.sequenceOneOfferings);
-      console.log('coming', this.sequenceTwoOfferings);
-      this.mergeCompatibleFlights();
+      console.log('fares', this.sequenceOneOfferings);
+      // console.log('coming', this.sequenceTwoOfferings);
+      // this.mergeCompatibleFlights();
       this.extractFilterOptions();
     }
   }
 
-  mergeCompatibleFlights() {
-    // Assuming each flight has a `combinabilityCode` inside `productBrandOffering` to compare
-    this.sequenceOneOfferings.forEach((flight1: any) => {
-        this.sequenceTwoOfferings.forEach((flight2: any) => {
-            // Access combinabilityCode inside productBrandOffering
-            const compatibilityCode1 = flight1.productBrandOptions?.[0]?.productBrandOffering?.[0]?.combinabilityCode?.[0];
-            const compatibilityCode2 = flight2.productBrandOptions?.[0]?.productBrandOffering?.[0]?.combinabilityCode?.[0];
+  // mergeCompatibleFlights() {
+  //   this.mergedFlights = [];
 
-            if (compatibilityCode1 === compatibilityCode2) {
-                // If they match, merge them into a single entry (you can customize this as needed)
-                const mergedFlight = {
-                    ...flight1,
-                    ...flight2,
-                    merged: true, // Optional flag to show it's merged
-                    productBrandOptions: [
-                        ...(flight1.productBrandOptions || []),
-                        ...(flight2.productBrandOptions || []),
-                    ],
-                    productBrandOffering: [
-                        ...(flight1.productBrandOffering || []),
-                        ...(flight2.productBrandOffering || []),
-                    ],
-                    termsAndConditionDetail: [
-                        ...(flight1.termsAndConditionDetail || []),
-                        ...(flight2.termsAndConditionDetail || []),
-                    ]
-                };
-                this.mergedFlights.push(mergedFlight);
-            }
-        });
-    });
+  //   this.sequenceOneOfferings.forEach((flight1: any) => {
+  //     this.sequenceTwoOfferings.forEach((flight2: any) => {
+  //       const compatibilityCode1 = flight1.productBrandOptions?.[0]?.productBrandOffering?.[0]?.combinabilityCode?.[0];
+  //       const compatibilityCode2 = flight2.productBrandOptions?.[0]?.productBrandOffering?.[0]?.combinabilityCode?.[0];
 
-    // Now, mergedFlights will contain the merged entries
-    this.allFlights = this.mergedFlights;
+  //       if (compatibilityCode1 === compatibilityCode2) {
+  //         this.mergedFlights.push({
+  //           sequence1: flight1,
+  //           sequence2: flight2
+  //         });
+  //       }
+  //     });
+  //   });
 
-    console.log('Merged Flights:', this.allFlights);
-  }
+  //   this.allFlights = this.mergedFlights;
+  //   console.log('Merged Flights:', this.allFlights);
+  // }
+
 
 
   extractFilterOptions() {
     this.allFlights = [
       ...(this.sequenceOneOfferings || []),
-      ...(this.sequenceTwoOfferings || []),
+      // ...(this.sequenceTwoOfferings || []),
     ];
 
     const airlines = new Set<string>();
@@ -246,8 +230,8 @@ console.log("fresh", airlines);
 
   hasResults(): boolean {
     return (
-      (this.sequenceOneOfferings && this.sequenceOneOfferings.length > 0) ||
-      (this.sequenceTwoOfferings && this.sequenceTwoOfferings.length > 0)
+      (this.sequenceOneOfferings && this.sequenceOneOfferings.length > 0)
+      // ||(this.sequenceTwoOfferings && this.sequenceTwoOfferings.length > 0)
     );
   }
 
@@ -260,8 +244,8 @@ console.log("fresh", airlines);
       ) {
         this.makeApiCall(selection.id, selection.productId);
       } else {
-        this.selectedTabIndex++;
-        this.enableNextTab();
+        // this.selectedTabIndex++;
+        // this.enableNextTab();
       }
     } else if (sequence === 2) {
       if (!this.selectedDeparture) {
@@ -278,11 +262,11 @@ console.log("fresh", airlines);
     }
   }
 
-  enableNextTab() {
-    if (this.currentActiveTab < 1) {
-      this.currentActiveTab++;
-    }
-  }
+  // enableNextTab() {
+  //   if (this.currentActiveTab < 1) {
+  //     this.currentActiveTab++;
+  //   }
+  // }
 
   makeApiCall(
     departureId: any,
