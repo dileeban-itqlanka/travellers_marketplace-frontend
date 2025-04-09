@@ -16,14 +16,14 @@ export class BookingService {
     return value ? JSON.parse(value) : null; // Parse JSON or return null if not found
   }
 
-  Commit(): Observable<any> {
-    const token = this.get('accessToken'); // Replace with the actual token
-    // Define headers
-    const headers = new HttpHeaders({
-      Authorization: `Bearer ${token.token}`,
-    });
+  // Commit(): Observable<any> {
+  //   const token = this.get('accessToken'); // Replace with the actual token
+  //   // Define headers
+  //   const headers = new HttpHeaders({
+  //     Authorization: `Bearer ${token.token}`,
+  //   });
 
-    const url = `${this.apiUrl}AddTraveller/add-traveler`;
-    return this.http.post(url, null, { headers });
-  }
+  //   const url = `${this.apiUrl}AddTraveller/add-traveler`;
+  //   return this.http.post(url, null, { headers });
+  // }
 }

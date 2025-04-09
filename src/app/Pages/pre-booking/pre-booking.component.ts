@@ -79,6 +79,7 @@ export class PreBookingComponent implements OnInit {
   selectedTabIndex = 0;
   readonly dialog = inject(MatDialog);
   currentActiveTab = 0;
+  submittedResults: any; // declare at class level
 
   firstFormGroup = this._formBuilder.group({
     firstCtrl: ['', Validators.required],
@@ -231,21 +232,10 @@ export class PreBookingComponent implements OnInit {
     this.travelService.AddTraveler(travelersData, this.workbenchId).subscribe(
       (results) => {
         console.log('Travelers submitted successfully:', results);
-        this.bookingService.Commit().subscribe(
-          (results) => {
-            console.log('commit response', results);
-            this.selectedTabIndex++;
-            this.loading = false;
-            this.enableNextTab();
-          },
-          (error) => {
-            console.error('Error submitting travelers:', error);
-            this.loading = false;
-            alert('Failed to submit travelers. Please try again.');
-            this.selectedTabIndex++;
-            this.enableNextTab();
-          }
-        );
+        this.submittedResults = results; // <-- store it for child component
+        this.selectedTabIndex++;
+        this.loading = false;
+        this.enableNextTab();
       },
       (error) => {
         console.error('Error submitting travelers:', error);

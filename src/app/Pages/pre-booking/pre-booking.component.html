@@ -295,7 +295,7 @@
         ></app-traveler-form>
       </mat-tab>
       <mat-tab label="Booking" [disabled]="currentActiveTab < 2">
-        <app-booking-confirm></app-booking-confirm>
+        <app-booking-confirm [travelerResults]="submittedResults"></app-booking-confirm>
       </mat-tab>
     </mat-tab-group>
   </div>
