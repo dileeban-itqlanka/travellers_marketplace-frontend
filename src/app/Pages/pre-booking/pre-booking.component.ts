@@ -184,7 +184,7 @@ export class PreBookingComponent implements OnInit {
     }
     this.workbenchService.StartSession(offerrequestBody).subscribe(
       (results) => {
-        this.workbenchId = results.initializeResponse;
+          this.workbenchId = results.initializeResponse;
           this.selectedTabIndex++;
           this.loading = false;
           this.enableNextTab();
@@ -231,11 +231,12 @@ export class PreBookingComponent implements OnInit {
     console.log('Received Travelers Data:', travelersData);
     this.travelService.AddTraveler(travelersData, this.workbenchId).subscribe(
       (results) => {
-        console.log('Travelers submitted successfully:', results);
-        this.submittedResults = results; // <-- store it for child component
-        this.selectedTabIndex++;
-        this.loading = false;
-        this.enableNextTab();
+        this.bookingService.Commit(this.workbenchId).subscribe((data)=> {
+          console.log('Travelers submitted successfully:', data);
+          this.selectedTabIndex++;
+          this.loading = false;
+          this.enableNextTab();
+        })
       },
       (error) => {
         console.error('Error submitting travelers:', error);
