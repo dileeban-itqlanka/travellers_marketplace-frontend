@@ -38,6 +38,9 @@ import { BookingConfirmComponent } from '../../Components/booking-confirm/bookin
 import { LoaderComponent } from '../../Components/loader/loader.component';
 import { MatDialog } from '@angular/material/dialog';
 import { ConfirmDialogComponent } from '../../Components/confirm-dialog/confirm-dialog.component';
+import { ImmediateBookingComponent } from '../../Components/immediate-booking/immediate-booking.component';
+import { UtilityServiceService } from '../../Services/Admin-Services/UtilityService/utility-service.service';
+
 @Component({
   selector: 'app-prbooking',
   standalone: true,
@@ -60,7 +63,8 @@ import { ConfirmDialogComponent } from '../../Components/confirm-dialog/confirm-
     MatTabsModule,
     MatIconModule,
     AsyncPipe,
-    BookingConfirmComponent
+    BookingConfirmComponent,
+    ImmediateBookingComponent
   ],
   templateUrl: './pre-booking.component.html',
   styleUrl: './pre-booking.component.scss',
@@ -79,8 +83,9 @@ export class PreBookingComponent implements OnInit {
   selectedTabIndex = 0;
   readonly dialog = inject(MatDialog);
   currentActiveTab = 0;
-  submittedResults: any; // declare at class level
-
+  submittedResults: any;
+  immediateBooking: boolean = false;
+  hx : number = 0;
   firstFormGroup = this._formBuilder.group({
     firstCtrl: ['', Validators.required],
   });
@@ -101,7 +106,8 @@ export class PreBookingComponent implements OnInit {
     private travelService: TravelerService,
     private bookingService: BookingService,
     private router: Router,
-    private http: HttpClient
+    private http: HttpClient,
+    private adminUtility: UtilityServiceService
   ) {
     const breakpointObserver = inject(BreakpointObserver);
 
@@ -142,7 +148,7 @@ export class PreBookingComponent implements OnInit {
 
   ngOnInit(): void {
     this.priceResponse = history.state.data.OfferListResponse;
-    console.log("offer resp", this.priceResponse);
+    console.log("data", this.priceResponse)
     this.identifierValue = this.priceResponse.Identifier.value;
     if (
       this.priceResponse?.OfferID?.[0]?.TermsAndConditionsFullAir?.[0]
@@ -173,29 +179,71 @@ export class PreBookingComponent implements OnInit {
       .subscribe((data) => {
         this.options = data;
       });
+
+      this.adminUtility.fetchContent().subscribe((data: any) => {
+        this.hx = data[0].hx;
+        // Example: You already have the offer response in a variable
+        const offer = this.priceResponse?.OfferID?.[0]; // replace with your actual response variable
+        const departureDateStr = offer?.Product?.[0]?.FlightSegment?.[0]?.Flight?.Departure?.date;
+
+        if (departureDateStr && this.hx !== undefined) {
+          const today = new Date(); // current date
+          const departureDate = new Date(departureDateStr); // flight departure date
+
+          // Create a date limit by adding hx days to today
+          const limitDate = new Date();
+          limitDate.setDate(today.getDate() + this.hx);
+
+          // Check if the departure date is within hx days
+          this.immediateBooking = departureDate <= limitDate;
+          console.log("Immediate Booking Eligible:", this.immediateBooking);
+        } else {
+          this.immediateBooking = false;
+        }
+      });
+
   }
 
   onConfirmClick() {
-    this.loading = true;
-    var offerrequestBody = {
-      identifier: this.priceResponse?.Identifier?.value,
-      offerId: this.priceResponse?.OfferID[0]?.id,
-      productId: this.priceResponse?.OfferID[0]?.Product[0]?.id,
+    if (this.immediateBooking) {
+      this.openImmediatenDialog(this.hx).then((result: any) => {
+        if (result === true) {
+          this.startBookingSession(); // Only proceed if user clicked "Confirm"
+        } else if (result === 'edit') {
+          this.router.navigate(['/']); // Go home if user clicked "Edit"
+        }
+      });
+    } else {
+      this.startBookingSession(); // Proceed normally
     }
-    this.workbenchService.StartSession(offerrequestBody).subscribe(
-      (results) => {
-          this.workbenchId = results.initializeResponse;
-          this.selectedTabIndex++;
-          this.loading = false;
-          this.enableNextTab();
-      },
-      (error) => {
-        this.loading = false;
-        console.error('Error starting session:', error);
-        alert('Failed to start session. Please try again.');
-      }
-    );
   }
+
+
+
+  // onConfirmClick() {
+  //   if(this.immediateBooking){
+  //     this.openImmediatenDialog(this.hx);
+  //   }
+  //   this.loading = true;
+  //   var offerrequestBody = {
+  //     identifier: this.priceResponse?.Identifier?.value,
+  //     offerId: this.priceResponse?.OfferID[0]?.id,
+  //     productId: this.priceResponse?.OfferID[0]?.Product[0]?.id,
+  //   }
+  //   this.workbenchService.StartSession(offerrequestBody).subscribe(
+  //     (results) => {
+  //         this.workbenchId = results.initializeResponse;
+  //         this.selectedTabIndex++;
+  //         this.loading = false;
+  //         this.enableNextTab();
+  //     },
+  //     (error) => {
+  //       this.loading = false;
+  //       console.error('Error starting session:', error);
+  //       alert('Failed to start session. Please try again.');
+  //     }
+  //   );
+  // }
 
   getAirlineLogoUrl(iataCode: string, operatingCarrier: string): string {
     if (operatingCarrier === 'FITS AVIATION  PVT  LTD' || iataCode === '8D') {
@@ -287,4 +335,39 @@ export class PreBookingComponent implements OnInit {
       // Handle the result if needed
     });
   }
+
+  openImmediatenDialog(hx: number): Promise<boolean | string> {
+    const dialogRef = this.dialog.open(ImmediateBookingComponent, {
+      width: '400px',
+      data: { hx: hx }
+    });
+
+    return dialogRef.afterClosed().toPromise(); // Returns either boolean or string
+  }
+
+
+  startBookingSession() {
+    this.loading = true;
+    const offerrequestBody = {
+      identifier: this.priceResponse?.Identifier?.value,
+      offerId: this.priceResponse?.OfferID[0]?.id,
+      productId: this.priceResponse?.OfferID[0]?.Product[0]?.id,
+    };
+
+    this.workbenchService.StartSession(offerrequestBody).subscribe(
+      (results) => {
+        this.workbenchId = results.initializeResponse;
+        this.selectedTabIndex++;
+        this.loading = false;
+        this.enableNextTab();
+      },
+      (error) => {
+        this.loading = false;
+        console.error('Error starting session:', error);
+        alert('Failed to start session. Please try again.');
+      }
+    );
+  }
+
+
 }
