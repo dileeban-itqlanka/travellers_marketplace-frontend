@@ -33,68 +33,22 @@
       </div>
     </div>
     <div class="row">
-      <div class="col-6 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
+      <div class="col-6 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0" *ngFor="let content of cms">
         <div class="media-1">
           <a href="#" class="d-block mb-3"
-            ><img src="assets/hero-slider-1.jpg" alt="Image" class="img-fluid"
-          /></a>
+            ><img [src]="content.base64Image" alt="Image" class="img-fluid" style="width: 90%; height: 350px; object-fit: cover;" />
+          </a>
           <span class="d-flex align-items-center loc mb-2">
-            <span>Italy</span>
+            <span>{{content.title}}</span>
           </span>
           <div class="d-flex align-items-center">
             <div>
-              <h3><a href="#">Rialto Mountains</a></h3>
+              <h3><a href="#">{{content.description}}</a></h3>
             </div>
           </div>
         </div>
       </div>
-      <div class="col-6 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
-        <div class="media-1">
-          <a href="#" class="d-block mb-3"
-            ><img src="assets/hero-slider-2.jpg" alt="Image" class="img-fluid"
-          /></a>
-          <span class="d-flex align-items-center loc mb-2">
-            <span>United States</span>
-          </span>
-          <div class="d-flex align-items-center">
-            <div>
-              <h3><a href="#">San Francisco</a></h3>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-6 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
-        <div class="media-1">
-          <a href="#" class="d-block mb-3"
-            ><img src="assets/hero-slider-3.jpg" alt="Image" class="img-fluid"
-          /></a>
-          <span class="d-flex align-items-center loc mb-2">
-            <span>Malaysia</span>
-          </span>
-          <div class="d-flex align-items-center">
-            <div>
-              <h3><a href="#">Perhentian Islands</a></h3>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-6 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
-        <div class="media-1">
-          <a href="#" class="d-block mb-3"
-            ><img src="assets/hero-slider-4.jpg" alt="Image" class="img-fluid"
-          /></a>
 
-          <span class="d-flex align-items-center loc mb-2">
-            <span>Switzerland</span>
-          </span>
-
-          <div class="d-flex align-items-center">
-            <div>
-              <h3><a href="#">Lake Thun</a></h3>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 </div>

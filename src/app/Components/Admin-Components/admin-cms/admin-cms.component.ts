@@ -48,7 +48,7 @@ interface BlogPost {
 })
 export class AdminCmsComponent {
 displayedColumns: string[] = [
-    'id', 'title', 'markup_Type', 'description',
+    'id', 'title', 'description',
     'price', 'imageUrl', 'actions'
   ];
   selectedImageFile: File | null = null;
@@ -57,6 +57,7 @@ displayedColumns: string[] = [
   selectedFileName: string = '';
 base64Image: string = '';
   blogForm: FormGroup;
+
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
 
@@ -78,7 +79,7 @@ base64Image: string = '';
   }
 
   fetchMarkups(){
-    this.utilityService.fetchMarkups().subscribe({
+    this.utilityService.fetchCMS().subscribe({
       next: (data) => {
         this.dataSource.data = data;
       },
@@ -97,10 +98,11 @@ base64Image: string = '';
 
     const reader = new FileReader();
     reader.onload = () => {
-      this.base64Image = reader.result as string;
+      this.base64Image = (reader.result as string); // Remove data:image/jpeg;base64,
     };
     reader.readAsDataURL(file);
   }
+
 
   ngAfterViewInit() {
     this.dataSource.paginator = this.paginator;
@@ -122,33 +124,46 @@ base64Image: string = '';
     this.dataSource.filter = '';
   }
 
+
   onSubmit(): void {
-    const formData = new FormData();
-  formData.append('title', this.blogForm.value.title);
-  formData.append('description', this.blogForm.value.description);
-  formData.append('price', this.blogForm.value.price.toString());
+    if (this.blogForm.valid && this.base64Image) {
+      const blogData = {
+        title: this.blogForm.value.title,
+        description: this.blogForm.value.description,
+        price: this.blogForm.value.price,
+        base64Image: this.base64Image  // 👈 Send image
+      };
 
-  if (this.selectedImageFile) {
-    formData.append('image', this.selectedImageFile);
-  }
-
-  this.http.post('/api/blogs', formData).subscribe(response => {
-    console.log('Blog added!');
-  });
+      this.utilityService.addCMS(blogData).subscribe({
+        next: () => {
+          alert('Content added successfully.');
+          this.blogForm.reset();
+          this.selectedFileName = '';
+          this.base64Image = '';
+          this.fetchMarkups();
+        },
+        error: (err) => {
+          console.error('Error adding blog:', err);
+          alert('Failed to add blog.');
+        }
+      });
+    } else {
+      alert('Please fill all fields and select an image.');
+    }
   }
 
 
 
   DeleteLimit(id: number) {
-    if (confirm("Are you sure you want to delete this Markup?")) {
-      this.utilityService.deleteMarkups(id).subscribe({
+    if (confirm("Are you sure you want to delete this Content?")) {
+      this.utilityService.deleteContent(id).subscribe({
         next: () => {
-          alert("Markup deleted successfully.");
+          alert("Content deleted successfully.");
           this.fetchMarkups(); // Refresh the list after deletion
         },
         error: (err:any) => {
-          console.error("Error deleting Markup:", err);
-          alert("Failed to delete Markup.");
+          console.error("Error deleting Content:", err);
+          alert("Failed to delete Content.");
         }
       });
     }

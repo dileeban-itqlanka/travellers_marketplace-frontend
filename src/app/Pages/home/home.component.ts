@@ -11,7 +11,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '../../Services/Auth/auth.service';
-
+import { UtilityServiceService } from '../../Services/Admin-Services/UtilityService/utility-service.service';
 
 @Component({
   selector: 'app-home',
@@ -32,9 +32,11 @@ import { AuthService } from '../../Services/Auth/auth.service';
   styleUrl: './home.component.scss',
 })
 export class HomeComponent implements OnInit {
+  cms: any[] = [];
   constructor(
     private authService: AuthService,
     @Inject(PLATFORM_ID) private platformId: Object,
+    private adminService: UtilityServiceService
   ) {
   }
 
@@ -48,6 +50,17 @@ export class HomeComponent implements OnInit {
         // Handle error, show message, or retry
       }
     });
+
+
+    this.adminService.fetchCMS().subscribe({
+      next: (data) => {
+        this.cms = data;
+      },
+      error: (err) => {
+        console.error("Error fetching limits:", err);
+      }
+    });
+
 
 
     if (isPlatformBrowser(this.platformId)) {

@@ -45,6 +45,13 @@
       <h3>Company Profile</h3>
     </a>
 
+    <a [class.active]="selectedItem === 11" (click)="selectItem(11)">
+      <span class="material-symbols-outlined">
+        article
+        </span>
+      <h3>Content</h3></a
+    >
+
     <a (click)="toggleDropdown()">
       <span class="material-symbols-outlined"> account_tree </span>
       <h3>Master Data</h3>
@@ -70,12 +77,7 @@
         <span class="material-symbols-outlined">settings</span>
         <h3>HX</h3></a
       >
-      <a [class.active]="selectedItem === 11" (click)="selectItem(11)">
-        <span class="material-symbols-outlined">
-          article
-          </span>
-        <h3>Content</h3></a
-      >
+
     </div>
   </div>
 </aside>

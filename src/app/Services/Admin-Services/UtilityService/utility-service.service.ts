@@ -66,4 +66,15 @@ export class UtilityServiceService {
     return this.http.put(url, { Hx: hxValue });
   }
 
+  fetchCMS(): Observable<any> {
+    const url = `${this.apiUrl}CMS/fetchcms`;
+    return this.http.get(url);
+  }
+  addCMS(data: any): Observable<any> {
+    return this.http.post(`${this.apiUrl}CMS/addcms`, data);
+  }
+
+  deleteContent(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}CMS/deletecms/${id}`);
+  }
 }
