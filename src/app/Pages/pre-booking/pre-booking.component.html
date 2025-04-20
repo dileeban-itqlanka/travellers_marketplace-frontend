@@ -10,7 +10,7 @@
       [(selectedIndex)]="selectedTabIndex" animationDuration="500ms"
       (selectedTabChange)="onTabChange($event)"
     >
-      <mat-tab label="Summary">
+      <mat-tab label="Summary" [disabled]="currentActiveTab != 0">
 
       <div class="summary-fare-container mb-2 mt-2">
           <div class="header">
@@ -97,111 +97,6 @@
 
             <div class="segment-right">
               <mat-tab-group mat-stretch-tabs="true" mat-align-tabs="center">
-                <mat-tab label="Fare Details">
-                  <div class="fare-card">
-                    <p>
-                      <strong>Total:</strong>
-                      {{ priceResponse.OfferID[0].Price.TotalPrice }} LKR
-                    </p>
-                    <p>
-                      <strong>Base Fare:</strong>
-                      {{ priceResponse.OfferID[0].Price.Base }} LKR
-                    </p>
-                    <p>
-                      <strong>Taxes & Fees:</strong>
-                      {{
-                          priceResponse.OfferID[0].Price.TotalTaxes
-                      }}
-                      LKR
-                    </p>
-
-                    <h5 class="section-title">Price Breakdown</h5>
-                    <table class="table table-bordered">
-                      <thead class="thead-light" style="font-size: 8px">
-                        <tr>
-                          <th>#</th>
-                          <th>Passenger Type</th>
-                          <th>Quantity</th>
-                          <th>Total</th>
-                        </tr>
-                      </thead>
-                      <tbody style="font-size: 11px">
-                        <tr *ngFor="let item of priceResponse.OfferID[0].Price.PriceBreakdown; let i = index">
-                          <td>{{ i + 1 }}</td>
-                          <td>{{ item.requestedPassengerType}}</td>
-                          <td>{{ item.quantity }}</td>
-                          <td>{{ item?.Amount?.Total}}</td>
-                        </tr>
-                      </tbody>
-                    </table>
-
-
-                    <h5 class="section-title">🛄 Baggage Allowance</h5>
-                    <ul class="list-group">
-                      <ng-container
-                        *ngFor="let baggage of priceResponse.OfferID[0].TermsAndConditionsFull[0].BaggageAllowance"
-                      >
-                        <ng-container
-                          *ngFor="let item of baggage.BaggageItem"
-                        >
-                          <li class="list-group-item">
-                            <i
-                              *ngIf="baggage.baggageType === 'CarryOn'"
-                              class="fas fa-suitcase icon text-primary"
-                            ></i>
-                            <i
-                              *ngIf="baggage.baggageType !== 'CarryOn'"
-                              class="fas fa-suitcase-rolling icon text-primary"
-                            ></i>
-                            {{ baggage.baggageType }}: {{ item.quantity }} Pieces
-                            <span *ngIf="item.Measurement && item.Measurement.length > 0">
-                              {{ item.Measurement[0].value }} {{ item.Measurement[0].unit }}
-                            </span>
-                          </li>
-                        </ng-container>
-                      </ng-container>
-                    </ul>
-
-                    <h5 class="section-title">Cabin</h5>
-                    <ul class="list-group">
-                      <ng-container *ngFor="
-                      let faredetail of priceResponse.OfferID[0].Product[0]
-                        .PassengerFlight
-                    ">
-
-                      <ng-container *ngFor="let fare of faredetail.FlightProduct">
-                        <ng-container
-                          *ngFor="let segemntdetail of fare.segmentSequence; let i = index"
-                        >
-                        <ul class="list-group">
-                            <li class="list-group-item">
-                              <i class="fas fa-couch icon text-success"></i>
-                              Cabin:
-                              <strong>{{ fare.cabin }}</strong> - <span>{{
-                                faredetail.passengerTypeCode
-                              }}</span>
-                            </li>
-                          </ul>
-                        </ng-container>
-                      </ng-container>
-                    </ng-container>
-                  </ul>
-
-                    <h5 class="section-title">📜 Fare Rules & Restrictions</h5>
-                    <ul
-                      class="list-group"
-                      *ngFor="
-                        let rule of priceResponse.OfferID[0]
-                          .TermsAndConditionsFull[0].Restriction
-                      "
-                    >
-                      <li class="list-group-item">
-                        <i class="fas fa-plane-departure icon text-danger"></i>
-                        {{ rule.value }}
-                      </li>
-                    </ul>
-                  </div>
-                </mat-tab>
                 <mat-tab label="Brand Info">
                   <div class="brand-card">
                     <div class="brand-header">
@@ -280,6 +175,114 @@
                     </div>
                   </div>
                 </mat-tab>
+                <mat-tab label="Fare Details">
+                  <div class="fare-card">
+                    <p>
+                      <strong>Total:</strong>
+                      {{ priceResponse.OfferID[0].Price.TotalPrice }} {{priceResponse.OfferID[0].Price.CurrencyCode.value}}
+                    </p>
+                    <p>
+                      <strong>Base Fare:</strong>
+                      {{ priceResponse.OfferID[0].Price.Base }} {{priceResponse.OfferID[0].Price.CurrencyCode.value}}
+                    </p>
+                    <p>
+                      <strong>Taxes & Fees:</strong>
+                      {{
+                          priceResponse.OfferID[0].Price.TotalTaxes
+                      }}
+                      {{priceResponse.OfferID[0].Price.CurrencyCode.value}}
+                    </p>
+
+                    <h5 class="section-title">Price Breakdown</h5>
+                    <table class="table table-bordered">
+                      <thead class="thead-light" style="font-size: 8px">
+                        <tr>
+                          <th>#</th>
+                          <th>Passenger Type</th>
+                          <th>Quantity</th>
+                          <th>Currency</th>
+                          <th>Total</th>
+                        </tr>
+                      </thead>
+                      <tbody style="font-size: 11px">
+                        <tr *ngFor="let item of priceResponse.OfferID[0].Price.PriceBreakdown; let i = index">
+                          <td>{{ i + 1 }}</td>
+                          <td>{{ item.requestedPassengerType}}</td>
+                          <td>{{ item.quantity }}</td>
+                          <td>{{priceResponse.OfferID[0].Price.CurrencyCode.value}}</td>
+                          <td>{{ item?.Amount?.Total}}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+
+                    <h5 class="section-title">🛄 Baggage Allowance</h5>
+                    <ul class="list-group">
+                      <ng-container
+                        *ngFor="let baggage of priceResponse.OfferID[0].TermsAndConditionsFull[0].BaggageAllowance"
+                      >
+                        <ng-container
+                          *ngFor="let item of baggage.BaggageItem"
+                        >
+                          <li class="list-group-item">
+                            <i
+                              *ngIf="baggage.baggageType === 'CarryOn'"
+                              class="fas fa-suitcase icon text-primary"
+                            ></i>
+                            <i
+                              *ngIf="baggage.baggageType !== 'CarryOn'"
+                              class="fas fa-suitcase-rolling icon text-primary"
+                            ></i>
+                            {{ baggage.baggageType }}: {{ item.quantity }} Pieces
+                            <span *ngIf="item.Measurement && item.Measurement.length > 0">
+                              {{ item.Measurement[0].value }} {{ item.Measurement[0].unit }}
+                            </span>
+                          </li>
+                        </ng-container>
+                      </ng-container>
+                    </ul>
+
+                    <h5 class="section-title">Cabin</h5>
+                    <ul class="list-group">
+                      <ng-container *ngFor="
+                      let faredetail of priceResponse.OfferID[0].Product[0]
+                        .PassengerFlight
+                    ">
+
+                      <ng-container *ngFor="let fare of faredetail.FlightProduct">
+                        <ng-container
+                          *ngFor="let segemntdetail of fare.segmentSequence; let i = index"
+                        >
+                        <ul class="list-group">
+                            <li class="list-group-item">
+                              <i class="fas fa-couch icon text-success"></i>
+                              Cabin:
+                              <strong>{{ fare.cabin }}</strong> - <span>{{
+                                faredetail.passengerTypeCode
+                              }}</span>
+                            </li>
+                          </ul>
+                        </ng-container>
+                      </ng-container>
+                    </ng-container>
+                  </ul>
+
+                    <h5 class="section-title">📜 Fare Rules & Restrictions</h5>
+                    <ul
+                      class="list-group"
+                      *ngFor="
+                        let rule of priceResponse.OfferID[0]
+                          .TermsAndConditionsFull[0].Restriction
+                      "
+                    >
+                      <li class="list-group-item">
+                        <i class="fas fa-plane-departure icon text-danger"></i>
+                        {{ rule.value }}
+                      </li>
+                    </ul>
+                  </div>
+                </mat-tab>
+
               </mat-tab-group>
             </div>
           </div>
@@ -289,12 +292,12 @@
           </div>
         </div>
       </mat-tab>
-      <mat-tab label="Passenger" [disabled]="currentActiveTab < 1">
+      <mat-tab label="Passenger" [disabled]="currentActiveTab != 1">
         <app-traveler-form
           (travelersSubmitted)="onTravelersSubmitted($event)"
         ></app-traveler-form>
       </mat-tab>
-      <mat-tab label="Booking" [disabled]="currentActiveTab < 2">
+      <mat-tab label="Booking" [disabled]="currentActiveTab !- 2">
         <app-booking-confirm [travelerResults]="submittedResults"></app-booking-confirm>
       </mat-tab>
     </mat-tab-group>

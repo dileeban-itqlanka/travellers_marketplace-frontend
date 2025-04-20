@@ -64,6 +64,7 @@ export class PostFlightsearchComponent implements OnInit {
   @HostListener('document:click', ['$event'])
   @Output() closeAccordion = new EventEmitter<void>(); // EventEmitter to notify parent
   readonly panelOpenState = signal(false);
+  @Input() expanded: boolean = false;
   oneWayForm!: FormGroup;
   returnForm!: FormGroup;
   passengers = {

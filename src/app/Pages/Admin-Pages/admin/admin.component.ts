@@ -13,11 +13,12 @@ import { AdminProfileComponent } from '../../../Components/Admin-Components/admi
 import { AdminBookingComponent } from '../../../Components/Admin-Components/admin-booking/admin-booking.component';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef } from '@angular/core';
+import { AdminCmsComponent } from '../../../Components/Admin-Components/admin-cms/admin-cms.component';
 
 @Component({
   selector: 'app-admin',
   standalone: true,
-  imports: [MatTableModule, AdminProfileComponent, AdminBookingComponent, AdminMarkupComponent, MatButtonModule , AdminLimitationsComponent, AdminCashoutComponent, MatIconModule, AdminSidebarComponent,AdminCustomersComponent,CommonModule,AdminPromotionsComponent,AdminHomeComponent],
+  imports: [MatTableModule, AdminProfileComponent,AdminCmsComponent, AdminBookingComponent, AdminMarkupComponent, MatButtonModule , AdminLimitationsComponent, AdminCashoutComponent, MatIconModule, AdminSidebarComponent,AdminCustomersComponent,CommonModule,AdminPromotionsComponent,AdminHomeComponent],
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.scss'
 })
