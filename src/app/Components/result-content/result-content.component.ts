@@ -26,7 +26,7 @@ import { PriceService } from '../../Services/Price/price.service';
 import { LoaderComponent } from '../loader/loader.component';
 import { FilterService } from '../../Services/Filter/filter.service';
 import { ChangeDetectorRef, NgZone } from '@angular/core';
-
+import { OptionPanelComponent } from '../option-panel/option-panel.component';
 @Component({
   selector: 'app-result-content',
   standalone: true,
@@ -46,6 +46,7 @@ import { ChangeDetectorRef, NgZone } from '@angular/core';
     MatButtonModule,
     LoaderComponent,
     MatTabsModule,
+    OptionPanelComponent
   ],
   templateUrl: './result-content.component.html',
   styleUrls: ['./result-content.component.scss'],
@@ -75,6 +76,7 @@ export class ResultContentComponent implements OnInit {
   selectedFilters: any = {};
   currentActiveTab = 0;
   private readonly filterService = inject(FilterService);
+  IsDepartureSelected: Boolean = false
 
   constructor(
     public dialog: MatDialog,
@@ -87,55 +89,30 @@ export class ResultContentComponent implements OnInit {
 
   ngOnInit(): void {
     if (this.searchResults != null) {
+      console.log("search reults", this.searchResults)
       this.sequenceOneOfferings =
         this.searchResults.sequenceOneOfferings ||
         this.searchResults.SequenceOneOfferings;
-      // this.sequenceTwoOfferings =
-      //   this.searchResults.sequenceTwoOfferings ||
-      //   this.searchResults.SequenceTwoOfferings;
+      this.sequenceTwoOfferings =
+        this.searchResults.sequenceTwoOfferings ||
+        this.searchResults.SequenceTwoOfferings;
       this.identifier =
         this.searchResults.identifierValue ||
         this.searchResults.IdentifierValue;
 
       this.allFlights = [
         ...(this.sequenceOneOfferings || []),
-        // ...(this.sequenceTwoOfferings || []),
+        ...(this.sequenceTwoOfferings || []),
       ];
 
-      console.log('fares', this.sequenceOneOfferings);
-      // console.log('coming', this.sequenceTwoOfferings);
-      // this.mergeCompatibleFlights();
       this.extractFilterOptions();
     }
   }
 
-  // mergeCompatibleFlights() {
-  //   this.mergedFlights = [];
-
-  //   this.sequenceOneOfferings.forEach((flight1: any) => {
-  //     this.sequenceTwoOfferings.forEach((flight2: any) => {
-  //       const compatibilityCode1 = flight1.productBrandOptions?.[0]?.productBrandOffering?.[0]?.combinabilityCode?.[0];
-  //       const compatibilityCode2 = flight2.productBrandOptions?.[0]?.productBrandOffering?.[0]?.combinabilityCode?.[0];
-
-  //       if (compatibilityCode1 === compatibilityCode2) {
-  //         this.mergedFlights.push({
-  //           sequence1: flight1,
-  //           sequence2: flight2
-  //         });
-  //       }
-  //     });
-  //   });
-
-  //   this.allFlights = this.mergedFlights;
-  //   console.log('Merged Flights:', this.allFlights);
-  // }
-
-
-
   extractFilterOptions() {
     this.allFlights = [
       ...(this.sequenceOneOfferings || []),
-      // ...(this.sequenceTwoOfferings || []),
+      ...(this.sequenceTwoOfferings || []),
     ];
 
     const airlines = new Set<string>();
@@ -146,7 +123,6 @@ export class ResultContentComponent implements OnInit {
     layoverCounts.add(0);
     let minDuration = Infinity;
     let maxDuration = -Infinity;
-console.log("fresh", airlines);
     this.allFlights.forEach((flight) => {
       if (flight.productBrandOptions && flight.productBrandOptions.length > 0) {
         flight.productBrandOptions.forEach((option: any) => {
@@ -231,7 +207,7 @@ console.log("fresh", airlines);
   hasResults(): boolean {
     return (
       (this.sequenceOneOfferings && this.sequenceOneOfferings.length > 0)
-      // ||(this.sequenceTwoOfferings && this.sequenceTwoOfferings.length > 0)
+      ||(this.sequenceTwoOfferings && this.sequenceTwoOfferings.length > 0)
     );
   }
 
@@ -244,8 +220,9 @@ console.log("fresh", airlines);
       ) {
         this.makeApiCall(selection.id, selection.productId);
       } else {
-        // this.selectedTabIndex++;
-        // this.enableNextTab();
+        this.selectedTabIndex++;
+        this.IsDepartureSelected = true;
+        this.enableNextTab();
       }
     } else if (sequence === 2) {
       if (!this.selectedDeparture) {
@@ -262,11 +239,11 @@ console.log("fresh", airlines);
     }
   }
 
-  // enableNextTab() {
-  //   if (this.currentActiveTab < 1) {
-  //     this.currentActiveTab++;
-  //   }
-  // }
+  enableNextTab() {
+    if (this.currentActiveTab < 1) {
+      this.currentActiveTab++;
+    }
+  }
 
   makeApiCall(
     departureId: any,

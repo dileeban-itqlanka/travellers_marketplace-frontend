@@ -3,6 +3,7 @@
   border-radius: 10px;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
   width: 100%;
+  margin-bottom: 20px;
   display: flex;
   flex-direction: row;
   justify-content: flex-start;
@@ -24,22 +25,21 @@
   .option{
     padding: 20px;
     flex: 0 0 auto;
-    width: 250px;
+    width: 50%;
     border-radius: 10px;
     text-align: center;
+    display: flex;
+    flex-direction: column;
 
-    .option-title{
-      font-size: 12px;
-    }
+    .option-footer{
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
 
-    .option-rate{
-      font-size: 20px;
-      font-weight: 600;
-    }
-
-    .option-duration{
-      font-size: 10px;
-      color: #3d3d3d;
+      .option-img-container img{
+        width: 90px;
+        height: auto;
+      }
     }
   }
 

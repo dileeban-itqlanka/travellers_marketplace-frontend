@@ -34,7 +34,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { SharedDataService } from '../../Services/shared/shared-data.service';
 import { UtilityServiceService } from '../../Services/Admin-Services/UtilityService/utility-service.service';
 import {provideNativeDateAdapter} from '@angular/material/core';
-
+import { OptionPanelComponent } from '../option-panel/option-panel.component';
 @Component({
   selector: 'app-flight-search',
   standalone: true,
@@ -54,6 +54,7 @@ import {provideNativeDateAdapter} from '@angular/material/core';
     MatTooltipModule,
     MatAutocompleteModule,
     FormsModule,
+    OptionPanelComponent
   ],
   templateUrl: './flight-search.component.html',
   styleUrl: './flight-search.component.scss',
