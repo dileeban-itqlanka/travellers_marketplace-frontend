@@ -44,12 +44,12 @@ export class AuthService {
     const apiUrl = `${this.tokenUrl}Auth/authorize`;
     const requestPayload = { pcc: environment.agency_pcc };
 
-    return this.http.post<any>(apiUrl, requestPayload).pipe(
+    return this.http.post<any>(apiUrl, requestPayload, { withCredentials: true }).pipe(
       tap((response) => {
         const fetchTime = new Date().getTime();
-        const expirationTime = fetchTime + response.expires_in * 1000; // Calculate expiration time
+        const expirationTime = fetchTime + response.expires_in * 1000;
 
-        // Store token data
+        // Store token if needed (you may skip this if cookies are used fully)
         this.set('accessToken', {
           token: response.access_token,
           fetchTime,
@@ -57,8 +57,7 @@ export class AuthService {
         });
       }),
       catchError((error) => {
-        // console.error('Error requesting access token', error);
-        return throwError(error);
+        return throwError(() => error);
       })
     );
   }

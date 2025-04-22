@@ -14,7 +14,7 @@ import { MatDialog } from '@angular/material/dialog';
 @Component({
   selector: 'app-booking-confirm',
   standalone: true,
-  imports: [CommonModule, MatExpansionModule, MatAccordion,HttpClientModule,MatTabsModule,MatDividerModule],
+  imports: [CommonModule, MatExpansionModule, MatAccordion, HttpClientModule,MatTabsModule,MatDividerModule],
   templateUrl: './booking-confirm.component.html',
   styleUrl: './booking-confirm.component.scss',
 })
