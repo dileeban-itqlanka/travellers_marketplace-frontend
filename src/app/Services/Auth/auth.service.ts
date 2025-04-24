@@ -44,7 +44,7 @@ export class AuthService {
     const apiUrl = `${this.tokenUrl}Auth/authorize`;
     const requestPayload = { pcc: environment.agency_pcc };
 
-    return this.http.post<any>(apiUrl, requestPayload, { withCredentials: true }).pipe(
+    return this.http.post<any>(apiUrl, requestPayload).pipe(
       tap((response) => {
         const fetchTime = new Date().getTime();
         const expirationTime = fetchTime + response.expires_in * 1000;

@@ -25,7 +25,7 @@ export class BookingService {
     });
 
     const url = `${this.apiUrl}AddTraveller/commit`;
-    return this.http.post(url, null, { headers, withCredentials: true });
+    return this.http.post(url, null, { headers});
   }
 
   // Commit(workbenchId: any) {
