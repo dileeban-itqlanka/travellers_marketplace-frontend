@@ -1,25 +1,25 @@
-<!-- <div class="prebooking-container">
+  <div class="prebooking-container">
   <div class="summary-container">
     <div class="summary-fare-container mb-2 mt-2">
     <div class="header">
       <div class="date">
         Airline Ref
-        {{ ResponseData[0]?.ReservationResponse?.Reservation?.Receipt[1]?.Confirmation?.Locator?.value }}
+        {{ travelerResults?.ReservationResponse?.Reservation?.Receipt[0]?.Confirmation?.Locator?.value }}
       </div>
       <div class="duration">
         Status
-        {{ ResponseData[0]?.ReservationResponse?.Reservation?.Receipt[0]?.Confirmation?.OfferStatus?.StatusAir[0]?.value }}
+        {{ travelerResults?.ReservationResponse?.Reservation?.Receipt[0]?.Confirmation?.OfferStatus?.StatusAir[0]?.value }}
       </div>
       <div class="brand">
         PNR
-        {{ ResponseData[0]?.ReservationResponse?.Reservation?.Receipt[0]?.Confirmation?.Locator?.value }}
+        {{ travelerResults?.ReservationResponse?.Reservation?.Receipt[0]?.Confirmation?.Locator?.value }}
       </div>
     </div>
     <div class="farebody">
       <div class="segment-right">
         <mat-tab-group mat-stretch-tabs="true" mat-align-tabs="center">
           <mat-tab label="Fare Details">
-            <div class="fare-card" *ngFor="let offer of ResponseData[0]?.ReservationResponse?.Reservation?.Offer">
+            <div class="fare-card" *ngFor="let offer of travelerResults?.ReservationResponse?.Reservation?.Offer">
               <mat-accordion>
                 <mat-expansion-panel>
                   <mat-expansion-panel-header>
@@ -125,7 +125,7 @@
                 </thead>
                 <tbody style="font-size: 11px">
                   <tr
-                  *ngFor="let person of ResponseData[0]?.ReservationResponse?.Reservation?.Traveler
+                  *ngFor="let person of travelerResults?.ReservationResponse?.Reservation?.Traveler
                       let o = index
                     "
                   >
@@ -162,4 +162,4 @@
     </div>
   </div>
 </div>
-</div> -->
+</div>

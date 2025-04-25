@@ -64,7 +64,7 @@ import { UtilityServiceService } from '../../Services/Admin-Services/UtilityServ
     MatIconModule,
     AsyncPipe,
     BookingConfirmComponent,
-    ImmediateBookingComponent
+    ImmediateBookingComponent,
   ],
   templateUrl: './pre-booking.component.html',
   styleUrl: './pre-booking.component.scss',
@@ -85,7 +85,7 @@ export class PreBookingComponent implements OnInit {
   currentActiveTab = 0;
   submittedResults: any;
   immediateBooking: boolean = false;
-  hx : number = 0;
+  hx: number = 0;
   firstFormGroup = this._formBuilder.group({
     firstCtrl: ['', Validators.required],
   });
@@ -97,7 +97,12 @@ export class PreBookingComponent implements OnInit {
   });
   stepperOrientation: Observable<StepperOrientation>;
   stepperDisabled = true;
-  aircraftData: { aircraft_code: string; model: string; variant: string; make: string }[] = [];
+  aircraftData: {
+    aircraft_code: string;
+    model: string;
+    variant: string;
+    make: string;
+  }[] = [];
   options: { name: string; code: string }[] = [];
 
   constructor(
@@ -148,7 +153,7 @@ export class PreBookingComponent implements OnInit {
 
   ngOnInit(): void {
     this.priceResponse = history.state.data.OfferListResponse;
-    console.log("data", this.priceResponse)
+    console.log('data', this.priceResponse);
     this.identifierValue = this.priceResponse.Identifier.value;
     if (
       this.priceResponse?.OfferID?.[0]?.TermsAndConditionsFullAir?.[0]
@@ -159,9 +164,16 @@ export class PreBookingComponent implements OnInit {
           (restriction: any) => restriction.value
         ).join(', ');
     }
-    this.http.get<{ aircraft_code: string; model: string; variant: string; make: string }[]>(
-      '../../../assets/DATA/aircraft.json'
-      ).subscribe(
+    this.http
+      .get<
+        {
+          aircraft_code: string;
+          model: string;
+          variant: string;
+          make: string;
+        }[]
+      >('../../../assets/DATA/aircraft.json')
+      .subscribe(
         (data) => {
           this.aircraftData = data;
           // You can perform additional operations if needed once data is loaded
@@ -172,7 +184,7 @@ export class PreBookingComponent implements OnInit {
           this.aircraftData = []; // Or some default data
         }
       );
-      this.http
+    this.http
       .get<{ name: string; code: string }[]>(
         '../../../assets/DATA/airports.json'
       )
@@ -180,28 +192,28 @@ export class PreBookingComponent implements OnInit {
         this.options = data;
       });
 
-      this.adminUtility.fetchContent().subscribe((data: any) => {
-        this.hx = data[0].hx;
-        // Example: You already have the offer response in a variable
-        const offer = this.priceResponse?.OfferID?.[0]; // replace with your actual response variable
-        const departureDateStr = offer?.Product?.[0]?.FlightSegment?.[0]?.Flight?.Departure?.date;
+    this.adminUtility.fetchContent().subscribe((data: any) => {
+      this.hx = data[0].hx;
+      // Example: You already have the offer response in a variable
+      const offer = this.priceResponse?.OfferID?.[0]; // replace with your actual response variable
+      const departureDateStr =
+        offer?.Product?.[0]?.FlightSegment?.[0]?.Flight?.Departure?.date;
 
-        if (departureDateStr && this.hx !== undefined) {
-          const today = new Date(); // current date
-          const departureDate = new Date(departureDateStr); // flight departure date
+      if (departureDateStr && this.hx !== undefined) {
+        const today = new Date(); // current date
+        const departureDate = new Date(departureDateStr); // flight departure date
 
-          // Create a date limit by adding hx days to today
-          const limitDate = new Date();
-          limitDate.setDate(today.getDate() + this.hx);
+        // Create a date limit by adding hx days to today
+        const limitDate = new Date();
+        limitDate.setDate(today.getDate() + this.hx);
 
-          // Check if the departure date is within hx days
-          this.immediateBooking = departureDate <= limitDate;
-          console.log("Immediate Booking Eligible:", this.immediateBooking);
-        } else {
-          this.immediateBooking = false;
-        }
-      });
-
+        // Check if the departure date is within hx days
+        this.immediateBooking = departureDate <= limitDate;
+        console.log('Immediate Booking Eligible:', this.immediateBooking);
+      } else {
+        this.immediateBooking = false;
+      }
+    });
   }
 
   onConfirmClick() {
@@ -217,8 +229,6 @@ export class PreBookingComponent implements OnInit {
       this.startBookingSession(); // Proceed normally
     }
   }
-
-
 
   // onConfirmClick() {
   //   if(this.immediateBooking){
@@ -270,8 +280,11 @@ export class PreBookingComponent implements OnInit {
   }
 
   get hasNotOfferedItems(): boolean {
-    return this.priceResponse.ReferenceList[0]?.Brand[0]?.AdditionalBrandAttribute
-      ?.some((item: any) => item.inclusion === 'Not Offered') || false;
+    return (
+      this.priceResponse.ReferenceList[0]?.Brand[0]?.AdditionalBrandAttribute?.some(
+        (item: any) => item.inclusion === 'Not Offered'
+      ) || false
+    );
   }
 
   onTravelersSubmitted(travelersData: any): void {
@@ -279,12 +292,12 @@ export class PreBookingComponent implements OnInit {
     console.log('Received Travelers Data:', travelersData);
     this.travelService.AddTraveler(travelersData, this.workbenchId).subscribe(
       (results) => {
-        this.bookingService.Commit(this.workbenchId).subscribe((data)=> {
-          console.log('Travelers submitted successfully:', data);
+        this.bookingService.Commit(this.workbenchId).subscribe((data) => {
+          this.submittedResults = data; // <-- set it here
           this.selectedTabIndex++;
           this.loading = false;
           this.enableNextTab();
-        })
+        });
       },
       (error) => {
         console.error('Error submitting travelers:', error);
@@ -300,7 +313,9 @@ export class PreBookingComponent implements OnInit {
   }
 
   getAircraftInfo(code: string): string {
-    const aircraft = this.aircraftData.find((a: any) => a.aircraft_code === code);
+    const aircraft = this.aircraftData.find(
+      (a: any) => a.aircraft_code === code
+    );
     if (aircraft) {
       return `${aircraft.make} ${aircraft.variant}`;
     } else {
@@ -327,7 +342,7 @@ export class PreBookingComponent implements OnInit {
   }
   openConfirmationDialog(): void {
     const dialogRef = this.dialog.open(ConfirmDialogComponent, {
-      width: '400px' // Set the desired width
+      width: '400px', // Set the desired width
     });
 
     dialogRef.afterClosed().subscribe((result: any) => {
@@ -339,12 +354,11 @@ export class PreBookingComponent implements OnInit {
   openImmediatenDialog(hx: number): Promise<boolean | string> {
     const dialogRef = this.dialog.open(ImmediateBookingComponent, {
       width: '400px',
-      data: { hx: hx }
+      data: { hx: hx },
     });
 
     return dialogRef.afterClosed().toPromise(); // Returns either boolean or string
   }
-
 
   startBookingSession() {
     this.loading = true;
@@ -357,17 +371,15 @@ export class PreBookingComponent implements OnInit {
     this.workbenchService.StartSession(offerrequestBody).subscribe(
       (results) => {
         this.workbenchId = results.initializeResponse;
+        console.log('Add Offer Response:', results.addOfferResponse);
         this.selectedTabIndex++;
         this.loading = false;
         this.enableNextTab();
       },
       (error) => {
+        console.error('Session start failed:', error);
         this.loading = false;
-        console.error('Error starting session:', error);
-        alert('Failed to start session. Please try again.');
       }
     );
   }
-
-
 }

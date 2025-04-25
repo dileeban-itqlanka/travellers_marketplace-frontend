@@ -26,11 +26,12 @@ export class BookingConfirmComponent implements OnInit{
   status = 'Confirmed';
   readonly dialog = inject(MatDialog);
   @Input() travelerResults: any;
-  ResponseData: any[] = [];
+  ResponseData: any[] = []; // Ensure it is always an array
 
   constructor(private http: HttpClient){}
   ngOnInit(): void {
   this.ResponseData = this.travelerResults;
+  console.log("response", this.ResponseData);
     this.http.get<{ aircraft_code: string; model: string; variant: string; make: string }[]>(
       '../../../assets/DATA/aircraft.json'
       ).subscribe(

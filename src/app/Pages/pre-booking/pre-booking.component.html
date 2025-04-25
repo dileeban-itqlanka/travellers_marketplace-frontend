@@ -292,13 +292,13 @@
           </div>
         </div>
       </mat-tab>
-      <mat-tab label="Passenger" [disabled]="currentActiveTab > 1">
+      <mat-tab label="Passenger" [disabled]="currentActiveTab != 1">
         <app-traveler-form
           (travelersSubmitted)="onTravelersSubmitted($event)"
         ></app-traveler-form>
       </mat-tab>
-      <mat-tab label="Booking" [disabled]="currentActiveTab !- 2">
-        <app-booking-confirm [travelerResults]="submittedResults"></app-booking-confirm>
+      <mat-tab label="Booking" [disabled]="currentActiveTab != 2">
+        <app-booking-confirm *ngIf="submittedResults" [travelerResults]="submittedResults"></app-booking-confirm>
       </mat-tab>
     </mat-tab-group>
   </div>
