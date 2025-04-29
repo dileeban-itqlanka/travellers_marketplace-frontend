@@ -3,15 +3,15 @@
     <div class="summary-fare-container mb-2 mt-2">
     <div class="header">
       <div class="date">
-        Airline Ref
+        Airline Ref:
         {{ travelerResults?.ReservationResponse?.Reservation?.Receipt[0]?.Confirmation?.Locator?.value }}
       </div>
       <div class="duration">
-        Status
+        Status:
         {{ travelerResults?.ReservationResponse?.Reservation?.Receipt[0]?.Confirmation?.OfferStatus?.StatusAir[0]?.value }}
       </div>
       <div class="brand">
-        PNR
+        PNR:
         {{ travelerResults?.ReservationResponse?.Reservation?.Receipt[0]?.Confirmation?.Locator?.value }}
       </div>
     </div>
@@ -20,91 +20,73 @@
         <mat-tab-group mat-stretch-tabs="true" mat-align-tabs="center">
           <mat-tab label="Fare Details">
             <div class="fare-card" *ngFor="let offer of travelerResults?.ReservationResponse?.Reservation?.Offer">
-              <mat-accordion>
+              <div class="product-card" style="margin-bottom:20px;" *ngFor="let productOffer of offer?.Product">
+
+                <h4>Flight Segment</h4>
+                <table class="table table-bordered">
+                 <thead class="thead-light" style="font-size: 11px">
+                   <tr>
+                     <th>Departure</th>
+                     <th>Time</th>
+                     <th>Arrival</th>
+                     <th>Time</th>
+                     <th>Duration</th>
+                     <th>Carrier</th>
+                     <th>Number</th>
+                     <th>Operating Carrier</th>
+                     <th>Equipment</th>
+                   </tr>
+                 </thead>
+                 <tbody style="font-size: 11px">
+                   <tr
+                   *ngFor="let flight of productOffer?.FlightSegment
+                       let o = index
+                     "
+                   >
+                     <td>
+                       {{getAirportInfo(
+                         flight?.Flight?.Departure?.location
+                       )}}
+                     </td>
+                     <td>{{ flight?.Flight?.Departure?.date}} | {{ flight?.Flight?.Departure?.time}}</td>
+                     <td>
+                       {{getAirportInfo(
+                         flight?.Flight?.Arrival?.location
+                       )}}
+                     </td>
+                       <td>{{ flight?.Flight?.Arrival?.date}} | {{ flight?.Flight?.Arrival?.time}}</td>
+                     <td>
+                       {{ getFormattedDuration(flight?.Flight?.duration || "N/A") }}</td>
+                     <td>
+                       {{ flight?.Flight?.carrier}}
+                     </td>
+                     <td>
+                       {{ flight?.Flight?.number}}
+                     </td>
+                     <td>
+                       {{ flight?.Flight?.operatingCarrierName || 'N/A'}}
+                     </td>
+                     <td>
+                       {{ flight?.Flight?.equipment}}
+                     </td>
+                   </tr>
+                 </tbody>
+               </table>
+         </div>
+              <!-- <mat-accordion>
                 <mat-expansion-panel>
                   <mat-expansion-panel-header>
                     <mat-panel-title> Fare Details panel </mat-panel-title>
                     <mat-panel-description>
                       Expand to View
-                      Offer Id: {{offer?.id}}
                     </mat-panel-description>
                   </mat-expansion-panel-header>
-                  <div class="product-card" style="margin-bottom:20px;" *ngFor="let productOffer of offer?.Product">
-                    <mat-accordion>
-                      <mat-expansion-panel>
-                        <mat-expansion-panel-header>
-                          <mat-panel-title> Product Offer </mat-panel-title>
-                          <mat-panel-description>
-                            product Id: {{productOffer?.id}}
-                          </mat-panel-description>
-                        </mat-expansion-panel-header>
-                         <p>Duration: {{ getFormattedDuration(productOffer?.totalDuration || "N/A") }}</p>
-                         <p>Cabin: {{productOffer?.PassengerFlight[0]?.FlightProduct[0]?.cabin}}</p>
-                         <h4>Flight Segment</h4>
-                         <table class="table table-bordered">
-                          <thead class="thead-light" style="font-size: 11px">
-                            <tr>
-                              <th>Id</th>
-                              <th>Sequence</th>
-                              <th>Departure</th>
-                              <th>Time</th>
-                              <th>Arrival</th>
-                              <th>Time</th>
-                              <th>Duration</th>
-                              <th>Carrier</th>
-                              <th>Operating Carrier</th>
-                              <th>Number</th>
-                              <th>Equipment</th>
-                            </tr>
-                          </thead>
-                          <tbody style="font-size: 11px">
-                            <tr
-                            *ngFor="let flight of productOffer?.FlightSegment
-                                let o = index
-                              "
-                            >
-                              <td>{{ flight?.id }}</td>
-                              <td>
-                                {{ flight?.sequence }}
-                              </td>
-                              <td>
-                                {{getAirportInfo(
-                                  flight?.Flight?.Departure?.location
-                                )}}
-                              </td>
-                              <td>{{ flight?.Flight?.Departure?.date}} | {{ flight?.Flight?.Departure?.time}}</td>
-                              <td>
-                                {{getAirportInfo(
-                                  flight?.Flight?.Arrival?.location
-                                )}}
-                              </td>
-                                <td>{{ flight?.Flight?.Arrival?.date}} | {{ flight?.Flight?.Arrival?.time}}</td>
-                              <td>
-                                {{ getFormattedDuration(flight?.Flight?.duration || "N/A") }}</td>
-                              <td>
-                                {{ flight?.Flight?.carrier}}
-                              </td>
-                              <td>
-                                {{ flight?.Flight?.operatingCarrierName}}
-                              </td>
-                              <td>
-                                {{ flight?.Flight?.number}}
-                              </td>
-                              <td>
-                                {{ flight?.Flight?.equipment}}
-                              </td>
-                            </tr>
-                          </tbody>
-                        </table>
 
-                       </mat-expansion-panel>
-                    </mat-accordion>
-                  </div>
 
 
 
                  </mat-expansion-panel>
-              </mat-accordion>
+              </mat-accordion> -->
             </div>
           </mat-tab>
           <mat-tab label="Traveller">
@@ -112,15 +94,14 @@
               <table class="table table-bordered">
                 <thead class="thead-light" style="font-size: 11px">
                   <tr>
-                    <th>Id</th>
                     <th>Passenger Type</th>
                     <th>Gender</th>
                     <th>DOB</th>
                     <th>Name</th>
                     <th>Contact</th>
                     <th>Email</th>
-                    <th>Doc</th>
-                    <th>Doc No</th>
+                    <th>Document Type</th>
+                    <th>Document No</th>
                   </tr>
                 </thead>
                 <tbody style="font-size: 11px">
@@ -129,7 +110,6 @@
                       let o = index
                     "
                   >
-                    <td>{{ person?.id }}</td>
                     <td>
                       {{ person?.passengerTypeCode }}
                     </td>
@@ -147,10 +127,10 @@
                       {{ person?.Email[0]?.value }}
                     </td>
                     <td>
-                      {{ person?.TravelDocument[0]?.docType }}
+                      {{ person?.TravelDocument[0]?.docType || 'N/A'}}
                     </td>
                     <td>
-                      {{ person?.TravelDocument[0]?.docNumber }}
+                      {{ person?.TravelDocument[0]?.docNumber || 'N/A'}}
                     </td>
                   </tr>
                 </tbody>

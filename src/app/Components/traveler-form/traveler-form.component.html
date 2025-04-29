@@ -207,7 +207,7 @@
             hideRequiredMarker="true"
             style="width: 20%"
           >
-            <label>Role *</label>
+            <label>Type *</label>
             <mat-select class="form-control form-control-lg" formControlName="role" required>
               <mat-option value="Mobile">Mobile</mat-option>
               <mat-option value="Home">Home</mat-option>
@@ -246,7 +246,7 @@
               hideRequiredMarker="true"
               style="width: 550px"
             >
-              <label>Document *</label>
+              <label>Document Type*</label>
               <mat-select class="form-control form-control-lg" formControlName="docType" required>
                 <mat-option value="Passport">Passport</mat-option>
               </mat-select>
@@ -368,7 +368,7 @@
     </mat-tab-group>
 
     <div class="button-group">
-      <button mat-stroked-button (click)="submitTravelers()">
+      <button style="background-color: rgba(26, 55, 77, 0.7); border-radius: 25px;color: white;" mat-stroked-button (click)="submitTravelers()">
         {{
           tabGroup?.selectedIndex === travelers.length - 1 ? "Submit" : "Next"
         }}

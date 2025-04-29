@@ -43,7 +43,7 @@ import {MatTabGroup, MatTabsModule} from '@angular/material/tabs';
 })
 export class TravelerFormComponent implements OnInit {
   @Output() travelersSubmitted = new EventEmitter<any>();
-  @ViewChild(MatTabGroup) tabGroup!: MatTabGroup; // Use "!" to assert it's not null
+  @ViewChild(MatTabGroup) tabGroup!: MatTabGroup;
   travelerFormGroup!: FormGroup;
   passengerData: any;
   disableSelect = true;
@@ -199,8 +199,8 @@ export class TravelerFormComponent implements OnInit {
       expireDate: [null, Validators.required],
       minDate: [null as Date | null],
       maxDate: [null as Date | null],
-      countryAccessCode: ['', Validators.required],
-      issueCountry: ['', Validators.required]
+      countryAccessCode: ['+94', Validators.required],
+      issueCountry: ['Sri Lanka', Validators.required]
     });
     const range = this.getDateRangeForPassengerType(passengerTypeCode);
     travelerForm.get('minDate')?.setValue(range.min);
