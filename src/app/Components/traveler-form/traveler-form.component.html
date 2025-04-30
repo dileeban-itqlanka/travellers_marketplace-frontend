@@ -352,9 +352,9 @@
               <mat-autocomplete #countryAuto="matAutocomplete">
                 <mat-option
                   *ngFor="let option of filteredCountry"
-                  [value]="option.issueCountry"
+                  [value]="option.countryCode"
                   (onSelectionChange)="
-                    selectOption(option.issueCountry, 'country')
+                    selectOption(option.countryCode, 'country')
                   "
                   style="font-size: 14px"
                 >

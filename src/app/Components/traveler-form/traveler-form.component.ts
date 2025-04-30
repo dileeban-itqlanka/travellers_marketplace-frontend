@@ -76,7 +76,6 @@ export class TravelerFormComponent implements OnInit {
     });
 
     this.passengerData = this.sharedDataService.getPassengerData();
-    console.log('Retrieved Passenger Data:', this.passengerData);
 
     this.travelerFormGroup = this.fb.group({
       travelers: this.fb.array([]),
@@ -200,7 +199,7 @@ export class TravelerFormComponent implements OnInit {
       minDate: [null as Date | null],
       maxDate: [null as Date | null],
       countryAccessCode: ['+94', Validators.required],
-      issueCountry: ['Sri Lanka', Validators.required]
+      issueCountry: ['LK', Validators.required]
     });
     const range = this.getDateRangeForPassengerType(passengerTypeCode);
     travelerForm.get('minDate')?.setValue(range.min);

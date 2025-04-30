@@ -1,7 +1,7 @@
   <div class="prebooking-container">
   <div class="summary-container">
     <div class="summary-fare-container mb-2 mt-2">
-    <div class="header">
+    <div class="header"  *ngIf="travelerResults?.ReservationResponse?.Reservation?.Receipt?.length > 0">
       <div class="date">
         Airline Ref:
         {{ travelerResults?.ReservationResponse?.Reservation?.Receipt[0]?.Confirmation?.Locator?.value }}
@@ -73,20 +73,7 @@
                  </tbody>
                </table>
          </div>
-              <!-- <mat-accordion>
-                <mat-expansion-panel>
-                  <mat-expansion-panel-header>
-                    <mat-panel-title> Fare Details panel </mat-panel-title>
-                    <mat-panel-description>
-                      Expand to View
-                    </mat-panel-description>
-                  </mat-expansion-panel-header>
 
-
-
-
-                 </mat-expansion-panel>
-              </mat-accordion> -->
             </div>
           </mat-tab>
           <mat-tab label="Traveller">
@@ -121,16 +108,16 @@
                       {{ person?.PersonName?.Given }} {{person?.PersonName?.Surname }}
                     </td>
                     <td>
-                      {{ person?.Telephone[0]?.countryAccessCode}} {{ person?.Telephone[0]?.phoneNumber }}
+                      {{ person?.Telephone?.length > 0 ? person?.Telephone[0]?.countryAccessCode + ' ' + person?.Telephone[0]?.phoneNumber : 'N/A' }}
                     </td>
                     <td>
-                      {{ person?.Email[0]?.value }}
+                      {{ person?.Email?.length > 0 ? person?.Email[0]?.value : 'N/A' }}
                     </td>
                     <td>
-                      {{ person?.TravelDocument[0]?.docType || 'N/A'}}
+                      {{ person?.TravelDocument?.length > 1 ? person?.TravelDocument[1]?.docType : 'N/A' }}
                     </td>
                     <td>
-                      {{ person?.TravelDocument[0]?.docNumber || 'N/A'}}
+                      {{ person?.TravelDocument?.length > 1 ? person?.TravelDocument[1]?.docNumber : 'N/A' }}
                     </td>
                   </tr>
                 </tbody>
