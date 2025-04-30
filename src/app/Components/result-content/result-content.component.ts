@@ -220,6 +220,18 @@ export class ResultContentComponent implements OnInit {
       ) {
         this.makeApiCall(selection.id, selection.productId);
       } else {
+        this.sequenceTwoOfferings = this.sequenceTwoOfferings.filter((offer: any) =>
+          offer.productBrandOptions?.some(
+            (option: any) =>
+              option.productBrandOffering?.some(
+                (offering: any) =>
+                  offering.combinabilityCode?.includes('j1')
+              )
+          )
+        );
+        // this.cdr.detectChanges(); // Force view update
+        // console.log("returnfare filter", this.sequenceTwoOfferings)
+        this.sequenceTwoOfferings
         this.selectedTabIndex++;
         this.IsDepartureSelected = true;
         this.enableNextTab();
