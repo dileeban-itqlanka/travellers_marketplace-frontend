@@ -86,6 +86,7 @@ export class PreBookingComponent implements OnInit {
   submittedResults: any;
   immediateBooking: boolean = false;
   hx: number = 0;
+  iata: boolean = false;
   firstFormGroup = this._formBuilder.group({
     firstCtrl: ['', Validators.required],
   });
@@ -230,31 +231,6 @@ export class PreBookingComponent implements OnInit {
     }
   }
 
-  // onConfirmClick() {
-  //   if(this.immediateBooking){
-  //     this.openImmediatenDialog(this.hx);
-  //   }
-  //   this.loading = true;
-  //   var offerrequestBody = {
-  //     identifier: this.priceResponse?.Identifier?.value,
-  //     offerId: this.priceResponse?.OfferID[0]?.id,
-  //     productId: this.priceResponse?.OfferID[0]?.Product[0]?.id,
-  //   }
-  //   this.workbenchService.StartSession(offerrequestBody).subscribe(
-  //     (results) => {
-  //         this.workbenchId = results.initializeResponse;
-  //         this.selectedTabIndex++;
-  //         this.loading = false;
-  //         this.enableNextTab();
-  //     },
-  //     (error) => {
-  //       this.loading = false;
-  //       console.error('Error starting session:', error);
-  //       alert('Failed to start session. Please try again.');
-  //     }
-  //   );
-  // }
-
   getAirlineLogoUrl(iataCode: string, operatingCarrier: string): string {
     if (operatingCarrier === 'FITS AVIATION  PVT  LTD' || iataCode === '8D') {
       return '../../../assets/Fitsair_logo.png';
@@ -337,7 +313,9 @@ export class PreBookingComponent implements OnInit {
 
     // Assuming the "Booking" tab is the 2nd tab (index 2)
     if (currentActiveTab === 2) {
-      this.openConfirmationDialog();
+      if(!this.iata){
+        this.openConfirmationDialog();
+      }
     }
   }
   openConfirmationDialog(): void {

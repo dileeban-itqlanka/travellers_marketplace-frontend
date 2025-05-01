@@ -66,6 +66,7 @@ export class ResultContentComponent implements OnInit {
   mergedFlights: any[] = [];
   sequenceOneOfferings: any;
   sequenceTwoOfferings: any;
+  selectedDepartureCode:any;
   identifier: any;
   selectedDeparture: { id: any; productId: any } | null = null;
   selectedReturn: { id: any; productId: any } | null = null;
@@ -214,23 +215,14 @@ export class ResultContentComponent implements OnInit {
   onFlightSelected(selection: { id: any; productId: any }, sequence: number) {
     if (sequence === 1) {
       this.selectedDeparture = selection;
+      this.selectedDepartureCode = this.getCombinabilityCode(selection.id, selection.productId); // Implement this
+      console.log("combinalitycode", this.selectedDepartureCode)
       if (
         !this.sequenceTwoOfferings ||
         this.sequenceTwoOfferings.length === 0
       ) {
         this.makeApiCall(selection.id, selection.productId);
       } else {
-        this.sequenceTwoOfferings = this.sequenceTwoOfferings.filter((offer: any) =>
-          offer.productBrandOptions?.some(
-            (option: any) =>
-              option.productBrandOffering?.some(
-                (offering: any) =>
-                  offering.combinabilityCode?.includes('j1')
-              )
-          )
-        );
-        // this.cdr.detectChanges(); // Force view update
-        // console.log("returnfare filter", this.sequenceTwoOfferings)
         this.sequenceTwoOfferings
         this.selectedTabIndex++;
         this.IsDepartureSelected = true;
@@ -250,6 +242,26 @@ export class ResultContentComponent implements OnInit {
       );
     }
   }
+
+  getCombinabilityCode(departureId: string, productId: string): string {
+    console.log("departureId", departureId);
+    console.log("productId", productId);
+
+    if (this.sequenceOneOfferings && this.sequenceOneOfferings.length > 0) {
+      const matching = this.sequenceOneOfferings
+        .find((f: any) => f.id === departureId)
+        ?.productBrandOptions
+        .flatMap((option: any) => option.productBrandOffering)
+        .find((offering: any) => {
+          return offering.product?.some((p: any) => p.productRef === productId);
+        });
+      return matching?.combinabilityCode?.[0] || '';
+    } else {
+      return 'no data';
+    }
+  }
+
+
 
   enableNextTab() {
     if (this.currentActiveTab < 1) {

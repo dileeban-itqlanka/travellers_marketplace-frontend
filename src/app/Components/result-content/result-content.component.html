@@ -60,6 +60,7 @@
         [flight]="sequenceTwoOfferings && sequenceTwoOfferings.length > 0 ? sequenceTwoOfferings.slice() : []"
         [Identity]="identifier"
         [sequence]="2"
+        [selectedCode]="selectedDepartureCode"
         (flightSelected)="onFlightSelected($event, 2)"
       ></app-result-items>
 

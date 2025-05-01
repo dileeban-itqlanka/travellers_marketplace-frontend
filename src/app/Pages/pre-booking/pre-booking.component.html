@@ -300,6 +300,9 @@
       <mat-tab label="Booking" [disabled]="currentActiveTab != 2">
         <app-booking-confirm *ngIf="submittedResults" [travelerResults]="submittedResults"></app-booking-confirm>
       </mat-tab>
+      <mat-tab label="Ticket" *ngIf="iata" [disabled]="currentActiveTab != 3">
+        <div class="container"></div>
+      </mat-tab>
     </mat-tab-group>
   </div>
 </div>

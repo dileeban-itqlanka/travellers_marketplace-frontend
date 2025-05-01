@@ -6,6 +6,7 @@ import {
   EventEmitter,
   Input,
   NgZone,
+  OnChanges,
   OnInit,
   Output,
   ViewChild,
@@ -84,7 +85,7 @@ interface ProductAir {
   templateUrl: './result-items.component.html',
   styleUrl: './result-items.component.scss',
 })
-export class ResultItemsComponent {
+export class ResultItemsComponent implements OnChanges {
   [x: string]: any;
   @Input() sequence: number | undefined;
   @Input() flight: any;
@@ -92,6 +93,7 @@ export class ResultItemsComponent {
   @Input() Identity: any;
   @ViewChild('tariffPanel') tariffPanel!: MatExpansionPanel;
   @Output() flightSelected = new EventEmitter<{ id: any; productId: any }>();
+  @Input() selectedCode: string = '';
   allPanelsExpanded = false;
   panelState: boolean[][] = [];
   farebreakdownState: boolean[][] = [];
@@ -113,7 +115,12 @@ export class ResultItemsComponent {
   @Input() carriers: string[] = [];
   @Output() filtersChanged = new EventEmitter<any>();
   private filterSubscription: Subscription | undefined;
-  aircraftData: { aircraft_code: string; model: string; variant: string; make: string }[] = [];
+  aircraftData: {
+    aircraft_code: string;
+    model: string;
+    variant: string;
+    make: string;
+  }[] = [];
   options: { name: string; code: string }[] = [];
   combinationCodeHistory: string[] = [];
 
@@ -134,16 +141,25 @@ export class ResultItemsComponent {
     this.tariffPanelState = new Array(this.flightOptions.length).fill(false);
     this.originalFlightOptions = [...this.flightOptions];
 
-    this.activeTabs = (this.flightOptions ?? []).map(
-      (offering: any) => (offering.ProductBrandOptions ?? []).map(() => 0)
+    this.activeTabs = (this.flightOptions ?? []).map((offering: any) =>
+      (offering.ProductBrandOptions ?? []).map(() => 0)
     );
-      this.filterSubscription = this.filterService.selectedFilters$.subscribe((filters: any) => {
-      this.applyFilters(filters);
-    });
-    console.log("active tabs", this.activeTabs)
-    this.http.get<{ aircraft_code: string; model: string; variant: string; make: string }[]>(
-      '../../../assets/DATA/aircraft.json'
-      ).subscribe(
+    this.filterSubscription = this.filterService.selectedFilters$.subscribe(
+      (filters: any) => {
+        this.applyFilters(filters);
+      }
+    );
+    console.log('active tabs', this.activeTabs);
+    this.http
+      .get<
+        {
+          aircraft_code: string;
+          model: string;
+          variant: string;
+          make: string;
+        }[]
+      >('../../../assets/DATA/aircraft.json')
+      .subscribe(
         (data) => {
           this.aircraftData = data;
         },
@@ -152,7 +168,7 @@ export class ResultItemsComponent {
           this.aircraftData = [];
         }
       );
-      this.http
+    this.http
       .get<{ name: string; code: string }[]>(
         '../../../assets/DATA/airports.json'
       )
@@ -168,49 +184,87 @@ export class ResultItemsComponent {
     }
   }
 
-hasIntermediateStop(segment: any): boolean {
-  return segment.intermediateStop && segment.intermediateStop.length > 0;
-}
+  hasIntermediateStop(segment: any): boolean {
+    return segment.intermediateStop && segment.intermediateStop.length > 0;
+  }
+
+  ngOnChanges(): void {
+    if (!this.originalFlightOptions?.length) {
+      console.warn('Original flight options are empty.');
+      return;
+    }
+
+    if (this.sequence === 2 && this.selectedCode) {
+      const filtered = this.originalFlightOptions.filter((offer: any) =>
+        offer.productBrandOptions?.some((option: any) =>
+          option.productBrandOffering?.some((offering: any) =>
+            offering.combinabilityCode?.includes(this.selectedCode)
+          )
+        )
+      );
+      this.flightOptions = filtered.length > 0 ? filtered : this.originalFlightOptions;
+    }
+    this.cdr.detectChanges(); // or just rely on Angular default change detection
+  }
+
 
   applyFilters(filters: any) {
-
     this.ngZone.run(() => {
       if (!this.originalFlightOptions?.length) {
         console.warn('Original flight options are empty.');
         return;
       }
 
-      let updatedFlightOptions = JSON.parse(JSON.stringify(this.originalFlightOptions));
+      let updatedFlightOptions = JSON.parse(
+        JSON.stringify(this.originalFlightOptions)
+      );
 
-      updatedFlightOptions = updatedFlightOptions.map((flight: any) => {
-        if (flight.productBrandOptions) {
-          flight.productBrandOptions = flight.productBrandOptions
-            .map((option: any) => {
-              if (option.flightRefsDetails) {
-                option.flightRefsDetails = option.flightRefsDetails.filter((detail: any) => {
-                  return (
-                    (filters.airlines.length === 0 ||
-                      filters.airlines.includes(detail.carrier) ||
-                      (detail.operatingCarrierName === "FITS AVIATION  PVT  LTD" && filters.airlines.includes("8D"))
-                    ) &&
-                    (filters.destinations.length === 0 || filters.destinations.includes(detail.destination)) &&
-                    (filters.departures.length === 0 || filters.departures.includes(detail.departure)) &&
-                    (filters.layoverDestinations.length === 0 || filters.layoverDestinations.includes(detail.arrival.location))
+      updatedFlightOptions = updatedFlightOptions
+        .map((flight: any) => {
+          if (flight.productBrandOptions) {
+            flight.productBrandOptions = flight.productBrandOptions
+              .map((option: any) => {
+                if (option.flightRefsDetails) {
+                  option.flightRefsDetails = option.flightRefsDetails.filter(
+                    (detail: any) => {
+                      return (
+                        (filters.airlines.length === 0 ||
+                          filters.airlines.includes(detail.carrier) ||
+                          (detail.operatingCarrierName ===
+                            'FITS AVIATION  PVT  LTD' &&
+                            filters.airlines.includes('8D'))) &&
+                        (filters.destinations.length === 0 ||
+                          filters.destinations.includes(detail.destination)) &&
+                        (filters.departures.length === 0 ||
+                          filters.departures.includes(detail.departure)) &&
+                        (filters.layoverDestinations.length === 0 ||
+                          filters.layoverDestinations.includes(
+                            detail.arrival.location
+                          ))
+                      );
+                    }
                   );
-                });
-                const originalLayoverCount = option.flightRefsDetails ? option.flightRefsDetails.length - 1: 0;
-                const hasMatchingLayover = filters.layoverCounts.length === 0 || filters.layoverCounts.includes(originalLayoverCount);
-                if (!hasMatchingLayover) {
-                  return null;
+                  const originalLayoverCount = option.flightRefsDetails
+                    ? option.flightRefsDetails.length - 1
+                    : 0;
+                  const hasMatchingLayover =
+                    filters.layoverCounts.length === 0 ||
+                    filters.layoverCounts.includes(originalLayoverCount);
+                  if (!hasMatchingLayover) {
+                    return null;
+                  }
                 }
-              }
-              return option;
-            })
-            .filter((option: any) => option !== null && option.flightRefsDetails.length > 0); // Filter out null and empty `flightRefsDetails`
-        }
+                return option;
+              })
+              .filter(
+                (option: any) =>
+                  option !== null && option.flightRefsDetails.length > 0
+              ); // Filter out null and empty `flightRefsDetails`
+          }
 
-        return flight;
-      }).filter((flight: any) => flight.productBrandOptions.length > 0);
+          return flight;
+        })
+        .filter((flight: any) => flight.productBrandOptions.length > 0);
 
       this.flightOptions = updatedFlightOptions;
       this.cdr.markForCheck();
@@ -218,11 +272,9 @@ hasIntermediateStop(segment: any): boolean {
     });
   }
 
-
   trackByFlight(index: number, offering: any): any {
     return offering.id || index;
   }
-
 
   closePanel(panel: MatExpansionPanel, event: MouseEvent): void {
     event.stopPropagation();
@@ -230,7 +282,9 @@ hasIntermediateStop(segment: any): boolean {
   }
 
   getAircraftInfo(code: string): string {
-    const aircraft = this.aircraftData.find((a: any) => a.aircraft_code === code);
+    const aircraft = this.aircraftData.find(
+      (a: any) => a.aircraft_code === code
+    );
     if (aircraft) {
       return `${aircraft.make} ${aircraft.variant}`;
     } else {
@@ -261,8 +315,7 @@ hasIntermediateStop(segment: any): boolean {
       data: baggageDetails,
     });
 
-    dialogRef.afterClosed().subscribe((result) => {
-    });
+    dialogRef.afterClosed().subscribe((result) => {});
   }
 
   setActiveTab(cardIndex: number, groupIndex: number, tabIndex: number): void {
@@ -329,6 +382,4 @@ hasIntermediateStop(segment: any): boolean {
   openCity(cityName: string) {
     this.activeTab = cityName;
   }
-
-
 }
