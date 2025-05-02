@@ -5,6 +5,8 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { MatDividerModule } from '@angular/material/divider';
 import { HttpClient } from '@angular/common/http';
 import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
+import { WorkbenchService } from '../../Services/Workbench/workbench.service';
+import { MatButtonModule } from '@angular/material/button';
 import {
   MatAccordion,
   MatExpansionModule,
@@ -14,24 +16,25 @@ import { MatDialog } from '@angular/material/dialog';
 @Component({
   selector: 'app-booking-confirm',
   standalone: true,
-  imports: [CommonModule, MatExpansionModule, MatAccordion, HttpClientModule,MatTabsModule,MatDividerModule],
+  imports: [CommonModule, MatExpansionModule, MatAccordion, HttpClientModule,MatTabsModule,MatDividerModule,MatButtonModule],
   templateUrl: './booking-confirm.component.html',
   styleUrl: './booking-confirm.component.scss',
 })
 export class BookingConfirmComponent implements OnInit{
   bookingRef = '61K2S2';
   airlineRef = 'E9ZHFW';
+  reservationIdDevKit: any ='';
   aircraftData: { aircraft_code: string; model: string; variant: string; make: string }[] = [];
   options: { name: string; code: string }[] = [];
   status = 'Confirmed';
   readonly dialog = inject(MatDialog);
   @Input() travelerResults: any;
+  @Input() iata: boolean = false;
   ResponseData: any[] = []; // Ensure it is always an array
 
-  constructor(private http: HttpClient){}
+  constructor(private http: HttpClient, private ticketService:WorkbenchService){}
   ngOnInit(): void {
   this.ResponseData = this.travelerResults;
-  console.log("response", this.ResponseData);
     this.http.get<{ aircraft_code: string; model: string; variant: string; make: string }[]>(
       '../../../assets/DATA/aircraft.json'
       ).subscribe(
@@ -93,5 +96,24 @@ getAirlineLogoUrl(iataCode: string): string {
       .replace('PT', '')
       .replace('H', ' Hours ')
       .replace('M', ' Minutes');
+  }
+
+  issueTicket(pnr: any) {
+    this.ticketService.StartPNRSession(pnr).subscribe({
+      next: (data: any) => {
+        if (data?.FOP) {
+          this.reservationIdDevKit = data.Identifier;
+          // Open demo payment gateway if FOP response exists
+          window.open('https://sandbox.payhere.lk/pay/o2d63036', '_blank');
+          
+        } else {
+          console.error('FOP not found in response');
+        }
+      },
+      error: (err) => {
+        console.error('Failed to start session and FOP:', err);
+        alert('Something went wrong while processing the ticket.');
+      }
+    });
   }
 }

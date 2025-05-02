@@ -26,14 +26,27 @@ export class WorkbenchService {
     return this.http.post(url, data, { headers });
   }
 
-  // AddOffer(workbenchId: any, priceResponse: any): Observable<any> {
-  //   const token = this.get('accessToken');
-  //   const headers = new HttpHeaders({
-  //     Authorization: `Bearer ${token.token}`,
-  //   });
+  StartPNRSession(data: any): Observable<any> {
+    const token = this.get('accessToken');
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token.token}`,
+      PNRDevKit: data
+    });
 
-  //   const url = `${this.apiUrl}Workbench/addOffer`;
-  //   return this.http.post(url, null, { headers });
-  // }
+    const url = `${this.apiUrl}IssueTicket/start-session`;
+    return this.http.post(url, null, { headers });
+  }
+
+
+  MakePayment(data: any): Observable<any> {
+    const token = this.get('accessToken');
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token.token}`,
+      PNRDevKit: data
+    });
+
+    const url = `${this.apiUrl}IssueTicket/start-session`;
+    return this.http.post(url, data, { headers });
+  }
 
 }

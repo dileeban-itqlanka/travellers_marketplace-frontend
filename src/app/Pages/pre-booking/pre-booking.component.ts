@@ -40,7 +40,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { ConfirmDialogComponent } from '../../Components/confirm-dialog/confirm-dialog.component';
 import { ImmediateBookingComponent } from '../../Components/immediate-booking/immediate-booking.component';
 import { UtilityServiceService } from '../../Services/Admin-Services/UtilityService/utility-service.service';
-
+import { IssueTicketComponent } from '../../Components/issue-ticket/issue-ticket.component';
 @Component({
   selector: 'app-prbooking',
   standalone: true,
@@ -64,6 +64,7 @@ import { UtilityServiceService } from '../../Services/Admin-Services/UtilityServ
     MatIconModule,
     AsyncPipe,
     BookingConfirmComponent,
+    IssueTicketComponent,
     ImmediateBookingComponent,
   ],
   templateUrl: './pre-booking.component.html',
@@ -86,7 +87,7 @@ export class PreBookingComponent implements OnInit {
   submittedResults: any;
   immediateBooking: boolean = false;
   hx: number = 0;
-  iata: boolean = false;
+  iata: boolean = true;
   firstFormGroup = this._formBuilder.group({
     firstCtrl: ['', Validators.required],
   });
