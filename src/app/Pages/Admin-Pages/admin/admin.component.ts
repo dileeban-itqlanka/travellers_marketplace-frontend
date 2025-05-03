@@ -27,7 +27,6 @@ export class AdminComponent {
   constructor(private cdr: ChangeDetectorRef) {}
 
   onSidebarItemSelected(index: number) {
-    console.log('Sidebar item selected:', index);
     this.selectedItem = index;
     this.cdr.detectChanges();  // Manually trigger change detection
   }

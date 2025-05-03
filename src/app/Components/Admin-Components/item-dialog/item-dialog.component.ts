@@ -35,7 +35,6 @@ export class ItemDialogComponent implements OnInit {
     this.utilityService.fetchContent().subscribe({
       next: (data) => {
         this.option = data;
-        console.log("selected opti", this.selectedOption);
       },
       error: (err) => {
         console.error("Error fetching content:", err);
@@ -51,7 +50,6 @@ export class ItemDialogComponent implements OnInit {
         this.utilityService.updateUserContentType(Id, this.selectedOption)
           .subscribe(
             (response) => {
-              console.log('Content type updated successfully!', response);
               this.dialogRef.close(this.selectedOption);
             },
             (error) => {

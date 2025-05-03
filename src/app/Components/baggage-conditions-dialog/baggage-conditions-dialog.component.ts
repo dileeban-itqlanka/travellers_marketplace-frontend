@@ -20,7 +20,6 @@ export class BaggageConditionsDialogComponent {
   constructor(@Inject(MAT_DIALOG_DATA) public data: any, private dialogRef: MatDialogRef<BaggageConditionsDialogComponent> // Inject MatDialogRef to close the dialog
 ) {
     this.baggageInfo = data;
-    console.log('Dialog Data:', this.baggageInfo);
   }
 
   toggleUnit(newUnit: string): void {

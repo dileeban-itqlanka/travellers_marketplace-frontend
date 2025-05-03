@@ -149,7 +149,6 @@ export class ResultItemsComponent implements OnChanges {
         this.applyFilters(filters);
       }
     );
-    console.log('active tabs', this.activeTabs);
     this.http
       .get<
         {

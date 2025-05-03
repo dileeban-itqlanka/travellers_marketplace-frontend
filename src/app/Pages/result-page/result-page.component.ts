@@ -53,7 +53,6 @@ export class ResultPageComponent implements OnInit {
         this.refreshResultPage();
         this.cdr.detectChanges();
       } else {
-        console.log('No data available, redirecting to home...');
         this.router.navigate(['/']);
       }
     });
@@ -77,8 +76,7 @@ export class ResultPageComponent implements OnInit {
   }
 
   togglePanel() {
-    console.log('open');
     this.isPanelOpen = !this.isPanelOpen;
   }
-  
+
 }

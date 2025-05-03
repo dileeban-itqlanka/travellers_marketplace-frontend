@@ -220,11 +220,6 @@ export class TravelerFormComponent implements OnInit {
     } else {
       // Final submission logic here
       if (this.travelerFormGroup.valid) {
-        console.log(
-          'Submitted Travelers:',
-          this.travelerFormGroup.value
-        );
-
         this.travelersSubmitted.emit(this.travelerFormGroup.value);
       } else {
         console.error('Form is invalid.');

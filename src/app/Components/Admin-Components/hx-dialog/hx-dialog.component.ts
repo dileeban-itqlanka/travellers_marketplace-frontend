@@ -53,7 +53,6 @@ export class HxDialogComponent implements OnInit {
         this.utilityService.updateHXValue(Id, this.selectedOption)
           .subscribe(
             (response) => {
-              console.log('Content type updated successfully!', response);
               this.dialogRef.close(this.selectedOption);
             },
             (error) => {

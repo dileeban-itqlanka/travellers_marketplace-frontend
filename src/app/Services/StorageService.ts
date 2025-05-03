@@ -18,7 +18,6 @@ export class StorageService {
   setAccessToken(token: string): void {
     if (this.storage) {
       this.storage.setItem('access_token', token);
-      console.log('Access token stored in sessionStorage');
     } else {
       console.error('SessionStorage is not available.');
     }

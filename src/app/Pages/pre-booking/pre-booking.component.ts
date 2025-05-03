@@ -155,7 +155,6 @@ export class PreBookingComponent implements OnInit {
 
   ngOnInit(): void {
     this.priceResponse = history.state.data.OfferListResponse;
-    console.log('data', this.priceResponse);
     this.identifierValue = this.priceResponse.Identifier.value;
     if (
       this.priceResponse?.OfferID?.[0]?.TermsAndConditionsFullAir?.[0]
@@ -211,7 +210,6 @@ export class PreBookingComponent implements OnInit {
 
         // Check if the departure date is within hx days
         this.immediateBooking = departureDate <= limitDate;
-        console.log('Immediate Booking Eligible:', this.immediateBooking);
       } else {
         this.immediateBooking = false;
       }
@@ -266,7 +264,6 @@ export class PreBookingComponent implements OnInit {
 
   onTravelersSubmitted(travelersData: any): void {
     this.loading = true;
-    console.log('Received Travelers Data:', travelersData);
     this.travelService.AddTraveler(travelersData, this.workbenchId).subscribe(
       (results) => {
         this.bookingService.Commit(this.workbenchId).subscribe((data) => {
@@ -325,7 +322,6 @@ export class PreBookingComponent implements OnInit {
     });
 
     dialogRef.afterClosed().subscribe((result: any) => {
-      console.log(`Dialog result: ${result}`);
       // Handle the result if needed
     });
   }
@@ -350,7 +346,6 @@ export class PreBookingComponent implements OnInit {
     this.workbenchService.StartSession(offerrequestBody).subscribe(
       (results) => {
         this.workbenchId = results.initializeResponse;
-        console.log('Add Offer Response:', results.addOfferResponse);
         this.selectedTabIndex++;
         this.loading = false;
         this.enableNextTab();

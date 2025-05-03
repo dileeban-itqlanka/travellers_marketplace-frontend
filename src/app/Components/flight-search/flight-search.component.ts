@@ -170,7 +170,6 @@ export class FlightSearchComponent implements OnInit {
       const end = new Date(start);
       end.setDate(start.getDate() + this.hxValue); // Add hxValue days
 
-      // Check if the cell date is within the range
       if (cellDate >= start && cellDate <= end) {
         return 'example-custom-date-class';
       }
@@ -274,8 +273,6 @@ export class FlightSearchComponent implements OnInit {
           results: results,
           formattedData: formattedData,
         });
-        console.log('data', formattedData);
-        console.log('data results', results);
 
         if (this.router.url !== '/result') {
           this.router.navigate(['/result'], {

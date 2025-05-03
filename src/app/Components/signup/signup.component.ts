@@ -26,9 +26,5 @@ export class SignupComponent {
       alert('Passwords do not match!');
       return;
     }
-
-    // Handle signup logic here
-    console.log(this.signupData);
-    // You can send the signupData to your signup service or API
   }
 }

@@ -155,10 +155,8 @@ export class AdminLimitationsComponent implements OnInit{
       );
     };
 
-    console.log("Applying filters:", filterValues);  // Debugging output
     this.dataSource.filter = JSON.stringify(filterValues); // This triggers filterPredicate
 
-    console.log("Filtered Data:", this.dataSource.filteredData);  // Check filtered output
     if (this.dataSource.paginator) {
       this.dataSource.paginator.firstPage();
     }

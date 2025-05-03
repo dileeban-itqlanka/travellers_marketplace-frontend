@@ -283,8 +283,6 @@ export class PostFlightsearchComponent implements OnInit {
           results: results,
           formattedData: formattedData,
         });
-        console.log('data', formattedData);
-        console.log('data results', results);
         this.closeAccordion.emit();
 
         if (this.router.url !== '/result') {

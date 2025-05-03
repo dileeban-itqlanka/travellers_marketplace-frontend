@@ -90,7 +90,6 @@ export class ResultContentComponent implements OnInit {
 
   ngOnInit(): void {
     if (this.searchResults != null) {
-      console.log("search reults", this.searchResults)
       this.sequenceOneOfferings =
         this.searchResults.sequenceOneOfferings ||
         this.searchResults.SequenceOneOfferings;
@@ -216,7 +215,6 @@ export class ResultContentComponent implements OnInit {
     if (sequence === 1) {
       this.selectedDeparture = selection;
       this.selectedDepartureCode = this.getCombinabilityCode(selection.id, selection.productId); // Implement this
-      console.log("combinalitycode", this.selectedDepartureCode)
       if (
         !this.sequenceTwoOfferings ||
         this.sequenceTwoOfferings.length === 0
@@ -244,9 +242,6 @@ export class ResultContentComponent implements OnInit {
   }
 
   getCombinabilityCode(departureId: string, productId: string): string {
-    console.log("departureId", departureId);
-    console.log("productId", productId);
-
     if (this.sequenceOneOfferings && this.sequenceOneOfferings.length > 0) {
       const matching = this.sequenceOneOfferings
         .find((f: any) => f.id === departureId)
