@@ -101,11 +101,11 @@ getAirlineLogoUrl(iataCode: string): string {
   issueTicket(pnr: any) {
     this.ticketService.StartPNRSession(pnr).subscribe({
       next: (data: any) => {
-        if (data?.FOP) {
+        if (data?.fop) {
           this.reservationIdDevKit = data.Identifier;
           // Open demo payment gateway if FOP response exists
           window.open('https://sandbox.payhere.lk/pay/o2d63036', '_blank');
-          
+
         } else {
           console.error('FOP not found in response');
         }
