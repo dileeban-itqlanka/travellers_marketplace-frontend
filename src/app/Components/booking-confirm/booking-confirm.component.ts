@@ -104,10 +104,18 @@ getAirlineLogoUrl(iataCode: string): string {
       next: (data: any) => {
         if (data?.fop) {
           this.reservationIdDevKit = data.identifier;
+
+          const body = {
+            identifier: data.identifier,
+            paymentIdentifier: 'PAY12345', // Replace with real logic
+            formOfPaymentIdentifier: data.fop,
+            offerIdentifier: 'OFF45678', // Replace with real offer
+            amount: '100.00' // Replace with actual amount
+          };
+
           // Open demo payment gateway if FOP response exists
           // window.open('https://sandbox.payhere.lk/pay/o2d63036', '_blank');
-          console.log("emit",data.identifier)
-          this.paymentmade.emit(data.identifier);
+          this.paymentmade.emit(body);
         } else {
           console.error('FOP not found in response');
         }

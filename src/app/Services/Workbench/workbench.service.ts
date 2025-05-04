@@ -42,10 +42,9 @@ export class WorkbenchService {
     const token = this.get('accessToken');
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token.token}`,
-      PNRDevKit: data
     });
 
-    const url = `${this.apiUrl}IssueTicket/start-session`;
+    const url = `${this.apiUrl}IssueTicket/make-payment`;
     return this.http.post(url, data, { headers });
   }
 
