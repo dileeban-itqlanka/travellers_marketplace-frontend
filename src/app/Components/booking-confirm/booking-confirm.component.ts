@@ -1,4 +1,4 @@
-import { Component, inject, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, inject, Input, OnInit, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
 import { MatTabsModule } from '@angular/material/tabs';
@@ -21,6 +21,7 @@ import { MatDialog } from '@angular/material/dialog';
   styleUrl: './booking-confirm.component.scss',
 })
 export class BookingConfirmComponent implements OnInit{
+  @Output() paymentmade = new EventEmitter<any>();
   bookingRef = '61K2S2';
   airlineRef = 'E9ZHFW';
   reservationIdDevKit: any ='';
@@ -102,10 +103,11 @@ getAirlineLogoUrl(iataCode: string): string {
     this.ticketService.StartPNRSession(pnr).subscribe({
       next: (data: any) => {
         if (data?.fop) {
-          this.reservationIdDevKit = data.Identifier;
+          this.reservationIdDevKit = data.identifier;
           // Open demo payment gateway if FOP response exists
-          window.open('https://sandbox.payhere.lk/pay/o2d63036', '_blank');
-
+          // window.open('https://sandbox.payhere.lk/pay/o2d63036', '_blank');
+          console.log("emit",data.identifier)
+          this.paymentmade.emit(data.identifier);
         } else {
           console.error('FOP not found in response');
         }

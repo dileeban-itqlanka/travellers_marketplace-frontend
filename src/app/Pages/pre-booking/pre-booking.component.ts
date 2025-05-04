@@ -41,6 +41,7 @@ import { ConfirmDialogComponent } from '../../Components/confirm-dialog/confirm-
 import { ImmediateBookingComponent } from '../../Components/immediate-booking/immediate-booking.component';
 import { UtilityServiceService } from '../../Services/Admin-Services/UtilityService/utility-service.service';
 import { IssueTicketComponent } from '../../Components/issue-ticket/issue-ticket.component';
+
 @Component({
   selector: 'app-prbooking',
   standalone: true,
@@ -355,5 +356,20 @@ export class PreBookingComponent implements OnInit {
         this.loading = false;
       }
     );
+  }
+
+  onPaymentMake(reservationId: any){
+    console.log("onPaymentMake called!", reservationId);
+    this.loading = true;
+    this.workbenchService.MakePayment(reservationId).subscribe((data: any)=> {
+      this.selectedTabIndex++;
+      this.loading = true;
+      this.enableNextTab();
+    },
+    (error) => {
+      console.error('Session start failed:', error);
+      this.loading = false;
+    }
+  )
   }
 }
