@@ -1,12 +1,15 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { CommonModule } from '@angular/common';
+import { HttpClientModule } from '@angular/common/http';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatDividerModule } from '@angular/material/divider';
+import { HttpClient } from '@angular/common/http';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-issue-ticket',
   standalone: true,
-  imports: [HttpClientModule,MatTabsModule,MatDividerModule],
+  imports: [HttpClientModule,MatTabsModule,MatDividerModule,CommonModule,MatButtonModule],
   templateUrl: './issue-ticket.component.html',
   styleUrl: './issue-ticket.component.scss'
 })
