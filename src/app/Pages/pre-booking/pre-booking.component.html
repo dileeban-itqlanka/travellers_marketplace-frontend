@@ -301,7 +301,7 @@
         <app-booking-confirm *ngIf="submittedResults" [travelerResults]="submittedResults" [iata]="iata" (paymentmade)="onPaymentMake($event)"></app-booking-confirm>
       </mat-tab>
       <mat-tab label="Ticket" *ngIf="iata" [disabled]="currentActiveTab != 3">
-        <app-issue-ticket></app-issue-ticket>
+        <app-issue-ticket *ngIf="ticketResults" [results]="ticketResults"></app-issue-ticket>
       </mat-tab>
     </mat-tab-group>
   </div>

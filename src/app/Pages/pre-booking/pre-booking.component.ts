@@ -86,6 +86,7 @@ export class PreBookingComponent implements OnInit {
   readonly dialog = inject(MatDialog);
   currentActiveTab = 0;
   submittedResults: any;
+  ticketResults: any;
   immediateBooking: boolean = false;
   hx: number = 0;
   iata: boolean = true;
@@ -282,7 +283,7 @@ export class PreBookingComponent implements OnInit {
   }
 
   enableNextTab() {
-    if (this.currentActiveTab < 2) {
+    if (this.currentActiveTab < 3) {
       this.currentActiveTab++;
     }
   }
@@ -359,11 +360,11 @@ export class PreBookingComponent implements OnInit {
   }
 
   onPaymentMake(reservationId: any){
-    console.log("onPaymentMake called!", reservationId);
     this.loading = true;
     this.workbenchService.MakePayment(reservationId).subscribe((data: any)=> {
+      this.ticketResults = data; // <-- set it here
       this.selectedTabIndex++;
-      this.loading = true;
+      this.loading = false;
       this.enableNextTab();
     },
     (error) => {

@@ -22,12 +22,9 @@ import { MatDialog } from '@angular/material/dialog';
 })
 export class BookingConfirmComponent implements OnInit{
   @Output() paymentmade = new EventEmitter<any>();
-  bookingRef = '61K2S2';
-  airlineRef = 'E9ZHFW';
   reservationIdDevKit: any ='';
   aircraftData: { aircraft_code: string; model: string; variant: string; make: string }[] = [];
   options: { name: string; code: string }[] = [];
-  status = 'Confirmed';
   readonly dialog = inject(MatDialog);
   @Input() travelerResults: any;
   @Input() iata: boolean = false;
@@ -106,14 +103,14 @@ getAirlineLogoUrl(iataCode: string): string {
           this.reservationIdDevKit = data.identifier;
 
           const body = {
-            identifier: data.identifier,
-            paymentIdentifier: 'PAY12345', // Replace with real logic
-            formOfPaymentIdentifier: data.fop,
-            offerIdentifier: 'OFF45678', // Replace with real offer
-            amount: '100.00' // Replace with actual amount
+            authority: data.commit.ReservationResponse.Reservation.Identifier.authority,
+            identifier: data.commit.ReservationResponse.Reservation.Identifier.value,
+            code: data.commit.ReservationResponse.Reservation.Offer[0].Price.CurrencyCode.value,
+            amount: data.commit.ReservationResponse.Reservation.Offer[0].Price.TotalPrice,
+            paymentIdentifier: 'A0656EFF-FAF4-456F-B061-0161008D6A5E',
+            formOfPaymentIdentifier: data.commit.ReservationResponse.Reservation.Offer[0].Identifier.value,
+            offerIdentifier: data.commit.ReservationResponse.Reservation.Offer[0].id,
           };
-
-          // Open demo payment gateway if FOP response exists
           // window.open('https://sandbox.payhere.lk/pay/o2d63036', '_blank');
           this.paymentmade.emit(body);
         } else {
