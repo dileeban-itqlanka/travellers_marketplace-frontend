@@ -116,6 +116,8 @@ getAirlineLogoUrl(iataCode: string): string {
             formOfPaymentIdentifier: data.commit.ReservationResponse.Reservation.Offer[0].Identifier.value,
             offerIdentifier: data.commit.ReservationResponse.Reservation.Offer[0].id,
           };
+
+          // this.payNow();
           // window.open('https://sandbox.payhere.lk/pay/o2d63036', '_blank');
           this.paymentmade.emit(body);
         } else {
@@ -128,4 +130,45 @@ getAirlineLogoUrl(iataCode: string): string {
       }
     });
   }
+
+  // payNow() {
+  //   const paymentData = {
+  //     merchant_id: 'YourMerchantID',
+  //     return_url: 'https://yourdomain.com/payment-success',
+  //     cancel_url: 'https://yourdomain.com/payment-cancel',
+  //     notify_url: 'https://yourdomain.com/api/payhere/notify',
+  //     order_id: 'ORDER123',
+  //     items: 'My Item',
+  //     amount: '1000.00',
+  //     currency: 'LKR',
+  //     first_name: 'John',
+  //     last_name: 'Doe',
+  //     email: 'john@example.com',
+  //     phone: '0771234567',
+  //     address: '123, Main Street',
+  //     city: 'Colombo',
+  //     country: 'Sri Lanka'
+  //   };
+
+  //   this.http.post('payhere/generate-hash', paymentData).subscribe((res: any) => {
+  //     // paymentData['hash'] = res.hash;
+  //     // paymentData['sandbox'] = true;
+
+  //     (window as any).payhere.onCompleted = (orderId: any) => {
+  //       console.log("Payment completed. OrderID:" + orderId);
+  //       // Fetch status from DB or show a loading screen until notify_url updates DB
+  //     };
+
+  //     (window as any).payhere.onDismissed = () => {
+  //       console.log("Payment dismissed");
+  //     };
+
+  //     (window as any).payhere.onError = (error: any) => {
+  //       console.log("Error:" + error);
+  //     };
+
+  //     (window as any).payhere.startPayment(paymentData);
+  //   });
+  // }
+
 }
