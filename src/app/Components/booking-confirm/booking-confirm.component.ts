@@ -7,6 +7,7 @@ import { HttpClient } from '@angular/common/http';
 import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
 import { WorkbenchService } from '../../Services/Workbench/workbench.service';
 import { MatButtonModule } from '@angular/material/button';
+import { Router } from '@angular/router';
 import {
   MatAccordion,
   MatExpansionModule,
@@ -30,7 +31,7 @@ export class BookingConfirmComponent implements OnInit{
   @Input() iata: boolean = false;
   ResponseData: any[] = []; // Ensure it is always an array
 
-  constructor(private http: HttpClient, private ticketService:WorkbenchService){}
+  constructor(private http: HttpClient, private ticketService:WorkbenchService,private router: Router){}
   ngOnInit(): void {
   this.ResponseData = this.travelerResults;
     this.http.get<{ aircraft_code: string; model: string; variant: string; make: string }[]>(
@@ -73,6 +74,10 @@ export class BookingConfirmComponent implements OnInit{
     } else {
       return code; // In case of no match
     }
+  }
+
+  goHome() {
+    this.router.navigate(['/']);
   }
 
 getAirlineLogoUrl(iataCode: string): string {

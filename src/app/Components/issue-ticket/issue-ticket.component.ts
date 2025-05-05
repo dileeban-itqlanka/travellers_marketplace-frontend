@@ -5,6 +5,7 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { MatDividerModule } from '@angular/material/divider';
 import { HttpClient } from '@angular/common/http';
 import { MatButtonModule } from '@angular/material/button';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-issue-ticket',
@@ -19,7 +20,7 @@ export class IssueTicketComponent implements OnInit{
   aircraftData: { aircraft_code: string; model: string; variant: string; make: string }[] = [];
   options: { name: string; code: string }[] = [];
 
-  constructor(private http: HttpClient){}
+  constructor(private http: HttpClient,private router: Router){}
 
   ngOnInit(): void {
     this.ResponseData = this.results;
@@ -53,6 +54,10 @@ export class IssueTicketComponent implements OnInit{
     } else {
       return code; // In case of no match
     }
+  }
+
+  goHome() {
+    this.router.navigate(['/']);
   }
 
   getAirportInfo(code: string): string {

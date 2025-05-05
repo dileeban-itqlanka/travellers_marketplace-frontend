@@ -1,7 +1,7 @@
   <div class="prebooking-container">
   <div class="summary-container">
     <div class="example-button-row">
-      <button style="background-color: rgba(26, 55, 77, 0.7); border-radius: 8px;" mat-flat-button>Home</button>
+      <button style="background-color: rgba(26, 55, 77, 0.7); border-radius: 8px;" mat-flat-button (click)="goHome()">Home</button>
       <button style="background-color: rgba(26, 55, 77, 0.7); border-radius: 8px;" mat-flat-button (click)="issueTicket(travelerResults?.ReservationResponse?.Reservation?.Receipt[0]?.Confirmation?.Locator?.value)">Issue Ticket</button>
     </div>
     <div class="summary-fare-container mb-2">
