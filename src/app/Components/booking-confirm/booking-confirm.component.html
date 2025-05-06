@@ -1,3 +1,14 @@
+  <!-- Backdrop -->
+<div *ngIf="showPayment" class="custom-dialog-backdrop" (click)="closePaymentDialog()"></div>
+
+<!-- Custom Modal Dialog -->
+<app-payment-dialog
+  *ngIf="showPayment"
+  class="custom-dialog"
+  (closed)="handlePayment($event)"
+  (cancel)="closePaymentDialog()"
+/>
+
   <div class="prebooking-container">
   <div class="summary-container">
     <div class="example-button-row">

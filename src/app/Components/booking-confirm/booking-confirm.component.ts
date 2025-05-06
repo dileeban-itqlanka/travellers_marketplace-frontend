@@ -14,10 +14,11 @@ import {
   MatExpansionPanel,
 } from '@angular/material/expansion';
 import { MatDialog } from '@angular/material/dialog';
+import { PaymentDialogComponent } from '../payment-dialog/payment-dialog.component';
 @Component({
   selector: 'app-booking-confirm',
   standalone: true,
-  imports: [CommonModule, MatExpansionModule, MatAccordion, HttpClientModule,MatTabsModule,MatDividerModule,MatButtonModule],
+  imports: [CommonModule, MatExpansionModule, PaymentDialogComponent, MatAccordion, HttpClientModule,MatTabsModule,MatDividerModule,MatButtonModule],
   templateUrl: './booking-confirm.component.html',
   styleUrl: './booking-confirm.component.scss',
 })
@@ -30,7 +31,8 @@ export class BookingConfirmComponent implements OnInit{
   @Input() travelerResults: any;
   @Input() iata: boolean = false;
   ResponseData: any[] = []; // Ensure it is always an array
-
+  showPayment = false;
+  paymentData: any;
   constructor(private http: HttpClient, private ticketService:WorkbenchService,private router: Router){}
   ngOnInit(): void {
   this.ResponseData = this.travelerResults;
@@ -116,10 +118,9 @@ getAirlineLogoUrl(iataCode: string): string {
             formOfPaymentIdentifier: data.commit.ReservationResponse.Reservation.Offer[0].Identifier.value,
             offerIdentifier: data.commit.ReservationResponse.Reservation.Offer[0].id,
           };
+          this.paymentData = body
+          this.showPayment = true;
 
-          // this.payNow();
-          // window.open('https://sandbox.payhere.lk/pay/o2d63036', '_blank');
-          this.paymentmade.emit(body);
         } else {
           console.error('FOP not found in response');
         }
@@ -131,44 +132,12 @@ getAirlineLogoUrl(iataCode: string): string {
     });
   }
 
-  // payNow() {
-  //   const paymentData = {
-  //     merchant_id: 'YourMerchantID',
-  //     return_url: 'https://yourdomain.com/payment-success',
-  //     cancel_url: 'https://yourdomain.com/payment-cancel',
-  //     notify_url: 'https://yourdomain.com/api/payhere/notify',
-  //     order_id: 'ORDER123',
-  //     items: 'My Item',
-  //     amount: '1000.00',
-  //     currency: 'LKR',
-  //     first_name: 'John',
-  //     last_name: 'Doe',
-  //     email: 'john@example.com',
-  //     phone: '0771234567',
-  //     address: '123, Main Street',
-  //     city: 'Colombo',
-  //     country: 'Sri Lanka'
-  //   };
+  handlePayment(result: any) {
+    this.showPayment = false;
+    this.paymentmade.emit(this.paymentData);
+  }
 
-  //   this.http.post('payhere/generate-hash', paymentData).subscribe((res: any) => {
-  //     // paymentData['hash'] = res.hash;
-  //     // paymentData['sandbox'] = true;
-
-  //     (window as any).payhere.onCompleted = (orderId: any) => {
-  //       console.log("Payment completed. OrderID:" + orderId);
-  //       // Fetch status from DB or show a loading screen until notify_url updates DB
-  //     };
-
-  //     (window as any).payhere.onDismissed = () => {
-  //       console.log("Payment dismissed");
-  //     };
-
-  //     (window as any).payhere.onError = (error: any) => {
-  //       console.log("Error:" + error);
-  //     };
-
-  //     (window as any).payhere.startPayment(paymentData);
-  //   });
-  // }
-
+  closePaymentDialog() {
+    this.showPayment = false;
+  }
 }
