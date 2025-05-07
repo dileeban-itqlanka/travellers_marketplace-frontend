@@ -361,6 +361,7 @@ export class PreBookingComponent implements OnInit {
 
   onPaymentMake(reservationId: any){
     this.loading = true;
+    console.log("reseravtion data", reservationId);
     this.workbenchService.MakePayment(reservationId).subscribe((data: any)=> {
       this.ticketResults = data; // <-- set it here
       this.selectedTabIndex++;

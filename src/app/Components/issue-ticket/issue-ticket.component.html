@@ -21,7 +21,7 @@
     <div class="farebody">
       <div class="segment-right">
         <mat-tab-group mat-stretch-tabs="true" mat-align-tabs="center">
-          <mat-tab label="Fare Details">
+          <mat-tab label="Flight Details">
             <div class="fare-card" *ngFor="let offer of results?.reservation?.ReservationResponse?.Reservation?.Offer">
               <div class="product-card" style="margin-bottom:20px;" *ngFor="let productOffer of offer?.Product">
 
@@ -79,7 +79,7 @@
 
             </div>
           </mat-tab>
-          <mat-tab label="Traveller">
+          <mat-tab label="Passenger Details">
             <div class="traveller-container mt-3">
               <table class="table table-bordered">
                 <thead class="thead-light" style="font-size: 11px">

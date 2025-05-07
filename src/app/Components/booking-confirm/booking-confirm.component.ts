@@ -1,3 +1,4 @@
+import { PieControllerChartOptions } from './../../../../node_modules/chart.js/dist/types/index.d';
 import { Component, EventEmitter, inject, Input, OnInit, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
@@ -23,7 +24,8 @@ import { PaymentDialogComponent } from '../payment-dialog/payment-dialog.compone
   styleUrl: './booking-confirm.component.scss',
 })
 export class BookingConfirmComponent implements OnInit{
-  @Output() paymentmade = new EventEmitter<any>();
+  @Output() paymentdialog = new EventEmitter<any>();
+  currentStep = 1;
   reservationIdDevKit: any ='';
   aircraftData: { aircraft_code: string; model: string; variant: string; make: string }[] = [];
   options: { name: string; code: string }[] = [];
@@ -119,7 +121,9 @@ getAirlineLogoUrl(iataCode: string): string {
             offerIdentifier: data.commit.ReservationResponse.Reservation.Offer[0].id,
           };
           this.paymentData = body
-          this.showPayment = true;
+          this.paymentdialog.emit(this.paymentData);
+          console.log("data before", this.paymentData)
+          // this.showPayment = true;
 
         } else {
           console.error('FOP not found in response');
@@ -132,9 +136,20 @@ getAirlineLogoUrl(iataCode: string): string {
     });
   }
 
-  handlePayment(result: any) {
-    this.showPayment = false;
-    this.paymentmade.emit(this.paymentData);
+  handlePayment() {
+    if (!this.paymentData) {
+      console.warn("paymentData not ready");
+      return;
+    }
+
+    this.paymentdialog.emit(this.paymentData);
+    console.log("data after", this.paymentData);
+    this.showPayment = false; // move this **after** emit
+  }
+
+
+  goToStep(step: number) {
+    this.currentStep = step;
   }
 
   closePaymentDialog() {
