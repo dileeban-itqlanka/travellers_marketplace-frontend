@@ -106,24 +106,78 @@ export class ResultSidebarComponent implements OnInit {
 
 
 
+  // getAirlineLogoUrl(iataCode: string, operatingCarrier: string): string {
+  //   if (operatingCarrier === 'FITS AVIATION  PVT  LTD' || iataCode === '8D') {
+  //     // Ensure the loader stops once the specific logo URL is determined
+  //     this.isAirLoading = false;
+  //     return '../../../assets/Fitsair_logo.png';
+  //   } else if (iataCode === 'XY') {
+  //     this.isAirLoading = false;
+  //     return '../../../assets/flynaas.png';
+  //   } else {
+  //     const baseUrl = 'https://images.daisycon.io/airline/';
+  //     const width = 400;
+  //     const height = 250;
+  //     const color = 'ffffff';
+  //     this.isAirLoading = false;  // Hide loader after data is loaded
+  //     return `${baseUrl}?width=${width}&height=${height}&color=${color}&iata=${iataCode}`;
+  //   }
+  //   this.isAirLoading = false;  // Hide loader after data is loaded
+  // }
+
   getAirlineLogoUrl(iataCode: string, operatingCarrier: string): string {
-    if (operatingCarrier === 'FITS AVIATION  PVT  LTD' || iataCode === '8D') {
-      // Ensure the loader stops once the specific logo URL is determined
-      this.isAirLoading = false;
-      return '../../../assets/Fitsair_logo.png';
-    } else if (iataCode === 'XY') {
-      this.isAirLoading = false;
-      return '../../../assets/flynaas.png';
-    } else {
-      const baseUrl = 'https://images.daisycon.io/airline/';
-      const width = 400;
-      const height = 250;
-      const color = 'ffffff';
-      this.isAirLoading = false;  // Hide loader after data is loaded
-      return `${baseUrl}?width=${width}&height=${height}&color=${color}&iata=${iataCode}`;
+    this.isAirLoading = false;
+
+    const airlineNameToIata: { [key: string]: string } = {
+      'fits aviation pvt ltd': '8D',
+      'flynas': 'XY',
+      'singapore airlines': 'SQ',
+      'qatar airways': 'QR',
+      'emirates': 'EK',
+      'etihad airways': 'EY',
+      'air india': 'AI',
+      'turkish airlines': 'TK',
+      'american airlines': 'AA',
+      'delta air lines': 'DL',
+      'british airways': 'BA',
+      'lufthansa': 'LH',
+      'thai airways': 'TG',
+      // Add more as needed
+    };
+
+    const normalizedCarrier = operatingCarrier?.toLowerCase().trim() || '';
+
+    // Try to find exact or partial match
+    let matchedIata = '';
+    for (const airlineName in airlineNameToIata) {
+      if (
+        normalizedCarrier === airlineName ||
+        normalizedCarrier.includes(airlineName) ||
+        airlineName.includes(normalizedCarrier)
+      ) {
+        matchedIata = airlineNameToIata[airlineName];
+        break;
+      }
     }
-    this.isAirLoading = false;  // Hide loader after data is loaded
+
+    const code = iataCode || matchedIata;
+
+    // Hardcoded exceptions
+    if (code === '8D') {
+      return '../../../assets/Fitsair_logo.png';
+    } else if (code === 'XY') {
+      return '../../../assets/flynaas.png';
+    }
+
+    if (code && code.length <= 3) {
+      return `https://images.daisycon.io/airline/?width=400&height=250&color=ffffff&iata=${code}`;
+    }
+
+    return '../../../assets/default-logo.png';
   }
+
+
+
 
   onFilterChange(filterName: string, value: any, event: MatCheckboxChange) {
     const checked = event.checked; // Use event.checked directly

@@ -121,9 +121,9 @@ getAirlineLogoUrl(iataCode: string): string {
             offerIdentifier: data.commit.ReservationResponse.Reservation.Offer[0].id,
           };
           this.paymentData = body
-          this.paymentdialog.emit(this.paymentData);
+          // this.paymentdialog.emit(this.paymentData);
           console.log("data before", this.paymentData)
-          // this.showPayment = true;
+          this.showPayment = true;
 
         } else {
           console.error('FOP not found in response');
@@ -137,13 +137,8 @@ getAirlineLogoUrl(iataCode: string): string {
   }
 
   handlePayment() {
-    if (!this.paymentData) {
-      console.warn("paymentData not ready");
-      return;
-    }
-
-    this.paymentdialog.emit(this.paymentData);
-    console.log("data after", this.paymentData);
+    this.paymentdialog.emit(this.paymentData); // move this **after** emit
+    console.log("data after", this.paymentData); // move this **after** emit
     this.showPayment = false; // move this **after** emit
   }
 
