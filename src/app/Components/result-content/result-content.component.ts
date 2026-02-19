@@ -214,6 +214,7 @@ export class ResultContentComponent implements OnInit {
   onFlightSelected(selection: { id: any; productId: any }, sequence: number) {
     if (sequence === 1) {
       this.selectedDeparture = selection;
+      //console.log("Selected Departure:", this.selectedDeparture),
       this.selectedDepartureCode = this.getCombinabilityCode(selection.id, selection.productId); // Implement this
       if (
         !this.sequenceTwoOfferings ||
@@ -233,6 +234,7 @@ export class ResultContentComponent implements OnInit {
       }
       this.selectedReturn = selection;
       this.makeApiCall(
+
         this.selectedDeparture.id,
         this.selectedDeparture.productId,
         selection.id,
@@ -271,7 +273,7 @@ export class ResultContentComponent implements OnInit {
     returnPid?: any
   ) {
     const airpriceData = {
-      identifier: this.identifier,
+      Identifier: this.identifier,
       departureId,
       departurePid,
       returnId,

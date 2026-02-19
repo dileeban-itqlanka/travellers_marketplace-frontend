@@ -30,7 +30,9 @@ export class PriceService {
       Authorization: `Bearer ${token.token}`,
     });
 
-    const url = `${this.apiUrl}AirPrice/air-price`;
+    const url = `${environment.apiUrl}AirPrice/air-price`;
+    console.log("AirPrice payload:", data);
+
     return this.http.post(url, data, { headers });
   }
 }

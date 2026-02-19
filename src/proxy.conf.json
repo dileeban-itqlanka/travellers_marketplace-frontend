@@ -1,14 +1,9 @@
+
 {
   "/api": {
-    "target": "https://oauth.pp.travelport.com",
+    "target": "http://localhost:5110",
     "secure": false,
     "changeOrigin": true,
-    "logLevel": "debug",
-    "headers": {
-      "Connection": "keep-alive"
-    },
-    "pathRewrite": {
-      "^/api": ""
-    }
+    "logLevel": "debug"
   }
 }

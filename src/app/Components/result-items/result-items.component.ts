@@ -322,7 +322,7 @@ export class ResultItemsComponent implements OnChanges {
     this.activeTabs[cardIndex][groupIndex] = tabIndex;
   }
 
-  chooseflight(id: any, productId: any) {
+  chooseflight(id: any, productId: any): void {
     this.flightSelected.emit({ id, productId });
   }
 

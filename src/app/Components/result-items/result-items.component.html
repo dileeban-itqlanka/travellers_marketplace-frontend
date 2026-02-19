@@ -36,7 +36,7 @@
             type="button"
             role="tab"
             [attr.aria-controls]="'tab-{{i}}-{{j}}-{{a}}'"
-            [attr.aria-selected]="a === (activeTabs[i]?.[j] ?? 0) ? 'true' : 'false'"
+            [attr.aria-selected]="a === (activeTabs[i][j]) ? 'true' : 'false'"
             (click)="setActiveTab(i, j, a)"
           >
             {{ productdetail.brandDetail?.[0]?.name || "Basic" }}
@@ -117,7 +117,7 @@
                         </svg>
                         <span class="journey-duration">{{
                         getFormattedDuration(Productoffering?.productBrandOptions?.[j]?.productBrandOffering?.[
-                            activeTabs?.[i]?.[j] ?? 0
+                            activeTabs[i][j]
                           ]?.productDetail?.[0]?.totalDuration || '')
                         }}</span>
                       </div>
@@ -146,7 +146,7 @@
                         <div class="info-container">
                           <div class="passenger">
                             {{ extractPassengerCount(Productoffering?.productBrandOptions?.[j]?.productBrandOffering?.[
-                            activeTabs?.[i]?.[j] ?? 0
+                            activeTabs[i][j]
                           ]?.productDetail?.[0]?.passengerFlight) }}
                             <span class="material-symbols-outlined">
                               person
@@ -194,7 +194,7 @@
                   <span class="text">
                     {{
                       Productoffering.productBrandOptions[j].productBrandOffering[
-                        activeTabs[i]?.[j] ?? 0
+                        activeTabs[i][j]
                       ]?.bestCombinablePrice?.priceBreakdown[0]?.amount?.currencyCode?.value
                     }}
                   </span>
@@ -204,7 +204,7 @@
                     >
                       {{
                         (Productoffering.productBrandOptions[j].productBrandOffering[
-                          activeTabs[i]?.[j] ?? 0
+                          activeTabs[i][j]
                         ]?.bestCombinablePrice?.totalPrice * 1.1 ) |
                         number: '1.2-2'
                       }}
@@ -214,7 +214,7 @@
                       {{
                         (
                           Productoffering.productBrandOptions[j].productBrandOffering[
-                            activeTabs[i]?.[j] ?? 0
+                            activeTabs[i][j]
                           ]?.bestCombinablePrice?.totalPrice +
                           Rate
                         ) |
@@ -227,7 +227,7 @@
                     color="primary"
                     (click)="chooseflight(
                       Productoffering?.id,
-                      Productoffering?.productBrandOptions?.[j]?.productBrandOffering?.[activeTabs[i]?.[j] ?? 0]?.product?.[0]?.productRef                      )"
+                      Productoffering?.productBrandOptions?.[j]?.productBrandOffering?.[activeTabs[i][j]]?.product?.[0]?.productRef                      )"
                   >
                     CHOOSE FLIGHT
                   </button>
@@ -239,7 +239,7 @@
               <mat-expansion-panel
                 *ngIf="panelState[i]?.[j]"
                 style="display: block"
-                [expanded]="panelState[i]?.[j]"
+                [expanded]="panelState[i][j]"
                 style="margin-bottom: 12px; background-color: transparent"
                 class="reducespace"
               >

@@ -21,7 +21,7 @@ export class TravelerService {
     // Define headers
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token.token}`,
-      WorkbenchId: workbenchId
+      reservationIdDevKit: workbenchId
     });
 
     const url = `${this.apiUrl}AddTraveller/add-traveler`;

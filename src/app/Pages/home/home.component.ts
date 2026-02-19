@@ -44,6 +44,7 @@ export class HomeComponent implements OnInit {
     this.authService.requestAccessToken().subscribe({
       next: (token) => {
         // Store token, navigate, or update UI
+        //console.log('Access token received:', token);
       },
       error: (err) => {
         console.error('Error fetching access token:', err);

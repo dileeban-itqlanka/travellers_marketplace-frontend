@@ -33,7 +33,7 @@ export class BookingService {
 
   //   const headers = new HttpHeaders({
   //     'Accept': 'application/json',
-  //     'XAUTH_TRAVELPORT_ACCESSGROUP': 'E41F154B-04FC-46AD-9089-011C0C9C4089',
+  //     'XAUTH_TRAVELPORT_ACCESSGROUP': ' 7C6A54F8-78FF-458E-909E-194900761899',
   //     'Content-Version': '11',
   //     'Accept-Version': '6',
   //     'Authorization': `Bearer ${token.token}`,

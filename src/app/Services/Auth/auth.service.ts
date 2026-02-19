@@ -9,7 +9,6 @@ import { environment } from '../../../environments/environment';
   providedIn: 'root',
 })
 export class AuthService {
-  private tokenUrl = environment.apiUrl; // Token API URL
   private isLoggedIn = false;
 
   constructor(
@@ -23,7 +22,9 @@ export class AuthService {
    * @param value Value to store.
    */
   private set(key: string, value: any): void {
-    localStorage.setItem(key, JSON.stringify(value));
+      if (isPlatformBrowser(this.platformId)) {
+        localStorage.setItem(key, JSON.stringify(value));
+      }
   }
 
   /**
@@ -32,8 +33,11 @@ export class AuthService {
    * @returns Parsed value from local storage.
    */
   private get(key: string): any {
-    const item = localStorage.getItem(key);
-    return item ? JSON.parse(item) : null;
+    if (isPlatformBrowser(this.platformId)) {
+      const item = localStorage.getItem(key);
+      return item ? JSON.parse(item) : null;
+    }
+    return null;
   }
 
   /**
@@ -41,11 +45,13 @@ export class AuthService {
    * @returns Observable with the access token response.
    */
   public requestAccessToken(): Observable<any> {
-    const apiUrl = `${this.tokenUrl}Auth/authorize`;
+
+    const apiUrl = `${environment.apiUrl}Auth/authorize`;
     const requestPayload = { pcc: environment.agency_pcc };
 
     return this.http.post<any>(apiUrl, requestPayload).pipe(
       tap((response) => {
+        if (!response) return;
         const fetchTime = new Date().getTime();
         const expirationTime = fetchTime + response.expires_in * 1000;
 

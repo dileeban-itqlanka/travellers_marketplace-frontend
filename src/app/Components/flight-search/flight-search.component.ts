@@ -35,6 +35,9 @@ import { SharedDataService } from '../../Services/shared/shared-data.service';
 import { UtilityServiceService } from '../../Services/Admin-Services/UtilityService/utility-service.service';
 import {provideNativeDateAdapter} from '@angular/material/core';
 import { OptionPanelComponent } from '../option-panel/option-panel.component';
+
+
+
 @Component({
   selector: 'app-flight-search',
   standalone: true,
@@ -290,6 +293,7 @@ export class FlightSearchComponent implements OnInit {
       }
     );
   }
+  
 
   private formatDate(date: Date): string {
     const istDate = new Date(date.getTime() + (5 * 3600 + 30 * 60) * 1000);
