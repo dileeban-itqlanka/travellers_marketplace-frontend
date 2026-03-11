@@ -21,25 +21,6 @@
       <h3>Bookings</h3>
     </a>
 
-    <!-- <a [class.active]="selectedItem === 3" (click)="selectItem(3)">
-      <span class="material-symbols-outlined">
-        attach_money
-        </span>
-      <h3>Cash</h3>
-    </a> -->
-
-    <!-- <a [class.active]="selectedItem === 5" (click)="selectItem(5)">
-      <span class="material-icons-sharp"> discount </span>
-      <h3>Promotions</h3>
-    </a> -->
-
-    <!-- <a [class.active]="selectedItem === 4" (click)="selectItem(4)">
-      <span class="material-symbols-outlined">
-        analytics
-        </span>
-      <h3>Insights</h3>
-    </a> -->
-
     <a [class.active]="selectedItem === 5" (click)="selectItem(5)">
       <span class="material-symbols-outlined"> storefront </span>
       <h3>Company Profile</h3>
@@ -79,5 +60,9 @@
       >
 
     </div>
+    <a (click)="logout()" style="cursor: pointer;">
+      <span class="material-symbols-outlined"> logout </span>
+      <h3>Log Out</h3>
+    </a>
   </div>
 </aside>

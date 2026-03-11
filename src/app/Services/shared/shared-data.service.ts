@@ -11,13 +11,10 @@ export class SharedDataService {
   // Setter to store data
   setPassengerData(data: any): void {
     localStorage.setItem(this.storageKey, JSON.stringify(data));
-    // this.passengerData = data;
   }
 
   // Getter to retrieve data
-  // getPassengerData(): any {
-  //   return this.passengerData;
-  // }
+
   getPassengerData() {
     const data = localStorage.getItem(this.storageKey);
     return data ? JSON.parse(data) : {
@@ -26,13 +23,6 @@ export class SharedDataService {
       infant: 0,
       student: 0
     };
-    // Return existing passenger data or default data if not set
-    // return this.passengerData || {
-    //   adult: 1,
-    //   child: 0,
-    //   infant: 0,
-    //   student: 0
-    // };
   }
 
   // Clear stored data (optional)

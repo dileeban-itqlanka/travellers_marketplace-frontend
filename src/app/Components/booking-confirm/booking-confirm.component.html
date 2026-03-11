@@ -10,7 +10,7 @@
     <div class="space-y-3">
       <label class="flex items-center justify-between border rounded-md p-3 hover:border-blue-500 cursor-pointer">
         <div class="flex items-center space-x-3">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" class="w-8" />
+          <img src="https://upload.wikimedia.org/wikipedia/commons/9/98/Visa_Inc._logo_%282005%E2%80%932014%29.svg" class="w-8" />
           <span>Pay with Visa</span>
         </div>
         <input type="radio" name="payment" value="visa" class="form-radio accent-blue-500" />
@@ -22,12 +22,12 @@
         </div>
         <input type="radio" name="payment" value="mastercard" class="form-radio accent-blue-500" />
       </label>
-      <label class="flex items-center justify-between border-2 border-blue-400 rounded-md p-3 cursor-pointer">
+      <label class="flex items-center justify-between border rounded-md p-3 hover:border-blue-500 cursor-pointer">
         <div class="flex items-center space-x-3">
           <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" class="w-8" />
           <span>Pay with PayPal</span>
         </div>
-        <input type="radio" name="payment" value="paypal" class="form-radio accent-blue-500" checked />
+        <input type="radio" name="payment" value="paypal" class="form-radio accent-blue-500" />
       </label>
       <label class="flex items-center justify-between border rounded-md p-3 hover:border-blue-500 cursor-pointer">
         <div class="flex items-center space-x-3">
@@ -36,13 +36,6 @@
         </div>
         <input type="radio" name="payment" value="apple" class="form-radio accent-blue-500" />
       </label>
-      <!-- <label class="flex items-center justify-between border rounded-md p-3 hover:border-blue-500 cursor-pointer">
-        <div class="flex items-center space-x-3">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/4/4f/Stripe_Logo%2C_revised_2016.svg" class="w-16" />
-          <span>Pay with Stripe</span>
-        </div>
-        <input type="radio" name="payment" value="stripe" class="form-radio accent-blue-500" />
-      </label> -->
     </div>
 
     <!-- Buttons -->
@@ -88,9 +81,9 @@
       </label>
 
       <div class="text-sm text-gray-700 mb-4">
-        <div class="flex justify-between"><span>Subtotal</span><span>$124.24</span></div>
-        <div class="flex justify-between"><span>Sales tax</span><span>$7.45</span></div>
-        <div class="flex justify-between font-bold"><span>Total</span><span>$131.69</span></div>
+        <div class="flex justify-between"><span>Subtotal</span><span>{{ (paymentData?.amount)/309.01 | number : '1.2-2' }}$</span></div>
+        <div class="flex justify-between"><span>Sales tax</span><span>{{ (paymentData?.tax)/309.01 | number : '1.2-2' }}$</span></div>
+        <div class="flex justify-between font-bold"><span>Total</span><span>{{ (paymentData?.amount + paymentData?.tax)/309.01 | number : '1.2-2' }}$</span></div>
       </div>
 
       <button class="bg-blue-600 text-white w-full py-2 rounded-md" type="button" (click)="handlePayment()">Place your order</button>
@@ -106,21 +99,21 @@
   <div class="summary-container">
     <div class="example-button-row">
       <button style="background-color: rgba(26, 55, 77, 0.7); border-radius: 8px;" mat-flat-button (click)="goHome()">Home</button>
-      <button style="background-color: rgba(26, 55, 77, 0.7); border-radius: 8px;padding-left: 15px;padding-right: 15px;" mat-flat-button (click)="issueTicket(travelerResults?.ReservationResponse?.Reservation?.Receipt[0]?.Confirmation?.Locator?.value)">Issue Ticket</button>
+      <button style="background-color: rgba(26, 55, 77, 0.7); border-radius: 8px;padding-left: 15px;padding-right: 15px;" mat-flat-button (click)="issueTicket(travelerResults?.ReservationResponse?.Reservation?.Receipt[2]?.Confirmation?.Locator?.value)">Issue Ticket</button>
     </div>
     <div class="summary-fare-container mb-2">
     <div class="header"  *ngIf="travelerResults?.ReservationResponse?.Reservation?.Receipt?.length > 0">
-      <!-- <div class="date">
+      <div class="date">
         Airline Ref:
         {{ travelerResults?.ReservationResponse?.Reservation?.Receipt[1]?.Confirmation?.Locator?.value }}
-      </div> -->
+      </div>
       <div class="duration">
         Status:
         {{ travelerResults?.ReservationResponse?.Reservation?.Receipt[0]?.Confirmation?.OfferStatus?.StatusAir[0]?.value }}
       </div>
       <div class="brand">
         PNR:
-        {{ travelerResults?.ReservationResponse?.Reservation?.Receipt[0]?.Confirmation?.Locator?.value }}
+        {{ travelerResults?.ReservationResponse?.Reservation?.Receipt[2]?.Confirmation?.Locator?.value }}
       </div>
     </div>
     <div class="farebody">
@@ -222,10 +215,10 @@
                       {{ person?.Email?.length > 0 ? person?.Email[0]?.value : 'N/A' }}
                     </td>
                     <td>
-                      {{ person?.TravelDocument?.length > 1 ? person?.TravelDocument[1]?.docType : 'N/A' }}
+                      {{ person?.TravelDocument?.length > 0  ? person?.TravelDocument[0]?.docType : 'N/A' }}
                     </td>
                     <td>
-                      {{ person?.TravelDocument?.length > 1 ? person?.TravelDocument[1]?.docNumber : 'N/A' }}
+                      {{ person?.TravelDocument?.length > 0 ? person?.TravelDocument[0]?.docNumber : 'N/A' }}
                     </td>
                   </tr>
                 </tbody>

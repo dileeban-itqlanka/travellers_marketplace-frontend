@@ -22,11 +22,16 @@
               style="width: 250px"
             >
               <label>Type *</label>
-              <input
-                class="form-control form-control-lg"
-                formControlName="passengerTypeCode"
-                readonly
-              />
+              <mat-select 
+                class="form-control form-control-lg" 
+                formControlName="passengerTypeCode" 
+                (selectionChange)="onTypeChange($event.value, i)"
+                required>
+                <mat-option value="ADT">Adult (12+)</mat-option>
+                <mat-option value="CNN">Child (2-12)</mat-option>
+                <mat-option value="INF">Infant (Under 2)</mat-option>
+              </mat-select>
+            
             </div>
 
             <div
@@ -364,9 +369,32 @@
             </div>
           </div>
         </div>
+              <div style="text-align:right; margin-top:10px">
+        <button mat-stroked-button color="warn" type="button" (click)="removeTraveler(i)">Remove Traveler</button>
+      </div>
       </mat-tab>
     </mat-tab-group>
+  <div style="text-align:right; margin-bottom:20px;">
+    <button
+      mat-raised-button
+      type="button"
+      [matMenuTriggerFor]="addTravelerMenu"
+    >
+      + Add Traveler
+    </button>
 
+    <mat-menu #addTravelerMenu="matMenu" yPosition="above">
+      <button mat-menu-item type="button" (click)="addTraveler('ADT')">
+        <span>Adult (12+ yrs)</span>
+      </button>
+      <button mat-menu-item type="button" (click)="addTraveler('CNN')">
+        <span>Child (2-11 yrs)</span>
+      </button>
+      <button mat-menu-item type="button" (click)="addTraveler('INF')">
+        <span>Infant (Under 2 yrs)</span>
+      </button>
+    </mat-menu>
+  </div>
     <div class="button-group">
       <button style="background-color: rgba(26, 55, 77, 0.7); border-radius: 25px;color: white;" mat-stroked-button (click)="submitTravelers()">
         {{

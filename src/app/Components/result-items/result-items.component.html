@@ -9,13 +9,13 @@
 
 <div
   *ngFor="
-    let Productoffering of flightOptions;
+    let CatalogProductOffering of flightOptions;
     let i = index;
     trackBy: trackByFlight
   "
 >
   <div
-    *ngFor="let offering of Productoffering.productBrandOptions; let j = index"
+    *ngFor="let offering of CatalogProductOffering.productBrandOptions; let j = index"
   >
     <div class="card">
       <ul class="nav nav-tabs" id="productTabs-{{ i }}-{{ j }}" role="tablist" style="border-bottom: 2px solid #ddd !important;">
@@ -84,7 +84,7 @@
                           <span class="material-symbols-outlined">
                             flight_takeoff
                           </span>
-                          {{ Productoffering.departure }}
+                          {{ CatalogProductOffering.departure }}
                         </div>
                         <div class="origin-bottom">
                           <span>
@@ -116,7 +116,7 @@
                           />
                         </svg>
                         <span class="journey-duration">{{
-                        getFormattedDuration(Productoffering?.productBrandOptions?.[j]?.productBrandOffering?.[
+                        getFormattedDuration(CatalogProductOffering?.productBrandOptions?.[j]?.productBrandOffering?.[
                             activeTabs[i][j]
                           ]?.productDetail?.[0]?.totalDuration || '')
                         }}</span>
@@ -127,7 +127,7 @@
                           <span class="material-symbols-outlined">
                             flight_land
                           </span>
-                          {{ Productoffering.arrival }}
+                          {{ CatalogProductOffering.arrival }}
                         </div>
                         <div class="destination-bottom">
                           <span>{{
@@ -145,7 +145,7 @@
                       <div class="right-panel">
                         <div class="info-container">
                           <div class="passenger">
-                            {{ extractPassengerCount(Productoffering?.productBrandOptions?.[j]?.productBrandOffering?.[
+                            {{ extractPassengerCount(CatalogProductOffering?.productBrandOptions?.[j]?.productBrandOffering?.[
                             activeTabs[i][j]
                           ]?.productDetail?.[0]?.passengerFlight) }}
                             <span class="material-symbols-outlined">
@@ -156,7 +156,7 @@
                             <div
                               style="display: flex; align-items: center"
                               *ngIf="
-                              Productoffering?.productBrandOptions?.[j]?.productBrandOffering?.[
+                              CatalogProductOffering?.productBrandOptions?.[j]?.productBrandOffering?.[
                                 activeTabs?.[i]?.[j] ?? 0
                               ]?.termsAndConditionDetail?.[0]?.baggageAllowance?.[0]?.baggageItem?.[0]?.measurement?.[0]?.value as baggageValue;
                               else noValue
@@ -193,7 +193,7 @@
                 <div class="col-lg-3 right-panel">
                   <span class="text">
                     {{
-                      Productoffering.productBrandOptions[j].productBrandOffering[
+                      CatalogProductOffering.productBrandOptions[j].productBrandOffering[
                         activeTabs[i][j]
                       ]?.bestCombinablePrice?.priceBreakdown[0]?.amount?.currencyCode?.value
                     }}
@@ -203,7 +203,7 @@
                       *ngIf="profitType === 'Percentage'; else fixedRate"
                     >
                       {{
-                        (Productoffering.productBrandOptions[j].productBrandOffering[
+                        (CatalogProductOffering.productBrandOptions[j].productBrandOffering[
                           activeTabs[i][j]
                         ]?.bestCombinablePrice?.totalPrice * 1.1 ) |
                         number: '1.2-2'
@@ -213,7 +213,7 @@
                     <ng-template #fixedRate>
                       {{
                         (
-                          Productoffering.productBrandOptions[j].productBrandOffering[
+                          CatalogProductOffering.productBrandOptions[j].productBrandOffering[
                             activeTabs[i][j]
                           ]?.bestCombinablePrice?.totalPrice +
                           Rate
@@ -226,8 +226,8 @@
                     mat-raised-button
                     color="primary"
                     (click)="chooseflight(
-                      Productoffering?.id,
-                      Productoffering?.productBrandOptions?.[j]?.productBrandOffering?.[activeTabs[i][j]]?.product?.[0]?.productRef                      )"
+                      CatalogProductOffering?.id,
+                      CatalogProductOffering?.productBrandOptions?.[j]?.productBrandOffering?.[activeTabs[i][j]]?.product?.[0]?.productRef)"
                   >
                     CHOOSE FLIGHT
                   </button>
@@ -259,7 +259,7 @@
                       Flight Info
                     </button>
                   </li>
-                  <li class="nav-item" role="presentation" *ngIf="Productoffering.productBrandOptions[j]?.productBrandOffering[activeTabs[i]?.[j] ?? 0]?.brandDetail?.length > 0"
+                  <li class="nav-item" role="presentation" *ngIf="CatalogProductOffering.productBrandOptions[j]?.productBrandOffering[activeTabs[i]?.[j] ?? 0]?.brandDetail?.length > 0"
                     >
                     <button
                       class="nav-link"
@@ -445,11 +445,11 @@
                 >
                   <div
                     class="tariff-details"
-                    *ngIf="Productoffering.productBrandOptions[j].productBrandOffering[activeTabs[i]?.[j] ?? 0]?.brandDetail"
+                    *ngIf="CatalogProductOffering.productBrandOptions[j].productBrandOffering[activeTabs[i]?.[j] ?? 0]?.brandDetail"
                   >
                     <div
                       class="brand-card"
-                      *ngFor="let info of Productoffering.productBrandOptions[j].productBrandOffering[activeTabs[i]?.[j] ?? 0]?.brandDetail"
+                      *ngFor="let info of CatalogProductOffering.productBrandOptions[j].productBrandOffering[activeTabs[i]?.[j] ?? 0]?.brandDetail"
                     >
                       <div
                         class="outer"
@@ -543,7 +543,7 @@
                   </tr>
                 </thead>
                 <tbody style="font-size: 11px">
-                  <tr *ngFor="let item of Productoffering.productBrandOptions[j].productBrandOffering[
+                  <tr *ngFor="let item of CatalogProductOffering.productBrandOptions[j].productBrandOffering[
                   activeTabs[i]?.[j] ?? 0
                 ]?.bestCombinablePrice?.priceBreakdown; let i = index">
                     <td>{{ i + 1 }}</td>
@@ -575,7 +575,7 @@
                   </tr>
                 </thead>
                 <tbody style="font-size: 11px">
-                  <tr *ngFor="let item of Productoffering.productBrandOptions[j].productBrandOffering[
+                  <tr *ngFor="let item of CatalogProductOffering.productBrandOptions[j].productBrandOffering[
                   activeTabs[i]?.[j] ?? 0
                 ]?.termsAndConditionDetail?.[0]?.baggageAllowance; let i = index">
                     <td>{{ i + 1 }}</td>

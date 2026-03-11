@@ -1,36 +1,22 @@
-<div class="site-mobile-menu site-navbar-target">
-  <div class="site-mobile-menu-header">
-    <div class="site-mobile-menu-close">
-      <span class="icofont-close js-menu-toggle"></span>
-    </div>
-  </div>
-  <div class="site-mobile-menu-body"></div>
-</div>
-
 <nav class="site-nav">
+  <!-- Logo: flush left -->
+  <a href="index.html" class="logo">
+    <img src="../../../assets/fav-logo-removebg-preview.png" alt="Logo" class="logo-image" />
+  </a>
+
+  <!-- Right side: phone and email -->
   <div class="contact-header">
-    <!-- Clickable Phone Link -->
-    <a href="tel:+1234567890" class="contact-link">+1234567890</a>
-
-    <!-- Clickable Email Link -->
-    <a href="mailto:info@example.com" class="contact-link">info&#64;example.com</a>
-
-    <!-- Clickable Homepage Link -->
+    <a href="tel:+1234567890" class="contact-link">{{ phone }}</a>
+    <a href="mailto:{{ email }}" class="contact-link">{{ email }}</a>
   </div>
 
-  <div class="container">
-    <div class="site-navigation">
-      <a href="index.html" class="logo m-0">
-        <img src="../../../assets/fav-logo-removebg-preview.png" alt="" class="logo-image" />
-      </a>
-      <a
-        href="#"
-        class="burger ml-auto float-right site-menu-toggle js-menu-toggle d-inline-block d-lg-none light"
-        data-toggle="collapse"
-        data-target="#main-navbar"
-      >
-        <span></span>
-      </a>
+  <!-- Mobile Menu (hidden by default, appears on mobile) -->
+  <div class="site-mobile-menu site-navbar-target">
+    <div class="site-mobile-menu-header">
+      <div class="site-mobile-menu-close">
+        <span class="icofont-close js-menu-toggle"></span>
+      </div>
     </div>
+    <div class="site-mobile-menu-body"></div>
   </div>
 </nav>

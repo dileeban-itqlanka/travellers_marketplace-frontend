@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
+import { DomSanitizer, SafeUrl, SafeResourceUrl } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
+import { environment } from '../../../environments/environment';
+
 
 @Component({
   selector: 'app-header',
@@ -10,6 +12,9 @@ import { RouterModule } from '@angular/router';
   styleUrl: './header.component.scss',
 })
 export class HeaderComponent implements OnInit {
+  phone = environment.phone;
+  email = environment.email;
+
   sanitizedImageUrl: SafeUrl | undefined;
 
   constructor(private sanitizer: DomSanitizer) {}

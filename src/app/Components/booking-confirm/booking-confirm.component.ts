@@ -115,13 +115,14 @@ getAirlineLogoUrl(iataCode: string): string {
             authority: data.commit.ReservationResponse.Reservation.Identifier.authority,
             identifier: data.commit.ReservationResponse.Reservation.Identifier.value,
             code: data.commit.ReservationResponse.Reservation.Offer[0].Price.CurrencyCode.value,
-            amount: data.commit.ReservationResponse.Reservation.Offer[0].Price.TotalPrice,
-            paymentIdentifier: 'A0656EFF-FAF4-456F-B061-0161008D6A5E',
+            amount: data.commit.ReservationResponse.Reservation.Offer[0].Price.Base,
+            tax: data.commit.ReservationResponse.Reservation.Offer[0].Price.TotalTaxes,
+            paymentIdentifier: '7C6A54F8-78FF-458E-909E-194900761899',
             formOfPaymentIdentifier: data.commit.ReservationResponse.Reservation.Offer[0].Identifier.value,
             offerIdentifier: data.commit.ReservationResponse.Reservation.Offer[0].id,
           };
           this.paymentData = body
-          // this.paymentdialog.emit(this.paymentData);
+          //this.paymentdialog.emit(this.paymentData);
           console.log("data before", this.paymentData)
           this.showPayment = true;
 
@@ -131,7 +132,7 @@ getAirlineLogoUrl(iataCode: string): string {
       },
       error: (err) => {
         console.error('Failed to start session and FOP:', err);
-        alert('Something went wrong while processing the ticket.');
+        alert(err.error?.message || 'An error occurred while starting the session and retrieving FOP.');
       }
     });
   }

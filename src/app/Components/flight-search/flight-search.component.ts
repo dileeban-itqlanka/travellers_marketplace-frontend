@@ -287,7 +287,7 @@ export class FlightSearchComponent implements OnInit {
       (error) => {
         this.loading = false;
         alert(
-          'An error occurred while searching for flights. Please try again.'
+          error.error?.message || 'An error occurred while searching for flights. Please try again.'
         );
         console.error('Error searching flights:', error);
       }

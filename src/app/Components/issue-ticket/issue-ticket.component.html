@@ -117,10 +117,10 @@
                       {{ person?.Email?.length > 0 ? person?.Email[0]?.value : 'N/A' }}
                     </td>
                     <td>
-                      {{ person?.TravelDocument?.length > 1 ? person?.TravelDocument[1]?.docType : 'N/A' }}
+                      {{ person?.TravelDocument?.length > 0 ? person?.TravelDocument[0]?.docType : 'N/A' }}
                     </td>
                     <td>
-                      {{ person?.TravelDocument?.length > 1 ? person?.TravelDocument[1]?.docNumber : 'N/A' }}
+                      {{ person?.TravelDocument?.length > 0 ? person?.TravelDocument[0]?.docNumber : 'N/A' }}
                     </td>
                   </tr>
                 </tbody>

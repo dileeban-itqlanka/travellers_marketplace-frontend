@@ -20,7 +20,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { HttpClient } from '@angular/common/http';
 import {MatTabGroup, MatTabsModule} from '@angular/material/tabs';
-
+import { MatMenuModule } from '@angular/material/menu';
 @Component({
   selector: 'app-traveler-form',
   standalone: true,
@@ -35,7 +35,8 @@ import {MatTabGroup, MatTabsModule} from '@angular/material/tabs';
     MatButtonModule,
     MatDividerModule,
     MatAutocompleteModule,
-    MatTabsModule
+    MatTabsModule,
+    MatMenuModule
   ],
   providers: [DatePipe],
   templateUrl: './traveler-form.component.html',
@@ -207,8 +208,29 @@ export class TravelerFormComponent implements OnInit {
 
     this.travelers.push(travelerForm);
   }
+  removeTraveler(index: number) {
+    if (this.travelers.length > 1) {
+      this.travelers.removeAt(index);
 
+      // Move to first tab if deleted last tab
+      if (index >= this.travelers.length) {
+        this.tabGroup.selectedIndex = this.travelers.length - 1;
+      } else {
+        this.tabGroup.selectedIndex = index;
+      }
+    } else {
+      // Optionally show a message
+      console.warn('At least one traveler must remain.');
+    }
+  }
+onTypeChange(newPassengerType: string, index: number): void {
+    const currentTraveler = this.travelers.at(index);
+    const range = this.getDateRangeForPassengerType(newPassengerType);
 
+    currentTraveler.get('minDate')?.setValue(range.min);
+    currentTraveler.get('maxDate')?.setValue(range.max);
+    currentTraveler.get('birthDate')?.setValue(null); // Clear invalid birthdate
+  }
   submitTravelers() {
     if (!this.tabGroup) return; // Guard clause to prevent errors
 

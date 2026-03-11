@@ -42,8 +42,18 @@ export interface Booking {
 })
 export class AdminBookingComponent {
   filterForm: FormGroup;
-  displayedColumns: string[] = ['id', 'tripType', 'origin', 'destination', 'passengers', 'pnr', 'amount', 'date'];
-  dataSource = new MatTableDataSource<Booking>([]);
+// Add this inside your component class
+displayedColumns: string[] = [
+  'id', 
+  'tripType', 
+  'origin', 
+  'destination', 
+  'passengers', 
+  'pnr', 
+  'amount', // Make sure these match the HTML exactly
+  'date', 
+  'time'
+];  dataSource = new MatTableDataSource<Booking>([]);
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;

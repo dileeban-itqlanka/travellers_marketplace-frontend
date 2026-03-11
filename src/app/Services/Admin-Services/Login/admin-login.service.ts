@@ -15,4 +15,8 @@ export class AdminLoginService {
     const body = { email, password };
     return this.http.post<any>(`${this.apiUrl}AdminUtility/login`, body);
   }
+  signup(username: string, email: string, password: string, role: string): Observable<any> {
+    const body = { username, email, password, role };
+    return this.http.post<any>(`${this.apiUrl}AdminUtility/signup`, body);
+  }
 }
