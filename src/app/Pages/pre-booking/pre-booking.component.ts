@@ -308,16 +308,14 @@ export class PreBookingComponent implements OnInit {
     }
   }
 
-  onTabChange(event: any): void {
-    const currentActiveTab = event.index; // Get the current active tab index
-
-    // Assuming the "Booking" tab is the 2nd tab (index 2)
-    if (currentActiveTab === 2) {
-      if(!this.iata){
-        this.openConfirmationDialog();
-      }
-    }
+onTabChange(event: any): void {
+  const index = event.index;
+  // Allow going back freely, block going forward beyond unlocked tabs
+  if (index > this.currentActiveTab) {
+    this.selectedTabIndex = this.currentActiveTab; // snap back
   }
+}
+
   openConfirmationDialog(): void {
     const dialogRef = this.dialog.open(ConfirmDialogComponent, {
       width: '400px', // Set the desired width
@@ -374,4 +372,6 @@ export class PreBookingComponent implements OnInit {
     }
   )
   }
+
 }
+

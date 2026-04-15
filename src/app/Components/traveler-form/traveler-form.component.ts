@@ -200,7 +200,9 @@ export class TravelerFormComponent implements OnInit {
       minDate: [null as Date | null],
       maxDate: [null as Date | null],
       countryAccessCode: ['+94', Validators.required],
-      issueCountry: ['LK', Validators.required]
+      issueCountry: ['LK', Validators.required],
+      docGiven: ['', [Validators.required, Validators.maxLength(20)]],    // ← add this
+      docSurname: ['', [Validators.required, Validators.maxLength(20)]],  // ← add 
     });
     const range = this.getDateRangeForPassengerType(passengerTypeCode);
     travelerForm.get('minDate')?.setValue(range.min);
@@ -277,6 +279,17 @@ onTypeChange(newPassengerType: string, index: number): void {
     else if (input && input.value && type === 'country') {
       this.filteredCountry = this.options.filter(
         (option: any) => option.issueCountry.toLowerCase().includes(input.value.toLowerCase()))
+    }
+  }
+
+  syncDocName(field: 'given' | 'surname', index: number) {
+    const traveler = this.travelers.at(index);
+    const value = traveler.get(field)?.value;
+
+    if (field === 'given') {
+      traveler.get('docGiven')?.setValue(value);
+    } else {
+      traveler.get('docSurname')?.setValue(value);
     }
   }
 }

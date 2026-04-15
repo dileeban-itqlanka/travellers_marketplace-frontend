@@ -78,6 +78,7 @@
                 class="form-control form-control-lg"
                 formControlName="given"
                 placeholder="Enter first name"
+                (input)="syncDocName('given', i)"
                 required
               />
               <small *ngIf="traveler.get('given')?.hasError('maxlength')">
@@ -95,6 +96,7 @@
                 class="form-control form-control-lg"
                 formControlName="surname"
                 placeholder="Enter last name"
+                (input)="syncDocName('surname', i)"
                 required
               />
               <small *ngIf="traveler.get('surname')?.hasError('maxlength')">
@@ -280,7 +282,7 @@
               <label>Given Name *</label>
               <input
                 class="form-control form-control-lg"
-                formControlName="given"
+                formControlName="docGiven"
                 placeholder="Enter first name"
                 required
               />
@@ -297,7 +299,7 @@
               <label>Surname *</label>
               <input
                 class="form-control form-control-lg"
-                formControlName="surname"
+                formControlName="docSurname"
                 placeholder="Enter last name"
                 required
               />
@@ -369,20 +371,20 @@
             </div>
           </div>
         </div>
-              <div style="text-align:right; margin-top:10px">
-        <button mat-stroked-button color="warn" type="button" (click)="removeTraveler(i)">Remove Traveler</button>
-      </div>
+              <div style="display: flex; justify-content: space-between; margin:10px">
+                <button style="border-radius: 10px;" mat-stroked-button color="warn" type="button" (click)="removeTraveler(i)">Remove Traveler</button>
+                <button
+                style="border-radius: 10px;"
+                  mat-stroked-button
+                  type="button"
+                  [matMenuTriggerFor]="addTravelerMenu"
+                >
+                  + Add Traveler
+                </button>
+              </div>
       </mat-tab>
     </mat-tab-group>
-  <div style="text-align:right; margin-bottom:20px;">
-    <button
-      mat-raised-button
-      type="button"
-      [matMenuTriggerFor]="addTravelerMenu"
-    >
-      + Add Traveler
-    </button>
-
+  <div style="text-align:center; margin-bottom:20px;">
     <mat-menu #addTravelerMenu="matMenu" yPosition="above">
       <button mat-menu-item type="button" (click)="addTraveler('ADT')">
         <span>Adult (12+ yrs)</span>

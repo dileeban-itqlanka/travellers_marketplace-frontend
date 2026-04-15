@@ -7,7 +7,8 @@
       mat-stretch-tabs="false"
       mat-align-tabs="center"
       style="width: 90%"
-      [(selectedIndex)]="selectedTabIndex" animationDuration="500ms"
+      [(selectedIndex)]="selectedTabIndex"
+      animationDuration="500ms"
       (selectedTabChange)="onTabChange($event)"
     >
       <mat-tab label="Summary" [disabled]="currentActiveTab != 0">
@@ -292,15 +293,15 @@
           </div>
         </div>
       </mat-tab>
-      <mat-tab label="Passenger" [disabled]="currentActiveTab != 1">
+      <mat-tab label="Passenger" [disabled]="currentActiveTab < 1">
         <app-traveler-form
           (travelersSubmitted)="onTravelersSubmitted($event)"
         ></app-traveler-form>
       </mat-tab>
-      <mat-tab label="Booking" [disabled]="currentActiveTab != 2">
+      <mat-tab label="Booking" [disabled]="currentActiveTab < 2">
         <app-booking-confirm *ngIf="submittedResults" [travelerResults]="submittedResults" [iata]="iata" (paymentdialog)="onPaymentMake($event)"></app-booking-confirm>
       </mat-tab>
-      <mat-tab label="Ticket" *ngIf="iata" [disabled]="currentActiveTab != 3">
+      <mat-tab label="Ticket" *ngIf="iata" [disabled]="currentActiveTab < 3">
         <app-issue-ticket *ngIf="ticketResults" [results]="ticketResults"></app-issue-ticket>
       </mat-tab>
     </mat-tab-group>
