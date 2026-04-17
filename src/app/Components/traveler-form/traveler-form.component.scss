@@ -84,3 +84,15 @@ button:hover {
 
   label{ margin-bottom: 4px;}
 }
+.text-danger {
+  color: #dc3545; /* Bootstrap red or your preferred theme red */
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
+}
+
+/* Optional: Make the input border red when invalid */
+input.ng-invalid.ng-touched, 
+mat-select.ng-invalid.ng-touched {
+  border-color: #dc3545 !important;
+}

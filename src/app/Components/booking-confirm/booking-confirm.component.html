@@ -99,13 +99,13 @@
   <div class="summary-container">
     <div class="example-button-row">
       <button style="background-color: rgba(26, 55, 77, 0.7); border-radius: 8px;" mat-flat-button (click)="goHome()">Home</button>
-      <button style="background-color: rgba(26, 55, 77, 0.7); border-radius: 8px;padding-left: 15px;padding-right: 15px;" mat-flat-button (click)="issueTicket(travelerResults?.ReservationResponse?.Reservation?.Receipt[2]?.Confirmation?.Locator?.value)">Issue Ticket</button>
+      <button style="background-color: rgba(26, 55, 77, 0.7); border-radius: 8px;padding-left: 15px;padding-right: 15px;" mat-flat-button (click)="issueTicket(travelerResults?.ReservationResponse?.Reservation?.Receipt[0]?.Confirmation?.Locator?.value)">Issue Ticket</button>
     </div>
     <div class="summary-fare-container mb-2">
     <div class="header"  *ngIf="travelerResults?.ReservationResponse?.Reservation?.Receipt?.length > 0">
       <div class="date">
         Airline Ref:
-        {{ travelerResults?.ReservationResponse?.Reservation?.Receipt[1]?.Confirmation?.Locator?.value }}
+        {{ travelerResults?.ReservationResponse?.Reservation?.Receipt[0]?.Confirmation?.Locator?.value }}
       </div>
       <div class="duration">
         Status:
@@ -113,7 +113,7 @@
       </div>
       <div class="brand">
         PNR:
-        {{ travelerResults?.ReservationResponse?.Reservation?.Receipt[2]?.Confirmation?.Locator?.value }}
+        {{ travelerResults?.ReservationResponse?.Reservation?.Receipt[0]?.Confirmation?.Locator?.value }}
       </div>
     </div>
     <div class="farebody">

@@ -12,8 +12,7 @@ $nav-height: 110px; // Adjust this based on your contact-header + site-nav heigh
   padding-top: $nav-height; 
 
   .sidebar-container {
-    width: 280px;
-    /* FIX 2: Sidebar height must be Viewport minus Nav Height */
+    width: 20%;
     height: calc(100vh - #{$nav-height}); 
     position: sticky;
     top: $nav-height;
@@ -21,11 +20,10 @@ $nav-height: 110px; // Adjust this based on your contact-header + site-nav heigh
   }
 
   .content-container {
-    flex: 1;
-    /* FIX 3: Ensure result scroll area respects the nav height */
-    height: calc(100vh - #{$nav-height});
+    width: 80%;
+    height: 100%;
     overflow-y: auto;
-    padding: 32px; 
+    padding: 15px; 
   }
 }
 

@@ -263,24 +263,70 @@ export class PreBookingComponent implements OnInit {
       ) || false
     );
   }
+  errorMessage: string = '';
 
-  onTravelersSubmitted(travelersData: any): void {
-    this.loading = true;
-    this.travelService.AddTraveler(travelersData, this.workbenchId).subscribe(
-      (results) => {
-        this.bookingService.Commit(this.workbenchId).subscribe((data) => {
-          this.submittedResults = data; // <-- set it here
+onTravelersSubmitted(travelersData: any): void {
+  this.loading = true;
+  this.errorMessage = '';
+
+  this.travelService.AddTraveler(travelersData, this.workbenchId).subscribe(
+    (results) => {
+      // Check AddTraveler response body for errors (200 with error inside)
+      const travelerErrors = results?.ReservationResponse?.Result?.Error;
+      if (travelerErrors && travelerErrors.length > 0) {
+        this.errorMessage = travelerErrors.map((e: any) => e.Message).join('\n');
+        this.loading = false;
+        return;
+      }
+
+      // AddTraveler succeeded, now Commit
+      this.bookingService.Commit(this.workbenchId).subscribe(
+        (data) => {
+          // Check Commit response body for errors (200 with error inside)
+          const commitErrors = data?.ReservationResponse?.Result?.Error;
+          if (commitErrors && commitErrors.length > 0) {
+            this.errorMessage = commitErrors.map((e: any) => e.Message).join('\n');
+            this.loading = false;
+            return;
+          }
+
+          // Both succeeded
+          this.submittedResults = data;
           this.selectedTabIndex++;
           this.loading = false;
           this.enableNextTab();
-        });
-      },
-      (error) => {
-        console.error('Error submitting travelers:', error);
-        alert('Failed to submit travelers. Please try again.');
+        },
+        (error) => {
+          // Commit returned 400/500 — parse the error body
+          this.errorMessage = this.extractErrorMessage(error);
+          this.loading = false;
+        }
+      );
+    },
+    (error) => {
+      // AddTraveler returned 400/500 — parse the error body
+      this.errorMessage = this.extractErrorMessage(error);
+      this.loading = false;
+    }
+  );
+}
+
+// Reusable error extractor
+private extractErrorMessage(error: any): string {
+  try {
+    const details = error?.error?.details;
+    if (details) {
+      const parsed = JSON.parse(details);
+      const errors = parsed?.ReservationResponse?.Result?.Error;
+      if (errors && errors.length > 0) {
+        return errors.map((e: any) => e.Message).join('\n');
       }
-    );
+    }
+    return error?.message || 'Something went wrong.';
+  } catch {
+    return error?.message || 'Something went wrong.';
   }
+}
 
   enableNextTab() {
     if (this.currentActiveTab < 3) {
@@ -308,13 +354,13 @@ export class PreBookingComponent implements OnInit {
     }
   }
 
-onTabChange(event: any): void {
-  const index = event.index;
-  // Allow going back freely, block going forward beyond unlocked tabs
-  if (index > this.currentActiveTab) {
-    this.selectedTabIndex = this.currentActiveTab; // snap back
+  onTabChange(event: any): void {
+    const index = event.index;
+    // Allow going back freely, block going forward beyond unlocked tabs
+    if (index > this.currentActiveTab) {
+      this.selectedTabIndex = this.currentActiveTab; // snap back
+    }
   }
-}
 
   openConfirmationDialog(): void {
     const dialogRef = this.dialog.open(ConfirmDialogComponent, {
@@ -357,20 +403,20 @@ onTabChange(event: any): void {
     );
   }
 
-  onPaymentMake(reservationId: any){
+  onPaymentMake(reservationId: any) {
     this.loading = true;
     console.log("reseravtion data", reservationId);
-    this.workbenchService.MakePayment(reservationId).subscribe((data: any)=> {
+    this.workbenchService.MakePayment(reservationId).subscribe((data: any) => {
       this.ticketResults = data; // <-- set it here
       this.selectedTabIndex++;
       this.loading = false;
       this.enableNextTab();
     },
-    (error) => {
-      console.error('Session start failed:', error);
-      this.loading = false;
-    }
-  )
+      (error) => {
+        console.error('Session start failed:', error);
+        this.loading = false;
+      }
+    )
   }
 
 }

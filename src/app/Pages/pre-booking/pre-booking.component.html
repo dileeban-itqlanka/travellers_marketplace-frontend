@@ -2,6 +2,15 @@
   <app-loader></app-loader>
 </div>
 <div class="prebooking-container">
+  <div *ngIf="errorMessage" class="error-banner">
+    <mat-icon>error_outline</mat-icon>
+    <div class="error-content">
+      <pre>{{ errorMessage }}</pre>
+    </div>
+    <button mat-icon-button (click)="errorMessage = ''">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
   <div class="summary-container">
     <mat-tab-group
       mat-stretch-tabs="false"
@@ -11,7 +20,7 @@
       animationDuration="500ms"
       (selectedTabChange)="onTabChange($event)"
     >
-      <mat-tab label="Summary" [disabled]="currentActiveTab != 0">
+      <mat-tab label="Summary" [disabled]="currentActiveTab < 0">
 
       <div class="summary-fare-container mb-2 mt-2">
           <div class="header">

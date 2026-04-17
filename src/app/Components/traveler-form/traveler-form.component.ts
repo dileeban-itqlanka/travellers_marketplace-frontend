@@ -190,7 +190,7 @@ export class TravelerFormComponent implements OnInit {
       prefix: ['', Validators.required],
       phoneNumber: [
         '',
-        [Validators.required, Validators.pattern('^[0-9]{10}$')],
+        [Validators.required, Validators.pattern('^[0-9]{9}$')],
       ],
       role: ['', [Validators.required]],
       email: ['', [Validators.email]],
@@ -233,23 +233,46 @@ onTypeChange(newPassengerType: string, index: number): void {
     currentTraveler.get('maxDate')?.setValue(range.max);
     currentTraveler.get('birthDate')?.setValue(null); // Clear invalid birthdate
   }
-  submitTravelers() {
-    if (!this.tabGroup) return; // Guard clause to prevent errors
+  // Add this method inside your TravelerFormComponent class
+getFilteredPrefixes(index: number): string[] {
+  const traveler = this.travelers.at(index);
+  const type = traveler.get('passengerTypeCode')?.value;
+  const gender = traveler.get('gender')?.value;
 
-    const currentIndex = this.tabGroup.selectedIndex ?? 0; // Use default value if null
-    const totalTabs = this.travelers.length;
+  if (type === 'ADT') {
+    if (gender === 'Male') return ['Mr'];
+    if (gender === 'Female') return ['Ms', 'Mrs', 'Miss'];
+    return ['Mr', 'Ms', 'Mrs', 'Miss', 'Mx']; // Default/Other
+  } 
+  
+  // Child (CNN) or Infant (INF)
+  if (gender === 'Male') return ['MSTR'];
+  if (gender === 'Female') return ['Miss'];
+  
+  return ['MSTR', 'Miss']; // Default for kids
+}
 
-    if (currentIndex < totalTabs - 1) {
-      this.tabGroup.selectedIndex = currentIndex + 1;
+// Update your submit logic to force validation visibility
+submitTravelers() {
+  const currentIndex = this.tabGroup.selectedIndex ?? 0;
+  const currentTraveler = this.travelers.at(currentIndex) as FormGroup;
+
+  // If the current tab's form is invalid, show errors and stop
+  if (currentTraveler.invalid) {
+    currentTraveler.markAllAsTouched();
+    return; 
+  }
+
+  if (currentIndex < this.travelers.length - 1) {
+    this.tabGroup.selectedIndex = currentIndex + 1;
+  } else {
+    if (this.travelerFormGroup.valid) {
+      this.travelersSubmitted.emit(this.travelerFormGroup.value);
     } else {
-      // Final submission logic here
-      if (this.travelerFormGroup.valid) {
-        this.travelersSubmitted.emit(this.travelerFormGroup.value);
-      } else {
-        console.error('Form is invalid.');
-      }
+      this.travelerFormGroup.markAllAsTouched();
     }
   }
+}
 
   selectOption(option: any, type: string): void {
     if (type === 'code') {

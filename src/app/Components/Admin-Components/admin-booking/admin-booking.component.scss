@@ -14,7 +14,7 @@
 
   /* SEARCH: macOS Spotlight Style */
   .search-field {
-    width: 340px;
+    width: 100%;;
     ::ng-deep .mdc-text-field--outline {
       background-color: rgba(0, 0, 0, 0.04) !important; // Subtle inset
       border-radius: 14px !important;
