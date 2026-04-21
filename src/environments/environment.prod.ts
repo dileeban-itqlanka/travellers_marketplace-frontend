@@ -2,7 +2,7 @@
 export const environment = {
   production: true,
   agency_pcc: '79G2',
-  apiUrl: 'http://localhost:5000/api/',
+  apiUrl: '/api/',
   
   address: '155 Market St #101, Paterson, NJ 07505, United States',
   phone: '+1 202 2020 200',
