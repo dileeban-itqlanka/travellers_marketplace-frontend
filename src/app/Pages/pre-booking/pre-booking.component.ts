@@ -232,6 +232,7 @@ export class PreBookingComponent implements OnInit {
     }
   }
 
+
   getAirlineLogoUrl(iataCode: string, operatingCarrier: string): string {
     if (operatingCarrier === 'FITS AVIATION  PVT  LTD' || iataCode === '8D') {
       return '../../../assets/Fitsair_logo.png';
@@ -265,68 +266,68 @@ export class PreBookingComponent implements OnInit {
   }
   errorMessage: string = '';
 
-onTravelersSubmitted(travelersData: any): void {
-  this.loading = true;
-  this.errorMessage = '';
+  onTravelersSubmitted(travelersData: any): void {
+    this.loading = true;
+    this.errorMessage = '';
 
-  this.travelService.AddTraveler(travelersData, this.workbenchId).subscribe(
-    (results) => {
-      // Check AddTraveler response body for errors (200 with error inside)
-      const travelerErrors = results?.ReservationResponse?.Result?.Error;
-      if (travelerErrors && travelerErrors.length > 0) {
-        this.errorMessage = travelerErrors.map((e: any) => e.Message).join('\n');
-        this.loading = false;
-        return;
-      }
-
-      // AddTraveler succeeded, now Commit
-      this.bookingService.Commit(this.workbenchId).subscribe(
-        (data) => {
-          // Check Commit response body for errors (200 with error inside)
-          const commitErrors = data?.ReservationResponse?.Result?.Error;
-          if (commitErrors && commitErrors.length > 0) {
-            this.errorMessage = commitErrors.map((e: any) => e.Message).join('\n');
-            this.loading = false;
-            return;
-          }
-
-          // Both succeeded
-          this.submittedResults = data;
-          this.selectedTabIndex++;
+    this.travelService.AddTraveler(travelersData, this.workbenchId).subscribe(
+      (results) => {
+        // Check AddTraveler response body for errors (200 with error inside)
+        const travelerErrors = results?.ReservationResponse?.Result?.Error;
+        if (travelerErrors && travelerErrors.length > 0) {
+          this.errorMessage = travelerErrors.map((e: any) => e.Message).join('\n');
           this.loading = false;
-          this.enableNextTab();
-        },
-        (error) => {
-          // Commit returned 400/500 — parse the error body
-          this.errorMessage = this.extractErrorMessage(error);
-          this.loading = false;
+          return;
         }
-      );
-    },
-    (error) => {
-      // AddTraveler returned 400/500 — parse the error body
-      this.errorMessage = this.extractErrorMessage(error);
-      this.loading = false;
-    }
-  );
-}
 
-// Reusable error extractor
-private extractErrorMessage(error: any): string {
-  try {
-    const details = error?.error?.details;
-    if (details) {
-      const parsed = JSON.parse(details);
-      const errors = parsed?.ReservationResponse?.Result?.Error;
-      if (errors && errors.length > 0) {
-        return errors.map((e: any) => e.Message).join('\n');
+        // AddTraveler succeeded, now Commit
+        this.bookingService.Commit(this.workbenchId).subscribe(
+          (data) => {
+            // Check Commit response body for errors (200 with error inside)
+            const commitErrors = data?.ReservationResponse?.Result?.Error;
+            if (commitErrors && commitErrors.length > 0) {
+              this.errorMessage = commitErrors.map((e: any) => e.Message).join('\n');
+              this.loading = false;
+              return;
+            }
+
+            // Both succeeded
+            this.submittedResults = data;
+            this.selectedTabIndex++;
+            this.loading = false;
+            this.enableNextTab();
+          },
+          (error) => {
+            // Commit returned 400/500 — parse the error body
+            this.errorMessage = this.extractErrorMessage(error);
+            this.loading = false;
+          }
+        );
+      },
+      (error) => {
+        // AddTraveler returned 400/500 — parse the error body
+        this.errorMessage = this.extractErrorMessage(error);
+        this.loading = false;
       }
-    }
-    return error?.message || 'Something went wrong.';
-  } catch {
-    return error?.message || 'Something went wrong.';
+    );
   }
-}
+
+  // Reusable error extractor
+  private extractErrorMessage(error: any): string {
+    try {
+      const details = error?.error?.details;
+      if (details) {
+        const parsed = JSON.parse(details);
+        const errors = parsed?.ReservationResponse?.Result?.Error;
+        if (errors && errors.length > 0) {
+          return errors.map((e: any) => e.Message).join('\n');
+        }
+      }
+      return error?.message || 'Something went wrong.';
+    } catch {
+      return error?.message || 'Something went wrong.';
+    }
+  }
 
   enableNextTab() {
     if (this.currentActiveTab < 3) {
@@ -418,6 +419,51 @@ private extractErrorMessage(error: any): string {
       }
     )
   }
+  // Add these properties
+  showInquiryDialog = false;
 
+  // Populate these from your existing data source
+  origin = 'Colombo Fort';       // e.g. this.bookingData.origin
+  destination = 'Kandy';         // e.g. this.bookingData.destination
+  travelDate = 'April 25, 2026'; // e.g. format your date here
+  fare =  "1200 LKR";          // e.g. this.bookingData.fare
+
+  onSendInquiryClick() {
+    this.showInquiryDialog = true;
+  }
+
+  sendToWhatsApp() {
+    const phone = '94767566677'; // Your WhatsApp number (country code, no +)
+    const message = 
+      `*Travel Inquiry*\n` +
+      `Origin: ${this.priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight
+              .Departure.location}\n` +
+      `Destination: ${this.priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight
+              .Arrival.location}\n` +
+      `Date: ${this.priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight
+              .Departure.date}\n` +
+      `Airline: ${this.getAirlineName(this.priceResponse.ReferenceList[0].Brand[0].ImageURL[0])}\n` +
+      `Fare: ${this.priceResponse.OfferID[0].Price.TotalPrice} ${this.priceResponse.OfferID[0].Price.CurrencyCode.value}`;
+
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+    this.showInquiryDialog = false;
+  }
+
+  getAirlineName(url: string): string {
+    if (!url) return '';
+
+    // 1. Get the 4th part of the URL: "singaporeairlinesltd"
+    const rawName = url.split('/')[3];
+
+    // 2. Add spaces before capital letters and handle "ltd"
+    // This replaces "singaporeairlinesltd" logic with a more readable format
+    let formattedName = rawName
+      .replace('ltd', ' Ltd')
+      .replace('airlines', ' Airlines ');
+
+    // 3. Capitalize the first letter of each word
+    return formattedName.replace(/\b\w/g, char => char.toUpperCase()).trim();
+  }
 }
 
