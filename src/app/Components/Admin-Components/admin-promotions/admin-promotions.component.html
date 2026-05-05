@@ -1,17 +1,7 @@
 <div class="promotion-component" fxLayout="column">
   <div class="promotion-content">
     <div *ngIf="isFormDisabled">
-      <div class="search">
-        <mat-form-field appearance="outline" class="search-field">
-          <mat-label>Filter</mat-label>
-          <input
-            matInput
-            (keyup)="applyFilter($event)"
-            placeholder="Search"
-            #input
-          />
-        </mat-form-field>
-      </div>
+
 
       <div class="add-form mb-3">
         <mat-accordion>
@@ -120,7 +110,17 @@
         </mat-accordion>
 
       </div>
-
+      <div class="search">
+        <mat-form-field appearance="outline" class="search-field">
+          <mat-label>Filter</mat-label>
+          <input
+            matInput
+            (keyup)="applyFilter($event)"
+            placeholder="Search"
+            #input
+          />
+        </mat-form-field>
+      </div>
       <div class="mat-elevation-z8">
         <table mat-table [dataSource]="dataSource" matSort>
           <ng-container matColumnDef="id">

@@ -132,7 +132,7 @@ export class ResultItemsComponent implements OnChanges {
     private ngZone: NgZone,
     private filterService: FilterService,
     private http: HttpClient
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.flightOptions = this.flight;
@@ -142,8 +142,9 @@ export class ResultItemsComponent implements OnChanges {
     this.originalFlightOptions = [...this.flightOptions];
 
     this.activeTabs = (this.flightOptions ?? []).map((offering: any) =>
-      (offering.ProductBrandOptions ?? []).map(() => 0)
+      (offering.productBrandOptions ?? []).map(() => 0)
     );
+
     this.filterSubscription = this.filterService.selectedFilters$.subscribe(
       (filters: any) => {
         this.applyFilters(filters);
@@ -314,13 +315,16 @@ export class ResultItemsComponent implements OnChanges {
       data: baggageDetails,
     });
 
-    dialogRef.afterClosed().subscribe((result) => {});
+    dialogRef.afterClosed().subscribe((result) => { });
   }
 
   setActiveTab(cardIndex: number, groupIndex: number, tabIndex: number): void {
-    this.activeTabs[cardIndex] = this.activeTabs[cardIndex] || [];
-    this.activeTabs[cardIndex][groupIndex] = tabIndex;
+  if (!this.activeTabs[cardIndex]) {
+    this.activeTabs[cardIndex] = [];
   }
+  this.activeTabs[cardIndex][groupIndex] = tabIndex;
+  this.cdr.detectChanges(); // ✅ Trigger change detection
+}
 
   chooseflight(id: any, productId: any): void {
     this.flightSelected.emit({ id, productId });

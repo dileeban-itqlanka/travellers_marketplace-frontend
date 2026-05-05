@@ -1,32 +1,6 @@
   <div class="cash-component" fxLayout="column">
     <div class="cash-content">
-      <div class="filters">
-        <form [formGroup]="filterForm">
-          <mat-form-field appearance="outline" style="margin-right: 10px;">
-            <mat-label>Airline</mat-label>
-            <input matInput type="text" formControlName="applies_To_Airline" placeholder="Airline">
-          </mat-form-field>
 
-          <mat-form-field appearance="outline" >
-            <mat-label>Destination</mat-label>
-            <input matInput type="text" formControlName="applies_To_Destination" placeholder="Destination">
-          </mat-form-field>
-
-
-          <mat-form-field appearance="outline" style="margin-right: 10px;">
-            <mat-label>Min Amount</mat-label>
-            <input matInput type="number" formControlName="price_Range_From" placeholder="Min Amount">
-          </mat-form-field>
-
-          <mat-form-field appearance="outline">
-            <mat-label>Max Amount</mat-label>
-            <input matInput type="number" formControlName="price_Range_To" placeholder="Max Amount">
-          </mat-form-field>
-
-          <button mat-button color="primary" (click)="applyFilters()">Apply Filters</button>
-          <button mat-button color="warn" (click)="resetFilters()">Reset</button>
-        </form>
-      </div>
 
       <div class="add-form mb-3">
         <mat-accordion>
@@ -140,7 +114,33 @@
           </mat-expansion-panel>
         </mat-accordion>
       </div>
+      <div class="filters">
+        <form [formGroup]="filterForm">
+          <mat-form-field appearance="outline" style="margin-right: 10px;">
+            <mat-label>Airline</mat-label>
+            <input matInput type="text" formControlName="applies_To_Airline" placeholder="Airline">
+          </mat-form-field>
 
+          <mat-form-field appearance="outline" >
+            <mat-label>Destination</mat-label>
+            <input matInput type="text" formControlName="applies_To_Destination" placeholder="Destination">
+          </mat-form-field>
+
+
+          <mat-form-field appearance="outline" style="margin-right: 10px;">
+            <mat-label>Min Amount</mat-label>
+            <input matInput type="number" formControlName="price_Range_From" placeholder="Min Amount">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Max Amount</mat-label>
+            <input matInput type="number" formControlName="price_Range_To" placeholder="Max Amount">
+          </mat-form-field>
+
+          <button mat-button color="primary" (click)="applyFilters()">Apply Filters</button>
+          <button mat-button color="warn" (click)="resetFilters()">Reset</button>
+        </form>
+      </div>
       <div class="mat-elevation-z8">
         <table mat-table [dataSource]="dataSource" matSort>
           <ng-container matColumnDef="id">

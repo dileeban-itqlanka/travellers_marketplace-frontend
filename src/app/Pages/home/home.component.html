@@ -35,24 +35,71 @@
     <div class="row">
       <div class="col-6 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0" *ngFor="let content of cms">
         <div class="media-1">
-          <a href="#" class="d-block mb-3"
-            ><img [src]="content.base64Image" alt="Image" class="img-fluid" style="width: 90%; height: 350px; object-fit: cover;" />
+          <a href="#" class="d-block mb-3">
+            <img [src]="content.base64Image" alt="Image" class="img-fluid"
+              style="width: 100%; height: 350px; object-fit: cover;" />
           </a>
-          <span class="d-flex align-items-center loc mb-2">
+          <span class="d-flex align-items-center loc mb-2" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif; 
+                 color: rgb(255, 140, 0); font-weight: 900; font-size: 30px;">
             <span>{{content.title}}</span>
           </span>
           <div class="d-flex align-items-center">
             <div>
-              <h3><a href="#">{{content.description}}</a></h3>
+              <h3>{{content.description}}</h3>
             </div>
           </div>
+          <div class="d-flex align-items-center">
+            <div>
+              <h3>{{content.price}}</h3>
+            </div>
+          </div>
+
+          <!-- Send Inquiry button -->
+          <div class="mt-3">
+            <button class="btn btn-inquiry w-100" (click)="openCmsInquiry(content)">
+              Send Inquiry
+            </button>
+          </div>
+
         </div>
       </div>
-
     </div>
   </div>
 </div>
+<div class="inquiry-overlay" *ngIf="showCmsInquiryDialog">
+  <div class="inquiry-modal">
+    <div class="inquiry-header">
+      <h3>Send inquiry</h3>
+      <button class="close-btn" (click)="showCmsInquiryDialog = false">&#x2715;</button>
+    </div>
+    <p class="inquiry-subtitle">Review the details before sending to WhatsApp.</p>
 
+    <div class="inquiry-details">
+      <div class="detail-row">
+        <span class="label">Package</span>
+        <span class="value">{{ selectedCmsContent?.title }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Price</span>
+        <span class="value fare">{{ selectedCmsContent?.price }}</span>
+      </div>
+      <div class="contact-fields">
+        <input type="text" placeholder="Your name" [(ngModel)]="inquiryName" />
+        <input type="tel" placeholder="Your phone" [(ngModel)]="inquiryContact" />
+      </div>
+    </div>
+
+    <div class="inquiry-actions">
+      <button class="cancel-btn" (click)="showCmsInquiryDialog = false">Cancel</button>
+      <button class="whatsapp-btn"
+        [disabled]="!inquiryName?.trim() || !inquiryContact?.trim()"
+        (click)="sendCmsInquiryToWhatsApp()"
+        style="background-color: rgb(0, 171, 71); border-radius: 25px;">
+        Send
+      </button>
+    </div>
+  </div>
+</div>
 <div class="py-5 cta-section">
   <div class="container">
     <div class="row text-center">
@@ -65,16 +112,8 @@
           next adventure!
         </p>
         <p class="mb-0">
-          <a
-            routerLink="/contact"
-            class="btn btn-outline-white text-white btn-md font-weight-bold"
-            >Get in touch</a
-          >
-          <a
-            routerLink="/admin-login"
-            class="btn btn-outline-white text-white btn-md font-weight-bold m-2"
-            >Log In</a
-          >
+          <a routerLink="/contact" class="btn btn-outline-white text-white btn-md font-weight-bold">Get in touch</a>
+          <a routerLink="/admin-login" class="btn btn-outline-white text-white btn-md font-weight-bold m-2">Log In</a>
         </p>
       </div>
     </div>

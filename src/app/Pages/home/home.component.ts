@@ -12,6 +12,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '../../Services/Auth/auth.service';
 import { UtilityServiceService } from '../../Services/Admin-Services/UtilityService/utility-service.service';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-home',
@@ -27,6 +28,7 @@ import { UtilityServiceService } from '../../Services/Admin-Services/UtilityServ
     MatFormFieldModule,
     MatInputModule,
     ReactiveFormsModule,
+    FormsModule
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
@@ -117,5 +119,34 @@ export class HomeComponent implements OnInit {
     slides.forEach((slide, index) => {
       slide.classList.toggle('active', index === activeIndex);
     });
+  }
+
+  showCmsInquiryDialog = false;
+  selectedCmsContent: any = null;
+  inquiryName = '';
+  inquiryContact = '';
+
+  openCmsInquiry(content: any) {
+    this.selectedCmsContent = content;
+    this.inquiryName = '';
+    this.inquiryContact = '';
+    this.showCmsInquiryDialog = true;
+  }
+
+  sendCmsInquiryToWhatsApp() {
+    const phone = '94775527914';
+    const message =
+      `New Package Inquiry*\n\n` +
+      `Name:* ${this.inquiryName}\n` +
+      `Contact:* ${this.inquiryContact}\n\n` +
+      `*Package Details*\n` +
+      `Package: ${this.selectedCmsContent.title}\n` +
+      `Description: ${this.selectedCmsContent.description}\n` +
+      `Price: ${this.selectedCmsContent.price}\n\n` +
+      `Sent via booking portal`;
+
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+    this.showCmsInquiryDialog = false;
   }
 }

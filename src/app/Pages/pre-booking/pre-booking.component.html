@@ -319,18 +319,22 @@
           <div class="detail-row">
             <span class="label">Fare</span>
             <span class="value fare">{{ priceResponse.OfferID[0].Price.TotalPrice }}
-                      {{priceResponse.OfferID[0].Price.CurrencyCode.value}}</span>
+              {{priceResponse.OfferID[0].Price.CurrencyCode.value}}</span>
+          </div>
+          <div class="contact-fields">
+            <input type="text" placeholder="Your name" [(ngModel)]="inquiryName" />
+            <input type="tel" placeholder="Your phone" [(ngModel)]="inquiryContact" />
           </div>
         </div>
 
         <div class="inquiry-actions">
           <button class="cancel-btn" (click)="showInquiryDialog = false">Cancel</button>
-          <button class="whatsapp-btn" (click)="sendToWhatsApp()" style="background-color: rgb(0, 171, 71); border-radius: 25px;">
-            Send via WhatsApp
+          <button class="whatsapp-btn" (click)="sendToWhatsApp()" [disabled]="!inquiryName?.trim() || !inquiryContact?.trim()"
+            style="background-color: rgb(0, 171, 71); border-radius: 25px;">
+            Send
           </button>
         </div>
       </div>
     </div>
   </div>
 </div>
-

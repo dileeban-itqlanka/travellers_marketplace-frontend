@@ -15,7 +15,8 @@
       </div>
       <div class="brand">
         PNR:
-        {{ results?.reservation?.ReservationResponse?.Reservation?.Receipt[0]?.Confirmation?.Locator?.value }}
+        {{ results?.reservation?.ReservationResponse?.Reservation?.Receipt?.[2]?.Confirmation?.Locator?.value
+          || results?.reservation?.ReservationResponse?.Reservation?.Receipt?.[0]?.Confirmation?.Locator?.value }}
       </div>
     </div>
     <div class="farebody">

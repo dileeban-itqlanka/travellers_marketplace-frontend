@@ -426,30 +426,32 @@ export class PreBookingComponent implements OnInit {
   origin = 'Colombo Fort';       // e.g. this.bookingData.origin
   destination = 'Kandy';         // e.g. this.bookingData.destination
   travelDate = 'April 25, 2026'; // e.g. format your date here
-  fare =  "1200 LKR";          // e.g. this.bookingData.fare
+  fare = "1200 LKR";          // e.g. this.bookingData.fare
+  inquiryName = '';
+  inquiryContact = '';
 
   onSendInquiryClick() {
     this.showInquiryDialog = true;
   }
 
   sendToWhatsApp() {
-    const phone = '94767566677'; // Your WhatsApp number (country code, no +)
-    const message = 
-      `*Travel Inquiry*\n` +
-      `Origin: ${this.priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight
-              .Departure.location}\n` +
-      `Destination: ${this.priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight
-              .Arrival.location}\n` +
-      `Date: ${this.priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight
-              .Departure.date}\n` +
+    const phone = '94767566677';
+    const message =
+      `*New Travel Inquiry*\n\n` +
+      `Name:* ${this.inquiryName}\n` +
+      `Contact:* ${this.inquiryContact}\n\n` +
+      `*Trip Details*\n` +
+      `Origin: ${this.priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight.Departure.location}\n` +
+      `Destination: ${this.priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight.Arrival.location}\n` +
+      `Date: ${this.priceResponse.OfferID[0].Product[0].FlightSegment[0].Flight.Departure.date}\n` +
       `Airline: ${this.getAirlineName(this.priceResponse.ReferenceList[0].Brand[0].ImageURL[0])}\n` +
-      `Fare: ${this.priceResponse.OfferID[0].Price.TotalPrice} ${this.priceResponse.OfferID[0].Price.CurrencyCode.value}`;
+      `Fare: ${this.priceResponse.OfferID[0].Price.TotalPrice} ${this.priceResponse.OfferID[0].Price.CurrencyCode.value}\n\n` +
+      `Sent via booking portal`;
 
     const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
     window.open(url, '_blank');
     this.showInquiryDialog = false;
   }
-
   getAirlineName(url: string): string {
     if (!url) return '';
 
