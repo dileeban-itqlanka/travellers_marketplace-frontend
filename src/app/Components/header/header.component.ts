@@ -14,17 +14,12 @@ import { environment } from '../../../environments/environment';
 export class HeaderComponent implements OnInit {
   phone = environment.phone;
   email = environment.email;
+  
+  logoUrl = environment.logoUrl;
 
-  sanitizedImageUrl: SafeUrl | undefined;
-
-  constructor(private sanitizer: DomSanitizer) {}
+  constructor() {}
 
   ngOnInit(): void {
-    const imageUrl = '../../../assets/download.png';
-    this.sanitizedImageUrl = this.sanitizeUrl(imageUrl);
   }
 
-  sanitizeUrl(url: string): SafeUrl {
-    return this.sanitizer.bypassSecurityTrustUrl(url);
-  }
 }

@@ -24,6 +24,8 @@ import { MatPaginatorModule } from '@angular/material/paginator';  // ✅ If usi
 import { MatSortModule } from '@angular/material/sort';  // ✅ If sorting is enabled
 import { MatInputModule } from '@angular/material/input';
 import {MatIconModule} from '@angular/material/icon';
+import { environment } from '../../../../environments/environment';
+
 
 @Component({
   selector: 'app-admin-profile',
@@ -61,17 +63,16 @@ export class AdminProfileComponent implements OnInit {
 
     this.companyData = [
       {
-        company_id: 'C001',
-        companyName: 'Tech Innovations Ltd.',
-        regNo: 'TI-2025-001',
-        iata: 'erferrgrt',
-        noofstores: 5,
-        address: '123 Innovation Street',
-        city: 'San Francisco',
-        district: 'Bay Area',
-        country: 'USA',
-        email: 'info@techinnovations.com',
-        phone: '+1 415-123-4567',
+        company_id: environment.company.company_id,
+        companyName: environment.company.companyName,
+        regNo: environment.company.regNo,
+        iata: environment.company.iata,
+        address: environment.company.address,
+        city: environment.company.city,
+        district: environment.company.district,
+        country: environment.company.country,
+        email: environment.company.email,
+        phone: environment.company.phone,
       }
     ];
 
