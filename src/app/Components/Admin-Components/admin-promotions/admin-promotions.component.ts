@@ -23,46 +23,34 @@ import { MatTableModule } from '@angular/material/table';  // ✅ Import this
 import { MatPaginatorModule } from '@angular/material/paginator';  // ✅ If using pagination
 import { MatSortModule } from '@angular/material/sort';  // ✅ If sorting is enabled
 import { MatInputModule } from '@angular/material/input';
-import {MatIconModule} from '@angular/material/icon';
-import {MatAccordion, MatExpansionModule} from '@angular/material/expansion';
+import { MatIconModule } from '@angular/material/icon';
+import { MatAccordion, MatExpansionModule } from '@angular/material/expansion';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatNativeDateModule } from '@angular/material/core';
 import { HttpClient } from '@angular/common/http';
 import { MatSelectModule } from '@angular/material/select';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
-import { UtilityServiceService
+import {
+  UtilityServiceService
 
- } from '../../../Services/Admin-Services/UtilityService/utility-service.service';
+} from '../../../Services/Admin-Services/UtilityService/utility-service.service';
 export interface Promotion {
+  promotion_Type: 'Tax' | 'Total' | 'Base';
   promotion_id: number;
-  promotion_name: string;
-  start_date: string;
-  end_date: string;
-  discount_percentage: number;
-  status: number;
-  applyToDestination: { destinations: string };
-  applyToAirline: { airlines: string };
-  minval: number;
-  maxval: number;
-}
-
-export interface Limitation {
-  id: number;
-  limit_name: string;
-  limit_type: string;
-  airline: string;
-  destination: string;
-  from: string;
-  to: string;
-  minvalue: number;
-  maxvalue: number;
-  status: boolean;
+  promotion_Name: string;
+  start_date?: string;
+  end_date?: string;
+  amount: number;
+  applies_To_Destination?: string | null;
+  applies_To_Airline?: string | null;
+  minval?: number;
+  maxval?: number;
 }
 
 @Component({
   selector: 'app-admin-promotions',
   standalone: true,
-  imports: [MatNativeDateModule,MatAccordion, MatAutocompleteModule, MatSelectModule, MatExpansionModule,ReactiveFormsModule,MatFormFieldModule,MatIconModule,MatButtonModule,MatDatepickerModule,MatInputModule,MatCheckboxModule,MatTableModule,MatPaginatorModule,MatSortModule,CommonModule],
+  imports: [MatNativeDateModule, MatAccordion, MatAutocompleteModule, MatSelectModule, MatExpansionModule, ReactiveFormsModule, MatFormFieldModule, MatIconModule, MatButtonModule, MatDatepickerModule, MatInputModule, MatCheckboxModule, MatTableModule, MatPaginatorModule, MatSortModule, CommonModule],
   templateUrl: './admin-promotions.component.html',
   styleUrl: './admin-promotions.component.scss'
 })
@@ -71,20 +59,21 @@ export class AdminPromotionsComponent implements AfterViewInit {
   isAdd: boolean = true;
   displayedColumns: string[] = [
     'id',
-    'name',
-    'applyToDestination',
-    'applyToAirline',
+    'promotion_Name',
+    'promotion_Type',
+    'applies_To_Destination',
+    'applies_To_Airline',
     'minVal',
     'maxVal',
     'startDate',
     'endDate',
-    'percentage',
-    'status',
+    'amount',
     'actions',
   ];
   dataSource = new MatTableDataSource<Promotion>([]);
   promotionForm: FormGroup;
   dataForm: FormGroup;
+  promotionTypes: string[] = ['Fixed', 'Percentage']; // Add your required options
   options: { name: string; code: string }[] = [];
   flightoptions: { name: string; code: string }[] = [];
   filteredOptions: { name: string; code: string }[] = [...this.options];
@@ -95,28 +84,28 @@ export class AdminPromotionsComponent implements AfterViewInit {
   selectedAirlineCode: string | null = null;
   filteredDepartureOptions: any[] = [];
   filteredAirlineOptions: any[] = [];
-  promotionTypes: string[] = ['Fixed', 'Percentage']; // Add your required options
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
 
-  constructor(private fb: FormBuilder, private UtilityService:UtilityServiceService, private http: HttpClient) {
+  constructor(private fb: FormBuilder, private UtilityService: UtilityServiceService, private http: HttpClient) {
     this.promotionForm = this.fb.group({
-      promotion_id: [''],
-      promotion_name: ['', Validators.required],
-      start_date: ['', Validators.required],
-      end_date: ['', Validators.required],
-      discount_percentage: ['', Validators.required],
-      status: [false],
+      airline: [''],
+      destination: [''],
+      minAmount: [''],
+      maxAmount: [''],
+      applyFrom: [''],
+      applyTo: ['']
     });
+    // Fix 1 — form field names to match API response (capital F and T)
     this.dataForm = this.fb.group({
-      promo_name: ['', Validators.required],
-      promo_type: ['', Validators.required],
-      applies_To_Destination: ['', Validators.required],
-      applies_To_Airline: ['', Validators.required],
-      price_Range_From: ['', [Validators.required, Validators.min(0)]],
-      price_Range_To: ['', [Validators.required, Validators.min(0)]],
-      effective_from: ['', Validators.required],
-      effective_to: ['', Validators.required],
+      promotion_Name: ['', Validators.required],
+      promotion_Type: ['', Validators.required],
+      applies_To_Destination: [''],
+      applies_To_Airline: [''],
+      price_Range_From: [''],
+      price_Range_To: [''],
+      effective_From: [''],   
+      effective_To: [''],  
       amount: ['', [Validators.required, Validators.min(0)]],
     });
   }
@@ -125,21 +114,21 @@ export class AdminPromotionsComponent implements AfterViewInit {
   ngOnInit(): void {
     this.fetchPromotions();
     this.http
-    .get<{ name: string; code: string }[]>(
-      '../../../assets/DATA/airports.json'
-    )
-    .subscribe((data) => {
-      this.options = data;
-      this.filteredOptions = [...this.options];
-    });
+      .get<{ name: string; code: string }[]>(
+        '../../../assets/DATA/airports.json'
+      )
+      .subscribe((data) => {
+        this.options = data;
+        this.filteredOptions = [...this.options];
+      });
     this.http
-    .get<{ name: string; code: string }[]>(
-      '../../../assets/DATA/airline.json'
-    )
-    .subscribe((data) => {
-      this.flightoptions = data;
-      this.filteredflights = [...this.flightoptions];
-    });
+      .get<{ name: string; code: string }[]>(
+        '../../../assets/DATA/airline.json'
+      )
+      .subscribe((data) => {
+        this.flightoptions = data;
+        this.filteredflights = [...this.flightoptions];
+      });
   }
 
   ngAfterViewInit() {
@@ -147,7 +136,7 @@ export class AdminPromotionsComponent implements AfterViewInit {
     this.dataSource.sort = this.sort;
   }
 
-  fetchPromotions(){
+  fetchPromotions() {
     this.UtilityService.fetchPromotions().subscribe({
       next: (data) => {
         this.dataSource.data = data;
@@ -177,16 +166,43 @@ export class AdminPromotionsComponent implements AfterViewInit {
     this.promotionForm.reset();
   }
 
+  // Fix 3 — format dates before submit
   onSubmit(): void {
     if (this.dataForm.valid) {
-      this.UtilityService.addPromotion(this.dataForm.value).subscribe({
-        next: (response) => {
-          alert('Booking promotion added successfully.');
+      const formValue = { ...this.dataForm.value };
+
+      // Convert empty strings to null
+      const optionalFields = [
+        'applies_To_Destination',
+        'applies_To_Airline',
+        'effective_From',
+        'effective_To',
+        'price_Range_From',
+        'price_Range_To'
+      ];
+      optionalFields.forEach(field => {
+        if (formValue[field] === '' || formValue[field] === undefined) {
+          formValue[field] = null;
+        }
+      });
+
+      // Format dates to ISO string
+      if (formValue['effective_From'] instanceof Date) {
+        formValue['effective_From'] = formValue['effective_From'].toISOString();
+      }
+      if (formValue['effective_To'] instanceof Date) {
+        formValue['effective_To'] = formValue['effective_To'].toISOString();
+      }
+
+      this.UtilityService.addPromotion(formValue).subscribe({
+        next: () => {
+          alert('Promotion added successfully.');
           this.dataForm.reset();
+          this.fetchPromotions(); // ← also refresh table after adding
         },
         error: (err: any) => {
-          console.error('Error adding booking promotion:', err);
-          alert('Failed to add booking promotion.');
+          console.error('Error adding promotion:', err);
+          alert('Failed to add promotion.');
         }
       });
     } else {
@@ -206,7 +222,7 @@ export class AdminPromotionsComponent implements AfterViewInit {
           alert("promotion deleted successfully.");
           this.fetchPromotions(); // Refresh the list after deletion
         },
-        error: (err:any) => {
+        error: (err: any) => {
           console.error("Error deleting promotion:", err);
           alert("Failed to delete promotion.");
         }
@@ -233,13 +249,14 @@ export class AdminPromotionsComponent implements AfterViewInit {
     }
   }
 
-  selectOption(option: any, type: string): void {
+  // Fix 2 — selectOption saves CODE not full name
+  selectOption(code: string, type: string): void {
     if (type === 'departure') {
-      this.selectedDeparture = option.name;
-      this.selectedDepartureCode = option.code;
+      this.selectedDepartureCode = code;
+      this.dataForm.patchValue({ applies_To_Destination: code }); // saves "MAA"
     } else if (type === 'airline') {
-      this.selectedAirline = option.name;
-      this.selectedAirlineCode = option.code;
+      this.selectedAirlineCode = code;
+      this.dataForm.patchValue({ applies_To_Airline: code }); // saves "UL"
     }
   }
 }

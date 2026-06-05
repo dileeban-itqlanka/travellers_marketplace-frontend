@@ -78,21 +78,21 @@ export class AdminMarkupComponent implements AfterViewInit {
     this.filterForm = this.fb.group({
       airline: [''],
       destination: [''],
-      minAmount: [''],
-      maxAmount: [''],
+      minAmount: [null],
+      maxAmount: [null],
       applyFrom: [''],
       applyTo: ['']
     });
     this.dataForm = this.fb.group({
       markup_Name: ['', Validators.required],
       markup_Type: ['', Validators.required],
-      value: ['', Validators.required],
-      applies_To_Destination: [''],   // optional
-      applies_To_Airline: [''],       // optional
-      effective_From: [''],           // optional
-      effective_To: [''],             // optional
-      price_Range_From: [''],         // optional
-      price_Range_To: ['']            // optional
+      value: ['', [Validators.required, Validators.min(0)]],
+      applies_To_Destination: [''],  
+      applies_To_Airline: [''],   
+      effective_From: [''],          
+      effective_To: [''],             
+      price_Range_From: [''],         
+      price_Range_To: ['']            
     });
   }
 
@@ -146,11 +146,27 @@ export class AdminMarkupComponent implements AfterViewInit {
     this.filterForm.reset();
     this.dataSource.filter = '';
   }
+
+  // Fix the selectOption to save just the CODE:
+  selectOption(code: string, type: string): void {
+    if (type === 'departure') {
+      this.selectedDepartureCode = code;
+      this.dataForm.patchValue({ applies_To_Destination: code }); // saves "MAA" not full name
+    } else if (type === 'airline') {
+      this.selectedAirlineCode = code;
+      this.dataForm.patchValue({ applies_To_Airline: code }); // saves "UL" not full name
+    }
+  }
+  private formatDate(date: Date): string {
+    const istDate = new Date(date.getTime() + (5 * 3600 + 30 * 60) * 1000);
+    const dateString = istDate.toISOString().slice(0, 10);
+    return dateString;
+  }
+  // Fix onSubmit to format dates properly before sending:
   onSubmit(): void {
     if (this.dataForm.valid) {
       const formValue = { ...this.dataForm.value };
 
-      // Convert empty strings to null for optional fields
       const optionalFields = [
         'applies_To_Destination',
         'applies_To_Airline',
@@ -166,8 +182,16 @@ export class AdminMarkupComponent implements AfterViewInit {
         }
       });
 
+      // Format dates to ISO string (strips time zone issues)
+      if (formValue['effective_From'] instanceof Date) {
+        formValue['effective_From'] = formValue['effective_From'].toISOString();
+      }
+      if (formValue['effective_To'] instanceof Date) {
+        formValue['effective_To'] = formValue['effective_To'].toISOString();
+      }
+
       this.utilityService.addMarkups(formValue).subscribe({
-        next: (response) => {
+        next: () => {
           alert('Booking Markup added successfully.');
           this.dataForm.reset();
           this.fetchMarkups();
@@ -213,16 +237,6 @@ export class AdminMarkupComponent implements AfterViewInit {
             option.code.toLowerCase().includes(input.value.toLowerCase())
         );
       }
-    }
-  }
-
-  selectOption(option: any, type: string): void {
-    if (type === 'departure') {
-      this.selectedDeparture = option.name;
-      this.selectedDepartureCode = option.code;
-    } else if (type === 'airline') {
-      this.selectedAirline = option.name;
-      this.selectedAirlineCode = option.code;
     }
   }
 }

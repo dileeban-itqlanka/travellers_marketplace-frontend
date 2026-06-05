@@ -267,7 +267,7 @@ export class FlightSearchComponent implements OnInit {
     };
 
     this.shared.setPassengerData(formattedData.passengers);
-
+console.log('Submitting one-way flight search with data:', formattedData);
     this.flightService.bookOneWayFlight(formattedData).subscribe(
       (results) => {
         this.loading = false;
@@ -344,7 +344,7 @@ export class FlightSearchComponent implements OnInit {
       };
       const departure = this.returnForm.get('returndeparture')?.value;
       const destination = this.returnForm.get('returndestination')?.value;
-
+      console.log('Submitting return flight search with data:', formattedData);
       if (departure && destination && departure === destination) {
         console.warn('Departure and Destination are the same.');
         this.returnForm

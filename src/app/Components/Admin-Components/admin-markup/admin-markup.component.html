@@ -127,7 +127,14 @@
         <!-- Value Column -->
         <ng-container matColumnDef="value">
           <th mat-header-cell *matHeaderCellDef mat-sort-header>Value</th>
-          <td mat-cell *matCellDef="let row">{{ row.value | currency }}</td>
+          <td mat-cell *matCellDef="let row">
+            <ng-container *ngIf="row.markup_Type === 'Percentage'; else fixedVal">
+              {{ row.value }}%
+            </ng-container>
+            <ng-template #fixedVal>
+              {{ row.value | currency }}
+            </ng-template>
+          </td>
         </ng-container>
 
         <!-- Apply To Column -->
